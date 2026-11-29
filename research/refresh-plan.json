@@ -1020,8 +1020,8 @@
         "/research/startup-industries/"
       ],
       "outcome": "conditional_technical_acceptance",
-      "latestAudit": "/research/source-reviews/2026-11-23-mathematics.json",
-      "lastAttemptAt": "2026-11-23T02:26:44.542Z",
+      "latestAudit": "/research/source-reviews/2026-11-29-publication.json",
+      "lastAttemptAt": "2026-11-29T13:15:44.236Z",
       "itemResults": {
         "/exchange-rate/": {
           "status": "verified",
@@ -1077,12 +1077,20 @@
         },
         "/korea-tourism/": {
           "status": "verified",
-          "checkedAt": "2026-10-29T13:43:41.750857+00:00",
-          "publicationCheckedAt": "2026-10-29T13:43:41.750857+00:00",
-          "nextEligibleDate": "2026-11-25",
-          "audit": "/research/source-reviews/2026-10-29-tourism-september.json",
-          "scope": "공식 전체국가통계 XLSX 입국 시트의 중국·대만·베트남 2010-01~2026-09 201개월(603개 수치)을 대조. 입국 건수이며 고유 여행자·전체국가 합계가 아님.",
-          "nextAction": "완료한9월 및 과거201개월 대조를 반복하지 않음. 10월은 기존일정11월25일 이후 실제 공표 XLSX 확인 후 갱신."
+          "checkedAt": "2026-11-29T13:15:44.236Z",
+          "audit": "/research/source-reviews/2026-11-29-publication.json",
+          "scope": "11월25일 실제 공표한10월 원표와11월27일 자동 게시본의202개월·3국적606수치, JSON·CSV·폴백이 일치. 수치변경0개. 세 국적 입국 건수.",
+          "dataPeriod": "2026-10",
+          "nextAction": "10월·기존202개월 완료 범위는 새 공표본·개정이 실제 확인될 때만 재대조. 공표 예정일을 확인일로 채우지 않음.",
+          "previousResult": {
+            "status": "verified",
+            "checkedAt": "2026-10-29T13:43:41.750857+00:00",
+            "publicationCheckedAt": "2026-10-29T13:43:41.750857+00:00",
+            "nextEligibleDate": "2026-11-25",
+            "audit": "/research/source-reviews/2026-10-29-tourism-september.json",
+            "scope": "공식 전체국가통계 XLSX 입국 시트의 중국·대만·베트남 2010-01~2026-09 201개월(603개 수치)을 대조. 입국 건수이며 고유 여행자·전체국가 합계가 아님.",
+            "nextAction": "완료한9월 및 과거201개월 대조를 반복하지 않음. 10월은 기존일정11월25일 이후 실제 공표 XLSX 확인 후 갱신."
+          }
         },
         "/research/bukangi/": {
           "status": "needs_review",
@@ -1283,26 +1291,34 @@
         },
         "/research/korea-challenges/": {
           "status": "needs_review",
-          "checkedAt": "2026-11-10T10:51:57.179Z",
-          "audit": "/research/source-reviews/2026-11-10-korea-challenges.json",
-          "scope": "2025년 출생 254,341명·사망 362,968명 확정 원표의 신고 마감과 단위를 대조하고 자연증가 −108,627명을 검산했습니다. 2026년 9월 국내인구이동은 전국 443,766명과 수도권 순이동 +67명을 별도 집계했습니다. 의료·가계 원문과 연구 가설의 범위를 구분했습니다.",
-          "nextAction": "2026-11-25 이후 9월 월보, 2026-12-03 이후 2026년 가계금융복지조사 원문을 확인합니다. 지역·금융 모델은 필요한 패널·연결 자료와 검증 설계가 확보될 때 재개합니다.",
-          "pendingPublication": {
-            "status": "awaiting_publication",
-            "targetPeriod": "2026-09",
-            "expectedPublication": "2026-11-25T12:00:00+09:00",
-            "latestPublishedPeriod": "2026-08",
-            "latestPublishedOn": "2026-10-28",
-            "latestPublication": "https://mods.go.kr/board.es?act=view&bid=204&list_no=447664&mid=a10301020300",
-            "calendarUrl": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=11",
-            "scope": "별도 월간 인구동향의 출생·사망·혼인·이혼. 예정일 이후 실제 게시와 원표를 확인합니다."
-          },
-          "pendingFinancialSurvey": {
-            "status": "awaiting_publication",
-            "version": "2026",
-            "expectedPublication": "2026-12-03T12:00:00+09:00",
-            "calendarUrl": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=ALL",
-            "nextAction": "실제 보도자료와 조사 기준일을 대조합니다."
+          "checkedAt": "2026-11-29T13:15:44.236Z",
+          "audit": "/research/source-reviews/2026-11-29-publication.json",
+          "scope": "9월 출생25,113·사망29,818·자연증가−4,705명과10월 이동453,481명,16현행시도 합계·19행 전입−전출·수도권−165명을 대조. 기존2025확정값과9월이동은 보존.",
+          "dataPeriod": "2025년 연간 확정 출생·사망, 2026-09 월간 잠정 출생·사망·자연증가, 2026-10 국내인구이동. 가계·의료는 기존 별도 기준.",
+          "nextAction": "이번9월 인구·10월이동과2025확정 완료 범위는 반복하지 않음. 누계1명 차이는 정정본/기관설명 근거 확보 시만 대조.12월3일 이후2026가계조사 원문 확인.",
+          "previousResult": {
+            "status": "needs_review",
+            "checkedAt": "2026-11-10T10:51:57.179Z",
+            "audit": "/research/source-reviews/2026-11-10-korea-challenges.json",
+            "scope": "2025년 출생 254,341명·사망 362,968명 확정 원표의 신고 마감과 단위를 대조하고 자연증가 −108,627명을 검산했습니다. 2026년 9월 국내인구이동은 전국 443,766명과 수도권 순이동 +67명을 별도 집계했습니다. 의료·가계 원문과 연구 가설의 범위를 구분했습니다.",
+            "nextAction": "2026-11-25 이후 9월 월보, 2026-12-03 이후 2026년 가계금융복지조사 원문을 확인합니다. 지역·금융 모델은 필요한 패널·연결 자료와 검증 설계가 확보될 때 재개합니다.",
+            "pendingPublication": {
+              "status": "awaiting_publication",
+              "targetPeriod": "2026-09",
+              "expectedPublication": "2026-11-25T12:00:00+09:00",
+              "latestPublishedPeriod": "2026-08",
+              "latestPublishedOn": "2026-10-28",
+              "latestPublication": "https://mods.go.kr/board.es?act=view&bid=204&list_no=447664&mid=a10301020300",
+              "calendarUrl": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=11",
+              "scope": "별도 월간 인구동향의 출생·사망·혼인·이혼. 예정일 이후 실제 게시와 원표를 확인합니다."
+            },
+            "pendingFinancialSurvey": {
+              "status": "awaiting_publication",
+              "version": "2026",
+              "expectedPublication": "2026-12-03T12:00:00+09:00",
+              "calendarUrl": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=ALL",
+              "nextAction": "실제 보도자료와 조사 기준일을 대조합니다."
+            }
           }
         },
         "/research/korean-unification-challenges/": {
@@ -1404,6 +1420,15 @@
           "scope": "Cook의 P·NP 정의와 환원·NP-완전성, Clay 상태, 증명 장벽 문헌 범위 및 자체 SAT 데모8대입.",
           "nextAction": "공식 상태·인용 판본이 바뀌거나 연구 계획의 실제 코드·실행 결과가 확보될 때 해당 범위만 대조.",
           "monthlyReference": "not_applicable"
+        },
+        "/research/monthly-marriages/": {
+          "status": "verified",
+          "checkedAt": "2026-11-29T13:15:44.236Z",
+          "audit": "/research/source-reviews/2026-11-29-publication.json",
+          "scope": "9월 혼인16,299건·전년동월비−11.7%, 1~9월182,173건·전년누계비+3.4%를 원PDF·HWPX와 대조. 기존28행·검증근거보존,29행 화면/CSV/JSON/그래프 일치.",
+          "dataPeriod": "2024-05~2026-09 전국 월별 혼인",
+          "nextAction": "새 월간 공표·개정본을 확보할 때 해당 기간만 대조. 예정일은 별도 공식 일정 근거로 확인.",
+          "previousResult": null
         }
       },
       "checkpoints": {
@@ -1413,8 +1438,11 @@
         "publicationWait": {
           "key": "/korea-tourism/",
           "dataPeriod": "2026-10",
-          "nextEligibleDate": "2026-11-25",
-          "publicationCheckedAt": "2026-10-29T13:43:41.750857+00:00",
+          "previousEligibleOn": "2026-11-25",
+          "publishedAt": "2026-11-25",
+          "checkedAt": "2026-11-29T13:15:44.236Z",
+          "status": "verified",
+          "rule": "10월 원표 대조 완료. 새 공표·개정이 실제 있을 때 해당 범위만 재개.",
           "septemberStatus": "verified"
         },
         "catalogCoverage": {
@@ -1446,7 +1474,7 @@
           "Tourism not re-fetched before October26; original checkedAt retained"
         ]
       },
-      "nextAction": "다음 독립 미완료 시민참여 허브의 국회청원 동의 요건·나머지 운영기관과 공개 범위를 접근 가능한 공식 원문부터 대조합니다. 기존 정부24 차단·실패를 반복하지 않습니다. 11월25일 이후 관광10월·혼인 및 출생/사망9월·국내인구이동10월의 실제 공표 원문을 우선 확인합니다. 완료한 수학 문헌·로그·진리표 범위는 새 판본·실제 검사 결과 또는 재현 환경이 확보될 때만 재개합니다.",
+      "nextAction": "다음 시민참여 허브의 국회청원 요건·나머지 운영기관/공개 범위를 접근 가능한 공식 원문부터 대조. 정부24 기존 차단 재시도 금지. 12월3일 이후2026가계금융복지조사 실제 공표본 확인. 관광10월·인구9월·이동10월 완료 범위는 반복하지 않고 새 원문·개정 또는 재개 조건이 충족된 범위만 처리.",
       "sourceFollowups": [
         {
           "id": "source-followup-1-20261021",
@@ -3008,13 +3036,38 @@
               "Two three-page dashboard PDFs and the catalog PDF passed text and visual review"
             ]
           }
+        },
+        {
+          "id": "publication-source-20261129",
+          "status": "partial",
+          "checkedAt": "2026-11-29T13:15:44.236Z",
+          "keys": [
+            "/korea-tourism/",
+            "/research/monthly-marriages/",
+            "/research/korea-challenges/"
+          ],
+          "audit": "/research/source-reviews/2026-11-29-publication.json",
+          "outcome": "october_tourism_and_migration_september_population_marriages_verified_ytd_one_person_difference_unresolved",
+          "release": {
+            "branch": "codex/publication-source-20261129",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/korea-tourism/",
+            "relatedLiveUrls": [
+              "https://www.stargateedu.co.kr/research/monthly-marriages/",
+              "https://www.stargateedu.co.kr/research/korea-challenges/"
+            ],
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-11-29-publication.json"
+          }
         }
       ],
       "publicationPriority": {
         "key": "/korea-tourism/",
         "dataPeriod": "2026-10",
-        "eligibleOn": "2026-11-25",
-        "rule": "예정일 이후 실제 원문 공표를 확인. 9월 완료값 반복 재수집 금지."
+        "previousEligibleOn": "2026-11-25",
+        "publishedAt": "2026-11-25",
+        "checkedAt": "2026-11-29T13:15:44.236Z",
+        "status": "verified",
+        "rule": "10월 원표 대조 완료. 새 공표·개정이 실제 있을 때 해당 범위만 재개."
       }
     }
   ],

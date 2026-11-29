@@ -71,7 +71,7 @@ def main(tourism_only=False):
     latest = rows[-1]
     countries = [('china', 'China', '중국'), ('taiwan', 'Taiwan', '대만'), ('vietnam', 'Vietnam', '베트남')]
     value = lambda r, k: '—' if r[k] is None else f'{r[k]:,}'
-    with (ROOT / 'korea-tourism/data.csv').open('w', newline='') as f:
+    with (ROOT / 'korea-tourism/data.csv').open('w', newline='', encoding='utf-8-sig') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['month', 'china', 'taiwan', 'vietnam'])
         for r in rows:
