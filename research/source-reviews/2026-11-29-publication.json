@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "id": "publication-source-20261129",
+  "checkedAt": "2026-11-29T13:15:44.236Z",
+  "sourceBaseCommit": "0efe182e577d86ab53a94ccd59cf5b56a03af449",
+  "keys": [
+    "/korea-tourism/",
+    "/research/monthly-marriages/",
+    "/research/korea-challenges/"
+  ],
+  "sources": [
+    {
+      "id": "tourism-announcement",
+      "url": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1127&bcIdx=311583&pageIndex=1&tgtTypeCd=CATE_CONT&searchKey=&searchKey1=&searchKey2=spt01&searchKey3=&tabFlag=N&subFlag=N&cateCont=spt01",
+      "finalUrl": "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?cbIdx=1603&cbIdx2=1127&bcIdx=311583&pageIndex=1&tgtTypeCd=CATE_CONT&searchKey=&searchKey1=&searchKey2=spt01&searchKey3=&tabFlag=N&subFlag=N&cateCont=spt01",
+      "status": 200,
+      "bytes": 470965,
+      "collectedAt": "2026-11-29T13:09:48.099Z",
+      "lastModifiedHeader": null,
+      "sha256": "94f52b05e94a68f0bba9b99547adf1ae7f56ce578ab4a2f7f7ea8e7e55cf2c68",
+      "file": "tourism-announcement.html",
+      "scope": "실제 공표일2026-11-25 16:00 KST와 기준월2026-10, 전체국가 원표 첨부를 확인. 기존 예정일을 실제 게시일과 구분.",
+      "fileMetadata": null
+    },
+    {
+      "id": "tourism-workbook",
+      "url": "https://datalab.visitkorea.or.kr/common/board/Download.do?bcIdx=311583&cbIdx=1127&streFileNm=cebf3037-bd70-4353-bc17-fbd8a72bd3b9.xlsx",
+      "finalUrl": "https://datalab.visitkorea.or.kr/common/board/Download.do?bcIdx=311583&cbIdx=1127&streFileNm=cebf3037-bd70-4353-bc17-fbd8a72bd3b9.xlsx",
+      "status": 200,
+      "bytes": 1130666,
+      "collectedAt": "2026-11-29T13:09:48.181Z",
+      "lastModifiedHeader": null,
+      "sha256": "b03c334d853d54c1a1e0e7d2bd1dc84eca1ca45e20aaf8d041f78bcf4cca3d88",
+      "file": "tourism-workbook.xlsx",
+      "scope": "입국 시트 중국·대만·베트남의2010-01~2026-10 202개월606개 원값. 기존 변환기와 별도 OOXML/Decimal 추출이 현재 JSON·CSV·폴백과 일치. 11월27일 게시본의 수치·수집일·파일갱신일 보존.",
+      "fileMetadata": null
+    },
+    {
+      "id": "population-announcement",
+      "url": "https://mods.go.kr/board.es?mid=a10301010000&bid=204&list_no=448084&act=view&mainXml=Y",
+      "finalUrl": "https://mods.go.kr/board.es?mid=a10301010000&bid=204&list_no=448084&act=view&mainXml=Y",
+      "status": 200,
+      "bytes": 101630,
+      "collectedAt": "2026-11-29T13:09:48.182Z",
+      "lastModifiedHeader": null,
+      "sha256": "67e8cc7a33dbedf9b3ef2367a5d6d95ccf08e1c87bac30b6b8feb716ae1c22c6",
+      "file": "population-announcement.html",
+      "scope": "2026년9월 및3분기 인구동향의 실제 게시일2026-11-25와 공식 PDF/HWPX 첨부 확인.",
+      "fileMetadata": null
+    },
+    {
+      "id": "population-pdf",
+      "url": "https://mods.go.kr/boardDownload.es?bid=204&list_no=448084&seq=1",
+      "finalUrl": "https://mods.go.kr/boardDownload.es?bid=204&list_no=448084&seq=1",
+      "status": 200,
+      "bytes": 1185171,
+      "collectedAt": "2026-11-29T13:09:48.183Z",
+      "lastModifiedHeader": null,
+      "sha256": "835d32caa2a8fc97d3a67e94946131e5173d13617fece04e68f8f142e0194e66",
+      "file": "population-pdf.pdf",
+      "scope": "본문2·6·9·15쪽(물리6·10·13·19쪽)의 전국 월간 출생·사망·혼인·자연증가4행32값과 증감률·누계를 HWPX와 대조. 월·분기·연간 기준을 혼합하지 않음.",
+      "fileMetadata": {
+        "/Author": "user",
+        "/CreationDate": "D:20261123173958+09'00'",
+        "/Creator": "PScript5.dll Version 5.2.2",
+        "/ModDate": "D:20261123173958+09'00'",
+        "/Producer": "Acrobat Distiller 10.1.16 (Windows)",
+        "/Title": "<312E203236B3E22039BFF920C0CEB1B8B5BFC7E220BAB8B5B5C0DAB7E15F76355F3236313132332E687770>"
+      }
+    },
+    {
+      "id": "population-hwpx",
+      "url": "https://mods.go.kr/boardDownload.es?bid=204&list_no=448084&seq=2",
+      "finalUrl": "https://mods.go.kr/boardDownload.es?bid=204&list_no=448084&seq=2",
+      "status": 200,
+      "bytes": 2231888,
+      "collectedAt": "2026-11-29T13:09:48.183Z",
+      "lastModifiedHeader": null,
+      "sha256": "9128facf6077dfd3e9989210b2508f81db15658826c98f7f162aed1b2e79e2a3",
+      "file": "population-hwpx.hwpx",
+      "scope": "PDF와 별도 XML에서 전국 월간4행32값을 추출. 월간 차이는 일치하나1~9월 자연증가 누계는 출생−사망과1명 차이를 그대로 기록.",
+      "fileMetadata": null
+    },
+    {
+      "id": "migration-announcement",
+      "url": "https://mods.go.kr/board.es?mid=a10301020400&bid=205&act=view&list_no=448098",
+      "finalUrl": "https://mods.go.kr/board.es?mid=a10301020400&bid=205&act=view&list_no=448098",
+      "status": 200,
+      "bytes": 103798,
+      "collectedAt": "2026-11-29T13:10:31.473Z",
+      "lastModifiedHeader": null,
+      "sha256": "46c92c1627c5ae85047942be61e5c1e01ed9edd63b73f0cb12a7d3a57fdc5b5e",
+      "file": "migration-announcement.html",
+      "scope": "2026년10월 국내인구이동통계의 실제 게시일2026-11-25와 원PDF 확인.",
+      "fileMetadata": null
+    },
+    {
+      "id": "migration-pdf",
+      "url": "https://mods.go.kr/boardDownload.es?bid=205&list_no=448098&seq=1",
+      "finalUrl": "https://mods.go.kr/boardDownload.es?bid=205&list_no=448098&seq=1",
+      "status": 200,
+      "bytes": 677941,
+      "collectedAt": "2026-11-29T13:10:32.712Z",
+      "lastModifiedHeader": null,
+      "sha256": "147539d85c6228eba99c74c50a9daa1e211904d77d7c5afa9c33f245221a868f",
+      "file": "migration-pdf.pdf",
+      "scope": "본문3쪽(물리7쪽) 전국+16현행시도+비교용광주/전남 총19행57개 수치를 두 PDF 추출엔진으로 대조. 전입−전출·전국합계·수도권합계 검산. 비교하위 중복합산 제외.",
+      "fileMetadata": {
+        "/Author": "대변인실",
+        "/CreationDate": "D:20261124162455+09'00'",
+        "/Creator": "Hwp 2022 12.0.0.4605",
+        "/ModDate": "D:20261124162455+09'00'",
+        "/PDFVersion": "1.4",
+        "/Producer": "Hancom PDF 1.3.0.550"
+      }
+    }
+  ],
+  "publication": {
+    "tourism": {
+      "dataPeriod": "2026-10",
+      "publishedAt": "2026-11-25",
+      "publishedTimeKST": "16:00",
+      "previousScheduledAt": "2026-11-25"
+    },
+    "population": {
+      "dataPeriod": "2026-09",
+      "publishedAt": "2026-11-25",
+      "status": "provisional"
+    },
+    "migration": {
+      "dataPeriod": "2026-10",
+      "publishedAt": "2026-11-25"
+    }
+  },
+  "tourism": {
+    "months": 202,
+    "values": 606,
+    "latest": {
+      "ym": "2026-10",
+      "china": 592141,
+      "taiwan": 196364,
+      "vietnam": 54062
+    },
+    "latestThreeNationalityTotal": 842567,
+    "ytd10": {
+      "china": 6065219,
+      "taiwan": 2060732,
+      "vietnam": 512169
+    },
+    "yoy": {
+      "china": 25.326947131818066,
+      "taiwan": 21.928108836441073,
+      "vietnam": 7.089515282372294
+    },
+    "allNumericChanges": 0,
+    "existingCollectedAt": "2026-11-27T11:46:29.456701+00:00",
+    "existingSnapshotUpdatedAt": "2026-11-27",
+    "officialPublication": "2026-11-25",
+    "note": "데이터는 기존 자동수집11월27일 게시본과 동일. 9월 원장·설명과10월 게시본의 불일치만 정합화. 원본 XLSX 수정하지 않음; Excel 새 재계산을 주장하지 않음."
+  },
+  "population": {
+    "period": "2026-09",
+    "births": 25113,
+    "deaths": 29818,
+    "naturalChange": -4705,
+    "birthsYoy": 12.2,
+    "deathsYoy": 6,
+    "marriages": 16299,
+    "marriagesYoy": -11.7,
+    "marriagesPreviousYearMonth": 18455,
+    "marriagesYtd": 182173,
+    "marriagesPreviousYearYtd": 176150,
+    "marriagesYtdYoy": 3.4,
+    "tables": {
+      "births": [
+        238317,
+        254341,
+        22382,
+        191593,
+        24275,
+        23703,
+        25113,
+        218896
+      ],
+      "deaths": [
+        358569,
+        362968,
+        28140,
+        270259,
+        28921,
+        30308,
+        29818,
+        267870
+      ],
+      "marriages": [
+        222412,
+        240326,
+        18455,
+        176150,
+        22282,
+        19218,
+        16299,
+        182173
+      ],
+      "naturalChange": [
+        -120252,
+        -108627,
+        -5758,
+        -78666,
+        -4647,
+        -6605,
+        -4705,
+        -48975
+      ]
+    },
+    "tableColumnOrder": [
+      "2024",
+      "2025",
+      "2025-09",
+      "2025-01/09",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-01/09"
+    ],
+    "pdfPhysicalPages": [
+      6,
+      10,
+      13,
+      19
+    ],
+    "pdfPrintedPages": [
+      2,
+      6,
+      9,
+      15
+    ],
+    "monthlyNaturalArithmeticPass": true,
+    "ytdSourceDiscrepancy": {
+      "births": 218896,
+      "deaths": 267870,
+      "differenceCalculated": -48974,
+      "naturalChangePublished": -48975,
+      "difference": 1,
+      "action": "원표의 1명 차이를 임의 조정하지 않음. 이번 화면에는 같은 월의 차이만 표시."
+    },
+    "basis": "출생/사망은 발생월 기준 지연신고 추정 포함 국내거주 잠정. 혼인은 신고월 기준, 주민등록 없는 해외이주자 제외. 전국 혼인에는 국외 포함."
+  },
+  "migration": {
+    "period": "2026-10",
+    "nationwideMoves": 453481,
+    "regions": [
+      {
+        "region": "전국",
+        "inflow": 453481,
+        "outflow": 453481,
+        "net": 0
+      },
+      {
+        "region": "서울",
+        "inflow": 99261,
+        "outflow": 104821,
+        "net": -5560
+      },
+      {
+        "region": "전남광주",
+        "inflow": 24166,
+        "outflow": 24500,
+        "net": -334
+      },
+      {
+        "region": "광주",
+        "inflow": 11883,
+        "outflow": 12644,
+        "net": -761
+      },
+      {
+        "region": "전남",
+        "inflow": 12283,
+        "outflow": 11856,
+        "net": 427
+      },
+      {
+        "region": "부산",
+        "inflow": 24552,
+        "outflow": 25320,
+        "net": -768
+      },
+      {
+        "region": "대구",
+        "inflow": 18627,
+        "outflow": 18846,
+        "net": -219
+      },
+      {
+        "region": "인천",
+        "inflow": 28913,
+        "outflow": 27078,
+        "net": 1835
+      },
+      {
+        "region": "대전",
+        "inflow": 12839,
+        "outflow": 12778,
+        "net": 61
+      },
+      {
+        "region": "울산",
+        "inflow": 8082,
+        "outflow": 8271,
+        "net": -189
+      },
+      {
+        "region": "세종",
+        "inflow": 3426,
+        "outflow": 3525,
+        "net": -99
+      },
+      {
+        "region": "경기",
+        "inflow": 133217,
+        "outflow": 129657,
+        "net": 3560
+      },
+      {
+        "region": "강원",
+        "inflow": 13177,
+        "outflow": 12641,
+        "net": 536
+      },
+      {
+        "region": "충북",
+        "inflow": 13577,
+        "outflow": 12715,
+        "net": 862
+      },
+      {
+        "region": "충남",
+        "inflow": 17691,
+        "outflow": 16277,
+        "net": 1414
+      },
+      {
+        "region": "전북",
+        "inflow": 13096,
+        "outflow": 13352,
+        "net": -256
+      },
+      {
+        "region": "경북",
+        "inflow": 16172,
+        "outflow": 16608,
+        "net": -436
+      },
+      {
+        "region": "경남",
+        "inflow": 21581,
+        "outflow": 21926,
+        "net": -345
+      },
+      {
+        "region": "제주",
+        "inflow": 5104,
+        "outflow": 5166,
+        "net": -62
+      }
+    ],
+    "currentRegions": 16,
+    "comparisonChildren": [
+      "광주",
+      "전남"
+    ],
+    "capitalNet": -165,
+    "capital": [
+      {
+        "region": "서울",
+        "inflow": 99261,
+        "outflow": 104821,
+        "net": -5560
+      },
+      {
+        "region": "인천",
+        "inflow": 28913,
+        "outflow": 27078,
+        "net": 1835
+      },
+      {
+        "region": "경기",
+        "inflow": 133217,
+        "outflow": 129657,
+        "net": 3560
+      }
+    ],
+    "inflowOutflowChecks": 19,
+    "nationalTotalsPass": true,
+    "pdfPhysicalPage": 7,
+    "pdfPrintedPage": 3,
+    "basis": "읍면동 경계를 넘는 전입신고 기준 이동 건수. 전국 순이동0. 전남광주 통합 상위와 광주/전남 비교 하위를 중복 합산하지 않음."
+  },
+  "marriages": {
+    "latest": {
+      "ym": "2026-09",
+      "marriages": 16299,
+      "yoyPct": -11.7,
+      "status": "잠정"
+    },
+    "months": 29,
+    "historicalRowsPreserved": 28,
+    "ytd": {
+      "months": 9,
+      "total": 182173,
+      "previousYearTotal": 176150,
+      "yoyPct": 3.4
+    },
+    "scope": {
+      "period": "2024-05/2026-08",
+      "previousVerifiedAt": "2026-11-08T06:00:41Z",
+      "rowsPreserved": 28,
+      "oldRowsSha256": "65fda33e779345c7562f9b3ba3bd33b18750423d3aea34a98c636d8fe858a685",
+      "note": "기존28행은 보존. 이번 원표에서는 2025년9월 비교·2026년7~9월·누계 및 최신 증감률 범위를 직접 대조."
+    }
+  },
+  "dateRules": "자료기간·공표일·공식파일 내부 생성/수정시각·기존 게시본 수집/갱신·이번 원문 수집·확인을 구분. PDF 내부 시각을 실제 게시일로 취급하지 않음.",
+  "remaining": [
+    "인구동향1~9월 자연증가 원문누계의1명 차이 원인·정정본 미확인",
+    "가계금융복지조사2026년판은12월3일 이후 실제 공표본 확인",
+    "지역 임계점·금융전파 모형과 인과효과는 별도 자료·설계 미검증",
+    "시민참여 잔여 원문·접근 조건 미완료는 원장 그대로 유지"
+  ],
+  "validation": {
+    "tourismSourceValues": 606,
+    "tourismNumericalChanges": 0,
+    "tourismJsonCsvFallbackAgree": true,
+    "populationPdfHwpxValues": 32,
+    "populationMonthlyNaturalPass": true,
+    "populationYtdDiscrepancy": 1,
+    "migrationRows": 19,
+    "migrationValues": 57,
+    "currentRegionTotalsCount": 16,
+    "comparisonChildrenExcluded": 2,
+    "migrationNetChecks": 19,
+    "capitalNet": -165,
+    "marriageNewMonths": 1,
+    "marriageHistoricalRowsPreserved": 28
+  }
+}
