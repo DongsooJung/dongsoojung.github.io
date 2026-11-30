@@ -31,7 +31,7 @@ test('education and research are selected by purpose rather than incidental topi
   assert.equal(education.filter(card => attr(card, 'href').startsWith('/research/math/')).length, 4);
   assert.ok(education.some(card => attr(card, 'href') === '/math-grader/'));
   const essays=['contradiction-lab', 'climate-algebraic-geometry', 'korea-challenges', 'korean-unification-challenges', 'quantum-physics-challenges', 'deep-earth-ocean-challenges', 'disease-challenges'];
-  assert.equal(cards.filter(card => attr(card, 'data-primary') === 'research').length, 10);
+  assert.equal(cards.filter(card => attr(card, 'data-primary') === 'research').length, 11);
   assert.equal(cards.filter(card => attr(card, 'data-primary') === 'essays').length, catalog.projects.filter(p => p.primary === 'essays').length);
   for (const route of essays) {
     assert.equal(attr(cards.find(card => attr(card, 'href') === `/research/${route}/`), 'data-primary'), 'essays');
