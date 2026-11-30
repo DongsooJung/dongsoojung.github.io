@@ -1224,16 +1224,29 @@
         },
         "https://civic-participation-hub.stargate8224.chatgpt.site": {
           "status": "needs_review",
-          "checkedAt": "2026-11-04T14:53:59.587Z",
-          "audit": "/research/source-reviews/2026-11-04-civic-ai.json",
-          "scope": "17개 창구의 공개 주소와 브라우저 진입 화면을 확인했습니다. 공식 FAQ의 2026-10-24 모두의 광장 개편, 국회 입법예고 경로, 국민참여예산 운영기관, 민원 유형별 기간과 청원·정보공개 결정·행정심판 재결 기간을 원문과 대조해 문서 v2026.11.04와 출처 JSON을 배포했습니다.",
+          "checkedAt": "2026-11-30T04:15:21.978Z",
+          "audit": "/research/source-reviews/2026-11-30-civic.json",
+          "scope": "국회청원 공개 전 100명·7일 검토와 공개 후 5만 명 요건, 국민제안 운영기관 정정, 인권e 실명·익명조사 구분, 규제 답변기간·청렴 신분보호·감사청구 유형을 6개 창구의 공식 안내 범위에서 대조했습니다.",
           "statisticalReferenceMonth": {
             "status": "not_applicable",
             "reason": "민원·참여 창구와 법정 기간을 설명하는 안내 문서"
           },
-          "documentVersion": "2026-11-04",
-          "siteVersion": 2,
-          "nextAction": "정부24 정상 접근 후 공식 안내를 확인하고, 나머지 창구의 운영기관·공개 범위·국회청원 동의 요건을 원문과 전수 대조합니다."
+          "documentVersion": "2026-11-30",
+          "siteVersion": 4,
+          "nextAction": "12월3일 이후 가계금융복지조사 실제 공표를 우선 확인. 시민참여는 나머지 운영기관·공개 범위와 유효 정책화 소개 본문 확보 시 해당 범위만 재개.",
+          "previousResult": {
+            "status": "needs_review",
+            "checkedAt": "2026-11-04T14:53:59.587Z",
+            "audit": "/research/source-reviews/2026-11-04-civic-ai.json",
+            "scope": "17개 창구의 공개 주소와 브라우저 진입 화면을 확인했습니다. 공식 FAQ의 2026-10-24 모두의 광장 개편, 국회 입법예고 경로, 국민참여예산 운영기관, 민원 유형별 기간과 청원·정보공개 결정·행정심판 재결 기간을 원문과 대조해 문서 v2026.11.04와 출처 JSON을 배포했습니다.",
+            "statisticalReferenceMonth": {
+              "status": "not_applicable",
+              "reason": "민원·참여 창구와 법정 기간을 설명하는 안내 문서"
+            },
+            "documentVersion": "2026-11-04",
+            "siteVersion": 2,
+            "nextAction": "정부24 정상 접근 후 공식 안내를 확인하고, 나머지 창구의 운영기관·공개 범위·국회청원 동의 요건을 원문과 전수 대조합니다."
+          }
         },
         "/research/ai-freshness/": {
           "status": "needs_review",
@@ -1474,7 +1487,7 @@
           "Tourism not re-fetched before October26; original checkedAt retained"
         ]
       },
-      "nextAction": "다음 시민참여 허브의 국회청원 요건·나머지 운영기관/공개 범위를 접근 가능한 공식 원문부터 대조. 정부24 기존 차단 재시도 금지. 12월3일 이후2026가계금융복지조사 실제 공표본 확인. 관광10월·인구9월·이동10월 완료 범위는 반복하지 않고 새 원문·개정 또는 재개 조건이 충족된 범위만 처리.",
+      "nextAction": "12월3일 이후 가계금융복지조사 실제 공표 원문 우선 확인. 그 전에는 새 원문·판본이나 접근 환경 변화가 확인된 독립 미완료 범위만 처리. 시민참여의 이번 6개 창구 완료 범위는 반복하지 않고 나머지 공개 예외·기관 안내와 정책화 소개 본문만 유효 근거 확보 시 재개.",
       "sourceFollowups": [
         {
           "id": "source-followup-1-20261021",
@@ -3072,6 +3085,56 @@
               "Monthly natural change and 16-region totals passed; source YTD one-person discrepancy preserved",
               "Three dashboard PDFs passed text and visual review"
             ]
+          }
+        },
+        {
+          "id": "civic-source-20261130",
+          "status": "partial",
+          "checkedAt": "2026-11-30T04:15:21.978Z",
+          "keys": [
+            "https://civic-participation-hub.stargate8224.chatgpt.site"
+          ],
+          "audit": "/research/source-reviews/2026-11-30-civic.json",
+          "outcome": "six_platform_guidance_scopes_verified_eleven_and_authenticated_flows_pending",
+          "release": {
+            "branch": "codex/civic-source-20261130",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/research/civic-participation-review/",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-11-30-civic.json",
+            "pullRequest": "https://github.com/DongsooJung/dongsoojung.github.io/pull/336"
+          },
+          "siteRelease": {
+            "id": "appgdep_6b0cfa668c8c8191a6b827ccfb7838ff",
+            "project_id": "appgprj_6a93af144d4881919b9c012162217dd0",
+            "title": "민원·국민참여 플랫폼 대시보드",
+            "version_id": "appgprj_6a93af144d4881919b9c012162217dd0~appgver_19b107723c60819193496d4332e16dce",
+            "type": "publish",
+            "status": "succeeded",
+            "url": "https://civic-participation-hub.stargate8224.chatgpt.site",
+            "has_mcp": false,
+            "screenshot_asset_pointer": null,
+            "provider_deployment_id": "site---6a93af144d4881919b9c012162217dd0",
+            "failure_message": null,
+            "env_set_revision": 0,
+            "updated_at": "2026-11-30T04:24:19.111764+00:00",
+            "sourceCommit": "700c74a84acd1b65ab3dc1b7edd3ef9c72036739",
+            "userVersion": 4,
+            "liveBrowser": {
+              "base": "https://civic-participation-hub.stargate8224.chatgpt.site",
+              "checkedAt": "2026-11-30T04:24:52.530Z",
+              "platforms": 17,
+              "sourceLinkedPlatforms": 6,
+              "downloads": [
+                "/창구 안내_20261130.csv",
+                "/공식 창구 검토_20261130.pdf",
+                "/출처 검토.json"
+              ],
+              "search": true,
+              "filter": true,
+              "mobileOverflow": false,
+              "pageErrors": [],
+              "blockedWrites": 1
+            }
           }
         }
       ],
