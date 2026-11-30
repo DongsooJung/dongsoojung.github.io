@@ -68,7 +68,7 @@ $('receipt-cancel').onclick=cancelReceipt;
 $('receipt-export').onclick=()=>{const q=s=>{let v=String(s??'');if(/^\s*[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const rows=[['입금일','사업부문','금액(원)','메모'],...receipts.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>[r.date,r.sector,r.amount,r.note])];const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=el('a');a.href=u;a.download='stargate-sales-receipts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 
 
-const cloudBase='https://flxntafmvcdhpagzrvii.supabase.co', cloudPublic="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZseG50YWZtdmNkaHBhZ3pydmlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIzMzc2NjgsImV4cCI6MjA3NzkxMzY2OH0.JOqS4I18z1al-omPSgRQor-eUx2Qd-IhT-6aAAtdDl8", cloudTable='/rest/v1/stargate_sales_workspace';
+const cloudBase='https://inftexpcnfinglwlrvsj.supabase.co', cloudPublic="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImluZnRleHBjbmZpbmdsd2xyc3EiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc3MjkxMzIzOCwiZXhwIjoyMDg4NDg5MjM4fQ.HONuULp0L3B5T0gTiwJMnowjJonJzzNHhUV_LtpDQoI", cloudTable='/rest/v1/stargate_sales_workspace';
 let cloudSession=null,cloudMode=false,cloudRev=null,cloudDirty=false,cloudBusy=false,cloudConflict=false,cloudTimer=null,cloudLocal=null,cloudEpoch=0,cloudChange=0;
 const cloudSay=s=>$('cloud-status').textContent=s;
 const snapshot=()=>JSON.parse(JSON.stringify({events:local,receipts,goals}));
