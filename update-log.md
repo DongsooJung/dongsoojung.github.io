@@ -1,3 +1,27 @@
+## 2026-11-30
+
+**Repository status summary**
+
+- Last push: 2026-11-29 20:51 UTC (2026-11-30 05:51 KST) — `data: update Naver Cafe popular articles`
+- Open issues: 3 (including long-standing collector-failure ticket #195, data-freshness failure #330, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Collect public data CSV | **failure** | 2026-11-29 22:07 |
+| Verify published data freshness | success | 2026-11-29 21:27 |
+| Update Naver Cafe popular articles | success | 2026-11-29 20:51 |
+| Update expressway rest-area bid radar | success | 2026-11-29 20:27 |
+| Update airport congestion data | success | 2026-11-29 19:59 |
+| Remote Service Health Check | success | 2026-11-29 19:20 |
+| Activate Kakao visitor notifications | **failure** | 2026-11-29 19:19 |
+| Update Gimpo airport congestion data | success | 2026-11-29 19:15 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. Two isolated failures occurred: Collect public data CSV (consistent with open collector-failure issue #195) and Activate Kakao visitor notifications. The Verify published data freshness workflow succeeded. Related issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-11-29
 
 **Repository status summary**
