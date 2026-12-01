@@ -1,3 +1,27 @@
+## 2026-12-01
+
+**Repository status summary**
+
+- Last push: 2026-11-30 23:40 UTC (2026-12-01 08:40 KST) — `fix(research): 멀티 에이전트 스케일링 카드의 카탈로그·갱신계획·집계 수치 동기화`
+- Open issues: 3 (including long-standing collector-failure ticket #195, data-freshness failure #330, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Remote Service Health Check | success | 2026-11-30 11:44 |
+| Activate Kakao visitor notifications | **failure** | 2026-11-30 11:42 |
+| Update Gimpo airport congestion data | success | 2026-11-30 11:38 |
+| Update airport congestion data | success | 2026-11-30 11:09 |
+| Verify published data freshness | success | 2026-11-30 10:37 |
+| Update used-car public indicators | success | 2026-11-30 09:54 |
+| Update Google Trends data | success | 2026-11-30 09:33 |
+| Refresh IPO filing calendars | success | 2026-11-30 09:08 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. Isolated failures occurred in Activate Kakao visitor notifications and (most recently on 2026-11-29) Collect public data CSV (consistent with open collector-failure issue #195). The Verify published data freshness workflow succeeded. Related issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-11-30
 
 **Repository status summary**
