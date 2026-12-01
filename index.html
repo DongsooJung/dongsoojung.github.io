@@ -326,12 +326,11 @@ footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:v
 .app-store-coming{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 20px;border-radius:12px;background:var(--panel);color:var(--sub);border:1px solid var(--line2);white-space:nowrap}.app-store-coming svg{width:26px;height:26px;flex-shrink:0}.app-store-coming small{display:block;font-size:11px;line-height:1.1}.app-store-coming b{display:block;font-size:17px;line-height:1.2}.app-install-actions{flex-wrap:wrap}.app-store-footer{color:var(--muted)}
 
 /* Keep visitor statistics tucked away at the very bottom of the homepage. */
-footer .visitor-footer{flex-basis:100%;margin-top:18px;text-align:right;font-size:10px;line-height:1.5;color:var(--muted)}
-footer .visitor-footer summary{display:inline-block;cursor:pointer;list-style:none;padding:2px 0;font-weight:400}
-footer .visitor-footer summary::-webkit-details-marker{display:none}
-footer .visitor-footer summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-footer .visitor-footer .visitor-footer-link{display:inline-block;margin-top:8px;color:var(--muted);font-size:10px;font-weight:400}
-footer .visitor-footer .visitor-footer-link strong{font-weight:400}
+footer .visitor-footer{flex-basis:100%;margin-top:18px;text-align:right}
+footer .visitor-footer-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line2);border-radius:8px;color:var(--text);font-weight:600}
+footer .visitor-footer-link:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+footer .visitor-counts{color:var(--muted);font-weight:400}
+footer .visitor-footer-link:not([data-state="ready"]) .visitor-counts{display:none}
 
 footer .business-info{flex-basis:100%;padding-top:10px;border-top:1px solid var(--line);text-align:center}
 
@@ -457,7 +456,7 @@ body.portal-dashboard-mode .portal-dashboard-summary,
 body.portal-dashboard-mode #zoom-class,
 body.portal-dashboard-mode #app-install,
 body.portal-dashboard-mode #customer-care,
-body.portal-dashboard-mode footer{display:none}
+body.portal-dashboard-mode footer > :not(.visitor-footer){display:none}
 body.portal-dashboard-mode.portal-list-mode .portal-dashboard-summary{display:grid}
 body.portal-dashboard-mode .project-toggle-row{margin-bottom:10px}
 body.portal-dashboard-mode .project-sort-wrap{gap:6px}
@@ -1473,10 +1472,9 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
       <a href="/consult/">상담 문의</a>
     </span>
     <span class="business-info">상호 : 주식회사 별의문 · 대표자명 : 정동수 · 사업자번호 : 848-86-03835 · 통신판매업신고번호 : 2025-서울강남-05246호 · 주소 : 서울시 강남구 강남대로 112길 47, 2층 · 전화 : 070-8027-8025 · 개인정보보호책임자 : 정동수(대표이사) · 이메일 : support@stargateedu.co.kr</span>
-    <details class="visitor-footer" id="visitor-footer">
-      <summary>통계</summary>
-      <a id="visitor-summary-link" class="visitor-footer-link" href="/visitors/" rel="nofollow" aria-label="방문·지역 통계">오늘 <strong id="visitor-today-count">-</strong> · 누적 <strong id="visitor-total-count">-</strong></a>
-    </details>
+    <div class="visitor-footer" id="visitor-footer">
+      <a id="visitor-summary-link" class="visitor-footer-link" href="/visitors/" rel="nofollow" aria-label="방문·지역 통계">방문자 통계 <span class="visitor-counts">오늘 <strong id="visitor-today-count">-</strong> · 누적 <strong id="visitor-total-count">-</strong></span></a>
+    </div>
   </footer>
 
 </div>
@@ -1885,7 +1883,7 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
 }
 </script>
-<script src="/assets/visitor-counter.js?v=20261122-hide-on-error" defer></script>
+<script src="/assets/visitor-counter.js?v=20261201-footer" defer></script>
 <script src="/assets/usage-analytics.js?v=20261118-inquiry-1" defer></script>
 <script>
 (()=>{
