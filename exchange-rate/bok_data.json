@@ -1,7 +1,7 @@
 {
   "source": "한국은행 ECOS 경제통계시스템 OpenAPI (기준금리 722Y001 · 소비자물가지수 901Y009)",
   "sourceMode": "api",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "meta": {
     "baseRate": {
       "label": "한국은행 기준금리",
@@ -19,7 +19,7 @@
       "color": "#5eb0e0"
     }
   },
-  "notes": "한국은행 ECOS OpenAPI의 기준금리(722Y001)와 소비자물가지수(901Y009, 2020=100)입니다. 물가상승률은 전년동월비(YoY)입니다. 커버리지: 1999-05 ~ 2026-10.",
+  "notes": "한국은행 ECOS OpenAPI의 기준금리(722Y001)와 소비자물가지수(901Y009, 2020=100)입니다. 물가상승률은 전년동월비(YoY)입니다. 커버리지: 1999-05 ~ 2026-11.",
   "series": [
     {
       "ym": "1999-05",
@@ -2990,17 +2990,22 @@
       "cpiRaw": 120.73,
       "cpiPriorYearRaw": 117.42,
       "cpiYoY": 2.8
+    },
+    {
+      "ym": "2026-11",
+      "partial": false,
+      "baseRate": 3.25
     }
   ],
   "coverage": {
     "start": "1999-05",
-    "end": "2026-10",
-    "months": 330
+    "end": "2026-11",
+    "months": 331
   },
-  "observedAt": "2026-10",
+  "observedAt": "2026-11",
   "sourceObservationTime": null,
-  "collectedAt": "2026-12-01T08:33:36.263409+00:00",
-  "snapshotUpdatedAt": "2026-12-01T08:33:36.266042+00:00",
+  "collectedAt": "2026-12-02T15:08:55.497227+00:00",
+  "snapshotUpdatedAt": "2026-12-02T15:08:55.499165+00:00",
   "sourceChecks": [
     {
       "url": "https://ecos.bok.or.kr/api/StatisticSearch/api-key/json/kr/1/10000/722Y001/M/199905/202612/0101000",
@@ -3008,9 +3013,9 @@
       "item": "0101000",
       "start": "199905",
       "end": "202612",
-      "rows": 330,
-      "sha256": "05ee0b0d01b2a3ea752fcecbfd8d66f0c1c51155fdee3b3182dcd0529407fcb3",
-      "receivedAt": "2026-12-01T08:33:34.720925+00:00"
+      "rows": 331,
+      "sha256": "f154359badb200b01031114101824aff30503ff4022d1f4d71ece8a02f5e6003",
+      "receivedAt": "2026-12-02T15:08:53.613845+00:00"
     },
     {
       "url": "https://ecos.bok.or.kr/api/StatisticSearch/api-key/json/kr/1/10000/901Y009/M/199805/202612/0",
@@ -3020,7 +3025,7 @@
       "end": "202612",
       "rows": 342,
       "sha256": "a76870fa4c92223ca9ba2a0eb2e526bd607d94fc7738d8240e8b69f329f5a45b",
-      "receivedAt": "2026-12-01T08:33:36.263409+00:00"
+      "receivedAt": "2026-12-02T15:08:55.497227+00:00"
     }
   ],
   "previousSourceVerification": {
