@@ -1,3 +1,27 @@
+## 2026-12-02
+
+**Repository status summary**
+
+- Last push: 2026-12-01 19:20 UTC (2026-12-02 04:20 KST) — `data: update Gimpo airport congestion snapshot`
+- Open issues: 3 (including long-standing collector-failure ticket #195, data-freshness failure #330, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Remote Service Health Check | success | 2026-12-01 21:18 |
+| Activate Kakao visitor notifications | **failure** | 2026-12-01 21:15 |
+| Update Gimpo airport congestion data | success | 2026-12-01 19:20 |
+| Update airport congestion data | success | 2026-12-01 18:44 |
+| Update used-car public indicators | success | 2026-12-01 17:26 |
+| Update Google Trends data | success | 2026-12-01 17:06 |
+| Refresh IPO filing calendars | success | 2026-12-01 16:43 |
+| Refresh unlisted OpenDART intelligence | success | 2026-12-01 16:32 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. Isolated failures occurred in Activate Kakao visitor notifications and (earlier on 2026-12-01) Collect public data CSV (consistent with open collector-failure issue #195). Related issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-01
 
 **Repository status summary**
