@@ -5232,15 +5232,15 @@
     },
     {
       "source": {
-        "label": "국가데이터처 2025확정·9월잠정·10월이동 원표",
-        "url": "https://mods.go.kr/boardDownload.es?bid=204&list_no=448084&seq=1",
+        "label": "2026가계조사·기존인구 원표 (범위 참조)",
+        "url": "https://mods.go.kr/board.es?mid=b80501010000&bid=215&list_no=448199&act=view&mainXml=Y",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "2025년 연간 확정 출생·사망, 2026-09 월간 잠정 출생·사망·자연증가, 2026-10 국내인구이동. 가계·의료는 기존 별도 기준.",
-      "snapshotUpdatedAt": "2026-11-29T13:15:44.236Z",
-      "collectedAt": "2026-11-29T13:09:48.183Z",
-      "checkedAt": "2026-11-29T13:15:44.236Z",
+      "dataPeriod": "2025확정 인구·2026-09 잠정 인구·2026-10 이동 / 가계2026-03-31 잔액·2025연간 소득",
+      "snapshotUpdatedAt": "2026-12-03T14:03:06.314Z",
+      "collectedAt": null,
+      "checkedAt": "2026-12-03T14:00:22.539756+00:00",
       "reviewStatus": "needs_review",
       "freshness": "september_population_october_migration_checked_models_pending",
       "evidence": [
@@ -5375,12 +5375,49 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-11-29-publication.json",
           "checkedAt": "2026-11-29T13:15:44.236Z"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://mods.go.kr/board.es?mid=b80501010000&bid=215&list_no=448199&act=view&mainXml=Y",
+          "checkedAt": "2026-12-03T14:00:22.539756+00:00",
+          "collectedAt": "2026-12-03T13:55:26.054Z",
+          "sha256": "0f257151d1629495c0ec4e9fc20b4a0161c1a033534ebd86098b334bf88ed666",
+          "scope": "2026-12-03 실제 공표와 기준기간"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=1",
+          "checkedAt": "2026-12-03T14:00:22.539756+00:00",
+          "collectedAt": "2026-12-03T13:55:25.562Z",
+          "sha256": "ec5e111de18b7e30d8f21f4892139fa40da805bf9c4853393e09aa2f628fb1da",
+          "scope": "16지표32값·정의·단위·반올림 (세부셀은 JSON)"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=2",
+          "checkedAt": "2026-12-03T14:00:22.539756+00:00",
+          "collectedAt": "2026-12-03T13:55:26.201Z",
+          "sha256": "52029bcbee4d545b4efa9284b786b29e4d0ab9f2ef72704c6c12acb679e978ca",
+          "scope": "16지표32값·정의·단위·반올림 (세부셀은 JSON)"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=3",
+          "checkedAt": "2026-12-03T14:00:22.539756+00:00",
+          "collectedAt": "2026-12-03T13:55:25.405Z",
+          "sha256": "6483299030fc1ed40f535b149b37d080910b7ce7b5ac787aa2f1df16ae13e66e",
+          "scope": "16지표32값·정의·단위·반올림 (세부셀은 JSON)"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-03-household.json",
+          "checkedAt": "2026-12-03T14:00:22.539756+00:00"
         }
       ],
       "issues": [
-        "원문1~9월 누계의 출생−사망−48,974명과 자연증가−48,975명에1명 차이. 원인/정정본 미확인,임의 조정하지 않음.",
-        "2026년 가계금융복지조사는 기존 예정12월3일 이후 실제 공표본 확인.",
-        "지역 임계점·금융전파 모형·인과효과는 별도 자료/설계 미검증."
+        "가계16지표는 원출처 대조 완료이며 전국 표본·명목금액입니다. 9·10월 단월 자료가 아닙니다.",
+        "가계 공표금액의 1만원 반올림 차이는 소수 원값으로 검산했으나 인구누계1명 차이는 원인 미확인으로 보존했습니다.",
+        "지역·차주–기관 금융전파와 정책효과는 연구 제안으로 needs_review를 유지합니다."
       ],
       "key": "/research/korea-challenges/",
       "url": "/research/korea-challenges/",
@@ -5401,8 +5438,20 @@
         },
         "verifiedDataHash": null
       },
-      "verifiedScope": "9월 출생25,113·사망29,818·자연증가−4,705명과10월 이동453,481명,16현행시도 합계·19행 전입−전출·수도권−165명을 대조. 기존2025확정값과9월이동은 보존.",
-      "nextAction": "이번9월 인구·10월이동과2025확정 완료 범위는 반복하지 않음. 누계1명 차이는 정정본/기관설명 근거 확보 시만 대조.12월3일 이후2026가계조사 원문 확인."
+      "verifiedScope": "2026-12-03 실제 공표 가계금융복지조사의 2026-03-31 자산·부채/2025연간 소득·분배 16지표와 이전판본 값32개를 PDF·HWPX·Excel·OOXML로 대조했습니다. 원시소수 합계·비율과 독립반올림을 검산했고 기존 인구·이동은 보존했습니다.",
+      "nextAction": "이번 가계16지표32값과 기존 인구·이동 완료 범위는 원문 정정·개정 시만 재대조. 금융전파·지역임계점은 차주–기관 연결과 관측패널·검증설계 확보 시 검토.",
+      "previousReviews": [
+        {
+          "checkedAt": "2026-11-29T13:15:44.236Z",
+          "dataAsOf": null,
+          "dataPeriod": "2025년 연간 확정 출생·사망, 2026-09 월간 잠정 출생·사망·자연증가, 2026-10 국내인구이동. 가계·의료는 기존 별도 기준.",
+          "collectedAt": "2026-11-29T13:09:48.183Z",
+          "snapshotUpdatedAt": "2026-11-29T13:15:44.236Z",
+          "verifiedScope": "9월 출생25,113·사망29,818·자연증가−4,705명과10월 이동453,481명,16현행시도 합계·19행 전입−전출·수도권−165명을 대조. 기존2025확정값과9월이동은 보존.",
+          "nextAction": "이번9월 인구·10월이동과2025확정 완료 범위는 반복하지 않음. 누계1명 차이는 정정본/기관설명 근거 확보 시만 대조.12월3일 이후2026가계조사 원문 확인."
+        }
+      ],
+      "referenceDescription": "2025확정 인구·2026-09 잠정 인구·2026-10 이동 / 가계2026-03-31 잔액·2025연간 소득"
     },
     {
       "source": {

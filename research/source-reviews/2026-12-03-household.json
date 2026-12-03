@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "step": "household-source-20261203",
+  "key": "/research/korea-challenges/",
+  "checkedAt": "2026-12-03T14:00:22.539756+00:00",
+  "publishedOn": "2026-12-03",
+  "sourceBaseCommit": "d68b166e9cc3280bc8b0263d5a2761499d6eed98",
+  "status": "verified_scope_only",
+  "dataPeriod": {
+    "assetsDebtsAsOf": "2026-03-31",
+    "incomePeriod": {
+      "from": "2025-01-01",
+      "through": "2025-12-31"
+    }
+  },
+  "sourceFileMetadata": {
+    "/CreationDate": "D:20261201144934+09'00'",
+    "/ModDate": "D:20261201170633+09'00'"
+  },
+  "sources": [
+    {
+      "id": "announcement-html",
+      "url": "https://mods.go.kr/board.es?mid=b80501010000&bid=215&list_no=448199&act=view&mainXml=Y",
+      "finalUrl": "https://mods.go.kr/board.es?mid=b80501010000&bid=215&list_no=448199&act=view&mainXml=Y",
+      "status": 200,
+      "collectedAt": "2026-12-03T13:55:26.054Z",
+      "requestedAt": "2026-12-03T13:55:25.117Z",
+      "bytes": 36126,
+      "sha256": "0f257151d1629495c0ec4e9fc20b4a0161c1a033534ebd86098b334bf88ed666",
+      "contentType": "text/html;charset=UTF-8",
+      "lastModified": null,
+      "file": "announcement.html"
+    },
+    {
+      "id": "report-pdf",
+      "url": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=1",
+      "finalUrl": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=1",
+      "status": 200,
+      "collectedAt": "2026-12-03T13:55:25.562Z",
+      "requestedAt": "2026-12-03T13:55:25.225Z",
+      "bytes": 4274442,
+      "sha256": "ec5e111de18b7e30d8f21f4892139fa40da805bf9c4853393e09aa2f628fb1da",
+      "contentType": "application/pdf; charset=UTF-8",
+      "lastModified": null,
+      "file": "report.pdf"
+    },
+    {
+      "id": "report-hwpx",
+      "url": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=2",
+      "finalUrl": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=2",
+      "status": 200,
+      "collectedAt": "2026-12-03T13:55:26.201Z",
+      "requestedAt": "2026-12-03T13:55:25.226Z",
+      "bytes": 8316495,
+      "sha256": "52029bcbee4d545b4efa9284b786b29e4d0ab9f2ef72704c6c12acb679e978ca",
+      "contentType": "application/x-hwp; charset=UTF-8",
+      "lastModified": null,
+      "file": "report.hwpx"
+    },
+    {
+      "id": "appendix-xlsx",
+      "url": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=3",
+      "finalUrl": "https://mods.go.kr/boardDownload.es?bid=215&list_no=448199&seq=3",
+      "status": 200,
+      "collectedAt": "2026-12-03T13:55:25.405Z",
+      "requestedAt": "2026-12-03T13:55:25.228Z",
+      "bytes": 145014,
+      "sha256": "6483299030fc1ed40f535b149b37d080910b7ce7b5ac787aa2f1df16ae13e66e",
+      "contentType": "application/vnd.ms-excel; charset=UTF-8",
+      "lastModified": null,
+      "file": "appendix.xlsx"
+    }
+  ],
+  "validation": {
+    "metrics": 16,
+    "observations": 32,
+    "pdfHwpxXlsxAndOoxmlMatched": 32,
+    "identities": [
+      {
+        "surveyYear": 2025,
+        "identity": "financial_plus_real_assets",
+        "rawResidualInTenThousandKRW": "2E-12",
+        "status": "passed"
+      },
+      {
+        "surveyYear": 2025,
+        "identity": "financial_debt_plus_lease",
+        "rawResidualInTenThousandKRW": "-9E-13",
+        "status": "passed"
+      },
+      {
+        "surveyYear": 2025,
+        "identity": "net_assets",
+        "rawResidualInTenThousandKRW": "-5.000043E-7",
+        "status": "passed"
+      },
+      {
+        "surveyYear": 2025,
+        "identity": "disposable_income",
+        "rawResidualInTenThousandKRW": "1E-13",
+        "status": "passed"
+      },
+      {
+        "surveyYear": 2025,
+        "identity": "rounded_income_minus_nonconsumption",
+        "displayedCalculation": "6031",
+        "publishedDisposableIncome": "6032",
+        "residualInTenThousandKRW": "-1",
+        "reason": "Independent rounding; unrounded workbook values reconcile"
+      },
+      {
+        "surveyYear": 2026,
+        "identity": "financial_plus_real_assets",
+        "rawResidualInTenThousandKRW": "-6E-12",
+        "status": "passed"
+      },
+      {
+        "surveyYear": 2026,
+        "identity": "financial_debt_plus_lease",
+        "rawResidualInTenThousandKRW": "5E-13",
+        "status": "passed"
+      },
+      {
+        "surveyYear": 2026,
+        "identity": "net_assets",
+        "rawResidualInTenThousandKRW": "-8.999955E-7",
+        "status": "passed"
+      },
+      {
+        "surveyYear": 2026,
+        "identity": "disposable_income",
+        "rawResidualInTenThousandKRW": "-2E-13",
+        "status": "passed"
+      },
+      {
+        "surveyYear": 2026,
+        "identity": "rounded_income_minus_nonconsumption",
+        "displayedCalculation": "6153",
+        "publishedDisposableIncome": "6152",
+        "residualInTenThousandKRW": "1",
+        "reason": "Independent rounding; unrounded workbook values reconcile"
+      }
+    ],
+    "sourceWorkbookModified": false
+  },
+  "scope": [
+    "전국 전체가구의 평균·보유율과 균등화 처분가능소득의 개인 분포 지표를 구분",
+    "자산·부채는 2026-03-31, 소득·지출·분배는 2025년 연간. 9·10월 통계가 아님",
+    "표본조사·명목금액이며 금융기관 집계·신용정보 보조지표와 포괄범위가 다름",
+    "지역·차주·금융기관 연결이나 인과·정책효과는 검증하지 않음"
+  ],
+  "preserved": [
+    "2025년 확정 출생·사망",
+    "2026년9월 인구동향·10월이동",
+    "인구누계의 원인 미확인 1명 차이",
+    "기존 2025 가계조사 인용 및 이전 검토 기록"
+  ],
+  "limitations": [
+    "시도별·소득분위별 모든 원표 전수 대조 아님",
+    "전국 표본 집계로 지역·차주–기관 연결·정책효과를 검증하지 않음"
+  ],
+  "nextAction": "같은 16지표·32값은 정정·개정본 또는 새 판본 요청 시에만 재대조. 금융 모형은 차주–기관 연결 자료·추정 및 검증 설계를 확보할 때 재개."
+}
