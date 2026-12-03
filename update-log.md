@@ -1,3 +1,27 @@
+## 2026-12-03
+
+**Repository status summary**
+
+- Last push: 2026-12-02 22:29 UTC (2026-12-03 07:29 KST) — `chore(google-trends): 급상승 검색어 상위 100 자동 갱신`
+- Open issues: 3 (including long-standing collector-failure ticket #195, data-freshness failure #330, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update used-car public indicators | success | 2026-12-02 22:45 |
+| Update Google Trends data | success | 2026-12-02 22:29 |
+| Refresh IPO filing calendars | success | 2026-12-02 22:08 |
+| Refresh unlisted OpenDART intelligence | success | 2026-12-02 21:57 |
+| Update used-car market dashboard | success | 2026-12-02 21:56 |
+| Update CLASS101 daily archive | success | 2026-12-02 21:53 |
+| Update Busan Airbnb dashboard | success | 2026-12-02 21:49 |
+| Update tutoring strategy dashboard | success | 2026-12-02 21:36 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. An isolated failure occurred in Activate Kakao visitor notifications (2026-12-02 16:51 UTC). Related issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-02
 
 **Repository status summary**
