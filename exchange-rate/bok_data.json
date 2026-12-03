@@ -1,7 +1,7 @@
 {
   "source": "한국은행 ECOS 경제통계시스템 OpenAPI (기준금리 722Y001 · 소비자물가지수 901Y009)",
   "sourceMode": "api",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "meta": {
     "baseRate": {
       "label": "한국은행 기준금리",
@@ -2994,7 +2994,11 @@
     {
       "ym": "2026-11",
       "partial": false,
-      "baseRate": 3.25
+      "baseRate": 3.25,
+      "cpi": 120.4,
+      "cpiRaw": 120.4,
+      "cpiPriorYearRaw": 117.2,
+      "cpiYoY": 2.7
     }
   ],
   "coverage": {
@@ -3004,8 +3008,8 @@
   },
   "observedAt": "2026-11",
   "sourceObservationTime": null,
-  "collectedAt": "2026-12-02T15:08:55.497227+00:00",
-  "snapshotUpdatedAt": "2026-12-02T15:08:55.499165+00:00",
+  "collectedAt": "2026-12-03T19:32:16.669728+00:00",
+  "snapshotUpdatedAt": "2026-12-03T19:32:16.672389+00:00",
   "sourceChecks": [
     {
       "url": "https://ecos.bok.or.kr/api/StatisticSearch/api-key/json/kr/1/10000/722Y001/M/199905/202612/0101000",
@@ -3015,7 +3019,7 @@
       "end": "202612",
       "rows": 331,
       "sha256": "f154359badb200b01031114101824aff30503ff4022d1f4d71ece8a02f5e6003",
-      "receivedAt": "2026-12-02T15:08:53.613845+00:00"
+      "receivedAt": "2026-12-03T19:32:15.539043+00:00"
     },
     {
       "url": "https://ecos.bok.or.kr/api/StatisticSearch/api-key/json/kr/1/10000/901Y009/M/199805/202612/0",
@@ -3023,9 +3027,9 @@
       "item": "0",
       "start": "199805",
       "end": "202612",
-      "rows": 342,
-      "sha256": "a76870fa4c92223ca9ba2a0eb2e526bd607d94fc7738d8240e8b69f329f5a45b",
-      "receivedAt": "2026-12-02T15:08:55.497227+00:00"
+      "rows": 343,
+      "sha256": "87b5a28afc8328027dc655024e528d75265ce9a43da2ab59522ebe99d0149d2d",
+      "receivedAt": "2026-12-03T19:32:16.669728+00:00"
     }
   ],
   "previousSourceVerification": {

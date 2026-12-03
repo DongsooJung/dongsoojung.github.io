@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "sourceMode": "public-csv",
-  "snapshotUpdatedAt": "2026-12-02T15:10:28.138715+00:00",
+  "snapshotUpdatedAt": "2026-12-03T19:33:48.626628+00:00",
   "collectionFailures": {
     "brent": "TimeoutError"
   },
@@ -18,7 +18,7 @@
       "unit": "USD/GB",
       "url": "https://dam.stanford.edu/memory-prices.html",
       "observedAt": "2026-11-01",
-      "collectedAt": "2026-12-02T15:08:57.580365+00:00",
+      "collectedAt": "2026-12-03T19:32:18.094009+00:00",
       "state": "collected",
       "aggregation": "mean_of_available_source_observations"
     },
@@ -26,21 +26,21 @@
       "name": "World Bank Pink Sheet Brent",
       "metric": "Brent 월평균 가격의 평균",
       "frequency": "monthly",
-      "collectedAt": "2026-12-02T15:10:28.137870+00:00",
+      "collectedAt": "2026-12-03T19:33:48.625503+00:00",
       "state": "collected",
       "unit": "USD/barrel",
       "url": "https://www.worldbank.org/en/research/commodity-markets",
-      "observedAt": "2026-10"
+      "observedAt": "2026-11"
     },
     "commodities": {
       "name": "World Bank Commodity Price Data (Pink Sheet)",
       "metrics": "Gold · Copper · Natural gas, US · Crude oil, Brent",
       "url": "https://www.worldbank.org/en/research/commodity-markets",
-      "observedAt": "2026-10",
-      "workbookUpdated": "November 03, 2026",
+      "observedAt": "2026-11",
+      "workbookUpdated": "December 02, 2026",
       "indexBaseYear": 1999,
       "frequency": "monthly",
-      "collectedAt": "2026-12-02T15:10:28.137870+00:00",
+      "collectedAt": "2026-12-03T19:33:48.625503+00:00",
       "state": "collected"
     }
   },
@@ -482,16 +482,16 @@
       "partial": true,
       "dramUsdPerGb": 3.897,
       "dramObservations": 11,
-      "brentUsdPerBbl": 97.1,
-      "brentObservations": 10,
+      "brentUsdPerBbl": 96.94,
+      "brentObservations": 11,
       "brentObservationUnit": "months",
       "brentSource": "worldbank",
-      "goldUsdPerOz": 4507.3,
-      "goldObservations": 10,
-      "copperUsdPerMt": 13538.9,
-      "copperObservations": 10,
-      "gasUsdPerMmbtu": 3.47,
-      "gasObservations": 10
+      "goldUsdPerOz": 4444.91,
+      "goldObservations": 11,
+      "copperUsdPerMt": 13499.82,
+      "copperObservations": 11,
+      "gasUsdPerMmbtu": 3.42,
+      "gasObservations": 11
     }
   ]
 }

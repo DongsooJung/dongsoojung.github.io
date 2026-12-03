@@ -3,10 +3,10 @@
   "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/",
   "sourceMode": "ecb",
   "sourceDataUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
-  "collectedAt": "2026-12-02T15:08:51.909347+00:00",
-  "snapshotUpdatedAt": "2026-12-02T15:08:51.909365+00:00",
-  "updatedAt": "2026-12-02",
-  "observedAt": "2026-12-02",
+  "collectedAt": "2026-12-03T19:32:14.242976+00:00",
+  "snapshotUpdatedAt": "2026-12-03T19:32:14.242996+00:00",
+  "updatedAt": "2026-12-03",
+  "observedAt": "2026-12-03",
   "coverage": {
     "start": "1999-01",
     "end": "2026-12",
@@ -41,12 +41,12 @@
   ],
   "notes": "ECB가 영업일마다 공표하는 EUR 기준환율에서 KRW 교차환율을 계산했습니다. USD·EUR·CNY는 1단위당 원화, JPY는 100엔당 원화입니다. CNY는 초기 일부 기간에 공표되지 않아 비어 있을 수 있습니다. 시장 체결가가 아닌 일일 공식 기준환율이며 GitHub Actions가 매일 갱신합니다. 커버리지: 1999-01 ~ 2026-12.",
   "latest": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "rates": {
-      "USD": 1327.39,
-      "JPY": 822.64,
-      "EUR": 1441.01,
-      "CNY": 199.29
+      "USD": 1321.5,
+      "JPY": 824.14,
+      "EUR": 1430.79,
+      "CNY": 198.46
     }
   },
   "series": [
@@ -9987,31 +9987,31 @@
     },
     {
       "ym": "2026-12",
-      "days": 2,
+      "days": 3,
       "rates": {
         "USD": {
-          "avg": 1327.42,
-          "min": 1327.39,
+          "avg": 1325.45,
+          "min": 1321.5,
           "max": 1327.45,
-          "observations": 2
+          "observations": 3
         },
         "JPY": {
-          "avg": 826.48,
+          "avg": 825.7,
           "min": 822.64,
           "max": 830.33,
-          "observations": 2
+          "observations": 3
         },
         "EUR": {
-          "avg": 1444.43,
-          "min": 1441.01,
+          "avg": 1439.88,
+          "min": 1430.79,
           "max": 1447.85,
-          "observations": 2
+          "observations": 3
         },
         "CNY": {
-          "avg": 199.24,
-          "min": 199.18,
+          "avg": 198.98,
+          "min": 198.46,
           "max": 199.29,
-          "observations": 2
+          "observations": 3
         }
       },
       "partial": true
