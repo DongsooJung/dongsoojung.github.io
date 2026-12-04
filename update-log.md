@@ -1,3 +1,27 @@
+## 2026-12-04
+
+**Repository status summary**
+
+- Last push: 2026-12-03 21:32 UTC (2026-12-04 06:32 KST) — `data: update court auction notices`
+- Open issues: 4 (including new collector-failure ticket #341 for bidpublic, long-standing collector-failure ticket #195, data-freshness failure #330, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update daily job opportunities | success | 2026-12-03 22:29 |
+| Update court auction data | success | 2026-12-03 21:31 |
+| Vercel production request | success | 2026-12-03 21:07 |
+| Collect and verify GH sale-info | success | 2026-12-03 21:01 |
+| Update K-Startup data | success | 2026-12-03 21:01 |
+| Update portfolio blog from Notion | success | 2026-12-03 21:01 |
+| Update PPS procurement data | success | 2026-12-03 20:59 |
+| Update reading dashboard from Notion | success | 2026-12-03 20:58 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. Isolated failures occurred earlier on 2026-12-03 in Activate Kakao visitor notifications, Collect public data CSV, and Verify published data freshness. A new collector-failure issue #341 was opened related to bidpublic collection. Related issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-03
 
 **Repository status summary**
