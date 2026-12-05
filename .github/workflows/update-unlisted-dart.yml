@@ -6,6 +6,8 @@ on:
     - cron: '35 0 * * 1-5'
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'scripts/update-unlisted-dart.py'
       - '.github/workflows/update-unlisted-dart.yml'
