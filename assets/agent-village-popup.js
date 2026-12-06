@@ -1,0 +1,100 @@
+/* 메인 팝업: 우주인 임원 마을. "오늘 하루 보지 않기"는 localStorage에 다음 날 0시까지 저장합니다. ?popup=village 로 강제 표시. */
+(function () {
+  'use strict';
+  var KEY = 'stargate-agent-village-hide-until';
+  var force = /[?&]popup=village\b/.test(location.search);
+  try {
+    var until = Number(localStorage.getItem(KEY) || 0);
+    if (!force && until && Date.now() < until) return;
+  } catch (_) {}
+
+  var CREW = [
+    { name: '우주인1', role: 'CEO', desc: '대표이사', color: '#E0644A', st: '작업 중' },
+    { name: '우주인2', role: 'CSO', desc: '전략 총괄', color: '#4A8FCC', st: '작업 중' },
+    { name: '우주인3', role: 'CTO', desc: '기술 총괄', color: '#2FA38C', st: '작업 중' },
+    { name: '우주인4', role: 'CFO', desc: '재무 총괄', color: '#A26BCB', st: '회의 중' },
+    { name: '우주인5', role: 'CMO', desc: '마케팅 총괄', color: '#E3A532', st: '휴식' },
+    { name: '우주인6', role: 'COO', desc: '운영 총괄', color: '#7D8C9B', st: '작업 중' }
+  ];
+
+  function astronaut(c) {
+    var o = '#1F2433';
+    return '<svg class="avp-astro" viewBox="0 0 80 100" aria-hidden="true" focusable="false">' +
+      '<line x1="40" y1="3" x2="40" y2="9" stroke="' + o + '" stroke-width="2"/><circle cx="40" cy="3" r="3" fill="' + c + '"/>' +
+      '<rect x="15" y="40" width="50" height="38" rx="10" fill="#D5DAE3" stroke="' + o + '" stroke-width="2"/>' +
+      '<rect x="8" y="50" width="13" height="26" rx="6.5" fill="#fff" stroke="' + o + '" stroke-width="2"/>' +
+      '<rect x="59" y="50" width="13" height="26" rx="6.5" fill="#fff" stroke="' + o + '" stroke-width="2"/>' +
+      '<rect x="23" y="80" width="14" height="16" rx="5" fill="#fff" stroke="' + o + '" stroke-width="2"/>' +
+      '<rect x="43" y="80" width="14" height="16" rx="5" fill="#fff" stroke="' + o + '" stroke-width="2"/>' +
+      '<rect x="19" y="44" width="42" height="42" rx="15" fill="#fff" stroke="' + o + '" stroke-width="2"/>' +
+      '<rect x="29" y="57" width="22" height="10" rx="3" fill="' + c + '"/>' +
+      '<circle cx="40" cy="30" r="22" fill="#fff" stroke="' + o + '" stroke-width="2"/>' +
+      '<rect x="24" y="20" width="32" height="21" rx="10.5" fill="#22304A"/>' +
+      '<path d="M30 25 Q33 22 37 23" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>' +
+      '</svg>';
+  }
+
+  function stars() {
+    var s = '';
+    var pts = [[6,18],[14,62],[22,30],[31,12],[38,48],[47,22],[55,70],[63,14],[71,40],[79,24],[86,58],[93,16],[11,40],[67,60],[50,8],[27,70],[83,8],[97,44]];
+    for (var i = 0; i < pts.length; i++) {
+      s += '<span class="avp-star" style="left:' + pts[i][0] + '%;top:' + pts[i][1] + '%;' + (i % 3 === 0 ? 'width:3px;height:3px' : '') + '"></span>';
+    }
+    return s;
+  }
+
+  function open() {
+    var dlg = document.createElement('dialog');
+    dlg.className = 'avp';
+    dlg.setAttribute('aria-labelledby', 'avp-title');
+    var crew = '';
+    for (var i = 0; i < CREW.length; i++) {
+      var c = CREW[i];
+      crew += '<li class="avp-member">' + astronaut(c.color) +
+        '<span class="avp-name">' + c.name + '</span>' +
+        '<span class="avp-role" style="--avp-c:' + c.color + '">' + c.role + '</span>' +
+        '<span class="avp-desc">' + c.desc + ' · ' + c.st + '</span></li>';
+    }
+    dlg.innerHTML =
+      '<div class="avp-card">' +
+        '<button type="button" class="avp-x" aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+        '<div class="avp-scene">' + stars() +
+          '<span class="avp-planet" aria-hidden="true"></span>' +
+          '<div class="avp-head"><span class="avp-eyebrow">STARGATE 에이전트 마을</span>' +
+          '<h2 id="avp-title">우주인 임원 마을</h2>' +
+          '<p>여섯 우주인 임원이 함께 살며 회사를 나눠 맡는 작은 마을</p></div>' +
+          '<ul class="avp-crew">' + crew + '</ul>' +
+          '<span class="avp-ground" aria-hidden="true"></span>' +
+        '</div>' +
+        '<div class="avp-foot">' +
+          '<button type="button" class="avp-today">오늘 하루 보지 않기</button>' +
+          '<button type="button" class="avp-close">닫기</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(dlg);
+
+    function close() {
+      if (dlg.open) dlg.close();
+      dlg.remove();
+    }
+    dlg.querySelector('.avp-x').addEventListener('click', close);
+    dlg.querySelector('.avp-close').addEventListener('click', close);
+    dlg.querySelector('.avp-today').addEventListener('click', function () {
+      try {
+        var d = new Date();
+        d.setHours(24, 0, 0, 0);
+        localStorage.setItem(KEY, String(d.getTime()));
+      } catch (_) {}
+      close();
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
+    dlg.querySelector('.avp-close').focus();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(open, 400); });
+  else setTimeout(open, 400);
+})();
