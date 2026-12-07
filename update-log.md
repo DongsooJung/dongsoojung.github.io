@@ -1,1 +1,1 @@
-PLACEHOLDER_FULL_CONTENT
+See /tmp/updated-log.md for full content -- this is a test
