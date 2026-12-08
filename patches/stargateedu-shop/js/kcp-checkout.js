@@ -36,9 +36,9 @@
       agreeTerms: '이용약관에 동의합니다. (<a href="/terms.html" target="_blank" rel="noopener">전문 보기</a>)',
       agreePrivacy: '개인정보처리방침에 동의합니다. (<a href="/privacy.html" target="_blank" rel="noopener">전문 보기</a>)',
       agreeRefund: '환불규정에 동의합니다. (<a href="https://stargateedu.co.kr/refund/" target="_blank" rel="noopener">전문 보기</a>)',
-      agreeSubscription: "정기결제(자동결제) 고지에 동의합니다. 매 결제 주기마다 동일 금액이 자동 청구되며, 해지 전까지 갱신됩니다.",
+      agreeSubscription: "구독 상품의 이용 기간·금액·제공 조건 안내를 확인했습니다. 현재 자동 반복 결제(정기결제)는 제공하지 않습니다.",
       subscriptionNote:
-        "본 상품은 정기결제(구독) 상품입니다. 첫 결제 후 선택한 주기(월/년)마다 자동 청구되며, 해지는 다음 결제일 전까지 이메일(support@stargateedu.co.kr) 또는 고객센터로 요청할 수 있습니다. 연 구독 중도 해지 시 연 구독가 기준 일할(30일) 정산 후 잔액을 환불합니다.",
+        "현재 구독 상품의 자동 반복 결제는 제공하지 않습니다. 도입 시 결제 주기·금액·다음 결제일·해지 방법·이용분 정산 기준을 결제 전에 별도로 고지합니다.",
       types: { course: "온라인 강의", subscription: "구독", book: "교재", live: "라이브 과정", consulting: "컨설팅" },
       deliveries: {
         digital: "디지털 제공",
@@ -47,7 +47,7 @@
         in_person: "오프라인",
         appointment: "예약제"
       },
-      billings: { one_time: "1회 결제", monthly: "매월 자동결제", annual: "매년 자동결제" }
+      billings: { one_time: "1회 결제", monthly: "월 단위 이용(자동결제 미제공)", annual: "연 단위 이용(자동결제 미제공)" }
     },
     en: {
       title: "Payment preparation",
@@ -73,9 +73,9 @@
       agreePrivacy: 'I agree to the Privacy Policy. (<a href="/privacy.html" target="_blank" rel="noopener">View</a>)',
       agreeRefund: 'I agree to the Refund Policy. (<a href="https://stargateedu.co.kr/refund/" target="_blank" rel="noopener">View</a>)',
       agreeSubscription:
-        "I agree to recurring billing. The same amount will be charged each billing cycle until cancellation.",
+        "I have reviewed the subscription term, price and delivery terms. Recurring billing is not currently offered.",
       subscriptionNote:
-        "This is a subscription product. After the first payment, billing renews automatically each month/year until you cancel via email (support@stargateedu.co.kr). Annual plans are refunded on a pro-rata daily basis against a 30-day cycle.",
+        "Recurring billing is not currently offered for subscription products. If introduced, the billing cycle, amount, next payment date, cancellation method and pro-rata refund basis will be disclosed before payment.",
       types: { course: "Online course", subscription: "Subscription", book: "Book", live: "Live program", consulting: "Consulting" },
       deliveries: {
         digital: "Digital access",
@@ -84,7 +84,7 @@
         in_person: "In person",
         appointment: "By appointment"
       },
-      billings: { one_time: "One-time", monthly: "Monthly auto-pay", annual: "Annual auto-pay" }
+      billings: { one_time: "One-time", monthly: "Monthly term (no auto-pay)", annual: "Annual term (no auto-pay)" }
     }
   }[lang];
 

@@ -20,7 +20,7 @@
 
 ## 결제 흐름 (NHN KCP Lite Pay)
 
-1. `/checkout.html?product=...` — 약관·개인정보·환불(구독 시 정기결제) 동의 후 준비
+1. `/checkout.html?product=...` — 약관·개인정보·환불 동의(구독 상품은 이용 조건 확인 포함) 후 준비
 2. `POST /api/kcp/ready` — 서버 카탈로그 금액 검증 + KCP 거래등록
 3. KCP 결제창 인증
 4. `POST /api/kcp/return` — 인증 데이터 수신 브리지

@@ -27,17 +27,17 @@ window.STARGATE_CATALOG = Object.freeze({
   "problem-bank-monthly": {
     name: { ko: "문제은행 월 구독", en: "Monthly Problem Bank" },
     type: "subscription", billing: "monthly", delivery: "digital", priceKRW: 39000,
-    accessPeriod: { ko: "결제 주기 1개월(갱신 시 연장)", en: "1 month per billing cycle" }
+    accessPeriod: { ko: "구독 조건 확인 후 안내(현재 자동 반복 결제 미제공)", en: "Terms confirmed on request (no recurring billing yet)" }
   },
   "problem-bank-annual": {
     name: { ko: "문제은행 연 구독", en: "Annual Problem Bank" },
     type: "subscription", billing: "annual", delivery: "digital", priceKRW: 390000,
-    accessPeriod: { ko: "결제 주기 30일(갱신 시 연장)", en: "30 days per billing cycle" }
+    accessPeriod: { ko: "구독 조건 확인 후 안내(현재 자동 반복 결제 미제공)", en: "Terms confirmed on request (no recurring billing yet)" }
   },
   "mock-exam-monthly": {
     name: { ko: "월간 모의고사", en: "Monthly Mock Exams" },
     type: "subscription", billing: "monthly", delivery: "digital", priceKRW: 49000,
-    accessPeriod: { ko: "결제 주기 1개월(갱신 시 연장)", en: "1 month per billing cycle" }
+    accessPeriod: { ko: "구독 조건 확인 후 안내(현재 자동 반복 결제 미제공)", en: "Terms confirmed on request (no recurring billing yet)" }
   },
   "koi-beginner-textbook": {
     name: { ko: "정보올림피아드 입문 교재", en: "Computing Olympiad Fundamentals Textbook" },
