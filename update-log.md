@@ -1,3 +1,27 @@
+## 2026-12-08
+
+**Repository status summary**
+
+- Last push: 2026-12-07 23:37 UTC (2026-12-08 08:37 KST) — `data: update airport congestion snapshot`
+- Open issues: 3 (including collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update airport congestion data | success | 2026-12-07 23:37 |
+| Update Gimpo airport congestion data | success | 2026-12-07 22:54 |
+| Remote Service Health Check | success | 2026-12-07 11:40 |
+| Verify published data freshness | **failure** | 2026-12-07 10:32 |
+| Update used-car public indicators | success | 2026-12-07 09:52 |
+| Update airport congestion data | success | 2026-12-07 09:36 |
+| Update Google Trends data | success | 2026-12-07 09:34 |
+| Refresh IPO filing calendars | success | 2026-12-07 09:05 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. An isolated failure occurred in Verify published data freshness (related to open collector-failure issue #344 reporting UNKNOWN/STALE data for several sources). An additional failure was noted in Content drafts. Related issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-07
 
 **Repository status summary**
