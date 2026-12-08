@@ -1468,6 +1468,32 @@
           "dataPeriod": "2024-05~2026-09 전국 월별 혼인",
           "nextAction": "새 월간 공표·개정본을 확보할 때 해당 기간만 대조. 예정일은 별도 공식 일정 근거로 확인.",
           "previousResult": null
+        },
+        "/research/multi-agent-scaling/": {
+          "status": "needs_review",
+          "checkedAt": "2026-12-08T07:09:31.255Z",
+          "audit": "/research/source-reviews/2026-12-08-multi-agent.json",
+          "scope": "6개 arXiv 문헌의 등록 이력·고정 HTML 판본, 명시된 방법·모델·예산 범위를 대조했습니다. 총 토큰 고정/에이전트당 고정 가상모형을 분리했습니다. 자체 API 실험·실제 가격/비용·지연시간·Kimi 원문 내부 기준값 차이는 미검증입니다.",
+          "nextAction": "동일 조건의 실제 원응답·모델 버전·청구/시간 로그 확보 시 실증 검토. Kimi 원문72.8/72.7은 정정 근거 확보 시만 해당 범위 재대조.",
+          "monthlyReference": {
+            "status": "not_applicable",
+            "reason": "문헌 판본·가상 계산 모형입니다. 9·10월 통계로 바꾸지 않습니다."
+          },
+          "modules": {
+            "literature": {
+              "status": "verified",
+              "papers": 6,
+              "scope": "등록이력 및 방법·설정·인용 범위",
+              "audit": "/research/source-reviews/2026-12-08-multi-agent.json"
+            },
+            "simulation": {
+              "status": "verified",
+              "scope": "가상 토큰·비용·암달 계산; 실제 성능 검증 아님."
+            },
+            "empiricalBenchmark": {
+              "status": "needs_review"
+            }
+          }
         }
       },
       "checkpoints": {
@@ -1491,7 +1517,7 @@
             "/research/riemann-hypothesis/",
             "/research/p-vs-np/"
           ],
-          "scope": "최신허브·원장69개 일치. 기존 사용자 추가 멀티에이전트 스케일링 연구1개는pending이며 원출처 대조 완료로 승격하지 않음."
+          "scope": "최신 허브·원장69개 일치. 멀티에이전트 신규1개는 문헌·모형 범위 대조 후 needs_review; 자체실험은 미검증."
         }
       },
       "release": {
@@ -1513,7 +1539,7 @@
           "Tourism not re-fetched before October26; original checkedAt retained"
         ]
       },
-      "nextAction": "다음 독립 미완료 /research/multi-agent-scaling/ 원문·실험설계·모델/토큰 기준을 대조. 서울과고는12월초 최종 발표·실제 학교 공개인원을 확인하고 북한통계는12월22일 이후 실제 공표본 확인. 이번 가계16지표32값과 기존 인구·이동·시민참여 완료 범위는 정정/개정 전 반복하지 않음.",
+      "nextAction": "다음 공표 대기: 서울과고 12월초 실제 최종발표 공지·공개선발인원을 확인. 북한 주요통계는12월22일 이후 실제 공표본 확인. 멀티에이전트 이번6문헌/모형, 가계32값, 기존 인구·이동·시민참여 완료 범위는 새판본/정정 전 반복하지 않음.",
       "sourceFollowups": [
         {
           "id": "source-followup-1-20261021",
@@ -3206,6 +3232,23 @@
               "Reference periods, all-household means, distribution denominators and rounding checked; research models remain needs_review",
               "Four-page dashboard PDF passed text and visual review"
             ]
+          }
+        },
+        {
+          "id": "multiagent-source-20261208",
+          "status": "partial",
+          "checkedAt": "2026-12-08T07:09:31.255Z",
+          "keys": [
+            "/research/multi-agent-scaling/"
+          ],
+          "audit": "/research/source-reviews/2026-12-08-multi-agent.json",
+          "outcome": "six_literature_versions_and_hypothetical_budget_modes_checked_actual_api_benchmark_pending",
+          "release": {
+            "branch": "codex/multiagent-source-20261208",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/research/multi-agent-scaling/",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-12-08-multi-agent.json",
+            "pullRequest": "https://github.com/DongsooJung/dongsoojung.github.io/pull/347"
           }
         }
       ],

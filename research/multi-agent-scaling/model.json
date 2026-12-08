@@ -1,0 +1,98 @@
+{
+  "version": "20261208-source-v1",
+  "checkedAt": "2026-12-08T07:09:31.255Z",
+  "kind": "hypothetical_model",
+  "monthlyReference": "not_applicable",
+  "default": {
+    "agents": 6,
+    "mode": "fixed-total",
+    "budget": 120000,
+    "assumedUsdPerMillionTokens": 5,
+    "parallelFraction": 0.8
+  },
+  "formula": {
+    "totalTokens": "fixed-total: B; per-agent: N*t",
+    "cost": "totalTokens*c/1000000",
+    "speed": "1/((1-p)+p/N)"
+  },
+  "exclusions": [
+    "통신·조정자·도구 호출·재시도 추가비용",
+    "입력/출력/캐시 차등요율",
+    "정확도와 실제 벽시계시간 추정"
+  ],
+  "papers": [
+    {
+      "id": "2203.11171",
+      "label": "Self-Consistency",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "version": "v4",
+      "revisedOn": "2023-03-07",
+      "url": "https://arxiv.org/html/2203.11171v4",
+      "metadataUrl": "https://arxiv.org/abs/2203.11171v4",
+      "scope": "다중 추론 경로를 표본 추출하고 답을 집계하는 디코딩 방법입니다. 에이전트 간 통신 실험과 구분합니다.",
+      "sections": "본문 방법·실험 §2–3",
+      "models": "UL2-20B, GPT-3-175B, LaMDA-137B, PaLM-540B"
+    },
+    {
+      "id": "2305.10601",
+      "label": "Tree of Thoughts",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "version": "v2",
+      "revisedOn": "2023-12-03",
+      "url": "https://arxiv.org/html/2305.10601v2",
+      "metadataUrl": "https://arxiv.org/abs/2305.10601v2",
+      "scope": "GPT-4의 사고 단위 탐색·평가·되돌아가기 방법입니다. Game of 24·창작·미니 낱말퍼즐 실험을 범용 다중 에이전트 우위로 일반화하지 않습니다.",
+      "sections": "본문 §3–4",
+      "models": "Chat Completion GPT-4; 논문 당시 설정"
+    },
+    {
+      "id": "2305.14325",
+      "label": "Multiagent Debate",
+      "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+      "version": "v1",
+      "revisedOn": "2023-05-23",
+      "url": "https://arxiv.org/html/2305.14325v1",
+      "metadataUrl": "https://arxiv.org/abs/2305.14325v1",
+      "scope": "주요 비교는 3개 에이전트·토론 2회입니다. 여러 인스턴스가 답을 제안·비판하며, 다른 에이전트 수의 최적값을 확정하지 않습니다.",
+      "sections": "본문 §2–3·표1",
+      "models": "ChatGPT 및 Bard 비교; 당시 모델 설정"
+    },
+    {
+      "id": "2406.04692",
+      "label": "Mixture-of-Agents",
+      "title": "Mixture-of-Agents Enhances Large Language Model Capabilities",
+      "version": "v1",
+      "revisedOn": "2024-06-07",
+      "url": "https://arxiv.org/html/2406.04692v1",
+      "metadataUrl": "https://arxiv.org/abs/2406.04692v1",
+      "scope": "이전 층의 응답을 다음 층의 프롬프트에 넣는 계층형 집계입니다. 동일 층의 모델은 재사용할 수 있으며 모델 내부 MoE와 구분합니다.",
+      "sections": "본문 §2–3",
+      "models": "여러 공개 LLM의 층별 구성; 현재 API 제품 순위가 아님"
+    },
+    {
+      "id": "2602.02276",
+      "label": "Kimi K2.5",
+      "title": "Kimi K2.5: Visual Agentic Intelligence",
+      "version": "v2",
+      "revisedOn": "2026-08-07",
+      "url": "https://arxiv.org/html/2602.02276v2",
+      "metadataUrl": "https://arxiv.org/abs/2602.02276v2",
+      "scope": "PARL은 조정자를 학습하고 하위 에이전트를 고정합니다. Critical Steps는 각 병렬 묶음의 최장 경로를 집계하며 총 토큰 예산과 다릅니다.",
+      "sections": "본문 §3·Agent Swarm 평가 표6·그림8",
+      "models": "Kimi K2.5 Agent Swarm / single-agent; 표6에 Claude Opus 4.5·GPT-5.2·Pro"
+    },
+    {
+      "id": "2512.08296",
+      "label": "Scaling Agent Systems",
+      "title": "Towards a Science of Scaling Agent Systems",
+      "version": "v3",
+      "revisedOn": "2026-04-08",
+      "url": "https://arxiv.org/html/2512.08296v3",
+      "metadataUrl": "https://arxiv.org/abs/2512.08296v3",
+      "scope": "6개 벤치마크·5개 구조·260개 설정의 비교입니다. 최대 총 반복 횟수를 맞추며, 실제 청구 토큰·금액의 동일성을 뜻하지 않습니다.",
+      "sections": "본문 §4.1–4.3·표2·5",
+      "models": "GPT-5 nano/mini/5; Gemini 2.0 Flash·2.5 Flash/Pro; Claude Sonnet 3.7/4/4.5"
+    }
+  ],
+  "sourceReview": "/research/source-reviews/2026-12-08-multi-agent.json"
+}
