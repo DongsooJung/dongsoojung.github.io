@@ -1404,10 +1404,34 @@
         },
         "/research/seoul-science-high-admission/": {
           "status": "not_applicable",
-          "checkedAt": "2026-11-14T06:17:25.679Z",
-          "audit": "/research/source-reviews/2026-11-14-seoul-science-high.json",
-          "scope": "2026·2027학년도 모집요강 해당 쪽과 2027학년도 지원·단계별 발표·11월 서류 제출 공지, 공식 FAQ와 공개 기출 목록을 대조했습니다. 월간 기준월은 비적용입니다.",
-          "nextAction": "2026년 12월 초 이후 최종 발표 공지와 학교가 공개한 선발 인원을 확인합니다. 2024·2025학년도 요강과 3단계 문항·채점표는 유효한 공식 원문을 확보할 때 대조합니다."
+          "checkedAt": "2026-12-08T22:08:21.667Z",
+          "audit": "/research/source-reviews/2026-12-09-sshs-final.json",
+          "scope": "공식 공지 목록과 12월1일 최종 발표 안내 본문3항목·공개 범위를 대조했습니다. 학교 공문 실제 발송·개별 합격·최종 선발 인원은 검증하지 않았습니다.",
+          "nextAction": "학교의 새 공개 선발인원·정정·적응교육 세부공지 또는 공식 공문 발송 증거 확보 시 해당 범위만 재대조. 학생 개인 결과나 개인정보를 수집하지 않음.",
+          "previousResult": {
+            "status": "not_applicable",
+            "checkedAt": "2026-11-14T06:17:25.679Z",
+            "audit": "/research/source-reviews/2026-11-14-seoul-science-high.json",
+            "scope": "2026·2027학년도 모집요강 해당 쪽과 2027학년도 지원·단계별 발표·11월 서류 제출 공지, 공식 FAQ와 공개 기출 목록을 대조했습니다. 월간 기준월은 비적용입니다.",
+            "nextAction": "2026년 12월 초 이후 최종 발표 공지와 학교가 공개한 선발 인원을 확인합니다. 2024·2025학년도 요강과 3단계 문항·채점표는 유효한 공식 원문을 확보할 때 대조합니다."
+          },
+          "modules": {
+            "finalAnnouncementNotice": {
+              "status": "verified",
+              "publishedOn": "2026-12-01",
+              "announcementDate": "2026-12-02",
+              "actualDispatchVerified": false,
+              "finalSelectedCount": null,
+              "audit": "/research/source-reviews/2026-12-09-sshs-final.json"
+            },
+            "orientation": {
+              "status": "planned",
+              "date": "2027-01-05",
+              "startTime": "13:00",
+              "endTime": "16:00",
+              "timezone": "Asia/Seoul"
+            }
+          }
         },
         "/research/math/2027-june-mock-15/": {
           "status": "not_applicable",
@@ -1539,7 +1563,7 @@
           "Tourism not re-fetched before October26; original checkedAt retained"
         ]
       },
-      "nextAction": "다음 공표 대기: 서울과고 12월초 실제 최종발표 공지·공개선발인원을 확인. 북한 주요통계는12월22일 이후 실제 공표본 확인. 멀티에이전트 이번6문헌/모형, 가계32값, 기존 인구·이동·시민참여 완료 범위는 새판본/정정 전 반복하지 않음.",
+      "nextAction": "북한 주요통계는12월22일 이후 실제 공표본 대조. 그 전에는 새 원문·판본·유효한 접근환경 변화가 있는 독립 미완료 범위만 진행. 서울과고12월1일 최종공지 본문은 완료했으며 실제 선발인원·공문 발송증거·적응교육 세부공지가 새로 확보될 때 해당 범위만 재대조. 과거 완료범위를 반복하지 않음.",
       "sourceFollowups": [
         {
           "id": "source-followup-1-20261021",
@@ -3263,6 +3287,23 @@
               "Critical steps, iteration budget, token budget and relative changes distinguished; API benchmark and source 72.8/72.7 discrepancy remain needs_review",
               "Four-page dashboard PDF passed text and visual review"
             ]
+          }
+        },
+        {
+          "id": "sshs-final-20261209",
+          "status": "partial",
+          "checkedAt": "2026-12-08T22:08:21.667Z",
+          "keys": [
+            "/research/seoul-science-high-admission/"
+          ],
+          "audit": "/research/source-reviews/2026-12-09-sshs-final.json",
+          "outcome": "december_final_notice_scope_verified_actual_dispatch_and_selected_headcount_unconfirmed",
+          "release": {
+            "branch": "codex/sshs-final-20261209",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/research/seoul-science-high-admission/",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-12-09-sshs-final.json",
+            "pullRequest": "https://github.com/DongsooJung/dongsoojung.github.io/pull/354"
           }
         }
       ],

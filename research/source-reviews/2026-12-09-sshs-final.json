@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "step": "sshs-final-20261209",
+  "key": "/research/seoul-science-high-admission/",
+  "sourceBaseCommit": "aa48bffaa93930f7712153b0d279148e502ca8a1",
+  "checkedAt": "2026-12-08T22:08:21.667Z",
+  "reviewStatus": "not_applicable",
+  "sourceVerification": "verified_scope_only",
+  "scope": "공식 공지 목록과 12월1일 최종 발표 안내 본문3항목·공개 범위를 대조했습니다. 학교 공문 실제 발송·개별 합격·최종 선발 인원은 검증하지 않았습니다.",
+  "monthlyReference": {
+    "status": "not_applicable",
+    "reason": "학년도별 입학전형 안내이며 월간 관측 통계가 아닙니다."
+  },
+  "sources": [
+    {
+      "id": "notice-list",
+      "url": "https://admission-sshs.info/notification/",
+      "finalUrl": "https://admission-sshs.info/notification/",
+      "status": 200,
+      "requestedAt": "2026-12-08T22:06:21.232Z",
+      "collectedAt": "2026-12-08T22:06:22.132Z",
+      "bytes": 379945,
+      "sha256": "57ad28abdab824dbd44fc19573ecd0bf95e82e2fedf98ba0f24943d6162b0e28",
+      "lastModified": null,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "id": "final-notice",
+      "url": "https://admission-sshs.info/notification/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176129415&t=board",
+      "finalUrl": "https://admission-sshs.info/notification/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176129415&t=board",
+      "status": 200,
+      "requestedAt": "2026-12-08T22:06:22.133Z",
+      "collectedAt": "2026-12-08T22:06:22.658Z",
+      "bytes": 376147,
+      "sha256": "cb448f80f50f3948b82cef63a34a412956d65c4575ecc9483336873dfb122a20",
+      "lastModified": null,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ],
+  "notice": {
+    "title": "2027학년도 최종 합격자 발표 안내",
+    "publishedOn": "2026-12-01",
+    "siteDatePublished": "2026-12-01T13:13:48+09:00",
+    "siteDateModified": "2026-12-01T13:58:53+09:00",
+    "url": "https://admission-sshs.info/notification/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176129415&t=board"
+  },
+  "announcement": {
+    "date": "2026-12-02",
+    "method": "소속 학교로 K-에듀파인 공문 발송 안내",
+    "status": "official_notice_only",
+    "actualDispatchVerified": false
+  },
+  "selection": {
+    "finalSelectedCount": null,
+    "status": "not_provided_in_reviewed_notice",
+    "scope": "이번 최종 공지 본문·첨부 영역에는 최종 인원 수치가 없습니다. 모집정원·지원자 수에서 추정하지 않습니다."
+  },
+  "orientation": {
+    "date": "2027-01-05",
+    "startTime": "13:00",
+    "endTime": "16:00",
+    "timezone": "Asia/Seoul",
+    "status": "planned",
+    "details": "세부 사항 추후 공지"
+  },
+  "findings": [
+    {
+      "field": "publication",
+      "status": "verified",
+      "scope": "화면 게시일12월1일과 사이트 JSON-LD 게시/수정시각 구분. HTTP Last-Modified는미제공."
+    },
+    {
+      "field": "announcement",
+      "status": "verified_notice_only",
+      "scope": "12월2일 소속학교 K-에듀파인 공문 방식 안내. 원문은12월1일 게시여서 실제 발송 완료 증거가 아님."
+    },
+    {
+      "field": "headcount",
+      "status": "not_provided_in_reviewed_notice",
+      "value": null,
+      "scope": "이번 최종공지 본문은 발표방식·포기신청·적응교육3항목. 본문 및 첨부영역에 최종인원 없음. 학교전체가 비공개라고 단정하지 않음."
+    },
+    {
+      "field": "orientation",
+      "status": "planned",
+      "scope": "2027년1월5일13~16시 예정. 실제실시 또는 확정세부일정으로 승격하지 않음."
+    }
+  ],
+  "preservedScope": "2026-11-14 요강·지원/단계별 공지·공개 기출 확인범위를 재검증하지 않고 보존합니다. 자체 연습문항을 실제 기출로 간주하지 않습니다.",
+  "nextAction": "학교의 새 공개 선발인원·정정·적응교육 세부공지 또는 공식 공문 발송 증거 확보 시 해당 범위만 재대조. 학생 개인 결과나 개인정보를 수집하지 않음.",
+  "validation": {
+    "sourceBodyChecks": 5,
+    "sourceHashes": 2,
+    "headcountNull": true,
+    "actualDispatchFalse": true,
+    "pdf": {
+      "status": "passed",
+      "pages": 1,
+      "productionLinks": 4,
+      "scope": "한글·표·모든 내용·여백 시각 검토. localhost 링크 없음."
+    },
+    "browser": {
+      "status": "passed",
+      "base": "http://127.0.0.1:8789",
+      "checkedAt": "2026-12-08T22:11:42.266Z",
+      "unique": 69,
+      "filters": {
+        "all": 69,
+        "urban": 21,
+        "society": 15,
+        "research": 11,
+        "essays": 9,
+        "education": 7,
+        "operations": 6
+      },
+      "reportDownloads": 3,
+      "facts": 4,
+      "yearFilters": true,
+      "evidenceFilters": true,
+      "mobileOverflow": false,
+      "pageErrors": []
+    },
+    "publication": "tracked_in_refresh_plan"
+  }
+}
