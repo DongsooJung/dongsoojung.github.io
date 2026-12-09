@@ -1,3 +1,27 @@
+## 2026-12-09
+
+**Repository status summary**
+
+- Last push: 2026-12-08 22:20 UTC (2026-12-09 07:20 KST) — `docs: record verified Seoul Science final notice and budget model deployment (#355)`
+- Open issues: 3 (including collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Verify published data freshness | success | 2026-12-09 00:20 |
+| Update airport congestion data | success | 2026-12-08 21:50 |
+| Update Gimpo airport congestion data | success | 2026-12-08 20:30 |
+| Update Naver Cafe popular articles | success | 2026-12-08 19:00 |
+| Update expressway rest-area bid radar | success | 2026-12-08 18:15 |
+| Remote Service Health Check | success | 2026-12-08 13:20 |
+| Update used-car public indicators | success | 2026-12-08 11:53 |
+| Update Google Trends data | success | 2026-12-08 11:42 |
+
+**Health of update loops**: Healthy. All recent scheduled data-refresh and health-check workflows completed successfully, including the previously failing Verify published data freshness workflow. Related collector-failure issues remain open. No failures or widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-08
 
 **Repository status summary**
