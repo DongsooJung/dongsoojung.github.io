@@ -1,4 +1,4 @@
-/* 메인 팝업: 우주인 임원 마을. "오늘 하루 보지 않기"는 localStorage에 다음 날 0시까지 저장합니다. ?popup=village 로 강제 표시. */
+/* 메인 팝업: 우주인 학생과 선생님 마을. "오늘 하루 보지 않기"는 localStorage에 다음 날 0시까지 저장합니다. ?popup=village 로 강제 표시. */
 (function () {
   'use strict';
   var KEY = 'stargate-agent-village-hide-until';
@@ -9,12 +9,12 @@
   } catch (_) {}
 
   var CREW = [
-    { name: '우주인1', role: 'CEO', desc: '대표이사', color: '#E0644A', st: '작업 중' },
-    { name: '우주인2', role: 'CSO', desc: '전략 총괄', color: '#4A8FCC', st: '작업 중' },
-    { name: '우주인3', role: 'CTO', desc: '기술 총괄', color: '#2FA38C', st: '작업 중' },
-    { name: '우주인4', role: 'CFO', desc: '재무 총괄', color: '#A26BCB', st: '회의 중' },
-    { name: '우주인5', role: 'CMO', desc: '마케팅 총괄', color: '#E3A532', st: '휴식' },
-    { name: '우주인6', role: 'COO', desc: '운영 총괄', color: '#7D8C9B', st: '작업 중' }
+    { name: '우주인1', role: '학생', desc: '수학 탐구', color: '#E0644A', st: '학습 중' },
+    { name: '우주인2', role: '학생', desc: '코딩 탐구', color: '#4A8FCC', st: '학습 중' },
+    { name: '우주인3', role: '학생', desc: '과학 탐구', color: '#2FA38C', st: '학습 중' },
+    { name: '우주인4', role: '선생님', desc: '수학 지도', color: '#A26BCB', st: '수업 중' },
+    { name: '우주인5', role: '선생님', desc: '정보·코딩 지도', color: '#E3A532', st: '수업 중' },
+    { name: '우주인6', role: '선생님', desc: '과학 지도', color: '#7D8C9B', st: '수업 준비 중' }
   ];
 
   function astronaut(c) {
@@ -60,9 +60,9 @@
         '<button type="button" class="avp-x" aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
         '<div class="avp-scene">' + stars() +
           '<span class="avp-planet" aria-hidden="true"></span>' +
-          '<div class="avp-head"><span class="avp-eyebrow">STARGATE 에이전트 마을</span>' +
-          '<h2 id="avp-title">우주인 임원 마을</h2>' +
-          '<p>여섯 우주인 임원이 함께 살며 회사를 나눠 맡는 작은 마을</p></div>' +
+          '<div class="avp-head"><span class="avp-eyebrow">STARGATE 배움 마을</span>' +
+          '<h2 id="avp-title">우주인 학생과 선생님 마을</h2>' +
+          '<p>우주인 학생과 선생님이 함께 배우고 성장하는 작은 마을</p></div>' +
           '<ul class="avp-crew">' + crew + '</ul>' +
           '<span class="avp-ground" aria-hidden="true"></span>' +
         '</div>' +
