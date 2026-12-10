@@ -1470,11 +1470,32 @@
         },
         "/research/riemann-hypothesis/": {
           "status": "needs_review",
-          "checkedAt": "2026-11-23T02:26:44.542Z",
-          "audit": "/research/source-reviews/2026-11-23-mathematics.json",
-          "scope": "저자 발표·공동 성명·고정 Mathlib 정의·외부 검증 로그·Clay 상태와 규칙의 실제 본문을 대조.",
-          "nextAction": "실행 중 검사 결과 또는 새 해설·공식 판정이 실제 갱신될 때 해당 범위만 재대조. 자체 재현은 버전·증명 해시·자원과 격리 환경을 확보한 별도 범위로 수행.",
-          "monthlyReference": "not_applicable"
+          "checkedAt": "2026-12-10T04:06:36.474Z",
+          "audit": "/research/source-reviews/2026-12-10-rh-status.json",
+          "scope": "11월27일 판본의 기존미완료3개 외부검사 완료기록,5개정리·3개허용공리설정과4파일manifest일치.",
+          "nextAction": "동일3단계완료로그는정정/새판본전반복하지않음. 자체원시export재현은버전·해시·자원·격리환경확보시별도수행. 공식판정·적격출판·새증명은유효원문확보시해당범위만대조.",
+          "monthlyReference": "not_applicable",
+          "previousResult": {
+            "status": "needs_review",
+            "checkedAt": "2026-11-23T02:26:44.542Z",
+            "audit": "/research/source-reviews/2026-11-23-mathematics.json",
+            "scope": "저자 발표·공동 성명·고정 Mathlib 정의·외부 검증 로그·Clay 상태와 규칙의 실제 본문을 대조.",
+            "nextAction": "실행 중 검사 결과 또는 새 해설·공식 판정이 실제 갱신될 때 해당 범위만 재대조. 자체 재현은 버전·증명 해시·자원과 격리 환경을 확보한 별도 범위로 수행.",
+            "monthlyReference": "not_applicable"
+          },
+          "modules": {
+            "externalPendingChecks": {
+              "status": "verified",
+              "reportUpdatedAt": "2026-11-27T17:27:00Z",
+              "checks": 3,
+              "matchingManifestFiles": 4,
+              "audit": "/research/source-reviews/2026-12-10-rh-status.json",
+              "scope": "외부 공개 기록 대조만 수행"
+            },
+            "ownReplay": {
+              "status": "not_performed"
+            }
+          }
         },
         "/research/p-vs-np/": {
           "status": "not_applicable",
@@ -3318,6 +3339,23 @@
               "Publication, announced dispatch date, source modification and collection times distinguished; actual dispatch/headcount remain unconfirmed and orientation planned",
               "One-page notice review PDF passed text and visual review"
             ]
+          }
+        },
+        {
+          "id": "rh-status-20261210",
+          "status": "partial",
+          "checkedAt": "2026-12-10T04:06:36.474Z",
+          "keys": [
+            "/research/riemann-hypothesis/"
+          ],
+          "audit": "/research/source-reviews/2026-12-10-rh-status.json",
+          "outcome": "three_previously_running_external_checks_completed_logs_config_manifest_matched_own_replay_pending",
+          "release": {
+            "branch": "codex/rh-status-20261210",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/research/riemann-hypothesis/",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-12-10-rh-status.json",
+            "pullRequest": "https://github.com/DongsooJung/dongsoojung.github.io/pull/356"
           }
         }
       ],
