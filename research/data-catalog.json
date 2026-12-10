@@ -7166,15 +7166,15 @@
     },
     {
       "source": {
-        "label": "Clay·Lean/Mathlib 공동 성명·MIT 공개 검증 기록",
-        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "label": "MIT 소속 연구자의 공개 검증 로그 (외부 실행)",
+        "url": "https://math.mit.edu/~drew/grh/",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "월간 기준월 비적용 · 수학 문헌·검증 기록",
-      "snapshotUpdatedAt": "2026-11-23T02:26:44.542Z",
-      "collectedAt": "2026-11-23T02:24:07.455Z",
-      "checkedAt": "2026-11-23T02:26:44.542Z",
+      "dataPeriod": null,
+      "snapshotUpdatedAt": "2026-12-10",
+      "collectedAt": null,
+      "checkedAt": "2026-12-10T04:06:36.474Z",
       "reviewStatus": "needs_review",
       "freshness": "external_claim_and_logs_reviewed_own_replay_pending",
       "evidence": [
@@ -7279,12 +7279,65 @@
           "url": "/research/source-reviews/2026-11-23-mathematics.json",
           "checkedAt": "2026-11-23T02:26:44.542Z",
           "scope": "저자 발표·공동 성명·고정 Mathlib 정의·외부 검증 로그·Clay 상태와 규칙의 실제 본문을 대조."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://math.mit.edu/~drew/grh/",
+          "checkedAt": "2026-12-10T04:06:36.474Z",
+          "collectedAt": "2026-12-10T04:04:05.851Z",
+          "sha256": "c77830e01e90c059f2b7f7919a328d647720c51db886cd89e3bddfc2110d1d69",
+          "scope": "11월27일판본의기존3검사완료시각및산출물범위"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://math.mit.edu/~drew/grh/lean-default-kernel.log",
+          "checkedAt": "2026-12-10T04:06:36.474Z",
+          "collectedAt": "2026-12-10T04:04:25.853Z",
+          "sha256": "cfddc7b7b353317660833da04233200f39d4157eea8c8cb7dda498a95025d48c",
+          "scope": "외부공개3로그·설정·해시목록선택4파일대조. 자체실행아님."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://math.mit.edu/~drew/grh/lean-paranoid-kernel.log",
+          "checkedAt": "2026-12-10T04:06:36.474Z",
+          "collectedAt": "2026-12-10T04:04:26.457Z",
+          "sha256": "cadf54f14a69caa0641aaa92842573565443a26b401fb41845005af805774e30",
+          "scope": "외부공개3로그·설정·해시목록선택4파일대조. 자체실행아님."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://math.mit.edu/~drew/grh/lake-comparator-v4.36.0.log",
+          "checkedAt": "2026-12-10T04:06:36.474Z",
+          "collectedAt": "2026-12-10T04:04:26.658Z",
+          "sha256": "4dd7b9cd7a3e4905ef45341afedfd735ef889c2e6ce5a37aa5b767ab94498e9e",
+          "scope": "외부공개3로그·설정·해시목록선택4파일대조. 자체실행아님."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://math.mit.edu/~drew/grh/lake-comparator-v4.36.0.json",
+          "checkedAt": "2026-12-10T04:06:36.474Z",
+          "collectedAt": "2026-12-10T04:04:26.853Z",
+          "sha256": "8ea890e6ccda9cf3983ada343af18a41d12542036875a3936e7925ed5b1582ff",
+          "scope": "외부공개3로그·설정·해시목록선택4파일대조. 자체실행아님."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://math.mit.edu/~drew/grh/SHA256SUMS",
+          "checkedAt": "2026-12-10T04:06:36.474Z",
+          "collectedAt": "2026-12-10T04:04:27.058Z",
+          "sha256": "af523dac0400b6fbb920d376b65d5959fba46c5949fd114bd9d16395bf476be6",
+          "scope": "외부공개3로그·설정·해시목록선택4파일대조. 자체실행아님."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-10-rh-status.json",
+          "checkedAt": "2026-12-10T04:06:36.474Z"
         }
       ],
       "issues": [
-        "공개 검증의 긍정적 결과와 자체 대형 증명 재실행 미완료를 구분합니다.",
-        "MIT 11월22일16:20UTC 판본의 원시 export Lean 커널·comparator 단계는 실행 중입니다.",
-        "Clay 목록 Unsolved와 적격 출판·심사 절차는 별도이며 일반 L-함수 전체로 범위를 확대하지 않습니다."
+        "기존실행중3단계는11월27일판본·로그에서완료를대조했습니다. 자체원시export해시·빌드·검사기재실행은미완료입니다.",
+        "원본빌드v4.33.1·후속검사기v4.36.0 및외부manifest일치와자체증명검증을구분합니다.",
+        "Clay목록은11월23일조회기록이며최신판정·적격출판은이번범위에서미확인입니다."
       ],
       "key": "/research/riemann-hypothesis/",
       "url": "/research/riemann-hypothesis/",
@@ -7316,14 +7369,32 @@
         "classification": "난제·에세이",
         "sourceHint": "수론 · 증명 검증 · 공식 출처"
       },
-      "referenceDescription": "수학 문헌·형식 증명 검증 기록·자체 SAT 교육 데모이며 월간 관측 통계가 아님.",
+      "referenceDescription": "외부 공개 검사기록 2026-11-27 판본 / 후속 대조2026-12-10 (월 기준 비적용)",
       "monthlyReference": {
         "status": "not_applicable",
         "reason": "수학 문헌·형식 증명 검증 기록·자체 SAT 교육 데모이며 월간 관측 통계가 아님."
       },
       "originalDocumentDate": "2026-11-22",
-      "verifiedScope": "저자 발표·공동 성명·고정 Mathlib 정의·외부 검증 로그·Clay 상태와 규칙의 실제 본문을 대조.",
-      "nextAction": "실행 중 검사 결과 또는 새 해설·공식 판정이 실제 갱신될 때 해당 범위만 재대조. 자체 재현은 버전·증명 해시·자원과 격리 환경을 확보한 별도 범위로 수행."
+      "verifiedScope": "11월27일 판본의 기존미완료3개 외부검사 완료기록,5개정리·3개허용공리설정과4파일manifest일치.",
+      "nextAction": "동일3단계완료로그는정정/새판본전반복하지않음. 자체원시export재현은버전·해시·자원·격리환경확보시별도수행. 공식판정·적격출판·새증명은유효원문확보시해당범위만대조.",
+      "previousReviews": [
+        {
+          "checkedAt": "2026-11-23T02:26:44.542Z",
+          "collectedAt": "2026-11-23T02:24:07.455Z",
+          "snapshotUpdatedAt": "2026-11-23T02:26:44.542Z",
+          "issues": [
+            "공개 검증의 긍정적 결과와 자체 대형 증명 재실행 미완료를 구분합니다.",
+            "MIT 11월22일16:20UTC 판본의 원시 export Lean 커널·comparator 단계는 실행 중입니다.",
+            "Clay 목록 Unsolved와 적격 출판·심사 절차는 별도이며 일반 L-함수 전체로 범위를 확대하지 않습니다."
+          ],
+          "verifiedScope": "저자 발표·공동 성명·고정 Mathlib 정의·외부 검증 로그·Clay 상태와 규칙의 실제 본문을 대조.",
+          "source": {
+            "label": "Clay·Lean/Mathlib 공동 성명·MIT 공개 검증 기록",
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+            "verification": "partially_verified"
+          }
+        }
+      ]
     },
     {
       "source": {

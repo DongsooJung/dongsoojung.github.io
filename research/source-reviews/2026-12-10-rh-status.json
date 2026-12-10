@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "version": "20261210-public-log-v1",
+  "key": "/research/riemann-hypothesis/",
+  "checkedAt": "2026-12-10T04:06:36.474Z",
+  "reportUpdatedAt": "2026-11-27T17:27:00Z",
+  "monthlyReference": {
+    "status": "not_applicable",
+    "reason": "외부 형식검증 로그와 문헌 판본이며 월간 통계가 아닙니다."
+  },
+  "checks": [
+    {
+      "id": "lean-default",
+      "label": "Lean default kernel",
+      "version": "Lean v4.36.0",
+      "result": "external_log_exit_0",
+      "exitCode": 0,
+      "reportedFinishedAt": "2026-11-22T18:44:18Z",
+      "completionTimeSource": "mit-overview",
+      "wallClock": "48:03:08",
+      "wallClockSource": "lean-default",
+      "url": "https://math.mit.edu/~drew/grh/lean-default-kernel.log",
+      "sha256": "cfddc7b7b353317660833da04233200f39d4157eea8c8cb7dda498a95025d48c",
+      "independentlyReexecuted": false
+    },
+    {
+      "id": "lean-paranoid",
+      "label": "Lean paranoid kernel",
+      "version": "Lean v4.36.0",
+      "result": "external_log_exit_0",
+      "exitCode": 0,
+      "reportedFinishedAt": "2026-11-23T19:01:08Z",
+      "completionTimeSource": "mit-overview",
+      "wallClock": "72:19:57",
+      "wallClockSource": "lean-paranoid",
+      "url": "https://math.mit.edu/~drew/grh/lean-paranoid-kernel.log",
+      "sha256": "cadf54f14a69caa0641aaa92842573565443a26b401fb41845005af805774e30",
+      "independentlyReexecuted": false
+    },
+    {
+      "id": "lake-comparator",
+      "label": "lake comparator from exports",
+      "version": "Lean v4.36.0",
+      "result": "external_log_exit_0",
+      "exitCode": 0,
+      "reportedFinishedAt": "2026-11-25T21:49:00Z",
+      "completionTimeSource": "mit-overview",
+      "wallClock": "122:45:24",
+      "wallClockSource": "lake-comparator",
+      "url": "https://math.mit.edu/~drew/grh/lake-comparator-v4.36.0.log",
+      "sha256": "4dd7b9cd7a3e4905ef45341afedfd735ef889c2e6ce5a37aa5b767ab94498e9e",
+      "independentlyReexecuted": false
+    }
+  ],
+  "configuration": {
+    "url": "https://math.mit.edu/~drew/grh/lake-comparator-v4.36.0.json",
+    "theoremNames": [
+      "riemannHypothesis",
+      "riemannZeta_eq_zero_re",
+      "LFunction_ne_zero_of_half_lt_re",
+      "LFunction_eq_zero_re",
+      "LFunction_eq_zero_re_of_isPrimitive"
+    ],
+    "permittedAxioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "challengeModule": "Challenge",
+    "solutionModule": "Main"
+  },
+  "reportedExport": {
+    "bytes": 61570595788,
+    "sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+    "digestIndependentlyRecomputed": false,
+    "manifestMatchesPriorReportedDigest": true
+  },
+  "manifestMatches": 4,
+  "ownReplay": {
+    "performed": false,
+    "exportDownloaded": false,
+    "largeManifestDownloaded": false
+  },
+  "scope": "기존 실행중이던3단계의 외부 공개로그·설정·manifest 대조. Lean default/paranoid는동일구현의검사모드이며3개의독립커널구현이라고 세지않습니다.",
+  "provenanceCaveat": "원문은 .olean의 빌드경로 의존성과1개모듈 비결정성을 설명하며 sandbox export동일성을 보고합니다. 이번 회차는 해당 빌드·대형manifest·export를 재현하지 않았습니다.",
+  "sources": [
+    {
+      "id": "mit-overview",
+      "url": "https://math.mit.edu/~drew/grh/",
+      "status": 200,
+      "requestedAt": "2026-12-10T04:04:04.984Z",
+      "collectedAt": "2026-12-10T04:04:05.851Z",
+      "bytes": 34119,
+      "sha256": "c77830e01e90c059f2b7f7919a328d647720c51db886cd89e3bddfc2110d1d69",
+      "lastModified": null,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "lean-default",
+      "url": "https://math.mit.edu/~drew/grh/lean-default-kernel.log",
+      "status": 200,
+      "requestedAt": "2026-12-10T04:04:25.152Z",
+      "collectedAt": "2026-12-10T04:04:25.853Z",
+      "bytes": 872,
+      "sha256": "cfddc7b7b353317660833da04233200f39d4157eea8c8cb7dda498a95025d48c",
+      "lastModified": "Sun, 22 Nov 2026 18:49:16 GMT",
+      "contentType": "text/plain",
+      "file": "lean-default-kernel.log"
+    },
+    {
+      "id": "lean-paranoid",
+      "url": "https://math.mit.edu/~drew/grh/lean-paranoid-kernel.log",
+      "status": 200,
+      "requestedAt": "2026-12-10T04:04:25.853Z",
+      "collectedAt": "2026-12-10T04:04:26.457Z",
+      "bytes": 880,
+      "sha256": "cadf54f14a69caa0641aaa92842573565443a26b401fb41845005af805774e30",
+      "lastModified": "Mon, 23 Nov 2026 19:08:30 GMT",
+      "contentType": "text/plain",
+      "file": "lean-paranoid-kernel.log"
+    },
+    {
+      "id": "lake-comparator",
+      "url": "https://math.mit.edu/~drew/grh/lake-comparator-v4.36.0.log",
+      "status": 200,
+      "requestedAt": "2026-12-10T04:04:26.457Z",
+      "collectedAt": "2026-12-10T04:04:26.658Z",
+      "bytes": 1221,
+      "sha256": "4dd7b9cd7a3e4905ef45341afedfd735ef889c2e6ce5a37aa5b767ab94498e9e",
+      "lastModified": "Wed, 25 Nov 2026 21:59:09 GMT",
+      "contentType": "text/plain",
+      "file": "lake-comparator-v4.36.0.log"
+    },
+    {
+      "id": "comparator-config",
+      "url": "https://math.mit.edu/~drew/grh/lake-comparator-v4.36.0.json",
+      "status": 200,
+      "requestedAt": "2026-12-10T04:04:26.659Z",
+      "collectedAt": "2026-12-10T04:04:26.853Z",
+      "bytes": 460,
+      "sha256": "8ea890e6ccda9cf3983ada343af18a41d12542036875a3936e7925ed5b1582ff",
+      "lastModified": "Wed, 25 Nov 2026 21:59:09 GMT",
+      "contentType": "application/json",
+      "file": "lake-comparator-v4.36.0.json"
+    },
+    {
+      "id": "manifest",
+      "url": "https://math.mit.edu/~drew/grh/SHA256SUMS",
+      "status": 200,
+      "requestedAt": "2026-12-10T04:04:26.853Z",
+      "collectedAt": "2026-12-10T04:04:27.058Z",
+      "bytes": 5186,
+      "sha256": "af523dac0400b6fbb920d376b65d5959fba46c5949fd114bd9d16395bf476be6",
+      "lastModified": "Wed, 25 Nov 2026 21:59:17 GMT",
+      "contentType": null,
+      "file": "SHA256SUMS"
+    }
+  ],
+  "step": "rh-status-20261210",
+  "sourceBaseCommit": "3f57d5d04d7c01f4243de48ffc6f888f76f2aba4",
+  "reviewStatus": "needs_review",
+  "verifiedScope": "11월27일 판본의 기존미완료3개 외부검사 완료기록,5개정리·3개허용공리설정과4파일manifest일치.",
+  "priorAudit": "/research/source-reviews/2026-11-23-mathematics.json",
+  "remaining": [
+    "원시 export의 자체 해시·전체 Lean 빌드·커널 재실행",
+    "최신 Clay 공식 판정 및 적격출판 절차 (이번 재조회 아님)",
+    "짧은 후속증명·새 산술결과 등 다른 산출물은 이번 범위 밖"
+  ],
+  "validation": {
+    "checks": 3,
+    "matchedManifestFiles": 4,
+    "theorems": 5,
+    "standardAxioms": 3,
+    "oldExportDigestUnchanged": true,
+    "browser": {
+      "status": "passed",
+      "base": "http://127.0.0.1:8790",
+      "checkedAt": "2026-12-10T04:09:51.310Z",
+      "unique": 69,
+      "filters": {
+        "all": 69,
+        "urban": 21,
+        "society": 15,
+        "research": 11,
+        "essays": 9,
+        "education": 7,
+        "operations": 6
+      },
+      "reportDownloads": 3,
+      "checks": 3,
+      "mobileOverflow": false,
+      "pageErrors": []
+    },
+    "pdf": {
+      "status": "passed",
+      "pages": 1,
+      "characters": [
+        1465
+      ],
+      "productionLinks": 8,
+      "scope": "모든 내용·표·한글·운영 링크 시각 검토"
+    },
+    "publication": "tracked_in_refresh_plan"
+  }
+}
