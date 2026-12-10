@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var KEY = 'stargate-agent-village-hide-until';
-  var force = /[?&]popup=village\b/.test(location.search);
+  var force = new URLSearchParams(location.search).get('popup') === 'village';
   try {
     var until = Number(localStorage.getItem(KEY) || 0);
     if (!force && until && Date.now() < until) return;
@@ -44,6 +44,8 @@
   }
 
   function open() {
+    if (document.querySelector('dialog[open]')) return;
+    var previousFocus = document.activeElement;
     var dlg = document.createElement('dialog');
     dlg.className = 'avp';
     dlg.setAttribute('aria-labelledby', 'avp-title');
@@ -74,8 +76,11 @@
     document.body.appendChild(dlg);
 
     function close() {
-      if (dlg.open) dlg.close();
+      if (dlg.open && typeof dlg.close === 'function') dlg.close();
       dlg.remove();
+      if (previousFocus && previousFocus !== document.body && previousFocus.isConnected && typeof previousFocus.focus === 'function') {
+        previousFocus.focus({ preventScroll: true });
+      }
     }
     dlg.querySelector('.avp-x').addEventListener('click', close);
     dlg.querySelector('.avp-close').addEventListener('click', close);
@@ -91,7 +96,12 @@
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
 
     if (typeof dlg.showModal === 'function') dlg.showModal();
-    else dlg.setAttribute('open', '');
+    else {
+      dlg.setAttribute('open', '');
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+      });
+    }
     dlg.querySelector('.avp-close').focus();
   }
 
