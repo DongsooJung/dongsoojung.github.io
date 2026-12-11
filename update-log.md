@@ -1,3 +1,27 @@
+## 2026-12-11
+
+**Repository status summary**
+
+- Last push: 2026-12-10 23:28 UTC (2026-12-11 08:28 KST) — `data: update Naver Cafe popular articles`
+- Open issues: 3 (including collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update Naver Cafe popular articles | success | 2026-12-10 23:28 |
+| Update expressway rest-area bid radar | success | 2026-12-10 22:33 |
+| Remote Service Health Check | success | 2026-12-10 19:52 |
+| Update used-car public indicators | success | 2026-12-10 15:24 |
+| Refresh IPO filing calendars | success | 2026-12-10 14:52 |
+| Refresh unlisted OpenDART intelligence | success | 2026-12-10 14:48 |
+| Update used-car market dashboard | success | 2026-12-10 14:46 |
+| Update CLASS101 daily archive | success | 2026-12-10 14:43 |
+
+**Health of update loops**: Healthy. All recent scheduled data-refresh and health-check workflows completed successfully. Related collector-failure issues remain open. No failures or widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-10
 
 **Repository status summary**
