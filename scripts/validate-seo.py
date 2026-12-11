@@ -77,6 +77,8 @@ def main():
 
     scoped = [ROOT/'index.html', ROOT/'koi-coach/index.html', ROOT/'did/index.html', ROOT/'spatial-data-ai/index.html']
     scoped += list((ROOT/'research').rglob('index.html')) + list((ROOT/'strategy').rglob('index.html'))
+    # robots.txt에서 크롤링을 막은 경로는 검색 노출 대상이 아니다.
+    scoped = [p for p in scoped if ROOT/'strategy/job-opportunities/data' not in p.parents]
     titles, descriptions = [], []
     checked = 0
     for path in scoped:
