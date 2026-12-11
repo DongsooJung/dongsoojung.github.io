@@ -1,0 +1,77 @@
+name: Restore SOLAPI Worker credentials
+on:
+  push:
+    branches: [ops/solapi-auth-repair-20261211]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-worker-stargate
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.run_attempt == 1
+    env:
+      SOLAPI_API_KEY: ${{ secrets.SOLAPI_API_KEY }}
+      SOLAPI_API_SECRET: ${{ secrets.SOLAPI_API_SECRET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Verify provider credentials and restore Worker bindings
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { createHmac, randomBytes } from 'node:crypto';
+          import { setDefaultResultOrder } from 'node:dns';
+          setDefaultResultOrder('ipv4first');
+
+          const day = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+          if (day !== '2026-12-11') throw Error('This repair is limited to 2026-12-11 Asia/Seoul');
+          const { SOLAPI_API_KEY: key, SOLAPI_API_SECRET: secret } = process.env;
+          if (!key || !secret) throw Error('GitHub Actions SOLAPI credentials are unset');
+
+          async function readProvider(path) {
+            const date = new Date().toISOString();
+            const salt = randomBytes(16).toString('hex');
+            const signature = createHmac('sha256', secret).update(date + salt).digest('hex');
+            const response = await fetch('https://api.solapi.com' + path, {
+              headers: { Connection: 'close', Authorization: 'HMAC-SHA256 apiKey=' + key + ', date=' + date + ', salt=' + salt + ', signature=' + signature },
+              redirect: 'error',
+              signal: AbortSignal.timeout(20000),
+            });
+            if (!response.ok) {
+              const data = await response.json().catch(() => ({}));
+              const code = /^[A-Za-z][A-Za-z0-9_]{1,40}$/.test(data.errorCode || '') ? ' ' + data.errorCode : '';
+              throw Error('SOLAPI verification failed for ' + path.split('?')[0] + ': HTTP ' + response.status + code);
+            }
+            return response.json();
+          }
+
+          const [senders, channels] = await Promise.all([
+            readProvider('/senderid/v1/numbers/active'),
+            readProvider('/kakao/v2/channels?limit=100'),
+          ]);
+          if (!Array.isArray(senders) || !senders.length) throw Error('No active SOLAPI senders');
+          const matching = (channels.channelList || []).filter(channel =>
+            channel.channelName === '스타게이트' && channel.channelId === 'KA01PF261030092503511PscgqeyHFMP'
+          );
+          if (matching.length !== 1) throw Error('Expected one verified 스타게이트 profile on this SOLAPI account');
+          console.log('GitHub SOLAPI credentials verified for the 스타게이트 profile.');
+          NODE
+          node -e 'const {SOLAPI_API_KEY,SOLAPI_API_SECRET}=process.env; process.stdout.write(JSON.stringify({SOLAPI_API_KEY,SOLAPI_API_SECRET}))' | npx --yes wrangler@4.151.0 secret bulk --config wrangler.jsonc
+      - name: Check runtime without sending
+        run: |
+          set -o pipefail
+          for path in /api/account /api/sms/kakao-channels; do
+            curl -qfsS --max-time 25 "https://stargate.stargate8225.workers.dev$path" | jq -e '.ok == true' > /dev/null
+            printf 'Worker read-only check passed for %s\n' "$path"
+          done
