@@ -449,11 +449,37 @@ async function applyResponse(request, env, origin) {
   }, 200, origin);
 }
 
-function configResponse(env, origin) {
+
+/** 네이버 앱이 '네이버 로그인' API와 콜백을 실제로 받아 주는지 인가 화면에 한 번 물어본다.
+ *  (앱 설정 전에는 `error=invalid_request&error_description=client info invalid.`가 온다)
+ *  결과는 KV에 6시간 캐시해 config 호출마다 네이버를 부르지 않는다. */
+async function naverReady(env) {
+  if (!providerEnabled(env, 'naver')) return false;
+  const cached = await env.PRO_USERS.get('flag:naver_login_ready');
+  if (cached === '1') return true;
+  if (cached === '0') return false;
+  let ready = false;
+  try {
+    const probe = new URL('https://nid.naver.com/oauth2.0/authorize');
+    probe.searchParams.set('response_type', 'code');
+    probe.searchParams.set('client_id', env.NAVER_CLIENT_ID);
+    probe.searchParams.set('redirect_uri', 'https://stargateedu.co.kr/auth/naver/');
+    probe.searchParams.set('state', 'probe');
+    const response = await fetch(probe.toString(), { headers: { 'User-Agent': 'stargate-members/1.0' } });
+    const text = await response.text();
+    ready = response.ok && !/client info invalid|error=invalid_request|error=invalid_client/i.test(text);
+  } catch (_) {
+    return false;
+  }
+  await env.PRO_USERS.put('flag:naver_login_ready', ready ? '1' : '0', { expirationTtl: 6 * 60 * 60 });
+  return ready;
+}
+
+async function configResponse(env, origin) {
   return json({
     providers: {
       kakao: providerEnabled(env, 'kakao'),
-      naver: providerEnabled(env, 'naver'),
+      naver: await naverReady(env),
       google: providerEnabled(env, 'google')
     },
     naverClientId: env.NAVER_CLIENT_ID || '',

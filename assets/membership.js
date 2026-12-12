@@ -59,8 +59,12 @@
   function setState(message, showLogin) {
     if (STATE_TEXT) STATE_TEXT.textContent = message;
     if (LOGIN_BTN) LOGIN_BTN.hidden = !showLogin;
-    if (NAVER_BTN) NAVER_BTN.hidden = !showLogin || !(window.STARGATE_KAKAO && window.STARGATE_KAKAO.naver && window.STARGATE_KAKAO.naver.clientId);
-    if (GOOGLE_SLOT) GOOGLE_SLOT.hidden = !showLogin;
+    var providers = (state.config && state.config.providers) || {};
+    var naverOn = providers.naver !== undefined
+      ? Boolean(providers.naver)
+      : Boolean(window.STARGATE_KAKAO && window.STARGATE_KAKAO.naver && window.STARGATE_KAKAO.naver.clientId);
+    if (NAVER_BTN) NAVER_BTN.hidden = !showLogin || !naverOn;
+    if (GOOGLE_SLOT) GOOGLE_SLOT.hidden = !showLogin || providers.google === false;
   }
 
   function loginNaver() {
@@ -124,6 +128,9 @@
         text($('[data-stat-research]'), String(config.catalog.research || 69));
       }
       if (typeof config.excelCount === 'number') text($('[data-stat-excel]'), String(config.excelCount));
+      if (!state.member && STATE_TEXT && !/확인하고 있습니다/.test(STATE_TEXT.textContent || '')) {
+        setState(STATE_TEXT.textContent, true);
+      }
     }).catch(function () {});
   }
 

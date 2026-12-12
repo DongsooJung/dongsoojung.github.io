@@ -469,12 +469,29 @@
     var googleSlot = gate.querySelector('[data-login-google]');
     gatePage = gate;
 
+    var providers = { kakao: true, naver: Boolean(CFG.naver && CFG.naver.clientId), google: Boolean(CFG.google && CFG.google.clientId) };
+
     var showButtons = function () {
       buttons.hidden = false;
-      if (naverBtn && !(CFG.naver && CFG.naver.clientId)) {
-        naverBtn.hidden = true;
-      }
+      if (naverBtn) naverBtn.hidden = !providers.naver;
+      if (googleSlot) googleSlot.hidden = !providers.google;
     };
+
+    /* Worker가 실제 설정 상태를 알려 준다(네이버 앱에 로그인 API가 없으면 false). */
+    fetch(WORKER + '/config', { cache: 'no-store' })
+      .then(function (response) { return response.json(); })
+      .then(function (config) {
+        if (config && config.providers) {
+          providers = {
+            kakao: config.providers.kakao !== false,
+            naver: Boolean(config.providers.naver),
+            google: Boolean(config.providers.google)
+          };
+          if (naverBtn) naverBtn.hidden = !providers.naver;
+          if (googleSlot) googleSlot.hidden = !providers.google;
+        }
+      })
+      .catch(function () {});
 
     var open = function (message) {
       gate.hidden = false;
