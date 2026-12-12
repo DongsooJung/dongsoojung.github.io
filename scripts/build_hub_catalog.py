@@ -63,13 +63,13 @@ HUB_PAGES = [
         "hub": "strategy",
         "title": "전략 인사이트",
         "source": "strategy/index.html",
-        "card_re": r"<a class=\"project\"[^>]*\bdata-card\b[^>]*>.*?</a>",
+        "card_re": r"<a class=\"project[^\"]*\"[^>]*\bdata-card\b[^>]*>.*?</a>",
     },
     {
         "hub": "research",
         "title": "연구 대시보드",
         "source": "research/index.html",
-        "card_re": r"<a class=\"project\"[^>]*\bdata-card\b[^>]*>.*?</a>",
+        "card_re": r"<a class=\"project[^\"]*\"[^>]*\bdata-card\b[^>]*>.*?</a>",
     },
 ]
 
@@ -207,7 +207,7 @@ def build_portal() -> dict:
                 "emoji": first(emoji_m),
                 "categories": [category] if category else [],
                 "primary": category,
-                "group": "portal",
+                "group": slugify(category) if category else "portal",
                 "group_title": category or "프로젝트",
                 "lane": "",
             }

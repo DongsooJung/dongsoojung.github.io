@@ -1485,10 +1485,10 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
   const key = 'stargate-theme';
   const themes = ['dark', 'light', 'ocean', 'mono'];
   const meta = {
+    light: { label: '라이트', icon: '☀️', color: '#ffffff', next: 'dark' },
     dark: { label: '다크', icon: '🌙', color: '#0b1020', next: 'light' },
-    light: { label: '화이트', icon: '☀️', color: '#ffffff', next: 'ocean' },
-    ocean: { label: '오션', icon: '🌊', color: '#06141a', next: 'mono' },
-    mono: { label: '모노', icon: '◼', color: '#f2f1ee', next: 'dark' },
+    ocean: { label: '오션', icon: '🌊', color: '#06141a', next: 'light' },
+    mono: { label: '모노', icon: '◼', color: '#f2f1ee', next: 'light' },
   };
   const root = document.documentElement;
   const toggle = document.getElementById('theme-toggle');
@@ -1510,7 +1510,7 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
     icon.textContent = next.icon;
     label.textContent = next.label;
     toggle.setAttribute('aria-label', `${next.label} 디자인으로 전환 (현재 ${info.label})`);
-    toggle.setAttribute('aria-pressed', String(current === 'light' || current === 'mono'));
+    toggle.setAttribute('aria-pressed', String(current === 'dark'));
     toggle.title = `현재 ${info.label} · 다음 ${next.label}`;
     if (select) select.value = current;
     if (themeColor) themeColor.content = info.color;

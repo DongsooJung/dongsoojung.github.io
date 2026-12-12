@@ -73,6 +73,7 @@
     return cards.map(function (card) {
       return {
         id: card.id,
+        index: Number(card.index) || 0,
         href: card.href || '#',
         title: card.title || '',
         summary: card.summary || '',
@@ -111,6 +112,7 @@
       var emojiNode = node.querySelector(hub === 'portal' ? '.emo' : '.visual');
       out.push({
         id: href,
+        index: out.length,
         href: href,
         title: (titleNode && titleNode.textContent.trim()) || href,
         summary: (summaryNode && summaryNode.textContent.trim()) || '',
@@ -200,11 +202,20 @@
       .sort(function (a, b) { return b.count - a.count; });
   }
 
+  /* 기간·숫자만 있는 배지는 필터 칩에서 뺀다(검색에는 그대로 쓴다). */
+  function meaningfulBadge(badge) {
+    if (!badge || badge.length > 24) return false;
+    if (/\d{4}/.test(badge)) return false;
+    if (/^\d/.test(badge)) return false;
+    if (/[–~]/.test(badge)) return false;
+    return true;
+  }
+
   function badgeRows() {
     var map = {};
     state.entries.forEach(function (entry) {
       entry.badges.forEach(function (badge) {
-        if (!badge) return;
+        if (!meaningfulBadge(badge)) return;
         map[badge] = (map[badge] || 0) + 1;
       });
     });
@@ -229,7 +240,7 @@
       '<div class="live-stats">',
       '  <div class="live-stat"><span>카드</span><strong data-live-total>0</strong></div>',
       '  <div class="live-stat"><span>섹션</span><strong data-live-groups>0</strong></div>',
-      '  <div class="live-stat"><span>배지</span><strong data-live-badges>0</strong></div>',
+      '  <div class="live-stat"><span>배지 종류</span><strong data-live-badges>0</strong></div>',
       '  <div class="live-stat"><span>카탈로그 갱신</span><strong class="is-text" data-live-updated>—</strong></div>',
       '</div>',
       '<div class="live-bars" data-live-bars role="group" aria-label="섹션별 카드 수"></div>',
@@ -304,6 +315,15 @@
 
   function jumpToGroup(id) {
     if (!id || id === 'etc') return;
+    if (hub === 'portal') {
+      var label = (groupRows().filter(function (row) { return row.id === id; })[0] || {}).title || id;
+      var button = [].slice.call(document.querySelectorAll('[data-project-category]'))
+        .filter(function (node) { return node.getAttribute('data-project-category') === label; })[0];
+      if (button) button.click();
+      var grid = document.getElementById('projects-grid');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     clearFilters();
     var target = document.getElementById(id);
     if (!target) return;
@@ -433,7 +453,9 @@
         if (badgeFilter && row.entry.badges.indexOf(badgeFilter) === -1) return false;
         return true;
       })
-      .sort(function (a, b) { return b.score - a.score || a.entry.title.localeCompare(b.entry.title, 'ko'); })
+      .sort(function (a, b) {
+        return b.score - a.score || (a.entry.index || 0) - (b.entry.index || 0);
+      })
       .slice(0, 40)
       .map(function (row) { return row.entry; });
 
