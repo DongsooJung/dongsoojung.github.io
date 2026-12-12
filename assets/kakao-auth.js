@@ -1,29 +1,27 @@
 /*!
- * STARGATE 카카오 로그인 — 정적 호스팅(GitHub Pages)용 클라이언트 게이트
+ * STARGATE 로그인 게이트 — 카카오 · 네이버 · 구글
  *
  * 동작
- *  1. `Kakao.Auth.authorize()`로 카카오 인증(동의 화면)을 띄우고 인가 코드를
- *     `/auth/kakao/`로 받습니다.
- *  2. `/auth/kakao/`가 인가 코드를 카카오 토큰 엔드포인트에 교환하고(공개
- *     클라이언트 키 사용, 시크릿 없음), 사용자 닉네임을 조회해 세션을 저장합니다.
- *  3. 이 스크립트는 저장된 세션을 검증(필요하면 리프레시 토큰으로 갱신)하고
- *     통과한 경우에만 대시보드 본문을 보여 줍니다.
+ *  1. 로그인 버튼 → 각 사 인증 화면(카카오 SDK / 네이버 OAuth / 구글 GIS)으로 이동
+ *  2. 콜백 페이지(`/auth/kakao/`, `/auth/naver/`) 또는 GIS 콜백이 토큰·인증 정보를 받아
+ *     멤버십 Worker(`/api/members/auth/*`)에서 **서버 검증** 후 세션 토큰(sg_...)을 받는다.
+ *  3. 이 스크립트는 저장된 세션을 Worker `/api/members/me`로 확인하고, 통과하면 본문을 보여 준다.
  *
  * 한계(중요)
- *  - 정적 파일이므로 게이트는 "화면 잠금"입니다. HTML·JSON 파일 자체는
- *    여전히 공개 URL로 내려받을 수 있어, 검색엔진·직접 URL 접근까지 막는
- *    서버 측 접근 제어는 아닙니다. 실제 차단은 Cloudflare Worker 같은
- *    서버 계층에서 세션을 검증해야 합니다.
+ *  - 정적 파일 게이트라 "화면 잠금"이다. 실제 접근 제어는 Worker(카탈로그·엑셀 API)가 맡는다.
  */
 (function () {
   'use strict';
 
-  var CFG = window.STARGATE_KAKAO;
-  if (!CFG) return;
-
+  var CFG = window.STARGATE_KAKAO || {};
+  var WORKER = 'https://stargate.stargate8225.workers.dev/api/members';
   var KAKAO_AUTH = 'https://kauth.kakao.com/oauth/authorize';
   var KAKAO_TOKEN = 'https://kauth.kakao.com/oauth/token';
   var KAKAO_API = 'https://kapi.kakao.com';
+  var NAVER_AUTH = 'https://nid.naver.com/oauth2.0/authorize';
+  var GIS_URL = 'https://accounts.google.com/gsi/client';
+
+  var PROVIDER_LABEL = { kakao: '카카오', naver: '네이버', google: '구글' };
 
   /* ------------------------------------------------------------ storage */
   function readSession() {
@@ -32,6 +30,7 @@
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       if (!parsed || !parsed.access_token) return null;
+      if (!parsed.provider) parsed.provider = 'kakao';
       return parsed;
     } catch (_) {
       return null;
@@ -79,6 +78,21 @@
     return sdkPromise;
   }
 
+  function loadGoogle() {
+    if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve(window.google);
+    return new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[data-gsi]');
+      var script = existing || document.createElement('script');
+      script.setAttribute('data-gsi', '1');
+      script.src = GIS_URL;
+      script.async = true;
+      script.defer = true;
+      script.onload = function () { resolve(window.google); };
+      script.onerror = function () { reject(new Error('구글 로그인 스크립트를 불러오지 못했습니다.')); };
+      if (!existing) document.head.appendChild(script);
+    });
+  }
+
   /* ------------------------------------------------------------- oauth */
   function randomState() {
     try {
@@ -92,13 +106,16 @@
     }
   }
 
-  function startLogin(returnTo) {
-    var state = randomState();
+  function rememberReturn(state, returnTo) {
     try {
       sessionStorage.setItem(CFG.stateKey, state);
       sessionStorage.setItem(CFG.returnKey, returnTo || location.pathname + location.search);
     } catch (_) {}
+  }
 
+  function startLogin(returnTo) {
+    var state = randomState();
+    rememberReturn(state, returnTo);
     var authorize = function () {
       if (window.Kakao && window.Kakao.Auth && typeof window.Kakao.Auth.authorize === 'function') {
         window.Kakao.Auth.authorize({
@@ -118,8 +135,55 @@
       }).toString();
       location.href = url;
     };
-
     loadSdk().then(authorize).catch(authorize);
+  }
+
+  function startNaver(returnTo) {
+    var naver = CFG.naver || {};
+    if (!naver.clientId) throw new Error('네이버 로그인이 아직 설정되지 않았습니다.');
+    var state = randomState();
+    rememberReturn(state, returnTo);
+    var url = NAVER_AUTH + '?' + new URLSearchParams({
+      response_type: 'code',
+      client_id: naver.clientId,
+      redirect_uri: naver.redirectUri,
+      state: state
+    }).toString();
+    location.href = url;
+  }
+
+  /** 로그인 응답을 세션으로 저장한다(카카오 닉네임 조회 포함). */
+  function storeProviderSession(provider, accessToken, extra) {
+    var session = {
+      provider: provider,
+      access_token: accessToken,
+      session_token: (extra && extra.session_token) || '',
+      expires_at: now() + Number((extra && extra.expires_in) || 3600),
+      user: {
+        id: (extra && extra.member && extra.member.id) || '',
+        nickname: (extra && extra.member && extra.member.nickname) || ''
+      },
+      saved_at: new Date().toISOString()
+    };
+    writeSession(session);
+    return session;
+  }
+
+  function postJson(path, body) {
+    return fetch(WORKER + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        if (!response.ok) {
+          var error = new Error(data.error || '로그인 처리에 실패했습니다.');
+          error.code = data.code || response.status;
+          throw error;
+        }
+        return data;
+      });
+    });
   }
 
   function tokenRequest(params) {
@@ -175,21 +239,7 @@
     };
   }
 
-  function sessionFromToken(body, me) {
-    var lifetime = Number(body.expires_in) || 21600;
-    var refreshLifetime = Number(body.refresh_token_expires_in) || 0;
-    return {
-      access_token: body.access_token,
-      refresh_token: body.refresh_token || '',
-      expires_at: now() + lifetime,
-      refresh_expires_at: body.refresh_token ? now() + (refreshLifetime || 60 * 24 * 60 * 60) : 0,
-      scope: body.scope || '',
-      user: me ? profileOf(me) : null,
-      saved_at: new Date().toISOString()
-    };
-  }
-
-  /* 인가 코드 → 토큰 → 프로필 (콜백 페이지에서 사용) */
+  /* 인가 코드 → 토큰 → 프로필 → Worker 세션 (카카오 콜백 페이지에서 사용) */
   function exchangeCode(code) {
     return tokenRequest({
       grant_type: 'authorization_code',
@@ -198,49 +248,93 @@
       code: code
     }).then(function (body) {
       return fetchProfile(body.access_token).then(function (me) {
-        var session = sessionFromToken(body, me);
-        writeSession(session);
-        return session;
+        var session = {
+          provider: 'kakao',
+          access_token: body.access_token,
+          session_token: '',
+          refresh_token: body.refresh_token || '',
+          expires_at: now() + (Number(body.expires_in) || 21600),
+          refresh_expires_at: body.refresh_token ? now() + (Number(body.refresh_token_expires_in) || 60 * 24 * 60 * 60) : 0,
+          scope: body.scope || '',
+          user: profileOf(me),
+          saved_at: new Date().toISOString()
+        };
+        /* Worker에 세션 토큰을 요청한다(실패해도 카카오 토큰 세션으로 계속 쓸 수 있다). */
+        return postJson('/auth/kakao', { access_token: body.access_token }).then(function (data) {
+          if (data.session_token) session.session_token = data.session_token;
+          writeSession(session);
+          return session;
+        }).catch(function () {
+          writeSession(session);
+          return session;
+        });
       });
     });
   }
 
-  function refreshSession(session) {
-    if (!session || !session.refresh_token) return Promise.reject(new Error('no refresh token'));
-    if (session.refresh_expires_at && session.refresh_expires_at < now() + 60) {
-      return Promise.reject(new Error('refresh token expired'));
-    }
-    return tokenRequest({
-      grant_type: 'refresh_token',
-      client_id: CFG.jsKey,
-      refresh_token: session.refresh_token
-    }).then(function (body) {
-      var merged = sessionFromToken(body, session.user);
-      merged.refresh_token = body.refresh_token || session.refresh_token;
-      merged.user = session.user;
-      writeSession(merged);
-      return merged;
+  /* 네이버 콜백: 인가 코드를 Worker로 보내 토큰 교환·검증·세션 발급을 한 번에 처리한다. */
+  function completeNaver(code, state) {
+    return postJson('/auth/naver', { code: code, state: state }).then(function (data) {
+      var session = {
+        provider: 'naver',
+        access_token: data.session_token || data.naver_access_token,
+        session_token: data.session_token || '',
+        expires_at: now() + 30 * 24 * 60 * 60,
+        user: {
+          id: (data.member && data.member.id) || '',
+          nickname: (data.member && data.member.nickname) || ''
+        },
+        saved_at: new Date().toISOString()
+      };
+      writeSession(session);
+      return session;
     });
   }
 
-  /* 저장된 세션 검증 — 성공하면 유효한 세션, 실패하면 null */
+  /* 구글 GIS 콜백: ID 토큰(credential)을 Worker가 검증하고 세션을 발급한다. */
+  function completeGoogle(credential) {
+    return postJson('/auth/google', { credential: credential }).then(function (data) {
+      var session = {
+        provider: 'google',
+        access_token: data.session_token,
+        session_token: data.session_token,
+        expires_at: now() + 30 * 24 * 60 * 60,
+        user: {
+          id: (data.member && data.member.id) || '',
+          nickname: (data.member && data.member.nickname) || ''
+        },
+        saved_at: new Date().toISOString()
+      };
+      writeSession(session);
+      return session;
+    });
+  }
+
+  /** 세션을 Worker로 검증한다. 통과하면 세션(닉네임·등급 갱신)을, 아니면 null을 준다. */
   function resolve() {
     var session = readSession();
     if (!session) return Promise.resolve(null);
 
-    var validated = session.expires_at > now() + 120
-      ? fetchProfile(session.access_token).then(function (me) {
-          session.user = profileOf(me);
+    var verify = function () {
+      var headers = { Authorization: 'Bearer ' + session.access_token };
+      if (session.provider) headers['X-Auth-Provider'] = session.provider;
+      return fetch(WORKER + '/me', { headers: headers, cache: 'no-store' })
+        .then(function (response) { return response.json().catch(function () { return {}; }); })
+        .then(function (data) {
+          if (!data || data.signedIn !== true) return null;
+          session.user = {
+            id: data.id,
+            nickname: data.nickname || session.user && session.user.nickname || '',
+            thumbnail: session.user && session.user.thumbnail || ''
+          };
+          session.tier = data.tier;
+          session.pro = Boolean(data.pro);
           writeSession(session);
           return session;
-        })
-      : Promise.reject(new Error('expired'));
+        });
+    };
 
-    return validated.catch(function () {
-      return refreshSession(session).catch(function () {
-        return null;
-      });
-    }).then(function (result) {
+    return verify().catch(function () { return null; }).then(function (result) {
       if (!result) clearSession();
       return result;
     });
@@ -249,12 +343,21 @@
   function logout() {
     var session = readSession();
     clearSession();
-    var done = session
-      ? fetch(KAKAO_API + '/v1/user/logout', {
+    var done = Promise.resolve();
+    if (session && session.provider === 'kakao' && session.access_token && !session.session_token) {
+      done = fetch(KAKAO_API + '/v1/user/logout', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + session.access_token }
+      }).catch(function () {});
+    }
+    if (session && session.session_token) {
+      done = done.then(function () {
+        return fetch(WORKER + '/logout', {
           method: 'POST',
-          headers: { Authorization: 'Bearer ' + session.access_token }
-        }).catch(function () {})
-      : Promise.resolve();
+          headers: { Authorization: 'Bearer ' + session.session_token }
+        }).catch(function () {});
+      });
+    }
     return done;
   }
 
@@ -263,16 +366,24 @@
     '<div class="sg-gate-card" role="dialog" aria-modal="true" aria-labelledby="sg-gate-title">',
     '  <div class="sg-gate-brand"><span class="sg-gate-logo" aria-hidden="true">S</span>',
     '    <span><b>STARGATE</b><small>INTELLIGENCE · MEMBERS</small></span></div>',
-    '  <p class="sg-gate-eyebrow">KAKAO LOGIN REQUIRED</p>',
-    '  <h1 class="sg-gate-title" id="sg-gate-title"><span data-gate-title>전략 인사이트</span>는<br>카카오 로그인 후 볼 수 있습니다</h1>',
-    '  <p class="sg-gate-desc">기업 재무·산업 신호·연구 대시보드는 운영자 전용입니다. 카카오 계정으로 로그인하면 이 브라우저에서 계속 이용할 수 있습니다.</p>',
+    '  <p class="sg-gate-eyebrow">MEMBER LOGIN REQUIRED</p>',
+    '  <h1 class="sg-gate-title" id="sg-gate-title"><span data-gate-title>전략 인사이트</span>는<br>로그인 후 볼 수 있습니다</h1>',
+    '  <p class="sg-gate-desc">기업 재무·산업 신호·연구 대시보드는 회원 전용입니다. 카카오·네이버·구글 중 쓰는 계정으로 로그인하면 이 브라우저에서 계속 이용할 수 있습니다.</p>',
     '  <p class="sg-gate-state" data-gate-state role="status" aria-live="polite">잠금 해제 여부를 확인하고 있습니다…</p>',
-    '  <button class="sg-kakao-btn" type="button" data-gate-login hidden>',
-    '    <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12 3.2c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.2-.2.8-.8 2.9-.9 3.4 0 .3.2.4.4.3.3-.2 3.4-2.2 4.2-2.8.5.1 1 .1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2z"/></svg>',
-    '    카카오 로그인',
-    '  </button>',
-    '  <p class="sg-gate-note">로그인은 닉네임 표시와 대시보드 접근 확인에만 사용합니다. 수집 항목은 닉네임(선택)뿐이며, <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>',
-    '  <p class="sg-gate-limit">정적 사이트 보호 범위 안내: 이 잠금은 화면 게이트입니다. 파일 자체의 서버 측 차단은 별도 백엔드가 필요합니다.</p>',
+    '  <div class="sg-login-buttons" data-login-buttons hidden>',
+    '    <button class="sg-kakao-btn" type="button" data-login-kakao>',
+    '      <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12 3.2c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.2-.2.8-.8 2.9-.9 3.4 0 .3.2.4.4.3.3-.2 3.4-2.2 4.2-2.8.5.1 1 .1 1.4.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2z"/></svg>',
+    '      카카오 로그인',
+    '    </button>',
+    '    <button class="sg-naver-btn" type="button" data-login-naver>',
+    '      <span class="sg-naver-n" aria-hidden="true">N</span>',
+    '      네이버 로그인',
+    '    </button>',
+    '    <div class="sg-google-slot" data-login-google></div>',
+    '    <p class="sg-login-note" data-login-note hidden></p>',
+    '  </div>',
+    '  <p class="sg-gate-note">로그인은 닉네임 표시와 회원 등급 확인에만 사용합니다. 수집 항목은 닉네임(선택)과 이메일(제공에 동의한 경우)이며, <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>',
+    '  <p class="sg-gate-limit">정적 사이트 보호 범위 안내: 이 잠금은 화면 게이트입니다. 파일 자체의 차단은 Worker가 맡습니다.</p>',
     '</div>'
   ].join('');
 
@@ -317,7 +428,7 @@
         });
       });
     }
-    var name = session.user.nickname || '카카오 회원';
+    var name = session.user.nickname || '회원';
     chip.querySelector('[data-sg-name]').textContent = name + '님';
     var avatar = chip.querySelector('[data-sg-avatar]');
     if (session.user.thumbnail) {
@@ -328,7 +439,7 @@
       avatar.removeAttribute('src');
     }
     chip.hidden = false;
-    chip.title = '카카오 로그인 · ' + name;
+    chip.title = (PROVIDER_LABEL[session.provider] || '') + ' 로그인 · ' + name;
     return chip;
   }
 
@@ -336,31 +447,94 @@
   function guard(options) {
     var settings = options || {};
     var gate = buildGate(settings.label);
-    var state = gate.querySelector('[data-gate-state]');
-    var loginBtn = gate.querySelector('[data-gate-login]');
+    var stateEl = gate.querySelector('[data-gate-state]');
+    var buttons = gate.querySelector('[data-login-buttons]');
+    var note = gate.querySelector('[data-login-note]');
+    var naverBtn = gate.querySelector('[data-login-naver]');
+    var googleSlot = gate.querySelector('[data-login-google]');
     gatePage = gate;
+
+    var showButtons = function () {
+      buttons.hidden = false;
+      if (naverBtn && !(CFG.naver && CFG.naver.clientId)) {
+        naverBtn.hidden = true;
+      }
+    };
 
     var open = function (message) {
       gate.hidden = false;
       document.body.classList.add('sg-gate-open');
-      if (message) state.textContent = message;
-      loginBtn.hidden = false;
+      if (message) stateEl.textContent = message;
+      showButtons();
       setLocked(true);
-      try {
-        loginBtn.focus({ preventScroll: true });
-      } catch (_) {}
+      var first = gate.querySelector('[data-login-kakao]');
+      try { first.focus({ preventScroll: true }); } catch (_) {}
     };
 
-    loginBtn.addEventListener('click', function () {
-      loginBtn.disabled = true;
-      state.textContent = '카카오 로그인 화면으로 이동합니다…';
+    var busy = function (button, message) {
+      if (button) button.disabled = true;
+      stateEl.textContent = message || '이동 중입니다…';
+    };
+
+    gate.querySelector('[data-login-kakao]').addEventListener('click', function (event) {
+      busy(event.currentTarget, '카카오 로그인 화면으로 이동합니다…');
       startLogin(location.pathname + location.search);
     });
+
+    if (naverBtn) {
+      naverBtn.addEventListener('click', function (event) {
+        busy(event.currentTarget, '네이버 로그인 화면으로 이동합니다…');
+        try {
+          startNaver(location.pathname + location.search);
+        } catch (error) {
+          stateEl.textContent = error.message;
+          event.currentTarget.disabled = false;
+        }
+      });
+    }
+
+    /* 구글은 GIS 공식 버튼을 그려 넣는다(스타일 규정). */
+    if (CFG.google && CFG.google.clientId) {
+      loadGoogle().then(function (google) {
+        google.accounts.id.initialize({
+          client_id: CFG.google.clientId,
+          callback: function (response) {
+            if (!response || !response.credential) return;
+            stateEl.textContent = '구글 계정을 확인하고 있습니다…';
+            completeGoogle(response.credential).then(function () {
+              location.reload();
+            }).catch(function (error) {
+              stateEl.textContent = error.message || '구글 로그인에 실패했습니다.';
+            });
+          },
+          ux_mode: 'popup',
+          auto_select: false,
+          cancel_on_tap_outside: true
+        });
+        google.accounts.id.renderButton(googleSlot, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          text: 'signin_with',
+          shape: 'rectangular',
+          logo_alignment: 'left',
+          locale: 'ko',
+          width: 320
+        });
+      }).catch(function () {
+        if (note) {
+          note.hidden = false;
+          note.textContent = '구글 로그인을 불러오지 못했습니다. 새로고침하거나 카카오·네이버로 로그인해 주세요.';
+        }
+      });
+    } else if (googleSlot) {
+      googleSlot.hidden = true;
+    }
 
     /* 확인하는 동안에도 게이트를 먼저 띄워 흰 화면이 보이지 않게 한다. */
     gate.hidden = false;
     document.body.classList.add('sg-gate-open');
-    state.textContent = '잠금 해제 여부를 확인하고 있습니다…';
+    stateEl.textContent = '잠금 해제 여부를 확인하고 있습니다…';
 
     resolve().then(function (session) {
       if (session) {
@@ -374,7 +548,7 @@
         if (typeof settings.onReady === 'function') settings.onReady(session);
         return;
       }
-      open('카카오 로그인이 필요합니다.');
+      open('로그인이 필요합니다.');
     }).catch(function () {
       open('로그인 상태를 확인하지 못했습니다. 다시 시도해 주세요.');
     });
@@ -382,21 +556,57 @@
     /* 10초 안에 해결되지 않으면 안내 문구를 바꿔 준다(잠금은 유지). */
     setTimeout(function () {
       if (!gate.isConnected) return;
-      if (document.documentElement.classList.contains('sg-auth-pending') && loginBtn.hidden) {
+      if (document.documentElement.classList.contains('sg-auth-pending') && buttons.hidden) {
         open('확인이 지연되고 있습니다. 아래 버튼으로 로그인하거나 새로고침해 주세요.');
       }
     }, 10000);
   }
 
+  /** 구글 GIS 공식 버튼을 지정한 요소에 그린다. */
+  function renderGoogleButton(element, onDone, onError) {
+    if (!CFG.google || !CFG.google.clientId) return false;
+    loadGoogle().then(function (google) {
+      google.accounts.id.initialize({
+        client_id: CFG.google.clientId,
+        callback: function (response) {
+          if (!response || !response.credential) return;
+          completeGoogle(response.credential).then(function (session) {
+            if (typeof onDone === 'function') onDone(session);
+            else location.reload();
+          }).catch(function (error) {
+            if (typeof onError === 'function') onError(error);
+          });
+        },
+        ux_mode: 'popup',
+        auto_select: false,
+        cancel_on_tap_outside: true
+      });
+      google.accounts.id.renderButton(element, {
+        type: 'standard', theme: 'outline', size: 'large', text: 'signin_with',
+        shape: 'rectangular', logo_alignment: 'left', locale: 'ko', width: 320
+      });
+    }).catch(function (error) {
+      if (typeof onError === 'function') onError(error);
+    });
+    return true;
+  }
+
   window.StargateAuth = {
     exchangeCode: exchangeCode,
+    completeNaver: completeNaver,
+    completeGoogle: completeGoogle,
     startLogin: startLogin,
+    startNaver: startNaver,
     resolve: resolve,
     logout: logout,
     readSession: readSession,
     clearSession: clearSession,
+    writeSession: writeSession,
     mountUser: mountUser,
     guard: guard,
+    renderGoogleButton: renderGoogleButton,
+    providerLabel: PROVIDER_LABEL,
+    worker: WORKER,
     config: CFG
   };
 

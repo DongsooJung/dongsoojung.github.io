@@ -31,7 +31,9 @@
   function api(path, options) {
     var headers = { 'Content-Type': 'application/json' };
     var token = bearer();
+    var session = currentSession();
     if (token) headers.Authorization = 'Bearer ' + token;
+    if (session && session.provider) headers['X-Auth-Provider'] = session.provider;
     return fetch(API + path, Object.assign({ headers: headers, cache: 'no-store' }, options || {}))
       .then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (body) {
@@ -43,6 +45,8 @@
   var STATE = $('[data-state]');
   var STATE_TEXT = $('[data-state-text]');
   var LOGIN_BTN = $('[data-kakao-login]');
+  var NAVER_BTN = $('[data-naver-login]');
+  var GOOGLE_SLOT = $('[data-google-login]');
   var EXCEL_LIST = $('[data-excel-list]');
   var TIER_TEXT = $('[data-tier-text]');
   var RESULT = $('[data-result]');
@@ -55,6 +59,31 @@
   function setState(message, showLogin) {
     if (STATE_TEXT) STATE_TEXT.textContent = message;
     if (LOGIN_BTN) LOGIN_BTN.hidden = !showLogin;
+    if (NAVER_BTN) NAVER_BTN.hidden = !showLogin || !(window.STARGATE_KAKAO && window.STARGATE_KAKAO.naver && window.STARGATE_KAKAO.naver.clientId);
+    if (GOOGLE_SLOT) GOOGLE_SLOT.hidden = !showLogin;
+  }
+
+  function loginNaver() {
+    if (window.StargateAuth && typeof window.StargateAuth.startNaver === 'function') {
+      try {
+        window.StargateAuth.startNaver(location.pathname + location.search);
+        return;
+      } catch (error) {
+        setState(error.message, true);
+        return;
+      }
+    }
+  }
+
+  function mountGoogle() {
+    if (!GOOGLE_SLOT || GOOGLE_SLOT.dataset.ready === '1') return;
+    if (!window.StargateAuth || typeof window.StargateAuth.renderGoogleButton !== 'function') return;
+    var started = window.StargateAuth.renderGoogleButton(GOOGLE_SLOT, function () {
+      location.reload();
+    }, function () {
+      setState('구글 로그인을 불러오지 못했습니다. 카카오·네이버로 로그인해 주세요.', true);
+    });
+    if (started) GOOGLE_SLOT.dataset.ready = '1';
   }
 
   function login() {
@@ -215,6 +244,8 @@
   function boot() {
     bindLogout();
     if (LOGIN_BTN) LOGIN_BTN.addEventListener('click', login);
+    if (NAVER_BTN) NAVER_BTN.addEventListener('click', loginNaver);
+    mountGoogle();
     $$('[data-pick-tier]').forEach(function (node) {
       node.addEventListener('click', function () {
         if (TIER_SELECT) TIER_SELECT.value = node.getAttribute('data-pick-tier');

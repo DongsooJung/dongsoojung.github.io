@@ -83,6 +83,13 @@
     .result.err{display:block;background:#FFF5F5;border:1px solid #FFD5D5;color:#A02424}
     .result pre{white-space:pre-wrap;font-family:var(--sg-font-mono,monospace);font-size:12px;background:#fff;border:1px solid var(--mem-line);border-radius:8px;padding:10px;margin:10px 0 0;color:var(--mem-ink)}
     .kakao-btn[hidden]{display:none!important}
+    .login-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+    .login-row>[hidden]{display:none!important}
+    .naver-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:#03C75A;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+    .naver-btn span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#fff;color:#03C75A;font-size:13px;font-weight:900;line-height:1}
+    .google-slot{display:flex;align-items:center;min-height:46px}
+    .google-slot iframe{margin:0}
+    .kakao-btn{width:auto;padding:0 18px;min-height:46px}
     .kakao-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;border-radius:12px;border:0;background:#FEE500;color:#191600;font-weight:800;font-size:15px;cursor:pointer}
     .avatar{width:26px;height:26px;border-radius:50%;background:var(--mem-soft);border:1px solid var(--mem-line);object-fit:cover}
     .faq{display:grid;gap:10px}
@@ -172,7 +179,11 @@
         <p class="sec-desc">사이트에서 계산해 화면에 보여 주는 자료를 그대로 엑셀로 받습니다. Pro로 로그인하면 이 목록의 [받기]가 열립니다.</p>
         <div class="state" data-state role="status" aria-live="polite">
           <span data-state-text>회원 상태를 확인하고 있습니다…</span>
-          <button class="kakao-btn" type="button" data-kakao-login hidden style="width:auto;padding:0 18px;min-height:40px">카카오 로그인</button>
+        </div>
+        <div class="login-row" data-login-row>
+          <button class="kakao-btn" type="button" data-kakao-login hidden>카카오 로그인</button>
+          <button class="naver-btn" type="button" data-naver-login hidden><span aria-hidden="true">N</span>네이버 로그인</button>
+          <div class="google-slot" data-google-login hidden></div>
         </div>
         <ul class="excel" data-excel-list>
           <li><div>전략 카탈로그 44<span class="note">카드 제목·요약·태그·링크</span></div><span class="lock">Pro</span></li>
@@ -282,8 +293,8 @@
     <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/contact/">문의</a> · <a href="/strategy/">전략</a> · <a href="/research/">연구</a></span>
   </footer>
 </div>
-<script src="/assets/kakao-config.js?v=20261212-kakao2"></script>
-<script src="/assets/kakao-auth.js?v=20261212-kakao2"></script>
-<script src="/assets/membership.js?v=20261212-members2" defer></script>
+<script src="/assets/kakao-config.js?v=20261212-auth3"></script>
+<script src="/assets/kakao-auth.js?v=20261212-auth3"></script>
+<script src="/assets/membership.js?v=20261212-auth3" defer></script>
 </body>
 </html>

@@ -139,6 +139,29 @@ async function readJson(request, limit = 8192) {
   }
 }
 
+/* ---------------------------------------------------------------- 인증 */
+/* 카카오·네이버·구글 3사를 한 흐름으로 묶는다.
+ * 로그인 때만 각 사 토큰을 서버에서 검증하고, 이후 요청은 Worker가 발급한
+ * 세션 토큰(sg_...)을 KV `sess:`에서 확인한다. 등급은 항상 PRO_USERS 키
+ * `kakao:{id}` / `naver:{id}` / `google:{sub}`로 조회한다.
+ */
+
+const PROVIDERS = new Set(['kakao', 'naver', 'google']);
+const SESSION_DAYS = 30;
+
+function randomToken(bytes = 24) {
+  const view = new Uint8Array(bytes);
+  crypto.getRandomValues(view);
+  return Array.prototype.map.call(view, b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function providerEnabled(env, provider) {
+  if (provider === 'kakao') return true;
+  if (provider === 'naver') return Boolean(env.NAVER_CLIENT_ID && env.NAVER_CLIENT_SECRET);
+  if (provider === 'google') return Boolean(env.GOOGLE_CLIENT_ID);
+  return false;
+}
+
 /** 카카오 액세스 토큰을 카카오 서버에서 검증하고 회원번호를 돌려준다. */
 async function verifyKakao(accessToken) {
   const response = await fetch('https://kapi.kakao.com/v2/user/me', {
@@ -155,26 +178,123 @@ async function verifyKakao(accessToken) {
   const id = me && me.id ? String(me.id) : '';
   if (!id) return { ok: false, status: 502, error: '카카오 회원번호를 읽지 못했습니다.' };
   const profile = (me.kakao_account && me.kakao_account.profile) || {};
-  return { ok: true, id, nickname: profile.nickname || (me.properties && me.properties.nickname) || '' };
+  return { ok: true, provider: 'kakao', id, nickname: profile.nickname || (me.properties && me.properties.nickname) || '', email: (me.kakao_account && me.kakao_account.email) || '' };
+}
+
+/** 네이버 액세스 토큰을 네이버 서버에서 검증한다. */
+async function verifyNaver(accessToken) {
+  const response = await fetch('https://openapi.naver.com/v1/nid/me', {
+    headers: { Authorization: `Bearer ${accessToken}` }
+  });
+  if (response.status === 401) return { ok: false, status: 401, error: '네이버 토큰이 만료되었습니다. 다시 로그인해 주세요.' };
+  if (!response.ok) return { ok: false, status: 502, error: '네이버 사용자 확인에 실패했습니다.' };
+  const body = await response.json();
+  const profile = (body && body.response) || {};
+  const id = profile.id ? String(profile.id) : '';
+  if (body.result !== '00' || !id) return { ok: false, status: 502, error: '네이버 회원번호를 읽지 못했습니다.' };
+  return { ok: true, provider: 'naver', id, nickname: profile.nickname || profile.name || '', email: profile.email || '' };
+}
+
+/** 네이버 인가 코드를 토큰으로 교환한다(클라이언트 시크릿은 Worker Secret에만 있다). */
+async function exchangeNaverCode(env, code, state) {
+  const params = new URLSearchParams({
+    grant_type: 'authorization_code',
+    client_id: env.NAVER_CLIENT_ID,
+    client_secret: env.NAVER_CLIENT_SECRET,
+    code,
+    state: state || ''
+  });
+  const response = await fetch(`https://nid.naver.com/oauth2.0/token?${params.toString()}`, { method: 'GET' });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || body.error || !body.access_token) {
+    return { ok: false, status: 401, error: body.error_description || body.error || '네이버 토큰 교환에 실패했습니다.' };
+  }
+  return { ok: true, access_token: body.access_token, expires_in: Number(body.expires_in) || 3600 };
+}
+
+/** 구글 ID 토큰(GIS credential)을 구글 토큰 정보 엔드포인트로 검증한다. */
+async function verifyGoogleCredential(env, credential) {
+  const response = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+  if (!response.ok) return { ok: false, status: 401, error: '구글 로그인 토큰을 확인하지 못했습니다.' };
+  const info = await response.json();
+  if (env.GOOGLE_CLIENT_ID && info.aud !== env.GOOGLE_CLIENT_ID) {
+    return { ok: false, status: 401, error: '이 사이트에 등록되지 않은 구글 클라이언트입니다.' };
+  }
+  if (!info.sub) return { ok: false, status: 502, error: '구글 사용자 ID를 읽지 못했습니다.' };
+  return { ok: true, provider: 'google', id: String(info.sub), nickname: info.name || '', email: info.email || '' };
+}
+
+async function mintSession(env, profile) {
+  const token = `sg_${randomToken(24)}`;
+  const exp = Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000;
+  await env.PRO_USERS.put(`sess:${token}`, JSON.stringify({
+    provider: profile.provider,
+    id: profile.id,
+    nickname: profile.nickname || '',
+    email: profile.email || '',
+    exp
+  }), { expirationTtl: SESSION_DAYS * 24 * 60 * 60 });
+  return { session_token: token, expires_at: exp };
+}
+
+/** PRO_USERS에서 등급을 찾는다. 새 키(`kakao:`, `naver:`, `google:`)를 먼저 보고,
+ *  이전에 쓰던 접두사 없는 키는 카카오에 한해 한 번 더 확인한다. */
+async function lookupTier(env, provider, id) {
+  const prefixed = await env.PRO_USERS.get(`${provider}:${id}`);
+  if (prefixed) return { raw: prefixed, key: `${provider}:${id}` };
+  if (provider === 'kakao') {
+    const legacy = await env.PRO_USERS.get(String(id));
+    if (legacy) return { raw: legacy, key: String(id) };
+  }
+  return { raw: null, key: `${provider}:${id}` };
+}
+
+function memberFrom(env, provider, id, nickname, record) {
+  const tier = tierOf(record);
+  const pro = PRO_TIERS.has(tier);
+  return {
+    id,
+    provider,
+    nickname: nickname || (record && typeof record === 'object' ? record.nickname : '') || '',
+    tier: pro ? tier : 'free',
+    pro,
+    record: record ? safeParse(record) : null
+  };
 }
 
 async function resolveMember(request, env) {
   const header = request.headers.get('authorization') || '';
   const match = /^Bearer\s+(.+)$/i.exec(header.trim());
   if (!match) return { member: null, anonymous: true };
-  const verified = await verifyKakao(match[1].trim());
-  if (!verified.ok) return { member: null, error: verified };
-  const raw = await env.PRO_USERS.get(verified.id);
-  const tier = tierOf(raw);
-  return {
-    member: {
-      id: verified.id,
-      nickname: verified.nickname,
-      tier: PRO_TIERS.has(tier) ? tier : 'free',
-      pro: PRO_TIERS.has(tier),
-      record: raw ? safeParse(raw) : null
+  const token = match[1].trim();
+
+  /* Worker가 발급한 세션 토큰 */
+  if (token.startsWith('sg_')) {
+    const raw = await env.PRO_USERS.get(`sess:${token}`);
+    if (!raw) return { member: null, error: { ok: false, status: 401, error: '로그인이 만료되었습니다. 다시 로그인해 주세요.' } };
+    const session = safeParse(raw) || {};
+    if (Number(session.exp) && Number(session.exp) < Date.now()) {
+      return { member: null, error: { ok: false, status: 401, error: '로그인이 만료되었습니다. 다시 로그인해 주세요.' } };
     }
-  };
+    const provider = PROVIDERS.has(session.provider) ? session.provider : 'kakao';
+    const { raw: record } = await lookupTier(env, provider, session.id);
+    return { member: memberFrom(env, provider, String(session.id), session.nickname, record) };
+  }
+
+  /* 예전 세션이 보관한 각 사 액세스 토큰 */
+  const declared = (request.headers.get('x-auth-provider') || '').toLowerCase();
+  const order = declared && PROVIDERS.has(declared) ? [declared] : ['kakao', 'naver'];
+  let lastError = null;
+  for (const provider of order) {
+    if (provider === 'naver' && !env.NAVER_CLIENT_ID) continue;
+    const verified = provider === 'naver' ? await verifyNaver(token) : await verifyKakao(token);
+    if (verified.ok) {
+      const { raw: record } = await lookupTier(env, provider, verified.id);
+      return { member: memberFrom(env, provider, verified.id, verified.nickname, record) };
+    }
+    lastError = verified;
+  }
+  return { member: null, error: lastError || { ok: false, status: 401, error: '로그인 정보를 확인하지 못했습니다.' } };
 }
 
 async function loadCatalog(env, hub) {
@@ -329,8 +449,15 @@ async function applyResponse(request, env, origin) {
   }, 200, origin);
 }
 
-function configResponse(origin) {
+function configResponse(env, origin) {
   return json({
+    providers: {
+      kakao: providerEnabled(env, 'kakao'),
+      naver: providerEnabled(env, 'naver'),
+      google: providerEnabled(env, 'google')
+    },
+    naverClientId: env.NAVER_CLIENT_ID || '',
+    googleClientId: env.GOOGLE_CLIENT_ID || '',
     tiers: [
       { id: 'free', name: 'Free', price: 0, period: '평생', summary: '전략·연구 샘플 10개', features: ['전략 인사이트 샘플 5개', '연구 대시보드 샘플 5개', '카카오 로그인'] },
       { id: 'pro-personal', name: 'Pro 개인', price: 19000, period: '월', summary: '113개 전체 + 엑셀 13종', features: ['전략 44 + 연구 69 전체 열람', '엑셀 13종 다운로드', '월 단위, 언제든 해지'] },
@@ -357,13 +484,68 @@ export async function handleMembers(request, env) {
       return json({ ok: true, worker: 'stargate-members', catalog: { strategy: 44, research: 69, total: 113 }, excel: (manifest.files || []).length }, 200, origin);
     }
 
-    if (path === '/config' && request.method === 'GET') return configResponse(origin);
+    if (path === '/config' && request.method === 'GET') return configResponse(env, origin);
 
     if (path === '/me' && request.method === 'GET') {
       const { member, error } = await resolveMember(request, env);
       if (error) return json({ error: error.error }, error.status, origin);
       if (!member) return json({ signedIn: false, tier: 'free', pro: false }, 200, origin);
       return json({ signedIn: true, ...member }, 200, origin);
+    }
+
+    if (path === '/auth/kakao' && request.method === 'POST') {
+      let body;
+      try { body = await readJson(request, 4096); } catch (error) { return json({ error: '요청 형식이 올바르지 않습니다.' }, 400, origin); }
+      const token = truncate(body.access_token, 2048).trim();
+      if (!token) return json({ error: '카카오 액세스 토큰이 없습니다.' }, 400, origin);
+      const verified = await verifyKakao(token);
+      if (!verified.ok) return json({ error: verified.error }, verified.status, origin);
+      const session = await mintSession(env, verified);
+      const { raw: record } = await lookupTier(env, 'kakao', verified.id);
+      return json({ ok: true, provider: 'kakao', ...session, member: memberFrom(env, 'kakao', verified.id, verified.nickname, record) }, 200, origin);
+    }
+
+    if (path === '/auth/naver' && request.method === 'POST') {
+      if (!providerEnabled(env, 'naver')) return json({ error: '네이버 로그인이 아직 설정되지 않았습니다.', code: 'naver_not_configured' }, 503, origin);
+      let body;
+      try { body = await readJson(request, 4096); } catch (error) { return json({ error: '요청 형식이 올바르지 않습니다.' }, 400, origin); }
+      const code = truncate(body.code, 512).trim();
+      const state = truncate(body.state, 128).trim();
+      if (!code) return json({ error: '네이버 인가 코드가 없습니다.' }, 400, origin);
+      const exchanged = await exchangeNaverCode(env, code, state);
+      if (!exchanged.ok) return json({ error: exchanged.error }, exchanged.status, origin);
+      const verified = await verifyNaver(exchanged.access_token);
+      if (!verified.ok) return json({ error: verified.error }, verified.status, origin);
+      const session = await mintSession(env, verified);
+      const { raw: record } = await lookupTier(env, 'naver', verified.id);
+      return json({
+        ok: true,
+        provider: 'naver',
+        naver_access_token: exchanged.access_token,
+        naver_expires_in: exchanged.expires_in,
+        ...session,
+        member: memberFrom(env, 'naver', verified.id, verified.nickname, record)
+      }, 200, origin);
+    }
+
+    if (path === '/auth/google' && request.method === 'POST') {
+      if (!providerEnabled(env, 'google')) return json({ error: '구글 로그인이 아직 설정되지 않았습니다.', code: 'google_not_configured' }, 503, origin);
+      let body;
+      try { body = await readJson(request, 8192); } catch (error) { return json({ error: '요청 형식이 올바르지 않습니다.' }, 400, origin); }
+      const credential = truncate(body.credential, 4096).trim();
+      if (!credential) return json({ error: '구글 인증 정보가 없습니다.' }, 400, origin);
+      const verified = await verifyGoogleCredential(env, credential);
+      if (!verified.ok) return json({ error: verified.error }, verified.status, origin);
+      const session = await mintSession(env, verified);
+      const { raw: record } = await lookupTier(env, 'google', verified.id);
+      return json({ ok: true, provider: 'google', ...session, member: memberFrom(env, 'google', verified.id, verified.nickname, record) }, 200, origin);
+    }
+
+    if (path === '/logout' && request.method === 'POST') {
+      const header = request.headers.get('authorization') || '';
+      const match = /^Bearer\s+(sg_[a-f0-9]+)$/i.exec(header.trim());
+      if (match) await env.PRO_USERS.delete(`sess:${match[1]}`);
+      return json({ ok: true }, 200, origin);
     }
 
     if (path === '/catalog' && request.method === 'GET') {

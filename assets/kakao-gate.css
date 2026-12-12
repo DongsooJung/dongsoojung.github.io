@@ -160,6 +160,68 @@ html.sg-auth-pending body > main.sg-main {
   outline-offset: 3px;
 }
 .sg-kakao-btn[hidden] { display: none !important; }
+
+/* 로그인 3사 버튼 묶음 (카카오·네이버·구글) */
+.sg-login-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 4px;
+}
+.sg-login-buttons[hidden] { display: none !important; }
+.sg-naver-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: #03C75A;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter .15s, transform .15s;
+}
+.sg-naver-btn:hover { filter: brightness(.95); transform: translateY(-1px); text-decoration: none; }
+.sg-naver-btn:active { transform: none; }
+.sg-naver-btn:disabled { opacity: .6; cursor: progress; transform: none; }
+.sg-naver-btn:focus-visible { outline: 3px solid rgba(3, 199, 90, .4); outline-offset: 3px; }
+.sg-naver-btn[hidden] { display: none !important; }
+.sg-naver-n {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #fff;
+  color: #03C75A;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+}
+.sg-google-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+}
+.sg-google-slot[hidden] { display: none !important; }
+.sg-google-slot > div { width: 100% !important; }
+.sg-google-slot iframe { margin: 0 auto; }
+.sg-login-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sg-gate-muted);
+  text-align: center;
+}
+.sg-login-note[hidden] { display: none !important; }
 .sg-gate-note {
   margin: 16px 0 0;
   font-size: 12px;

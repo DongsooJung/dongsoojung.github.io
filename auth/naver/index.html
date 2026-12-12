@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네이버 로그인 처리 중 · STARGATE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="/assets/kakao-gate.css?v=20261212-auth3">
+<script src="/assets/kakao-config.js?v=20261212-auth3"></script>
+<script src="/assets/kakao-auth.js?v=20261212-auth3"></script>
+</head>
+<body class="sg-callback">
+<main class="sg-callback-card" role="main">
+  <div class="sg-gate-brand"><span class="sg-gate-logo" aria-hidden="true">S</span>
+    <span><b>STARGATE</b><small>INTELLIGENCE · MEMBERS</small></span></div>
+  <h1 class="sg-gate-title" id="callback-title">네이버 로그인을 확인하고 있습니다</h1>
+  <p class="sg-callback-desc" data-callback-state role="status" aria-live="polite">잠시만 기다려 주세요. 자동으로 이동합니다.</p>
+  <p class="sg-callback-actions" data-callback-actions hidden>
+    <a class="sg-naver-btn" href="/membership/" data-callback-retry>다시 로그인</a>
+    <a class="sg-callback-home" href="/">포털 홈으로</a>
+  </p>
+</main>
+<script>
+(() => {
+  const CFG = window.STARGATE_KAKAO;
+  const auth = window.StargateAuth;
+  const stateEl = document.querySelector('[data-callback-state]');
+  const titleEl = document.getElementById('callback-title');
+  const actions = document.querySelector('[data-callback-actions]');
+
+  const fail = (message) => {
+    titleEl.textContent = '로그인을 마치지 못했습니다';
+    stateEl.textContent = message;
+    actions.hidden = false;
+  };
+
+  if (!CFG || !auth) {
+    fail('로그인 스크립트를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const error = params.get('error');
+  const code = params.get('code');
+  const state = params.get('state');
+
+  if (error) {
+    fail(error === 'access_denied'
+      ? '네이버 로그인을 취소했습니다. 다시 시도할 수 있습니다.'
+      : `네이버 로그인 오류: ${params.get('error_description') || error}`);
+    return;
+  }
+  if (!code) {
+    fail('인가 코드가 없습니다. 멤버십 화면에서 네이버 로그인을 다시 시작해 주세요.');
+    return;
+  }
+
+  let expected = null;
+  let returnTo = CFG.naver && CFG.naver.defaultReturn || CFG.defaultReturn;
+  try {
+    expected = sessionStorage.getItem(CFG.stateKey);
+    returnTo = sessionStorage.getItem(CFG.returnKey) || returnTo;
+    sessionStorage.removeItem(CFG.stateKey);
+    sessionStorage.removeItem(CFG.returnKey);
+  } catch (_) {}
+
+  if (expected && state !== expected) {
+    fail('로그인 요청 정보(state)가 일치하지 않습니다. 보안을 위해 처음부터 다시 시도해 주세요.');
+    return;
+  }
+
+  const safeReturn = /^\/(?!\/)/.test(returnTo) ? returnTo : (CFG.naver && CFG.naver.defaultReturn) || CFG.defaultReturn;
+
+  auth.completeNaver(code, state).then((session) => {
+    titleEl.textContent = '로그인되었습니다';
+    const nickname = session && session.user && session.user.nickname;
+    stateEl.textContent = nickname
+      ? `${nickname}님, 환영합니다. 이동합니다.`
+      : '이동합니다.';
+    location.replace(safeReturn);
+  }).catch((err) => {
+    const message = err && err.code === 'naver_not_configured'
+      ? '네이버 로그인이 아직 설정되지 않았습니다. 카카오·구글로 로그인해 주세요.'
+      : (err && err.message) || '네이버 로그인을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    fail(message);
+  });
+})();
+</script>
+</body>
+</html>

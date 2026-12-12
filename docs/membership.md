@@ -8,7 +8,9 @@
 | --- | --- | --- |
 | 멤버십 안내·입금 신청 화면 | `/membership/` (`membership/index.html`) | 등급 안내, 엑셀 목록, 카카오 로그인, 입금 신청 폼 |
 | 화면 스크립트 | `assets/membership.js` | Worker에서 등급·엑셀 링크 확인, 신청 전송 |
-| 멤버십 게이트 | `cloudflare/members.mjs` | 카카오 토큰 서버 검증, 카탈로그 샘플/전체 분기, 엑셀 서명 링크, 신청 접수 |
+| 멤버십 게이트 | `cloudflare/members.mjs` | 카카오·네이버·구글 로그인 검증, 카탈로그 샘플/전체 분기, 엑셀 서명 링크, 신청 접수 |
+| 로그인 게이트(화면) | `assets/kakao-auth.js` + `assets/kakao-gate.css` | 3사 버튼, 세션 보관, 페이지 잠금 |
+| 로그인 콜백 | `/auth/kakao/`, `/auth/naver/`, `/auth/google/` | 각 사 응답을 Worker 세션으로 교환 |
 | 엑셀 원본 | `cloudflare/members/files/*.xlsx` + `manifest.json` | Worker 번들에 `Data` 모듈로 들어가 공개 URL이 없다 |
 | 엑셀 13종 생성 | `scripts/build-pro-excel-2026-12.py` | 사이트 공개 데이터를 표로 옮겨 위 파일을 다시 만든다 |
 | KV | `PRO_USERS` (`6491843689d643aeb6adf7adf9e2f1a4`) | Pro 화이트리스트·다운로드 토큰·입금 신청 보관 |
@@ -31,12 +33,15 @@ API 호스트: `https://stargate.stargate8225.workers.dev/api/members/...` (사�
 
 | key | value | 설명 |
 | --- | --- | --- |
-| `5237951105` | `{"tier":"pro","plan":"owner","nickname":"정동수","since":"2026-12-12","note":"owner/CEO 계정"}` | 대표(사장님) 기본 Pro |
+| `kakao:5237951105` | `{"tier":"pro","plan":"owner","nickname":"정동수","since":"2026-12-12","note":"owner/CEO 계정"}` | 대표(사장님) 기본 Pro |
+| `naver:{네이버 회원번호}` | `{"tier":"pro"}` | 네이버 로그인 Pro |
+| `google:{sub}` | `{"tier":"pro"}` | 구글 로그인 Pro |
+| `sess:sg_<토큰>` | `{"provider":"kakao|naver|google","id":"...","exp":...}` | Worker 발급 세션(30일) |
 | `apply:<ISO시각>:<id>` | 신청서 JSON | `/api/members/apply` 접수분, 180일 보관 |
 | `dl:<token>` | `{"id":"<카카오ID>","exp":...}` | 엑셀 다운로드 서명 토큰, 15분 |
 
 Pro 회원 추가: Cloudflare 대시보드 → 스토리지 및 데이터베이스 → Workers KV → `PRO_USERS` → 항목 추가.
-key에 카카오 회원번호(숫자), value에 `{"tier":"pro"}`.
+key는 `kakao:{카카오 회원번호}`, `naver:{네이버 회원번호}`, `google:{구글 sub}` 중 하나, value는 `{"tier":"pro"}`.
 회원번호는 회원이 `/api/me`(Bearer 토큰)로 확인하거나 신청서에 적힌 `카카오 회원번호`를 씁니다.
 해지: 해당 key를 지우면 즉시 Free로 내려갑니다.
 
@@ -46,13 +51,29 @@ key에 카카오 회원번호(숫자), value에 `{"tier":"pro"}`.
 | --- | --- | --- |
 | `GET /api/members/health` | 공개 | 상태·카탈로그 수(44+69=113)·엑셀 수(13) |
 | `GET /api/members/config` | 공개 | 등급 3개, 엑셀 수, 카탈로그 수 |
-| `GET /api/members/me` | Bearer 필요 | `signedIn`, `id`, `nickname`, `tier`, `pro` |
+| `POST /api/members/auth/kakao` | 공개 | `{access_token}` → Worker 세션(`sg_...`) |
+| `POST /api/members/auth/naver` | 공개 | `{code, state}` → 네이버 토큰 교환(서버 시크릿) 후 Worker 세션 |
+| `POST /api/members/auth/google` | 공개 | `{credential}`(GIS ID 토큰) 검증 후 Worker 세션 |
+| `POST /api/members/logout` | 세션 | `sess:` 삭제 |
+| `GET /api/members/me` | Bearer 필요 | `signedIn`, `id`, `provider`, `nickname`, `tier`, `pro` |
 | `GET /api/members/catalog?hub=all\|strategy\|research` | 선택 | Free는 샘플 5개씩, Pro는 전체 |
 | `GET /api/members/files` | 선택 | Pro면 15분 서명 링크가 붙은 엑셀 13종, Free면 빈 목록 |
 | `GET /api/members/file/<파일>?t=<토큰>` | 서명 토큰 | xlsx 다운로드(파일명은 한글 제목) |
 | `POST /api/members/apply` | 공개 | `{email, depositor, tier, memo, nickname, kakaoId}` → 접수번호 |
 
 CORS 허용: `https://stargateedu.co.kr`, `https://www.stargateedu.co.kr`, `https://stargate.stargate8225.workers.dev`.
+Bearer 토큰은 Worker가 발급한 `sg_...` 세션 토큰이고, 예전 세션(각 사 액세스 토큰)도 `X-Auth-Provider` 헤더와 함께 계속 받는다.
+
+## 3사 로그인 설정
+
+| 제공자 | 공개 값(저장소) | 비밀 값 | 비고 |
+| --- | --- | --- | --- |
+| 카카오 | `assets/kakao-config.js` JS 키, 리다이렉트 URI | 없음(공개 클라이언트) | 카카오 로그인은 SDK로 인가 코드를 받고 클라이언트 키로 교환 |
+| 네이버 | `naver.clientId` = `9385l34pbh`, 콜백 `/auth/naver/` | **Cloudflare Worker Secret `NAVER_CLIENT_SECRET`만** | 토큰 교환은 Worker에서만 |
+| 구글 | `google.clientId` = `391369862970-...apps.googleusercontent.com` | 없음(GIS ID 토큰) | `https://oauth2.googleapis.com/tokeninfo`로 `sub`·`aud` 검증 |
+
+네이버 디벨로퍼스 앱은 **네이버 로그인 API 사용 설정과 콜백 URL 등록이 필요**합니다(미등록이면 인가 화면이 404로 넘어감).
+구글은 Cloudflare 프로젝트 `stargate-blogger-api-pilot`의 OAuth 클라이언트(승인된 자바스크립트 원본 `https://stargateedu.co.kr`, 리다이렉트 `https://stargateedu.co.kr/auth/google/`)를 쓰고, 동의 화면은 프로덕션 단계로 게시했습니다.
 
 ## 엑셀 13종
 
