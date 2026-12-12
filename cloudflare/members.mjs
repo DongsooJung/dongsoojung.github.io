@@ -451,8 +451,9 @@ async function applyResponse(request, env, origin) {
 
 
 /** 네이버 앱이 '네이버 로그인' API와 콜백을 실제로 받아 주는지 인가 화면에 한 번 물어본다.
- *  (앱 설정 전에는 `error=invalid_request&error_description=client info invalid.`가 온다)
- *  결과는 KV에 6시간 캐시해 config 호출마다 네이버를 부르지 않는다. */
+ *  - 앱 설정 전: `error=invalid_request&error_description=client info invalid.`
+ *  - 앱은 있으나 서비스/콜백 URL 오류: `/login/ext/error.inapp?disp_stat=207|208`(207 콜백, 208 서비스)
+ *  위 두 경우는 '준비 안 됨'으로 본다. 결과는 KV에 1시간 캐시해 config 호출마다 네이버를 부르지 않는다. */
 async function naverReady(env) {
   if (!providerEnabled(env, 'naver')) return false;
   const cached = await env.PRO_USERS.get('flag:naver_login_ready');
@@ -467,7 +468,7 @@ async function naverReady(env) {
     probe.searchParams.set('state', 'probe');
     const response = await fetch(probe.toString(), { headers: { 'User-Agent': 'stargate-members/1.0' } });
     const text = await response.text();
-    ready = response.ok && !/client info invalid|error=invalid_request|error=invalid_client/i.test(text);
+    ready = response.ok && !/client info invalid|error=invalid_request|error=invalid_client|error\.inapp|disp_stat=20[78]/i.test(text);
   } catch (_) {
     return false;
   }

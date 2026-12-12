@@ -19,9 +19,9 @@ window.STARGATE_KAKAO = {
   defaultReturn: '/strategy/',
   /* 로그인 세션을 유지하는 기간(일) — 카카오 리프레시 토큰(60일)보다 짧게 둡니다. */
   sessionDays: 30,
-  /* 네이버 로그인(네이버 디벨로퍼스 앱 9385l34pbh · 네이버 로그인 API) */
+  /* 네이버 로그인(네이버 디벨로퍼스 앱 iNvFSi9ppQJaEJpDiGGH · 네이버 로그인 API) */
   naver: {
-    clientId: '9385l34pbh',
+    clientId: 'iNvFSi9ppQJaEJpDiGGH',
     redirectUri: 'https://stargateedu.co.kr/auth/naver/',
     defaultReturn: '/membership/'
   },
