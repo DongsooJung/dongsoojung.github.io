@@ -219,8 +219,11 @@
         map[badge] = (map[badge] || 0) + 1;
       });
     });
-    return Object.keys(map).map(function (key) { return { name: key, count: map[key] }; })
+    var rows = Object.keys(map).map(function (key) { return { name: key, count: map[key] }; })
       .sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name, 'ko'); });
+    /* 한 번만 쓰인 배지는 칩을 어지럽히므로, 여러 카드가 공유하는 배지를 우선한다. */
+    var shared = rows.filter(function (row) { return row.count > 1; });
+    return shared.length >= 4 ? shared : rows;
   }
 
   var stats = {};
