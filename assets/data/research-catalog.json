@@ -1,0 +1,1898 @@
+{
+ "$comment": "scripts/build_hub_catalog.py가 research/index.html에서 생성합니다. 직접 고치지 말고 원본 마크업을 고친 뒤 스크립트를 실행하세요.",
+ "hub": "research",
+ "title": "연구 대시보드",
+ "source": "research/index.html",
+ "count": 68,
+ "group_count": 9,
+ "groups": [
+  {
+   "id": "real-time-city",
+   "title": "실시간 도시",
+   "description": "관측 · 현장 상황·공항 혼잡·날씨를 관측합니다.",
+   "lane": "observation",
+   "count": 5,
+   "primary": [
+    "urban"
+   ]
+  },
+  {
+   "id": "administrative-atlas",
+   "title": "행정경계",
+   "description": "관측 · 행정구역·선거구·교육시설 수를 지도에서 비교합니다.",
+   "lane": "observation",
+   "count": 9,
+   "primary": [
+    "urban"
+   ]
+  },
+  {
+   "id": "access-real-estate",
+   "title": "접근·부동산",
+   "description": "관측 · 보행 접근성과 분양·실거래·경매를 탐색합니다.",
+   "lane": "observation",
+   "count": 7,
+   "primary": [
+    "urban"
+   ]
+  },
+  {
+   "id": "macro-industry",
+   "title": "거시·산업",
+   "description": "관측 · 경제·조달·관광·숙박·소비와 사회 통계를 관측합니다.",
+   "lane": "observation",
+   "count": 13,
+   "primary": [
+    "society"
+   ]
+  },
+  {
+   "id": "community-signals",
+   "title": "커뮤니티 신호",
+   "description": "관측 · 시민 참여와 커뮤니티의 관심 변화를 읽습니다.",
+   "lane": "observation",
+   "count": 2,
+   "primary": [
+    "society"
+   ]
+  },
+  {
+   "id": "research-methods",
+   "title": "연구 방법·AI",
+   "description": "연구 · 정책효과·정보경제·데이터 수집과 AI 분석 방법을 연구합니다.",
+   "lane": "research",
+   "count": 11,
+   "primary": [
+    "research"
+   ]
+  },
+  {
+   "id": "grand-challenges",
+   "title": "난제·에세이",
+   "description": "난제 · 과학·국가·인류의 난제를 수학과 AI의 관점에서 탐구합니다.",
+   "lane": "essays",
+   "count": 9,
+   "primary": [
+    "essays"
+   ]
+  },
+  {
+   "id": "math-education",
+   "title": "교육·수학",
+   "description": "교육 · 입시·경시·수학 아카이브와 서술형 풀이 AI를 함께 제공합니다.",
+   "lane": "education",
+   "count": 6,
+   "primary": [
+    "education"
+   ]
+  },
+  {
+   "id": "operations-products",
+   "title": "운영·제품",
+   "description": "운영 · 보안·정책·고객 업무·구독·서비스 상태를 관리합니다.",
+   "lane": "operations",
+   "count": 6,
+   "primary": [
+    "operations"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "research-bukangi",
+   "index": 0,
+   "href": "/research/bukangi/",
+   "external": false,
+   "title": "부캉이 상황실",
+   "summary": "수과원이 흑상어로 판별한 부산 북항 사례입니다. 9월 편집 기록 19건의 원문 확인 현황을 날짜별 차트로 봅니다.",
+   "badges": [
+    "New · Busan",
+    "Situation"
+   ],
+   "tags": [
+    "수과원 종 판별 · 9월 편집 기록 차트"
+   ],
+   "action": "상황실 열기 →",
+   "emoji": "🦈",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(56,189,248,.5),transparent 52%),radial-gradient(circle at 80% 78%,rgba(255,159,90,.36),transparent 50%),linear-gradient(145deg,#071522,#12324a)",
+   "categories": [
+    "urban",
+    "tourism"
+   ],
+   "primary": "urban",
+   "group": "real-time-city",
+   "group_title": "실시간 도시",
+   "lane": "observation"
+  },
+  {
+   "id": "ds-research-urban-analytics",
+   "index": 1,
+   "href": "/ds-research-urban-analytics/",
+   "external": false,
+   "title": "실시간 도시 관측",
+   "summary": "서울 도시 45개 지점과 새 250m 기반 9월 30일 23시·427코드 스냅샷을 봅니다. 동명은 공식 8월 코드표의 참고 명칭입니다. 생산 종료된 구 7월 자료와 체계를 분리하며 증감·연결 시계열로 해석하지 않습니다.",
+   "badges": [
+    "실시간 도시",
+    "Real-time"
+   ],
+   "tags": [
+    "서울 열린데이터광장 · 새9월/구7월 분리"
+   ],
+   "action": "관측하기 →",
+   "emoji": "🏙️",
+   "visual": "--visual:linear-gradient(145deg,#071a2f,#0b6a55)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "real-time-city",
+   "group_title": "실시간 도시",
+   "lane": "observation"
+  },
+  {
+   "id": "research-airport-congestion",
+   "index": 2,
+   "href": "/research/airport-congestion/",
+   "external": false,
+   "title": "인천공항 혼잡도 연구 대시보드",
+   "summary": "제1·2여객터미널의 시간대별 예상 승객 수와 실시간 출국장 대기시간·대기인원을 10분 주기로 비교합니다.",
+   "badges": [
+    "Live · 10 min",
+    "Airport Operations"
+   ],
+   "tags": [
+    "인천국제공항공사 공식 실데이터"
+   ],
+   "action": "열기 →",
+   "emoji": "✈",
+   "visual": "--visual:radial-gradient(circle at 18% 20%,rgba(52,216,232,.5),transparent 54%),radial-gradient(circle at 82% 78%,rgba(10,116,201,.42),transparent 54%),linear-gradient(145deg,#071426,#075d79)",
+   "categories": [
+    "api",
+    "urban",
+    "tourism"
+   ],
+   "primary": "urban",
+   "group": "real-time-city",
+   "group_title": "실시간 도시",
+   "lane": "observation"
+  },
+  {
+   "id": "research-gimpo-airport-congestion",
+   "index": 3,
+   "href": "/research/gimpo-airport-congestion/",
+   "external": false,
+   "title": "김포공항 국내선 혼잡도",
+   "summary": "체크인·신분확인·보안검색·탑승으로 이어지는 3개 구간의 공식 혼잡도 등급을 10분 주기로 확인합니다.",
+   "badges": [
+    "KAC · 10 min",
+    "Domestic Airport"
+   ],
+   "tags": [
+    "한국공항공사 공식 API · 연결 상태 표시"
+   ],
+   "action": "열기 →",
+   "emoji": "GMP",
+   "visual": "--visual:radial-gradient(circle at 22% 20%,rgba(77,240,172,.48),transparent 52%),radial-gradient(circle at 80% 76%,rgba(55,198,238,.45),transparent 52%),linear-gradient(145deg,#0c2537,#075b84)",
+   "categories": [
+    "api",
+    "urban",
+    "tourism"
+   ],
+   "primary": "urban",
+   "group": "real-time-city",
+   "group_title": "실시간 도시",
+   "lane": "observation"
+  },
+  {
+   "id": "strategy-weather-calendar",
+   "index": 4,
+   "href": "/strategy/weather-calendar/",
+   "external": false,
+   "title": "월간 날씨 캘린더",
+   "summary": "오늘과 향후 7일 예보를 강조하고 기상 위험 알림, 실시간 강수 레이더와 월간 캘린더를 함께 제공합니다.",
+   "badges": [
+    "Weather API",
+    "Live · Monthly"
+   ],
+   "tags": [
+    "Open‑Meteo · RainViewer · 기상청 특보"
+   ],
+   "action": "열기 →",
+   "emoji": "🌦",
+   "visual": "--visual:radial-gradient(circle at 24% 20%,rgba(96,165,250,.5),transparent 54%),radial-gradient(circle at 80% 75%,rgba(241,199,122,.32),transparent 48%),linear-gradient(145deg,#081627,#163e63)",
+   "categories": [
+    "api"
+   ],
+   "primary": "urban",
+   "group": "real-time-city",
+   "group_title": "실시간 도시",
+   "lane": "observation"
+  },
+  {
+   "id": "research-urban-atlas",
+   "index": 5,
+   "href": "/research/urban-atlas/",
+   "external": false,
+   "title": "행정경계 지표 아틀라스",
+   "summary": "선거·교육·주택 지표를 같은 행정경계 단위에서 비교합니다. 각 기존 지도 URL은 그대로 유지합니다.",
+   "badges": [
+    "3-1",
+    "Boundary metrics"
+   ],
+   "tags": [
+    "선거 · 학원 · 주택"
+   ],
+   "action": "아틀라스 →",
+   "emoji": "🗺️",
+   "visual": "--visual:radial-gradient(circle at 25% 20%,rgba(62,198,184,.48),transparent 52%),linear-gradient(145deg,#071820,#123246)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "election",
+   "index": 6,
+   "href": "/election/",
+   "external": false,
+   "title": "수도권 국회의원 선거구 지도 허브",
+   "summary": "제22대 국회의원선거 기준 수원·성남·화성·평택 16개 선거구를 읍면동 경계 위에서 한 번에 탐색합니다.",
+   "badges": [
+    "New Hub",
+    "Spatial · Election"
+   ],
+   "tags": [
+    "4개 시 · 16개 선거구 · VWorld"
+   ],
+   "action": "지도 허브 →",
+   "emoji": "🗳️",
+   "visual": "--visual:radial-gradient(circle at 24% 18%,rgba(62,198,184,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(47,143,255,.34),transparent 50%),linear-gradient(145deg,#071820,#123246)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "sudogwon-academy-map",
+   "index": 7,
+   "href": "/sudogwon-academy-map/",
+   "external": false,
+   "title": "수도권 학원·교습소 비교 지도",
+   "summary": "서울·경기·인천 시설 수를 지역별 정의·기준과 함께 비교합니다. 시도별 합계는 같은 시점의 수도권 합계로 합산하지 않습니다.",
+   "badges": [
+    "New",
+    "Urban · API"
+   ],
+   "tags": [
+    "서울 CSV · 경기 9월 명부 · 인천 8월 명부"
+   ],
+   "action": "열기 →",
+   "emoji": "🗺️",
+   "visual": "--visual:radial-gradient(circle at 25% 20%,rgba(83,74,183,.5),transparent 52%),radial-gradient(circle at 78% 82%,rgba(24,95,165,.45),transparent 50%),linear-gradient(145deg,#0d1130,#123a63)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "gyeonggi-academy-map",
+   "index": 8,
+   "href": "/gyeonggi-academy-map/",
+   "external": false,
+   "title": "경기도 학원·교습소 시설 수 지도",
+   "summary": "교육청 2026-09-30 명부를 유형·명칭·주소로 중복 제거한 31시군 시설 수입니다. 2013 참고 경계이며 면적당 밀도가 아닙니다.",
+   "badges": [
+    "New",
+    "Urban · API"
+   ],
+   "tags": [
+    "경기도교육청 · 2026-09-30 명부"
+   ],
+   "action": "열기 →",
+   "emoji": "🏫",
+   "visual": "--visual:radial-gradient(circle at 25% 22%,rgba(55,138,221,.5),transparent 52%),radial-gradient(circle at 80% 80%,rgba(24,95,165,.42),transparent 50%),linear-gradient(145deg,#081a2e,#123a63)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "seoul-academy-map",
+   "index": 9,
+   "href": "/seoul-academy-map/",
+   "external": false,
+   "title": "서울 학원·교습소 시설 수 지도",
+   "summary": "공식 전체 CSV의 개원 시설 25,507개입니다. 전수 통계 기준일은 미제공이며 미검증 수요모델은 보존본으로 분리했습니다.",
+   "badges": [
+    "New",
+    "Urban · API"
+   ],
+   "tags": [
+    "서울 열린데이터 OA-20528 · 부분 적재 포함"
+   ],
+   "action": "열기 →",
+   "emoji": "🎓",
+   "visual": "--visual:radial-gradient(circle at 25% 22%,rgba(127,119,221,.5),transparent 52%),radial-gradient(circle at 80% 80%,rgba(83,74,183,.4),transparent 50%),linear-gradient(145deg,#141033,#241a5c)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "pyeongtaek-election",
+   "index": 10,
+   "href": "https://stargateedu.co.kr/pyeongtaek-election/",
+   "external": true,
+   "title": "평택시 선거구 읍면동 지도",
+   "summary": "제22대 국회의원선거 갑·을·병 구역을 읍면동 경계로 탐색. VWorld 행정구역 API + Leaflet 인터랙티브 지도.",
+   "badges": [
+    "New",
+    "Spatial · Election"
+   ],
+   "tags": [
+    "VWorld · Leaflet"
+   ],
+   "action": "열기 →",
+   "emoji": "🗳️",
+   "visual": "--visual:radial-gradient(circle at 26% 22%,rgba(62,198,184,.48),transparent 52%),linear-gradient(145deg,#071820,#123246)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "hwaseong-election",
+   "index": 11,
+   "href": "https://stargateedu.co.kr/hwaseong-election/",
+   "external": true,
+   "title": "화성시 선거구 읍면동 지도",
+   "summary": "제22대 국회의원선거 갑·을·병·정 구역을 읍면동 경계로 탐색. VWorld 행정구역 API + Leaflet 인터랙티브 지도.",
+   "badges": [
+    "New",
+    "Spatial · Election"
+   ],
+   "tags": [
+    "VWorld · Leaflet"
+   ],
+   "action": "열기 →",
+   "emoji": "🗳️",
+   "visual": "--visual:radial-gradient(circle at 24% 20%,rgba(47,143,255,.48),transparent 52%),radial-gradient(circle at 78% 78%,rgba(62,198,184,.35),transparent 50%),linear-gradient(145deg,#071820,#123246)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "suwon-election",
+   "index": 12,
+   "href": "https://stargateedu.co.kr/suwon-election/",
+   "external": true,
+   "title": "수원시 선거구 읍면동 지도",
+   "summary": "제22대 국회의원선거 갑·을·병·정·무 구역을 읍면동 경계로 탐색. VWorld 행정구역 API + Leaflet 인터랙티브 지도.",
+   "badges": [
+    "New",
+    "Spatial · Election"
+   ],
+   "tags": [
+    "VWorld · Leaflet"
+   ],
+   "action": "열기 →",
+   "emoji": "🗳️",
+   "visual": "--visual:radial-gradient(circle at 28% 18%,rgba(240,162,58,.45),transparent 52%),radial-gradient(circle at 80% 80%,rgba(227,93,122,.32),transparent 50%),linear-gradient(145deg,#071820,#123246)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "seongnam-election",
+   "index": 13,
+   "href": "https://stargateedu.co.kr/seongnam-election/",
+   "external": true,
+   "title": "성남시 선거구 읍면동 지도",
+   "summary": "제22대 국회의원선거 수정구·중원구·분당구갑·분당구을 구역을 읍면동 경계로 탐색. VWorld 행정구역 API + Leaflet 인터랙티브 지도.",
+   "badges": [
+    "New",
+    "Spatial · Election"
+   ],
+   "tags": [
+    "VWorld · Leaflet"
+   ],
+   "action": "열기 →",
+   "emoji": "🗳️",
+   "visual": "--visual:radial-gradient(circle at 26% 20%,rgba(47,143,255,.42),transparent 52%),radial-gradient(circle at 78% 76%,rgba(227,93,122,.34),transparent 50%),linear-gradient(145deg,#071820,#123246)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "administrative-atlas",
+   "group_title": "행정경계",
+   "lane": "observation"
+  },
+  {
+   "id": "research-accessibility-lab",
+   "index": 14,
+   "href": "/research/accessibility-lab/",
+   "external": false,
+   "title": "접근성·보행성 랩",
+   "summary": "강남 15분도시 대시보드와 공간계량 연구 방법·코드를 한 연구 맥락에서 안내합니다.",
+   "badges": [
+    "3-2",
+    "Accessibility"
+   ],
+   "tags": [
+    "Isochrone · Walkability"
+   ],
+   "action": "랩 열기 →",
+   "emoji": "🚶",
+   "visual": "--visual:linear-gradient(145deg,#0d1f1a,#16694a)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "access-real-estate",
+   "group_title": "접근·부동산",
+   "lane": "observation"
+  },
+  {
+   "id": "smart-city-gis-dashboard",
+   "index": 15,
+   "href": "https://stargateedu.co.kr/smart-city-gis/dashboard/",
+   "external": true,
+   "title": "강남 보행성 · 15분도시 대시보드",
+   "summary": "강남역 일대의 2026-10-31 OSM 수집 단면입니다. 직선거리 생활 접근 점수와 도로망 근사권을 구분해 탐색합니다.",
+   "badges": [
+    "Live",
+    "Walkability"
+   ],
+   "tags": [
+    "별도 프로젝트 · OSM10월31일 수집"
+   ],
+   "action": "열기 →",
+   "emoji": "🚶",
+   "visual": "--visual:linear-gradient(145deg,#0d1f1a,#16694a)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "access-real-estate",
+   "group_title": "접근·부동산",
+   "lane": "observation"
+  },
+  {
+   "id": "choropleth",
+   "index": 16,
+   "href": "/choropleth/",
+   "external": false,
+   "title": "Choropleth 지도",
+   "summary": "공식 취소 제외 아파트 가격·거래량을 25구별로 비교합니다. 전년 같은 월일 창과2013참고경계·기술통계를 구분합니다.",
+   "badges": [
+    "Live",
+    "Spatial"
+   ],
+   "tags": [
+    "서울 공식 CSV · 동기간중앙값 · 2013참고경계"
+   ],
+   "action": "열기 →",
+   "emoji": "🌏",
+   "visual": "--visual:radial-gradient(circle at 78% 24%,rgba(67,200,255,.45),transparent 54%),linear-gradient(145deg,#0a1a2e,#0e2d4a)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "access-real-estate",
+   "group_title": "접근·부동산",
+   "lane": "observation"
+  },
+  {
+   "id": "volume",
+   "index": 17,
+   "href": "/volume/",
+   "external": false,
+   "title": "서울 부동산 월별 거래량",
+   "summary": "공식 2025·2026 접수 CSV의 취소 제외 계약월 집계입니다. 9월과 10월16일까지 부분 자료·신고 지연을 구분합니다.",
+   "badges": [
+    "Live",
+    "Real Estate"
+   ],
+   "tags": [
+    "서울 공식 CSV · 계약일2026-10-16까지"
+   ],
+   "action": "열기 →",
+   "emoji": "📈",
+   "visual": "--visual:radial-gradient(circle at 75% 25%,rgba(67,255,150,.4),transparent 52%),linear-gradient(145deg,#081a14,#0d2b1e)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "access-real-estate",
+   "group_title": "접근·부동산",
+   "lane": "observation"
+  },
+  {
+   "id": "lh-sale-info",
+   "index": 18,
+   "href": "/lh-sale-info/",
+   "external": false,
+   "title": "LH 분양정보 관측소",
+   "summary": "공지사항이 아닌 LH 분양임대공고문을 30건씩 조회하고 Supabase에 upsert합니다.",
+   "badges": [
+    "API",
+    "LH · Supabase"
+   ],
+   "tags": [
+    "한국토지주택공사 · data.go.kr"
+   ],
+   "action": "열기 →",
+   "emoji": "⌂",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(181,106,58,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(61,74,92,.35),transparent 50%),linear-gradient(145deg,#171b22,#3d4a5c)",
+   "categories": [
+    "api",
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "access-real-estate",
+   "group_title": "접근·부동산",
+   "lane": "observation"
+  },
+  {
+   "id": "hwaseong-real-estate",
+   "index": 19,
+   "href": "/hwaseong-real-estate/",
+   "external": false,
+   "title": "화성 실거래 데이터 허브",
+   "summary": "6월 계약분2672행 저장본과 지역조회 기능입니다. 최신 원표 인증·법정동 해석 대조가 필요합니다.",
+   "badges": [
+    "API",
+    "국토부 · Real Estate"
+   ],
+   "tags": [
+    "국토교통부 · 2026-06저장본 · 후속대조 필요"
+   ],
+   "action": "열기 →",
+   "emoji": "🏙️",
+   "visual": "--visual:radial-gradient(circle at 78% 24%,rgba(217,255,67,.4),transparent 54%),linear-gradient(145deg,#193c29,#0c2115)",
+   "categories": [
+    "api",
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "access-real-estate",
+   "group_title": "접근·부동산",
+   "lane": "observation"
+  },
+  {
+   "id": "court-auction",
+   "index": 20,
+   "href": "/court-auction/",
+   "external": false,
+   "title": "법원경매 × 실거래 비교",
+   "summary": "법원 공고에서 수집한 물건의 감정가 대비 최저매각가 분포를 필터에 따라 비교합니다.",
+   "badges": [
+    "LIVE PARSER",
+    "법원 × 국토부"
+   ],
+   "tags": [
+    "법원 원문 · 반환된 공고 · 최저가율 차트"
+   ],
+   "action": "비교하기 →",
+   "emoji": "🏛️",
+   "visual": "--visual:radial-gradient(circle at 20% 20%,rgba(79,127,255,.5),transparent 60%),radial-gradient(circle at 80% 80%,rgba(255,184,107,.4),transparent 60%),linear-gradient(145deg,#0d1426,#1a2540)",
+   "categories": [
+    "api",
+    "urban"
+   ],
+   "primary": "urban",
+   "group": "access-real-estate",
+   "group_title": "접근·부동산",
+   "lane": "observation"
+  },
+  {
+   "id": "research-startup-industries",
+   "index": 21,
+   "href": "/research/startup-industries/",
+   "external": false,
+   "title": "신규 창업 업종 관측 · 법인·개인사업자",
+   "summary": "법인·개인사업자의 업종 상위 20개와 월별 수치를 비교합니다. 상반기 누계·5~6월 실적과 1~4월 배분·7~9월 추정을 구분합니다.",
+   "badges": [
+    "2026.01–09 · 추정 포함",
+    "Startup Industries"
+   ],
+   "tags": [
+    "중소벤처기업부 · 실적·모형 추정 구분"
+   ],
+   "action": "대시보드 열기 →",
+   "emoji": "↗",
+   "visual": "--visual:linear-gradient(145deg,#0c2540,#226e68)",
+   "categories": [
+    "economy",
+    "startup",
+    "신규법인",
+    "개인사업자",
+    "창업",
+    "업종",
+    "업태"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "research-monthly-marriages",
+   "index": 22,
+   "href": "/research/monthly-marriages/",
+   "external": false,
+   "title": "전국 월별 혼인건수 추이",
+   "summary": "전국 혼인건수 28개월 추이와 전년 동월비를 비교합니다. 2026년 8월 19,218건, 전년 동월 대비 1.2% 감소했습니다.",
+   "badges": [
+    "2026.08 · 월별",
+    "인구동향"
+   ],
+   "tags": [
+    "국가데이터처 공식 통계 · 2026년 잠정"
+   ],
+   "action": "대시보드 열기 →",
+   "emoji": "📈",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(94,234,212,.38),transparent 52%),linear-gradient(145deg,#102345,#205c72)",
+   "categories": [
+    "demography",
+    "population",
+    "marriage",
+    "인구",
+    "혼인",
+    "결혼"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "research-crime-statistics",
+   "index": 23,
+   "href": "/research/crime-statistics/",
+   "external": false,
+   "title": "범죄 발생·검거 현황 4개 분기 추이",
+   "summary": "경찰청 외 18개 시·도청의 15개 대분류·42개 죄종을 4개 분기로 비교합니다. 2026년 2분기 발생 400,822건, 검거율 78.9%로 4개 분기 중 최고.",
+   "badges": [
+    "2025 Q3–2026 Q2 · Quarterly",
+    "Public Safety"
+   ],
+   "tags": [
+    "경찰청 공식 통계 · CSV 제공"
+   ],
+   "action": "대시보드 열기 →",
+   "emoji": "🚨",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(255,115,115,.45),transparent 52%),radial-gradient(circle at 82% 78%,rgba(242,196,109,.32),transparent 50%),linear-gradient(145deg,#140f22,#2b1f3d)",
+   "categories": [
+    "urban",
+    "economy"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "research-new-car-sales",
+   "index": 24,
+   "href": "/research/new-car-sales/",
+   "external": false,
+   "title": "신차 등록과 중산층 소비 관측",
+   "summary": "2025~2026년 월별 국내 신차 판매를 비교하고 개인·법인·렌터카를 분리해 가계의 고가 내구재 소비 흐름을 관측합니다.",
+   "badges": [
+    "2026.08 · Monthly",
+    "Consumption Proxy"
+   ],
+   "tags": [
+    "수입 승용 9월 확인 · 전체 시장 원표 대조 중"
+   ],
+   "action": "대시보드 열기 →",
+   "emoji": "🚘",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(84,227,210,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(66,165,255,.32),transparent 48%),linear-gradient(145deg,#071426,#123a59)",
+   "categories": [
+    "economy"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "airbnb",
+   "index": 25,
+   "href": "/airbnb/",
+   "external": false,
+   "title": "부산 공유숙박 매물 검토",
+   "summary": "부산 공개 월세 매물의 보증금·월세·방수·전용면적을 비교합니다. 인허가와 수익은 별도 확인이 필요합니다.",
+   "badges": [
+    "공개 매물",
+    "부산 · 공유숙박 검토"
+   ],
+   "tags": [
+    "당근부동산 공개 원문 · 보증금·월세 차트"
+   ],
+   "action": "열기 →",
+   "emoji": "🏠",
+   "visual": "--visual:radial-gradient(circle at 22% 20%,rgba(255,100,100,.45),transparent 52%),linear-gradient(145deg,#1f0c0c,#3a1515)",
+   "categories": [
+    "urban"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "index",
+   "index": 26,
+   "href": "https://metro-lodging-data.stargate8224.chatgpt.site",
+   "external": true,
+   "title": "수도권 숙박시설 데이터",
+   "summary": "서울·경기·인천 67개 시·군·구의 영업 중 숙박시설 8,896개와 객실 290,406실을 비교하고 CSV로 내려받습니다.",
+   "badges": [
+    "2026.07 · LIVE",
+    "Supabase · Lodging"
+   ],
+   "tags": [
+    "행정안전부 · 관광데이터랩"
+   ],
+   "action": "대시보드 열기 ↗",
+   "emoji": "🏨",
+   "visual": "--visual:radial-gradient(circle at 25% 20%,rgba(201,240,74,.46),transparent 48%),radial-gradient(circle at 80% 76%,rgba(49,92,255,.28),transparent 48%),linear-gradient(145deg,#10231a,#1e6b4b)",
+   "categories": [
+    "tourism",
+    "spatial",
+    "api",
+    "supabase"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "exchange-rate",
+   "index": 27,
+   "href": "/exchange-rate/",
+   "external": false,
+   "title": "환율·금리·물가 대시보드",
+   "summary": "주요 통화 환율과 기준금리·소비자물가, 비트코인 월별 시세를 한 화면에서 비교합니다.",
+   "badges": [
+    "Monthly",
+    "Macro · BTC"
+   ],
+   "tags": [
+    "ECB · 한국은행 · Binance"
+   ],
+   "action": "열기 →",
+   "emoji": "💱",
+   "visual": "--visual:linear-gradient(145deg,#0c1d3d,#243a79)",
+   "categories": [
+    "economy",
+    "api"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "trade",
+   "index": 28,
+   "href": "/trade/",
+   "external": false,
+   "title": "국가별 수출입 대시보드",
+   "summary": "월별 수출·수입·무역수지와 국가별 TOP 10, 국가 상세 추이를 탐색합니다.",
+   "badges": [
+    "Monthly",
+    "Trade"
+   ],
+   "tags": [
+    "관세청 API · 월간"
+   ],
+   "action": "열기 →",
+   "emoji": "🚢",
+   "visual": "--visual:linear-gradient(145deg,#0b1d39,#185c65)",
+   "categories": [
+    "economy",
+    "api"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "google-trends",
+   "index": 29,
+   "href": "/google-trends/",
+   "external": false,
+   "title": "Google Trends 상위 100",
+   "summary": "급상승 검색어 상위 100개의 검색량·카테고리·연관어를 인터랙티브로 분석합니다.",
+   "badges": [
+    "Daily",
+    "Trends"
+   ],
+   "tags": [
+    "Google Trends · Chart.js"
+   ],
+   "action": "열기 →",
+   "emoji": "📈",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(91,156,255,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(62,201,167,.32),transparent 48%),linear-gradient(145deg,#0a1220,#152a45)",
+   "categories": [
+    "api",
+    "economy"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "korea-tourism",
+   "index": 30,
+   "href": "/korea-tourism/",
+   "external": false,
+   "title": "방한 관광객 대시보드",
+   "summary": "중국·대만·베트남 등 국적별 월간 방한 외래관광객 추이를 비교합니다.",
+   "badges": [
+    "Monthly",
+    "Tourism"
+   ],
+   "tags": [
+    "한국관광공사 · 공공데이터"
+   ],
+   "action": "열기 →",
+   "emoji": "🧳",
+   "visual": "--visual:linear-gradient(145deg,#10213d,#214d75)",
+   "categories": [
+    "tourism",
+    "api"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "bid-pblanc-cnstwk",
+   "index": 31,
+   "href": "/bid-pblanc-cnstwk/",
+   "external": false,
+   "title": "나라장터 공사 입찰공고",
+   "summary": "공사 입찰공고목록을 100건씩 조회·저장하고 발주기관·계약방법·추정가격을 인터랙티브 차트로 탐색합니다.",
+   "badges": [
+    "API",
+    "조달 · 공사"
+   ],
+   "tags": [
+    "조달청 · BidPublicInfoService"
+   ],
+   "action": "열기 →",
+   "emoji": "▣",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(226,162,74,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(61,184,154,.28),transparent 50%),linear-gradient(145deg,#0b1218,#16222d)",
+   "categories": [
+    "api",
+    "economy"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "bid-pblanc-servc",
+   "index": 32,
+   "href": "/bid-pblanc-servc/",
+   "external": false,
+   "title": "나라장터 용역 입찰공고",
+   "summary": "용역 입찰공고목록을 100건씩 조회·저장합니다. 서버 저장 키로 인증하며 키 입력이 필요 없습니다.",
+   "badges": [
+    "API",
+    "조달 · 용역"
+   ],
+   "tags": [
+    "조달청 · getBidPblancListInfoServc"
+   ],
+   "action": "열기 →",
+   "emoji": "◇",
+   "visual": "--visual:radial-gradient(circle at 24% 20%,rgba(61,184,154,.48),transparent 52%),radial-gradient(circle at 80% 78%,rgba(226,162,74,.28),transparent 50%),linear-gradient(145deg,#0b1218,#123230)",
+   "categories": [
+    "api",
+    "economy"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "fsc-financial",
+   "index": 33,
+   "href": "/fsc-financial/",
+   "external": false,
+   "title": "금융위원회 기업재무 대시보드",
+   "summary": "사업연도별 요약재무제표를 조회합니다. 인증키가 없으면 2023년 저장본을 표시하며 원화와 외화는 구분합니다.",
+   "badges": [
+    "API",
+    "Finance"
+   ],
+   "tags": [
+    "금융위원회 · data.go.kr"
+   ],
+   "action": "열기 →",
+   "emoji": "◎",
+   "visual": "--visual:radial-gradient(circle at 22% 20%,rgba(62,201,167,.48),transparent 52%),radial-gradient(circle at 82% 78%,rgba(58,123,213,.35),transparent 50%),linear-gradient(145deg,#081820,#123246)",
+   "categories": [
+    "api",
+    "economy"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
+   "id": "index",
+   "index": 34,
+   "href": "https://civic-participation-hub.stargate8224.chatgpt.site",
+   "external": true,
+   "title": "민원·국민참여 플랫폼 대시보드",
+   "summary": "국회와 정부 기관의 국민참여 창구 17곳을 비교하는 8월 29일 기준 안내입니다. 연결 오류 2곳과 처리기간은 추가 확인이 필요합니다.",
+   "badges": [
+    "2026.08 · 안내 문서",
+    "Civic Participation"
+   ],
+   "tags": [
+    "국회 · 정부 · 국민권익위원회"
+   ],
+   "action": "대시보드 열기 ↗",
+   "emoji": "🏛️",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(96,165,250,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#071a2d,#0f4c5c)",
+   "categories": [
+    "community",
+    "tools"
+   ],
+   "primary": "society",
+   "group": "community-signals",
+   "group_title": "커뮤니티 신호",
+   "lane": "observation"
+  },
+  {
+   "id": "naver-cafe-research",
+   "index": 35,
+   "href": "/naver-cafe-research/",
+   "external": false,
+   "title": "부동산 스터디 인기글 관측소",
+   "summary": "버튼 한 번으로 네이버 카페 공개 인기글 20건을 새로 가져와 조회·댓글·주제 흐름을 분석합니다.",
+   "badges": [
+    "Live Refresh",
+    "Community"
+   ],
+   "tags": [
+    "네이버 카페 · 실시간/매시간"
+   ],
+   "action": "관측소 열기 →",
+   "emoji": "◉",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(94,226,170,.48),transparent 52%),radial-gradient(circle at 82% 78%,rgba(103,232,249,.35),transparent 48%),linear-gradient(145deg,#08231f,#0c2c3c)",
+   "categories": [
+    "community"
+   ],
+   "primary": "society",
+   "group": "community-signals",
+   "group_title": "커뮤니티 신호",
+   "lane": "observation"
+  },
+  {
+   "id": "research-multi-agent-scaling",
+   "index": 36,
+   "href": "/research/multi-agent-scaling/",
+   "external": false,
+   "title": "멀티 에이전트 스케일링 연구",
+   "summary": "에이전트 규모별 비용·속도 시뮬레이터, 핵심 논문 및 실증 연구 계획.",
+   "badges": [
+    "New · AI Research",
+    "Agent Scaling"
+   ],
+   "tags": [
+    "PARL · Amdahl · Simulation"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "AI × N",
+   "visual": "--visual:linear-gradient(145deg,#08152e,#245b78)",
+   "categories": [
+    "ai",
+    "tools",
+    "multi-agent",
+    "멀티에이전트",
+    "Kimi"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-quantum-cryptography",
+   "index": 37,
+   "href": "/research/quantum-cryptography/",
+   "external": false,
+   "title": "양자암호 연구 대시보드",
+   "summary": "양자키분배와 양자내성암호를 구분하고 NIST 표준, BB84 학습 모형, 기업·스마트도시의 암호 전환 과제를 살펴봅니다.",
+   "badges": [
+    "New · Quantum Security",
+    "QKD × PQC"
+   ],
+   "tags": [
+    "NIST · ETSI · 문헌 기반 연구"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "⚛",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(125,226,220,.5),transparent 52%),linear-gradient(145deg,#08152e,#243f6c)",
+   "categories": [
+    "quantum",
+    "cryptography",
+    "QKD",
+    "PQC",
+    "security",
+    "양자암호",
+    "양자키분배",
+    "양자내성암호",
+    "보안"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-information-economics",
+   "index": 38,
+   "href": "/research/information-economics/",
+   "external": false,
+   "title": "정보경제학의 3대 연구문제",
+   "summary": "역선택·도덕적 해이·신호와 스크리닝을 플랫폼·교육·조달·보험 데이터의 가설, 종속변수, DID·RD·패널 식별전략으로 전환합니다.",
+   "badges": [
+    "New · Info Econ",
+    "Asymmetric Information"
+   ],
+   "tags": [
+    "Adverse Selection · Moral Hazard · Signaling"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "i",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(244,197,107,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(105,183,255,.34),transparent 50%),linear-gradient(145deg,#08152e,#20385f)",
+   "categories": [
+    "economy",
+    "tools",
+    "ai"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-researcher-vision",
+   "index": 39,
+   "href": "/research/researcher-vision/",
+   "external": false,
+   "title": "보이는 통계 너머의 현실을 읽는 연구자",
+   "summary": "북한의 가려진 경제를 간접지표로 읽어 온 경험을 한국의 청년고용·자산·주거격차 연구로 확장하는 연구 비전입니다.",
+   "badges": [
+    "New · Vision",
+    "GIS × Economy"
+   ],
+   "tags": [
+    "북한 경제 · 공간계량 · 정책효과"
+   ],
+   "action": "글 읽기 →",
+   "emoji": "◉",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(101,216,208,.48),transparent 52%),radial-gradient(circle at 80% 78%,rgba(124,169,255,.34),transparent 50%),linear-gradient(145deg,#071521,#15314a)",
+   "categories": [
+    "urban",
+    "economy",
+    "tools"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-random-forest",
+   "index": 40,
+   "href": "/research/random-forest/",
+   "external": false,
+   "title": "Random Forest 연구 대시보드",
+   "summary": "기업 부도 예측에서 공간 변수의 증분 예측력을 브라우저 내 Random Forest로 학습하고 OOB·ROC·변수중요도로 검증합니다.",
+   "badges": [
+    "New · AI Lab",
+    "Random Forest"
+   ],
+   "tags": [
+    "앙상블 · 신용위험 · 공간변수"
+   ],
+   "action": "실험실 열기 →",
+   "emoji": "🌲",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(95,224,168,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(88,215,255,.32),transparent 50%),linear-gradient(145deg,#06201a,#0f3d33)",
+   "categories": [
+    "ai",
+    "tools",
+    "urban"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-ai-freshness",
+   "index": 41,
+   "href": "/research/ai-freshness/",
+   "external": false,
+   "title": "AI 모델과 실시간 검색 데이터",
+   "summary": "GPT-4o의 지식 기준 시점과 2023~2026년 Google·Naver 검색 동향을 사례로, 사전학습과 실시간 조회의 차이를 검증합니다.",
+   "badges": [
+    "AI Lab",
+    "최신성 검증"
+   ],
+   "tags": [
+    "지식 기준 · 검색 연동 · 시계열"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "↻",
+   "visual": "--visual:radial-gradient(circle at 20% 20%,rgba(88,215,255,.42),transparent 50%),linear-gradient(145deg,#101c43,#283c69)",
+   "categories": [
+    "ai",
+    "tools"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-immigration-policy",
+   "index": 42,
+   "href": "/research/immigration-policy/",
+   "external": false,
+   "title": "한국 F‑2·F‑5·F‑6 비자·외국인정책 연구",
+   "summary": "거주·영주·결혼이민 체류자격의 법적 구조, 전환 경로, 정책 변화와 공식 정보원을 한·영으로 비교합니다.",
+   "badges": [
+    "New Research",
+    "Immigration Policy"
+   ],
+   "tags": [
+    "KR · EN · 법무부·법제처·통계청"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "🛂",
+   "visual": "--visual:radial-gradient(circle at 24% 18%,rgba(241,199,122,.5),transparent 52%),radial-gradient(circle at 80% 76%,rgba(79,127,255,.34),transparent 50%),linear-gradient(145deg,#0b1738,#1a2f62)",
+   "categories": [
+    "tools"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "public-data-collector",
+   "index": 43,
+   "href": "/public-data-collector/",
+   "external": false,
+   "title": "공공데이터 수집 기록소",
+   "summary": "부동산·상권·기상 공공데이터 API를 선택해 수집하고 CSV로 변환해 Supabase Storage에 저장합니다.",
+   "badges": [
+    "API",
+    "Collector"
+   ],
+   "tags": [
+    "data.go.kr · Supabase"
+   ],
+   "action": "열기 →",
+   "emoji": "📥",
+   "visual": "--visual:radial-gradient(circle at 22% 24%,rgba(15,122,104,.5),transparent 60%),radial-gradient(circle at 80% 80%,rgba(226,164,75,.28),transparent 60%),linear-gradient(145deg,#0d1b1a,#16302d)",
+   "categories": [
+    "api",
+    "tools"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "did",
+   "index": 44,
+   "href": "/did/",
+   "external": false,
+   "title": "DID 정책효과",
+   "summary": "Google Trends 시계열을 활용한 이중차분(Difference-in-Differences) 평행추세·처치효과와 이벤트 스터디 계수(95% CI) 플롯입니다.",
+   "badges": [
+    "Research",
+    "Econometrics"
+   ],
+   "tags": [
+    "Google Trends · Event Study"
+   ],
+   "action": "열기 →",
+   "emoji": "📐",
+   "visual": "--visual:radial-gradient(circle at 30% 25%,rgba(255,184,67,.42),transparent 52%),linear-gradient(145deg,#1a1208,#2e2010)",
+   "categories": [
+    "economy"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-debate-analyzer",
+   "index": 45,
+   "href": "/research/debate-analyzer/",
+   "external": false,
+   "title": "3자 정치토론 AI 분석기",
+   "summary": "발언량 편향·분석 신뢰도·주장 유형·발언 타임라인을 함께 공개하는 재현 가능한 3자 토론 연구 도구입니다.",
+   "badges": [
+    "V0.3 · Research",
+    "Political Debate"
+   ],
+   "tags": [
+    "Research QA · Claim Matrix"
+   ],
+   "action": "분석하기 →",
+   "emoji": "🗳️",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(241,199,122,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(79,127,255,.36),transparent 50%),linear-gradient(145deg,#0b1738,#253565)",
+   "categories": [
+    "ai",
+    "tools"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "rag-graphrag",
+   "index": 46,
+   "href": "/rag-graphrag/",
+   "external": false,
+   "title": "RAG × GraphRAG 실무 의사결정 보고서",
+   "summary": "검색 파이프라인, 그래프 질의 모드, 비용 구조와 도입 로드맵을 인터랙티브하게 비교합니다.",
+   "badges": [
+    "New Report",
+    "AI Architecture"
+   ],
+   "tags": [
+    "STARGATE Research · 개정 2026.10"
+   ],
+   "action": "보고서 열기 →",
+   "emoji": "◎",
+   "visual": "--visual:radial-gradient(circle at 24% 18%,rgba(82,211,255,.5),transparent 52%),radial-gradient(circle at 80% 76%,rgba(165,123,255,.42),transparent 50%),linear-gradient(145deg,#0b1930,#132847)",
+   "categories": [
+    "ai"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-riemann-hypothesis",
+   "index": 47,
+   "href": "/research/riemann-hypothesis/",
+   "external": false,
+   "title": "리만 가설 — AI 형식 증명과 검증",
+   "summary": "Levent Alpöge·Claude의 2026년 증명 발표, Lean·Mathlib 검증 및 Clay 공식 미해결 상태를 구분해 분석합니다.",
+   "badges": [
+    "2026.11 · Lean 검증 발표",
+    "Millennium Problem"
+   ],
+   "tags": [
+    "수론 · 증명 검증 · 공식 출처"
+   ],
+   "action": "연구 콘텐츠 →",
+   "emoji": "ζ",
+   "visual": "--visual:radial-gradient(circle at 20% 25%,rgba(107,222,255,.52),transparent 52%),linear-gradient(145deg,#08152e,#1d4b69)",
+   "categories": [
+    "riemann",
+    "hypothesis",
+    "zeta",
+    "lean",
+    "mathlib",
+    "claude",
+    "number",
+    "theory",
+    "리만",
+    "가설",
+    "제타함수",
+    "소수",
+    "형식증명"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-p-vs-np",
+   "index": 48,
+   "href": "/research/p-vs-np/",
+   "external": false,
+   "title": "P vs NP — 검증과 해결의 차이",
+   "summary": "P·NP의 정식 정의, NP-완전성, 증명 장벽과 3-SAT 실험을 통해 왜 여전히 미해결인지 설명합니다.",
+   "badges": [
+    "Unsolved · 2026.11",
+    "3-SAT 실험"
+   ],
+   "tags": [
+    "계산복잡도 · 알고리즘 · 교육 실험"
+   ],
+   "action": "연구 콘텐츠 →",
+   "emoji": "P≠NP?",
+   "visual": "--visual:radial-gradient(circle at 20% 25%,rgba(181,153,255,.5),transparent 52%),linear-gradient(145deg,#10112f,#363171)",
+   "categories": [
+    "p",
+    "vs",
+    "np",
+    "p=np",
+    "complexity",
+    "SAT",
+    "NP",
+    "complete",
+    "계산복잡도",
+    "NP완전",
+    "조합최적화",
+    "증명",
+    "난제"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-contradiction-lab",
+   "index": 49,
+   "href": "/research/contradiction-lab/",
+   "external": false,
+   "title": "모순연구소 — AI는 인간의 모순을 풀 수 있는가",
+   "summary": "심슨·브라에스·제본스·굿하트 등 16개 모순을 5유형으로 분류하고 AI의 해소·완화·명시화 범위를 판정하는 대시보드입니다.",
+   "badges": [
+    "New · Lab",
+    "Contradiction × AI"
+   ],
+   "tags": [
+    "행동경제 · 게임이론 · 사회선택"
+   ],
+   "action": "연구소 열기 →",
+   "emoji": "⇄",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(255,107,113,.48),transparent 52%),radial-gradient(circle at 80% 78%,rgba(105,183,255,.34),transparent 50%),linear-gradient(145deg,#0b1030,#2a2c62)",
+   "categories": [
+    "ai",
+    "tools"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-climate-algebraic-geometry",
+   "index": 50,
+   "href": "/research/climate-algebraic-geometry/",
+   "external": false,
+   "title": "기후변화 난제 3가지",
+   "summary": "티핑포인트 판별다양체, 복합재난 열대 위험다양체, 탄소 플럭스 식별가능성을 연구문제로 정의합니다.",
+   "badges": [
+    "New · Climate",
+    "Algebraic Geometry"
+   ],
+   "tags": [
+    "기후 · 열대기하 · 탄소순환"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "△",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(70,224,178,.5),transparent 52%),linear-gradient(145deg,#071418,#153c45)",
+   "categories": [
+    "urban",
+    "economy",
+    "tools"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-korea-challenges",
+   "index": 51,
+   "href": "/research/korea-challenges/",
+   "external": false,
+   "title": "대한민국의 난제 3가지",
+   "summary": "저출생·지역소멸, 수도권 집중·공간 불균형, 가계부채·부동산 금융위험을 비선형 시스템으로 정식화합니다.",
+   "badges": [
+    "New · Korea",
+    "Systems Research"
+   ],
+   "tags": [
+    "인구 · 국토 · 금융"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "K",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(244,197,107,.48),transparent 52%),radial-gradient(circle at 80% 78%,rgba(255,107,113,.32),transparent 50%),linear-gradient(145deg,#08152e,#263a68)",
+   "categories": [
+    "urban",
+    "economy",
+    "tools"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-korean-unification-challenges",
+   "index": 52,
+   "href": "/research/korean-unification-challenges/",
+   "external": false,
+   "title": "한반도 통일의 난제 3가지",
+   "summary": "비핵화·안보전환, 경제·화폐·재정 통합, 법제·재산권·공간 통합을 실행가능 경로와 식별성 문제로 정식화합니다.",
+   "badges": [
+    "New · Unification",
+    "Transition Systems"
+   ],
+   "tags": [
+    "안보 · 경제 · 제도공간"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "U",
+   "visual": "--visual:radial-gradient(circle at 24% 18%,rgba(99,215,173,.46),transparent 52%),radial-gradient(circle at 80% 78%,rgba(112,200,255,.32),transparent 50%),linear-gradient(145deg,#071426,#183c54)",
+   "categories": [
+    "urban",
+    "economy",
+    "tools"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-quantum-physics-challenges",
+   "index": 53,
+   "href": "/research/quantum-physics-challenges/",
+   "external": false,
+   "title": "현대 양자물리학의 3대 난제",
+   "summary": "양자측정, 양자중력, 강상관 양자다체계를 이론·실험·검증 기준이 연결된 연구문제로 정리합니다.",
+   "badges": [
+    "New · Quantum",
+    "Foundations × Emergence"
+   ],
+   "tags": [
+    "측정 · 시공간 · 양자물질"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "Ψ",
+   "visual": "--visual:radial-gradient(circle at 24% 18%,rgba(169,139,255,.55),transparent 50%),radial-gradient(circle at 82% 76%,rgba(88,215,255,.38),transparent 48%),linear-gradient(145deg,#080d22,#27245f)",
+   "categories": [
+    "ai",
+    "tools"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-deep-earth-ocean-challenges",
+   "index": 54,
+   "href": "/research/deep-earth-ocean-challenges/",
+   "external": false,
+   "title": "심해·지구 내부의 난제",
+   "summary": "심해저 관측 공백, 열수분출공, 암흑 산소, 내핵, 자기장 역전, 맨틀 바닥 이상체를 역문제 관점의 연구 질문으로 정리합니다.",
+   "badges": [
+    "New · Deep Earth",
+    "Ocean × Geophysics"
+   ],
+   "tags": [
+    "심해 · 내핵 · 자기장 · 맨틀"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "◎",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(79,209,232,.5),transparent 52%),radial-gradient(circle at 82% 80%,rgba(255,138,76,.4),transparent 50%),linear-gradient(145deg,#050d18,#12324f)",
+   "categories": [
+    "urban",
+    "economy",
+    "tools"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-disease-challenges",
+   "index": 55,
+   "href": "/research/disease-challenges/",
+   "external": false,
+   "title": "질병의 3대 난제",
+   "summary": "암, 신경퇴행성 질환, 감염병·항생제 내성을 진화·비가역성·치료저항성의 연구문제로 정리합니다.",
+   "badges": [
+    "New · Disease",
+    "Evolution × Complex Systems"
+   ],
+   "tags": [
+    "암 · 뇌 · 감염·내성"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "✚",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(85,224,176,.55),transparent 52%),radial-gradient(circle at 82% 78%,rgba(255,123,123,.34),transparent 50%),linear-gradient(145deg,#071b17,#17473d)",
+   "categories": [
+    "ai",
+    "tools"
+   ],
+   "primary": "essays",
+   "group": "grand-challenges",
+   "group_title": "난제·에세이",
+   "lane": "essays"
+  },
+  {
+   "id": "research-kmo-combinatorics",
+   "index": 56,
+   "href": "/research/kmo-combinatorics/",
+   "external": false,
+   "title": "KMO 조합 연계 훈련 10선",
+   "summary": "나머지 분류, 부분집합, 색칠, 격자 도형, 경로 점화식부터 시작해 쉬운 문제 → 중간 문제 순서로 훈련합니다.",
+   "badges": [
+    "자체 연습 10개",
+    "KMO · 조합"
+   ],
+   "tags": [
+    "자체 연습 · 공식 기출 별도 연결"
+   ],
+   "action": "훈련 시작 →",
+   "emoji": "∑",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(129,140,248,.54),transparent 52%),radial-gradient(circle at 82% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#10132b,#173f52)",
+   "categories": [
+    "education",
+    "tools"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-seoul-science-high-admission",
+   "index": 57,
+   "href": "/research/seoul-science-high-admission/",
+   "external": false,
+   "title": "서울과고 3단계 전형 연구",
+   "summary": "2024~2026 보관 비교에 2027학년도 요강·9월 후속 공지를 추가 대조하고, 공개 원문과 미확인 과거 자료를 구분합니다.",
+   "badges": [
+    "New Research",
+    "Admissions · Evidence"
+   ],
+   "tags": [
+    "공식 요강 · 기출 범위 · 실전 루브릭"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "Σ",
+   "visual": "--visual:radial-gradient(circle at 24% 18%,rgba(93,211,255,.48),transparent 52%),radial-gradient(circle at 80% 76%,rgba(241,199,122,.36),transparent 50%),linear-gradient(145deg,#09182f,#183b68)",
+   "categories": [
+    "education",
+    "tools"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-math-archive",
+   "index": 58,
+   "href": "/research/math/archive/",
+   "external": false,
+   "title": "중등 수학 문제 14문제 아카이브",
+   "summary": "성대경시형 중1·중2·중3 각 3문제와 생각하는황소형 5문제를 데이터셋으로 관리합니다. 문제·답·핵심아이디어·풀이·블로그 발행상태를 한 화면에서 탐색합니다.",
+   "badges": [
+    "14 Problems",
+    "Math Archive"
+   ],
+   "tags": [
+    "성대경시형 9 · 황소형 5 · 자동발행 소스"
+   ],
+   "action": "아카이브 →",
+   "emoji": "14",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(241,199,122,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(45,212,191,.28),transparent 50%),linear-gradient(145deg,#11172b,#31446d)",
+   "categories": [
+    "tools",
+    "ai",
+    "education"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-math-2027-june-mock-15",
+   "index": 59,
+   "href": "/research/math/2027-june-mock-15/",
+   "external": false,
+   "title": "2027학년도 6월 평가원 수학 15번",
+   "summary": "절댓값 정적분을 함수의 부호 변화로 번역해 중근·단순근과 삼차함수를 역추론합니다. p·q 슬라이더로 조건을 직접 검증합니다.",
+   "badges": [
+    "2027 · 6월 평가원",
+    "Math II · Q15"
+   ],
+   "tags": [
+    "정적분 · 부호 변화 · 인터랙티브"
+   ],
+   "action": "풀이 보기 →",
+   "emoji": "∫",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(241,199,122,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(79,127,255,.30),transparent 50%),linear-gradient(145deg,#0b1738,#243866)",
+   "categories": [
+    "tools",
+    "ai",
+    "education"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-math-skku-middle-factorial",
+   "index": 60,
+   "href": "/research/math/skku-middle-factorial/",
+   "external": false,
+   "title": "성대경시 중등부 팩토리얼 유형",
+   "summary": "자체 연습문항으로 1000의 소인수 구조와 팩토리얼 나머지를 분석합니다. 특정 대회 문항번호·난도와의 대응은 미검증입니다.",
+   "badges": [
+    "성대경시 · 중2",
+    "Factorial"
+   ],
+   "tags": [
+    "팩토리얼 · 나머지 · 모듈러"
+   ],
+   "action": "풀이 보기 →",
+   "emoji": "!",
+   "visual": "--visual:radial-gradient(circle at 20% 18%,rgba(241,199,122,.50),transparent 52%),radial-gradient(circle at 82% 78%,rgba(129,140,248,.30),transparent 50%),linear-gradient(145deg,#17122a,#283e72)",
+   "categories": [
+    "tools",
+    "education"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-math-thinking-bull-remainder",
+   "index": 61,
+   "href": "/research/math/thinking-bull-remainder/",
+   "external": false,
+   "title": "황소형 배수·나머지 사고력 문제",
+   "summary": "여러 나머지 조건을 최소공배수 하나로 압축한 뒤 7의 배수 조건과 결합합니다. 후보 k를 움직여 답 119를 검증합니다.",
+   "badges": [
+    "생각하는황소형",
+    "Remainder"
+   ],
+   "tags": [
+    "배수 · 나머지 · 최소공배수"
+   ],
+   "action": "풀이 보기 →",
+   "emoji": "≡",
+   "visual": "--visual:radial-gradient(circle at 20% 18%,rgba(217,164,65,.46),transparent 52%),radial-gradient(circle at 82% 78%,rgba(45,212,191,.28),transparent 50%),linear-gradient(145deg,#0b1738,#234f45)",
+   "categories": [
+    "tools",
+    "education"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "cybersecurity",
+   "index": 62,
+   "href": "/cybersecurity/",
+   "external": false,
+   "title": "3AI Cybersecurity Suite",
+   "summary": "LLM 기반 보안 분석·IR 자동화의 개념 설계와 정적 목업입니다. 성능 수치·실제 방어 구현은 미검증입니다.",
+   "badges": [
+    "New Product",
+    "AI Security"
+   ],
+   "tags": [
+    "LLM · RAG · SOC"
+   ],
+   "action": "제품 열기 →",
+   "emoji": "🛡",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(45,212,191,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(232,93,93,.28),transparent 50%),linear-gradient(145deg,#061018,#0a2430)",
+   "categories": [
+    "ai"
+   ],
+   "primary": "operations",
+   "group": "operations-products",
+   "group_title": "운영·제품",
+   "lane": "operations"
+  },
+  {
+   "id": "research-app-privacy",
+   "index": 63,
+   "href": "/research/app-privacy/",
+   "external": false,
+   "title": "스타게이트 에듀 개인정보처리방침",
+   "summary": "앱 출시 전 개인정보 처리 항목·보유기간·이용자 권리와 확정이 필요한 운영 정보를 정리한 검토안입니다.",
+   "badges": [
+    "검토안",
+    "App Privacy"
+   ],
+   "tags": [
+    "2026.09.01 · 시행 전"
+   ],
+   "action": "방침 보기 →",
+   "emoji": "🛡",
+   "visual": "--visual:radial-gradient(circle at 24% 18%,rgba(99,155,255,.48),transparent 52%),linear-gradient(145deg,#101c34,#244a78)",
+   "categories": [
+    "tools"
+   ],
+   "primary": "operations",
+   "group": "operations-products",
+   "group_title": "운영·제품",
+   "lane": "operations"
+  },
+  {
+   "id": "sms",
+   "index": 64,
+   "href": "/sms/",
+   "external": false,
+   "title": "고객 문자 발송 콘솔",
+   "summary": "최대 10명의 고객에게 이름을 반영한 문자를 미리 확인하고 안전하게 일괄 발송합니다.",
+   "badges": [
+    "Operations",
+    "SOLAPI"
+   ],
+   "tags": [
+    "SMS · LMS · 개인화"
+   ],
+   "action": "콘솔 열기 →",
+   "emoji": "✉",
+   "visual": "--visual:radial-gradient(circle at 24% 18%,rgba(104,227,180,.48),transparent 52%),linear-gradient(145deg,#0b2a25,#13443a)",
+   "categories": [
+    "tools"
+   ],
+   "primary": "operations",
+   "group": "operations-products",
+   "group_title": "운영·제품",
+   "lane": "operations"
+  },
+  {
+   "id": "quote-maker",
+   "index": 65,
+   "href": "/quote-maker/",
+   "external": false,
+   "title": "하루 견적서 · Quote Maker",
+   "summary": "항목 입력부터 합계·부가세 자동 계산과 A4 PDF 출력까지 한 번에 처리하는 견적서 도구입니다.",
+   "badges": [
+    "Research Tool",
+    "PDF"
+   ],
+   "tags": [
+    "HTML · PDF · Freemium"
+   ],
+   "action": "열기 →",
+   "emoji": "🧾",
+   "visual": "--visual:radial-gradient(circle at 24% 20%,rgba(255,184,107,.46),transparent 54%),linear-gradient(145deg,#12181f,#1a2438)",
+   "categories": [
+    "tools"
+   ],
+   "primary": "operations",
+   "group": "operations-products",
+   "group_title": "운영·제품",
+   "lane": "operations"
+  },
+  {
+   "id": "dashboard",
+   "index": 66,
+   "href": "https://2026-plan.vercel.app/dashboard",
+   "external": true,
+   "title": "2026 구독 관리 대시보드",
+   "summary": "외부 구독 관리 도구입니다. 2026-10-20 공개 접근은 HTTP 401로 내용·연결 계정·내보내기 기능을 확인하지 못했습니다.",
+   "badges": [
+    "New",
+    "Next.js · Supabase"
+   ],
+   "tags": [
+    "Subscription · Analytics · PWA"
+   ],
+   "action": "대시보드 열기 →",
+   "emoji": "💳",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(129,140,248,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(56,189,248,.3),transparent 50%),linear-gradient(145deg,#11152d,#1d2952)",
+   "categories": [
+    "tools"
+   ],
+   "primary": "operations",
+   "group": "operations-products",
+   "group_title": "운영·제품",
+   "lane": "operations"
+  },
+  {
+   "id": "onenote-notion-status",
+   "index": 67,
+   "href": "/onenote-notion-status/",
+   "external": false,
+   "title": "OneNote · Notion 상태판",
+   "summary": "공개 상태·도달성을 조회하는 도구입니다. 프록시·브라우저 접근 실패는 확인 불가로 표시하며 계정 내부 상태와 구분합니다.",
+   "badges": [
+    "Ops",
+    "Live · Status"
+   ],
+   "tags": [
+    "Status API · Web Probe"
+   ],
+   "action": "열기 →",
+   "emoji": "◎",
+   "visual": "--visual:radial-gradient(circle at 24% 20%,rgba(11,110,153,.52),transparent 54%),radial-gradient(circle at 78% 70%,rgba(15,92,76,.35),transparent 50%),linear-gradient(145deg,#0d1f24,#14302c)",
+   "categories": [
+    "tools"
+   ],
+   "primary": "operations",
+   "group": "operations-products",
+   "group_title": "운영·제품",
+   "lane": "operations"
+  }
+ ],
+ "generated_at": "2026-12-12T12:40:17Z"
+}

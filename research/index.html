@@ -14,6 +14,9 @@
 if(v==='mobile'||v==='fold'||v==='web')localStorage.setItem(k,v);
 var m=localStorage.getItem(k);if(m==='mobile'||m==='fold'){r.classList.add('is-app');if(m==='fold')r.classList.add('is-fold');r.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}}catch(e){}})();
 </script>
+  <script>document.documentElement.classList.add('sg-auth-pending');</script>
+  <link rel="stylesheet" href="/assets/kakao-gate.css?v=20261212-kakao1">
+  <link rel="stylesheet" href="/assets/hub-live.css?v=20261212-live1">
   <link rel="stylesheet" href="/assets/intelligence-hub.css?v=20260904-sort-b">
   <link rel="stylesheet" href="/assets/dashboard-data-status.css?v=20261016">
   <style>
@@ -40,7 +43,7 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold'){r.classList.add('is-a
 <script src="/assets/app-subpage.js?v=20261021-sub" defer></script>
 <link rel="stylesheet" href="/assets/hub-book.css?v=20261112-laptop-1">
 </head>
-<body class="research" data-project-book>
+<body class="research" data-project-book data-auth-gate="research" data-auth-label="연구 대시보드">
   <div class="wrap">
     <nav class="nav" aria-label="주요 메뉴">
       <a class="brand" href="/"><span class="logo">S</span><span>STARGATE.<span style="color:var(--accent)">PORTAL</span><small>INTELLIGENCE</small></span></a>
@@ -54,15 +57,15 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold'){r.classList.add('is-a
         <label class="theme-switch">
           <span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">디자인 테마</span>
           <select data-theme-select aria-label="디자인 테마 선택">
+            <option value="light">라이트(기본)</option>
             <option value="dark">다크</option>
-            <option value="light">화이트</option>
             <option value="ocean">오션</option>
             <option value="mono">모노</option>
           </select>
         </label>
         <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="다음 디자인으로 전환">
           <span class="icon" data-theme-icon aria-hidden="true">☀️</span>
-          <span data-theme-label>화이트</span>
+          <span data-theme-label>다크</span>
         </button>
         <a class="back" href="/">← 포털</a>
       </div>
@@ -87,6 +90,8 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold'){r.classList.add('is-a
     </header>
 
     <main>
+      <section class="live-panel" data-live-panel="research" aria-labelledby="live-panel-title" hidden></section>
+
       <section class="feature" aria-labelledby="observatory-title">
         <div class="feature-grid">
           <div>
@@ -764,6 +769,9 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold'){r.classList.add('is-a
     <footer><span>© 2026 Dongsoo Jung · Stargate Corporation</span><span><a href="/">Portal</a> · <a href="https://github.com/DongsooJung">GitHub</a></span></footer>
   </div>
   <script src="/assets/theme.js?v=20260729f" defer></script>
+  <script src="/assets/kakao-config.js?v=20261212-kakao1" defer></script>
+  <script src="/assets/kakao-auth.js?v=20261212-kakao1" defer></script>
+  <script src="/assets/hub-live.js?v=20261212-live1" defer></script>
   <script src="/assets/intelligence-hub.js?v=20261112-laptop-1" defer></script>
   <script src="/assets/dashboard-card-status.js?v=20261021-source1" defer></script>
   <script src="/assets/usage-analytics.js?v=20260904-usage-path" defer></script>

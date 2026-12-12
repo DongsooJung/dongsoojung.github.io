@@ -2,14 +2,14 @@
   const KEY = 'stargate-theme';
   const THEMES = ['dark', 'light', 'ocean', 'mono'];
   const META = {
+    light: { label: '라이트', icon: '☀️', color: '#ffffff', next: 'dark' },
     dark: { label: '다크', icon: '🌙', color: '#0b1020', next: 'light' },
-    light: { label: '화이트', icon: '☀️', color: '#f6f8fc', next: 'ocean' },
-    ocean: { label: '오션', icon: '🌊', color: '#071a1f', next: 'mono' },
-    mono: { label: '모노', icon: '◼', color: '#f3f2ef', next: 'dark' },
+    ocean: { label: '오션', icon: '🌊', color: '#071a1f', next: 'light' },
+    mono: { label: '모노', icon: '◼', color: '#f3f2ef', next: 'light' },
   };
   const root = document.documentElement;
 
-  const normalize = (theme) => (THEMES.includes(theme) ? theme : 'dark');
+  const normalize = (theme) => (THEMES.includes(theme) ? theme : 'light');
 
   const readSaved = () => {
     try {
@@ -21,8 +21,8 @@
     return null;
   };
 
-  const resolve = () =>
-    readSaved() || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  /* 기본은 항상 흰색(라이트). 다크는 사용자가 고른 경우에만 적용합니다. */
+  const resolve = () => readSaved() || 'light';
 
   const apply = (theme, { persist = false } = {}) => {
     const current = normalize(theme);
@@ -43,7 +43,7 @@
       if (icon) icon.textContent = next.icon;
       if (label) label.textContent = next.label;
       if (!label && !icon) btn.textContent = next.icon;
-      btn.setAttribute('aria-pressed', String(current === 'light' || current === 'mono'));
+      btn.setAttribute('aria-pressed', String(current === 'dark'));
       btn.setAttribute('aria-label', `${next.label} 디자인으로 전환 (현재 ${metaInfo.label})`);
       btn.title = `현재 ${metaInfo.label} · 다음 ${next.label}`;
       btn.dataset.themeCurrent = current;
@@ -80,9 +80,7 @@
     });
   });
 
-  matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', (event) => {
-    if (!readSaved()) apply(event.matches ? 'light' : 'dark');
-  });
+  /* OS 다크 모드로 자동 전환하지 않습니다(사이트 기본 흰색 유지). */
 
   window.StargateTheme = { apply, resolve, KEY, THEMES, META };
 })();

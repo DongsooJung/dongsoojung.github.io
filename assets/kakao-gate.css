@@ -1,0 +1,255 @@
+/*!
+ * STARGATE 카카오 로그인 게이트 · 로그인 사용자 표시
+ * 라이트(흰색) 기본, 다크 테마에서도 읽히도록 토큰을 함께 정의합니다.
+ */
+:root {
+  --sg-gate-bg: #ffffff;
+  --sg-gate-panel: #ffffff;
+  --sg-gate-ink: #101828;
+  --sg-gate-sub: #55617a;
+  --sg-gate-muted: #98a1b0;
+  --sg-gate-line: #e4e9f2;
+  --sg-gate-accent: #1b2a6b;
+  --sg-gate-soft: #f5f7fb;
+  --sg-kakao: #fee500;
+  --sg-kakao-ink: #191600;
+}
+:root[data-theme="dark"],
+:root[data-theme="ocean"] {
+  --sg-gate-bg: #080c14;
+  --sg-gate-panel: #0f172a;
+  --sg-gate-ink: #eef3f8;
+  --sg-gate-sub: #a3afc0;
+  --sg-gate-muted: #718096;
+  --sg-gate-line: #21304e;
+  --sg-gate-accent: #ffb86b;
+  --sg-gate-soft: #111c33;
+}
+:root[data-theme="mono"] {
+  --sg-gate-bg: #f2f1ee;
+  --sg-gate-panel: #ffffff;
+  --sg-gate-ink: #171717;
+  --sg-gate-sub: #525252;
+  --sg-gate-line: #d4d1ca;
+  --sg-gate-accent: #262626;
+  --sg-gate-soft: #eceae5;
+}
+
+/* 잠금 상태에서는 본문을 그리지 않는다(게이트만 보이게). */
+html.sg-auth-pending body > .wrap,
+html.sg-auth-pending body > .shell,
+html.sg-auth-pending body > main.sg-main {
+  visibility: hidden !important;
+}
+
+.sg-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(900px 420px at 50% -10%, rgba(254, 229, 0, .18), transparent 62%),
+    radial-gradient(700px 380px at 90% 110%, rgba(27, 42, 107, .1), transparent 60%),
+    var(--sg-gate-bg);
+  overflow: auto;
+  color: var(--sg-gate-ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+.sg-gate[hidden] { display: none !important; }
+.sg-gate-card {
+  width: min(560px, 100%);
+  background: var(--sg-gate-panel);
+  border: 1px solid var(--sg-gate-line);
+  border-radius: 24px;
+  padding: clamp(26px, 4vw, 40px);
+  box-shadow: 0 24px 70px rgba(16, 24, 40, .12);
+  animation: sg-gate-in .32s ease both;
+}
+@keyframes sg-gate-in {
+  from { opacity: 0; transform: translateY(10px) scale(.99); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-gate-card { animation: none; }
+}
+.sg-gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.sg-gate-brand b {
+  display: block;
+  font-size: 15px;
+  letter-spacing: .04em;
+  color: var(--sg-gate-ink);
+}
+.sg-gate-brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--sg-gate-muted);
+}
+.sg-gate-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #1b2a6b, #2f3f8f);
+  color: #f5b700;
+  font-weight: 800;
+  font-size: 20px;
+  font-family: "Hahmlet", serif;
+}
+.sg-gate-eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--sg-gate-muted);
+}
+.sg-gate-title {
+  margin: 0 0 14px;
+  font-size: clamp(23px, 3.4vw, 30px);
+  line-height: 1.32;
+  letter-spacing: -.02em;
+  font-weight: 800;
+  color: var(--sg-gate-ink);
+}
+.sg-gate-desc {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  color: var(--sg-gate-sub);
+}
+.sg-gate-state {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sg-gate-sub);
+  min-height: 20px;
+}
+.sg-gate-state[data-tone="error"] { color: #d64545; }
+.sg-kakao-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sg-kakao);
+  color: var(--sg-kakao-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter .15s ease, transform .15s ease;
+}
+.sg-kakao-btn:hover { filter: brightness(.96); transform: translateY(-1px); }
+.sg-kakao-btn:active { transform: none; }
+.sg-kakao-btn:disabled { opacity: .6; cursor: progress; transform: none; }
+.sg-kakao-btn:focus-visible {
+  outline: 3px solid rgba(27, 42, 107, .4);
+  outline-offset: 3px;
+}
+.sg-kakao-btn[hidden] { display: none !important; }
+.sg-gate-note {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sg-gate-muted);
+}
+.sg-gate-note a { color: var(--sg-gate-accent); }
+.sg-gate-limit {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--sg-gate-line);
+  font-size: 11.5px;
+  color: var(--sg-gate-muted);
+}
+
+/* 로그인 사용자 표시 */
+.sg-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 4px 3px 4px;
+  border: 1px solid var(--line2, #c7d1df);
+  border-radius: 999px;
+  background: var(--panel, #fff);
+  color: var(--ink, #172033);
+  font-size: 12.5px;
+  line-height: 1;
+  max-width: 100%;
+}
+.sg-user[hidden] { display: none !important; }
+.sg-user-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.sg-user-name {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 9em;
+  padding-left: 2px;
+}
+.sg-user-logout {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: var(--panel2, #eef2f8);
+  color: var(--sub, #506079);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sg-user-logout:hover { color: var(--ink, #172033); }
+.sg-user-logout:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 2px; }
+
+/* 콜백 페이지 */
+.sg-callback {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(900px 420px at 50% -10%, rgba(254, 229, 0, .2), transparent 62%),
+    var(--sg-gate-bg);
+  color: var(--sg-gate-ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.sg-callback-card {
+  width: min(520px, 100%);
+  padding: clamp(26px, 4vw, 38px);
+  background: var(--sg-gate-panel);
+  border: 1px solid var(--sg-gate-line);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(16, 24, 40, .12);
+}
+.sg-callback-desc { margin: 0 0 18px; font-size: 14.5px; color: var(--sg-gate-sub); }
+.sg-callback-actions { display: grid; gap: 12px; margin: 0; }
+.sg-callback-actions[hidden] { display: none !important; }
+.sg-callback-home { text-align: center; font-size: 13px; color: var(--sg-gate-muted); }
+
+@media (max-width: 560px) {
+  .sg-gate { padding: 14px; }
+  .sg-gate-card { border-radius: 20px; }
+  .sg-user-name { max-width: 6.5em; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="mono"]) .sg-gate-avatar { border-color: var(--sg-gate-line); }
+}

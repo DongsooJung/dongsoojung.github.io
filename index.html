@@ -557,8 +557,8 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
     <label class="theme-switch">
       <span class="visually-hidden">디자인 테마</span>
       <select id="theme-select" data-theme-select aria-label="디자인 테마 선택">
+        <option value="light">라이트(기본)</option>
         <option value="dark">다크</option>
-        <option value="light">화이트</option>
         <option value="ocean">오션</option>
         <option value="mono">모노</option>
       </select>
@@ -581,7 +581,7 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
     </label>
     <button class="theme-toggle" id="theme-toggle" type="button" data-theme-toggle aria-label="다음 디자인으로 전환" aria-pressed="false">
       <span class="icon" id="theme-toggle-icon" data-theme-icon aria-hidden="true">☀️</span>
-      <span id="theme-toggle-label" data-theme-label>화이트</span>
+      <span id="theme-toggle-label" data-theme-label>다크</span>
     </button>
   </nav>
 
@@ -744,6 +744,7 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
         <div class="hub-meta"><span>AI · Data · Research · Korea Intelligence</span><b>글로벌 허브 →</b></div>
       </a>
     </div>
+    <div class="live-panel" data-live-panel="portal" aria-label="포털 라이브 인덱스" hidden style="margin-top:18px"></div>
     <div class="cta" id="kakao-send-cta" style="margin-top:18px" hidden>
       <a class="btn ghost" href="https://stargateedu.co.kr/kakao-send/">🟡 카카오톡 보내기</a>
     </div>
@@ -2060,7 +2061,9 @@ if ('serviceWorker' in navigator) {
   <script src="/assets/dashboard-data-status.js?v=20261015-1" defer></script>
 <script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
 <script src="/assets/home-media.js?v=20261127-2" defer></script>
+<link rel="stylesheet" href="/assets/hub-live.css?v=20261212-live1">
 <link rel="stylesheet" href="/assets/agent-village-popup.css?v=20261206-3">
+<script src="/assets/hub-live.js?v=20261212-live1" defer></script>
 <script src="/assets/agent-village-popup.js?v=20261210-2" defer></script>
 </body>
 </html>
