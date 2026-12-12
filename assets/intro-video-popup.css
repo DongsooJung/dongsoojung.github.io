@@ -10,6 +10,7 @@
 
 /* 모달 */
 .stg-intro{margin:auto;padding:0;border:0;background:transparent;width:min(960px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:visible;color:#172033;font-family:var(--font-sans,"IBM Plex Sans KR",system-ui,sans-serif)}
+.stg-intro:focus,.stg-intro:focus-visible{outline:none}
 .stg-intro::backdrop{background:rgba(12,18,32,.56);backdrop-filter:blur(3px)}
 .stg-intro-card{position:relative;display:flex;flex-direction:column;max-height:calc(100dvh - 24px);overflow:auto;background:#fff;border:1px solid #dde4ee;border-radius:20px;box-shadow:0 28px 70px rgba(12,20,38,.3)}
 

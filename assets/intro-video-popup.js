@@ -136,6 +136,7 @@
 
     dlg = document.createElement('dialog');
     dlg.className = 'stg-intro';
+    dlg.setAttribute('tabindex', '-1');
     dlg.setAttribute('aria-labelledby', 'stg-intro-title');
     dlg.setAttribute('aria-describedby', 'stg-intro-desc');
     dlg.innerHTML =
@@ -222,7 +223,7 @@
   function open() {
     build();
     if (dlg.open) {
-      el.close.focus({ preventScroll: true });
+      dlg.focus({ preventScroll: true });
       return;
     }
     previousFocus = document.activeElement;
@@ -243,7 +244,8 @@
     }
     syncPlayButton();
     syncProgress();
-    el.close.focus({ preventScroll: true });
+    /* 포커스를 팝업 카드에 두어 제목·설명이 바로 읽히고, 키보드 Tab으로 컨트롤에 들어갑니다. */
+    dlg.focus({ preventScroll: true });
   }
 
   function close() {
