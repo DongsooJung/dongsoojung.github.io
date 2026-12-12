@@ -1,0 +1,392 @@
+/**
+ * STARGATE 멤버십 게이트 (1단계 유료화) — 기존 `stargate` Worker 안에서 동작한다.
+ *
+ * 경로: /api/members/*
+ *   GET  /api/members/health            공개 · 상태
+ *   GET  /api/members/config            공개 · 등급·엑셀 수
+ *   GET  /api/members/me                Bearer(카카오 액세스 토큰) · 등급 확인
+ *   GET  /api/members/catalog?hub=all   Free는 전략 5 + 연구 5 샘플, Pro는 113개 전체
+ *   GET  /api/members/files             Pro면 15분 서명 링크가 붙은 엑셀 13종
+ *   GET  /api/members/file/<이름>?t=    서명 토큰으로 엑셀 내려받기
+ *   POST /api/members/apply             입금 신청 접수(KV 180일 보관)
+ *
+ * 등급 근거는 KV `PRO_USERS` 조회 결과뿐이다. 브라우저가 보낸 등급은 쓰지 않는다.
+ * 엑셀 파일은 이 모듈이 직접 import해 번들에 넣고(공개 URL 없음), 서명 토큰이 있어야만 내려준다.
+ */
+import manifest from './members/files/manifest.json';
+import file01 from './members/files/01-strategy-catalog.xlsx';
+import file02 from './members/files/02-research-catalog.xlsx';
+import file03 from './members/files/03-ai-financials.xlsx';
+import file04 from './members/files/04-bestseller-2026.xlsx';
+import file05 from './members/files/05-startup-industries.xlsx';
+import file06 from './members/files/06-crime-statistics.xlsx';
+import file07 from './members/files/07-airport-congestion.xlsx';
+import file08 from './members/files/08-monthly-marriages.xlsx';
+import file09 from './members/files/09-household-finance.xlsx';
+import file10 from './members/files/10-court-auction-house.xlsx';
+import file11 from './members/files/11-court-auction-commercial.xlsx';
+import file12 from './members/files/12-startup-sole-proprietors.xlsx';
+import file13 from './members/files/13-startup-corporations.xlsx';
+
+const EXCEL = new Map([
+  ['01-strategy-catalog.xlsx', file01],
+  ['02-research-catalog.xlsx', file02],
+  ['03-ai-financials.xlsx', file03],
+  ['04-bestseller-2026.xlsx', file04],
+  ['05-startup-industries.xlsx', file05],
+  ['06-crime-statistics.xlsx', file06],
+  ['07-airport-congestion.xlsx', file07],
+  ['08-monthly-marriages.xlsx', file08],
+  ['09-household-finance.xlsx', file09],
+  ['10-court-auction-house.xlsx', file10],
+  ['11-court-auction-commercial.xlsx', file11],
+  ['12-startup-sole-proprietors.xlsx', file12],
+  ['13-startup-corporations.xlsx', file13]
+]);
+
+const SITE_ORIGINS = new Set([
+  'https://stargateedu.co.kr',
+  'https://www.stargateedu.co.kr',
+  'https://stargate.stargate8225.workers.dev'
+]);
+
+// 무료 샘플로 내보내는 카드 (전략 5 + 연구 5)
+const SAMPLE_IDS = {
+  strategy: [
+    'strategy-platform-financial-analysis',
+    'strategy-ai-financials',
+    'strategy-coupang-commerce',
+    'strategy-musinsa-financial',
+    'strategy-q4-45day'
+  ],
+  research: [
+    'research-urban-atlas',
+    'research-exchange-rate',
+    'research-trade',
+    'research-startup-industries',
+    'research-airport-congestion'
+  ]
+};
+
+const HUB_FILES = {
+  strategy: '/assets/data/strategy-catalog.json',
+  research: '/assets/data/research-catalog.json'
+};
+
+const PRO_TIERS = new Set(['pro', 'b2b', 'team', 'owner']);
+
+function corsHeaders(origin) {
+  const headers = {
+    Vary: 'Origin',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Max-Age': '600'
+  };
+  if (origin && SITE_ORIGINS.has(origin)) headers['Access-Control-Allow-Origin'] = origin;
+  return headers;
+}
+
+function json(value, status = 200, origin = null) {
+  return new Response(JSON.stringify(value), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      ...corsHeaders(origin)
+    }
+  });
+}
+
+function truncate(value, max = 120) {
+  return typeof value === 'string' ? value.slice(0, max) : '';
+}
+
+function safeParse(raw) {
+  if (typeof raw !== 'string') return raw;
+  try {
+    return JSON.parse(raw);
+  } catch (_) {
+    return raw;
+  }
+}
+
+function tierOf(raw) {
+  if (!raw) return null;
+  let tier = raw;
+  if (typeof raw === 'object') {
+    tier = raw.tier ?? raw.plan ?? raw.status ?? '';
+  } else if (typeof raw === 'string') {
+    const text = raw.trim();
+    if (text.startsWith('{')) {
+      const parsed = safeParse(text);
+      tier = parsed && typeof parsed === 'object' ? (parsed.tier ?? parsed.plan ?? parsed.status ?? '') : text;
+    } else {
+      tier = text;
+    }
+  }
+  const normalized = String(tier || '').trim().toLowerCase();
+  return normalized || null;
+}
+
+async function readJson(request, limit = 8192) {
+  const text = await request.text();
+  if (text.length > limit) throw new Error('payload_too_large');
+  try {
+    return JSON.parse(text || '{}');
+  } catch (_) {
+    throw new Error('invalid_json');
+  }
+}
+
+/** 카카오 액세스 토큰을 카카오 서버에서 검증하고 회원번호를 돌려준다. */
+async function verifyKakao(accessToken) {
+  const response = await fetch('https://kapi.kakao.com/v2/user/me', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8'
+    },
+    body: new URLSearchParams({ property_keys: JSON.stringify(['kakao_account.profile.nickname']) }).toString()
+  });
+  if (response.status === 401) return { ok: false, status: 401, error: '카카오 토큰이 만료되었습니다. 다시 로그인해 주세요.' };
+  if (!response.ok) return { ok: false, status: 502, error: '카카오 사용자 확인에 실패했습니다.' };
+  const me = await response.json();
+  const id = me && me.id ? String(me.id) : '';
+  if (!id) return { ok: false, status: 502, error: '카카오 회원번호를 읽지 못했습니다.' };
+  const profile = (me.kakao_account && me.kakao_account.profile) || {};
+  return { ok: true, id, nickname: profile.nickname || (me.properties && me.properties.nickname) || '' };
+}
+
+async function resolveMember(request, env) {
+  const header = request.headers.get('authorization') || '';
+  const match = /^Bearer\s+(.+)$/i.exec(header.trim());
+  if (!match) return { member: null, anonymous: true };
+  const verified = await verifyKakao(match[1].trim());
+  if (!verified.ok) return { member: null, error: verified };
+  const raw = await env.PRO_USERS.get(verified.id);
+  const tier = tierOf(raw);
+  return {
+    member: {
+      id: verified.id,
+      nickname: verified.nickname,
+      tier: PRO_TIERS.has(tier) ? tier : 'free',
+      pro: PRO_TIERS.has(tier),
+      record: raw ? safeParse(raw) : null
+    }
+  };
+}
+
+async function loadCatalog(env, hub) {
+  const asset = await env.ASSETS.fetch(new Request(`https://assets.local${HUB_FILES[hub]}`));
+  if (!asset.ok) throw new Error(`catalog_missing:${hub}`);
+  return asset.json();
+}
+
+function sampleCards(catalog, hub) {
+  const cards = catalog.cards || [];
+  const wanted = SAMPLE_IDS[hub] || [];
+  const picked = [];
+  for (const id of wanted) {
+    const found = cards.find(card => card.id === id);
+    if (found) picked.push({ ...found, sample: true });
+  }
+  for (const card of cards) {
+    if (picked.length >= 5) break;
+    if (!picked.some(item => item.id === card.id)) picked.push({ ...card, sample: true });
+  }
+  return picked.slice(0, 5);
+}
+
+async function catalogResponse(env, hub, member, origin) {
+  const catalogs = hub === 'all' ? ['strategy', 'research'] : [hub];
+  const payload = { tier: member && member.pro ? member.tier : 'free', pro: Boolean(member && member.pro), hubs: {} };
+  for (const name of catalogs) {
+    const catalog = await loadCatalog(env, name);
+    const cards = catalog.cards || [];
+    const groups = catalog.groups || [];
+    if (member && member.pro) {
+      payload.hubs[name] = { title: catalog.title, count: catalog.count ?? cards.length, groups, cards, locked: false };
+    } else {
+      payload.hubs[name] = {
+        title: catalog.title,
+        count: catalog.count ?? cards.length,
+        groups,
+        cards: sampleCards(catalog, name),
+        locked: true,
+        sampleSize: 5,
+        total: catalog.count ?? cards.length
+      };
+    }
+  }
+  if (hub === 'all') {
+    payload.totals = {
+      strategy: payload.hubs.strategy.count,
+      research: payload.hubs.research.count,
+      total: payload.hubs.strategy.count + payload.hubs.research.count
+    };
+  }
+  return json(payload, 200, origin);
+}
+
+async function filesResponse(env, member, origin, url) {
+  const files = manifest.files || [];
+  if (!member || !member.pro) {
+    return json({
+      pro: false,
+      label: manifest.label,
+      count: files.length,
+      files: [],
+      hint: 'Pro 등급에서 엑셀 13종 다운로드 링크가 열립니다.'
+    }, 200, origin);
+  }
+  const token = crypto.randomUUID().replaceAll('-', '') + Math.random().toString(36).slice(2, 10);
+  const expiresAt = Date.now() + 15 * 60 * 1000;
+  await env.PRO_USERS.put(`dl:${token}`, JSON.stringify({ id: member.id, exp: expiresAt }), { expirationTtl: 900 });
+  const base = url.origin;
+  return json({
+    pro: true,
+    label: manifest.label,
+    version: manifest.version,
+    count: files.length,
+    expiresAt,
+    files: files.map(file => ({
+      ...file,
+      url: `${base}/api/members/file/${encodeURIComponent(file.file)}?t=${token}`
+    }))
+  }, 200, origin);
+}
+
+function contentDisposition(filename) {
+  const ascii = filename.replace(/[^\x20-\x7E]/g, '_');
+  return `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(filename)}`;
+}
+
+async function downloadResponse(env, url) {
+  const token = url.searchParams.get('t') || '';
+  if (!token || !/^[a-z0-9]{16,80}$/i.test(token)) {
+    return new Response('다운로드 권한이 없습니다. Pro 로그인 후 다시 받아 주세요.', { status: 401, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  const raw = await env.PRO_USERS.get(`dl:${token}`);
+  if (!raw) {
+    return new Response('다운로드 링크가 만료되었습니다. 멤버십 화면에서 다시 받아 주세요.', { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  const grant = safeParse(raw);
+  if (!grant || Number(grant.exp) < Date.now()) {
+    return new Response('다운로드 링크가 만료되었습니다.', { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  const name = decodeURIComponent(url.pathname.split('/').pop() || '');
+  const entry = (manifest.files || []).find(file => file.file === name);
+  const data = EXCEL.get(name);
+  if (!entry || !data) return new Response('없는 파일입니다.', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  return new Response(data, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': contentDisposition(entry.title ? `${entry.title}.xlsx` : name),
+      'Cache-Control': 'private, max-age=0, no-store',
+      'X-Content-Type-Options': 'nosniff'
+    }
+  });
+}
+
+async function applyResponse(request, env, origin) {
+  let body;
+  try {
+    body = await readJson(request, 8192);
+  } catch (error) {
+    return json({ error: error.message === 'payload_too_large' ? '입력이 너무 깁니다.' : '요청 형식이 올바르지 않습니다.' }, 400, origin);
+  }
+  const email = truncate(body.email, 160).trim();
+  const depositor = truncate(body.depositor, 60).trim();
+  const tier = truncate(body.tier, 20).trim() || 'pro-personal';
+  const memo = truncate(body.memo, 500).trim();
+  const name = truncate(body.name, 60).trim();
+  const kakaoId = /^\d{4,20}$/.test(String(body.kakaoId || '')) ? String(body.kakaoId) : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ error: '이메일 주소를 확인해 주세요.' }, 400, origin);
+  if (depositor.length < 2) return json({ error: '입금자명을 2자 이상 적어 주세요.' }, 400, origin);
+  if (!['pro-personal', 'b2b-team'].includes(tier)) return json({ error: '희망 등급을 골라 주세요.' }, 400, origin);
+  const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const record = {
+    id,
+    tier,
+    email,
+    depositor,
+    name,
+    memo,
+    kakaoId,
+    nickname: truncate(body.nickname, 40),
+    receivedAt: new Date().toISOString(),
+    status: 'received'
+  };
+  await env.PRO_USERS.put(`apply:${record.receivedAt}:${id}`, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 180 });
+  return json({
+    ok: true,
+    id,
+    tier,
+    receivedAt: record.receivedAt,
+    next: '입금 계좌와 금액을 담당자가 신청서의 이메일로 안내합니다. 입금 확인 후 Pro가 열립니다.'
+  }, 200, origin);
+}
+
+function configResponse(origin) {
+  return json({
+    tiers: [
+      { id: 'free', name: 'Free', price: 0, period: '평생', summary: '전략·연구 샘플 10개', features: ['전략 인사이트 샘플 5개', '연구 대시보드 샘플 5개', '카카오 로그인'] },
+      { id: 'pro-personal', name: 'Pro 개인', price: 19000, period: '월', summary: '113개 전체 + 엑셀 13종', features: ['전략 44 + 연구 69 전체 열람', '엑셀 13종 다운로드', '월 단위, 언제든 해지'] },
+      { id: 'b2b-team', name: 'B2B·팀', price: 99000, period: '월~', summary: '팀 단위 열람 + 자료 제공', features: ['Pro 개인 전체 포함', '팀 인원 계정 등록', '요청 자료·엑셀 커스텀', '도입 상담'] }
+    ],
+    excelCount: (manifest.files || []).length,
+    excelLabel: manifest.label,
+    catalog: { strategy: 44, research: 69, total: 113 },
+    site: 'https://stargateedu.co.kr'
+  }, 200, origin);
+}
+
+export async function handleMembers(request, env) {
+  const url = new URL(request.url);
+  const origin = request.headers.get('origin');
+  const path = url.pathname.replace(/^\/api\/members/, '') || '/';
+
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  }
+
+  try {
+    if (path === '/' || path === '/health') {
+      return json({ ok: true, worker: 'stargate-members', catalog: { strategy: 44, research: 69, total: 113 }, excel: (manifest.files || []).length }, 200, origin);
+    }
+
+    if (path === '/config' && request.method === 'GET') return configResponse(origin);
+
+    if (path === '/me' && request.method === 'GET') {
+      const { member, error } = await resolveMember(request, env);
+      if (error) return json({ error: error.error }, error.status, origin);
+      if (!member) return json({ signedIn: false, tier: 'free', pro: false }, 200, origin);
+      return json({ signedIn: true, ...member }, 200, origin);
+    }
+
+    if (path === '/catalog' && request.method === 'GET') {
+      const hub = (url.searchParams.get('hub') || 'all').toLowerCase();
+      if (!['all', 'strategy', 'research'].includes(hub)) return json({ error: 'unknown hub' }, 400, origin);
+      const { member, error } = await resolveMember(request, env);
+      if (error) return json({ error: error.error, tier: 'free', pro: false }, 200, origin);
+      return await catalogResponse(env, hub, member, origin);
+    }
+
+    if (path === '/files' && request.method === 'GET') {
+      const { member, error } = await resolveMember(request, env);
+      if (error) return json({ error: error.error }, error.status, origin);
+      return await filesResponse(env, member, origin, url);
+    }
+
+    if (path === '/apply' && request.method === 'POST') return await applyResponse(request, env, origin);
+
+    if (path.startsWith('/file/') && request.method === 'GET') return await downloadResponse(env, url);
+
+    return json({ error: 'not_found' }, 404, origin);
+  } catch (error) {
+    const message = String(error && error.message ? error.message : error);
+    return json({ error: 'server_error', detail: message.slice(0, 160) }, 500, origin);
+  }
+}

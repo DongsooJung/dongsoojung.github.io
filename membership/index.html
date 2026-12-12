@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>멤버십 · STARGATE Intelligence</title>
+  <meta name="description" content="STARGATE Intelligence 멤버십. Free 샘플, Pro 개인(월 19,000원) 113개 전체와 엑셀 13종, B2B·팀(월 99,000원~). 무통장 입금 신청 안내.">
+  <meta name="theme-color" content="#1B2A6B">
+  <link rel="canonical" href="https://stargateedu.co.kr/membership/">
+  <meta property="og:title" content="멤버십 · STARGATE Intelligence">
+  <meta property="og:description" content="Free 샘플 · Pro 개인 월 19,000원 · B2B·팀 월 99,000원~. 전략 44 + 연구 69, 엑셀 13종.">
+  <meta property="og:url" content="https://stargateedu.co.kr/membership/">
+  <script src="/assets/theme-boot.js?v=20261212-members"></script>
+  <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+  <style>
+    :root{
+      --mem-ink:#1F2430; --mem-sub:#5A6273; --mem-line:#E6E9F2; --mem-soft:#F6F7FB;
+      --mem-brand:#1B2A6B; --mem-gold:#F5B700; --mem-good:#1F9D6B;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--mem-ink);font-family:var(--sg-font,"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif);line-height:1.65;word-break:keep-all}
+    a{color:var(--mem-brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--mem-line);flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--mem-ink)}
+    .logo{width:30px;height:30px;border-radius:9px;background:var(--mem-brand);color:#fff;display:grid;place-items:center;font-size:15px}
+    .nav-links{display:flex;gap:18px;font-size:14px;color:var(--mem-sub);flex-wrap:wrap}
+    .nav-links a{color:var(--mem-sub)}
+    .nav-end{display:flex;align-items:center;gap:10px;font-size:14px}
+    .back{color:var(--mem-sub)}
+    .hero{padding:56px 0 28px}
+    .eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--mem-brand);background:var(--mem-soft);border-radius:999px;padding:6px 12px}
+    .hero h1{font-size:clamp(28px,4.4vw,42px);line-height:1.25;margin:16px 0 12px;letter-spacing:-.02em}
+    .hero p.lead{font-size:17px;color:var(--mem-sub);margin:0;max-width:760px}
+    .hero-stats{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;color:var(--mem-sub);font-size:14px}
+    .hero-stats b{display:block;font-size:22px;color:var(--mem-ink)}
+    section{padding:34px 0;border-top:1px solid var(--mem-line)}
+    h2{font-size:23px;margin:0 0 6px;letter-spacing:-.01em}
+    .sec-desc{color:var(--mem-sub);margin:0 0 22px;font-size:15px}
+    .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    @media(max-width:860px){.tiers{grid-template-columns:1fr}}
+    .tier{border:1px solid var(--mem-line);border-radius:16px;padding:22px;background:#fff;box-shadow:var(--sg-shadow,0 2px 8px rgba(36,41,46,.04));display:flex;flex-direction:column;gap:12px}
+    .tier.featured{border-color:var(--mem-brand);box-shadow:0 10px 30px rgba(27,42,107,.12)}
+    .tier h3{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+    .tier .price{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+    .tier .price small{font-size:14px;font-weight:600;color:var(--mem-sub);margin-left:4px}
+    .tier .sum{color:var(--mem-sub);font-size:14px;margin:0}
+    .tier ul{margin:6px 0 0;padding-left:18px;color:var(--mem-sub);font-size:14px}
+    .tier li{margin:4px 0}
+    .badge{font-size:11px;font-weight:700;color:#7a5b00;background:var(--sg-accent-soft,#FFF8E1);border-radius:999px;padding:3px 9px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--mem-line);background:#fff;color:var(--mem-ink);font-weight:700;font-size:15px;cursor:pointer}
+    .btn.primary{background:var(--mem-brand);border-color:var(--mem-brand);color:#fff}
+    .btn.primary:hover{background:#13205a;text-decoration:none}
+    .btn[disabled]{opacity:.55;cursor:not-allowed}
+    .tier .btn{margin-top:auto}
+    .grid-two{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+    @media(max-width:900px){.grid-two{grid-template-columns:1fr}}
+    .excel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media(max-width:700px){.excel{grid-template-columns:1fr}}
+    .excel li{border:1px solid var(--mem-line);border-radius:12px;padding:12px 14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff}
+    .excel li span.note{display:block;color:var(--mem-sub);font-size:12px;margin-top:2px;font-weight:400}
+    .excel li .lock{color:#9AA1B2;font-size:13px;white-space:nowrap}
+    .excel li a.dl{font-weight:700;font-size:13px;white-space:nowrap}
+    .state{border-radius:12px;padding:14px 16px;background:var(--mem-soft);color:var(--mem-sub);font-size:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+    .state b{color:var(--mem-ink)}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:step}
+    @media(max-width:860px){.steps{grid-template-columns:1fr}}
+    .steps li{border:1px solid var(--mem-line);border-radius:14px;padding:18px;font-size:14px;color:var(--mem-sub);background:var(--mem-soft)}
+    .steps li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:var(--mem-brand);color:#fff;font-weight:800;font-size:13px;margin-bottom:10px}
+    .steps li b{display:block;color:var(--mem-ink);font-size:15px;margin-bottom:4px}
+    form.apply{border:1px solid var(--mem-line);border-radius:16px;padding:22px;background:#fff;box-shadow:var(--sg-shadow,0 2px 8px rgba(36,41,46,.04))}
+    form.apply .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:700px){form.apply .row{grid-template-columns:1fr}}
+    label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+    .field{margin-bottom:14px}
+    input,select,textarea{width:100%;min-height:44px;border:1px solid var(--mem-line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;color:var(--mem-ink);background:#fff}
+    textarea{min-height:80px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(27,42,107,.25);border-color:var(--mem-brand)}
+    .hint{font-size:12px;color:var(--mem-sub);margin:6px 0 0}
+    .result{margin-top:14px;border-radius:12px;padding:14px;font-size:14px;display:none}
+    .result.ok{display:block;background:#EDFBF4;border:1px solid #BFE9D6;color:#12603F}
+    .result.err{display:block;background:#FFF5F5;border:1px solid #FFD5D5;color:#A02424}
+    .result pre{white-space:pre-wrap;font-family:var(--sg-font-mono,monospace);font-size:12px;background:#fff;border:1px solid var(--mem-line);border-radius:8px;padding:10px;margin:10px 0 0;color:var(--mem-ink)}
+    .kakao-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;border-radius:12px;border:0;background:#FEE500;color:#191600;font-weight:800;font-size:15px;cursor:pointer}
+    .avatar{width:26px;height:26px;border-radius:50%;background:var(--mem-soft);border:1px solid var(--mem-line);object-fit:cover}
+    .faq{display:grid;gap:10px}
+    details{border:1px solid var(--mem-line);border-radius:12px;padding:14px 16px;background:#fff}
+    summary{cursor:pointer;font-weight:700;font-size:15px}
+    details p{color:var(--mem-sub);font-size:14px;margin:10px 0 0}
+    footer{padding:30px 0 60px;border-top:1px solid var(--mem-line);color:var(--mem-sub);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .user-chip{align-items:center;gap:8px;font-size:13px;color:var(--mem-sub)}
+    .user-chip[hidden]{display:none}
+    .user-chip button{border:0;background:none;color:var(--mem-brand);font:inherit;cursor:pointer;text-decoration:underline}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true">S</span><span>STARGATE.<span style="color:#F5B700">MEMBERSHIP</span></span></a>
+    <div class="nav-links">
+      <a href="/strategy/">전략 인사이트</a>
+      <a href="/research/">연구 대시보드</a>
+      <a href="/portfolio/">포트폴리오</a>
+      <a href="#apply">입금 신청</a>
+    </div>
+    <div class="nav-end">
+      <span class="sg-user user-chip" data-sg-user hidden><img class="avatar" alt="" data-sg-avatar hidden><span data-sg-name></span><button type="button" data-sg-logout>로그아웃</button></span>
+      <a class="back" href="/">← 포털</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">STARGATE INTELLIGENCE MEMBERSHIP</span>
+    <h1>전략 44, 연구 69.<br>113개 인텔리전스를 한 계정으로.</h1>
+    <p class="lead">STARGATE의 전략 인사이트와 연구 대시보드를 카카오 로그인 하나로 이어서 봅니다. Free는 대표 카드 10개를, Pro는 113개 전체와 엑셀 13종을 엽니다.</p>
+    <div class="hero-stats">
+      <div><b data-stat-strategy>44</b>전략 카드</div>
+      <div><b data-stat-research>69</b>연구 카드</div>
+      <div><b data-stat-excel>13</b>엑셀 자료</div>
+      <div><b>카카오</b>간편 로그인</div>
+    </div>
+  </header>
+
+  <section id="tiers" aria-labelledby="tiers-title">
+    <h2 id="tiers-title">등급</h2>
+    <p class="sec-desc">모든 등급은 같은 카카오 계정으로 열립니다. 결제는 무통장 입금으로 시작하고, 담당자가 입금을 확인하면 등급이 열립니다.</p>
+    <div class="tiers">
+      <article class="tier">
+        <h3>Free</h3>
+        <p class="price">0원</p>
+        <p class="sum">먼저 둘러보기 · 샘플 10개</p>
+        <ul>
+          <li>전략 인사이트 샘플 5개</li>
+          <li>연구 대시보드 샘플 5개</li>
+          <li>카카오 로그인으로 바로 열람</li>
+        </ul>
+        <a class="btn" href="/strategy/">샘플 보기</a>
+      </article>
+      <article class="tier featured">
+        <h3>Pro 개인 <span class="badge">추천</span></h3>
+        <p class="price">월 19,000원</p>
+        <p class="sum">113개 전체 + 엑셀 13종</p>
+        <ul>
+          <li>전략 44 + 연구 69 전체 열람</li>
+          <li>엑셀 13종 언제든 다시 받기</li>
+          <li>월 단위 · 언제든 해지</li>
+        </ul>
+        <a class="btn primary" href="#apply" data-pick-tier="pro-personal">Pro 신청하기</a>
+      </article>
+      <article class="tier">
+        <h3>B2B·팀</h3>
+        <p class="price">월 99,000원<small>~</small></p>
+        <p class="sum">팀 단위 열람 + 자료 제공</p>
+        <ul>
+          <li>Pro 개인 전체 포함</li>
+          <li>팀 인원 계정 등록</li>
+          <li>요청 자료·엑셀 커스텀</li>
+          <li>도입 상담</li>
+        </ul>
+        <a class="btn" href="#apply" data-pick-tier="b2b-team">B2B 상담 신청</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="excel" aria-labelledby="excel-title">
+    <div class="grid-two">
+      <div>
+        <h2 id="excel-title">Pro 엑셀 13종</h2>
+        <p class="sec-desc">사이트에서 계산해 화면에 보여 주는 자료를 그대로 엑셀로 받습니다. Pro로 로그인하면 이 목록의 [받기]가 열립니다.</p>
+        <div class="state" data-state role="status" aria-live="polite">
+          <span data-state-text>회원 상태를 확인하고 있습니다…</span>
+          <button class="kakao-btn" type="button" data-kakao-login hidden style="width:auto;padding:0 18px;min-height:40px">카카오 로그인</button>
+        </div>
+        <ul class="excel" data-excel-list>
+          <li><div>전략 카탈로그 44<span class="note">카드 제목·요약·태그·링크</span></div><span class="lock">Pro</span></li>
+          <li><div>연구 카탈로그 69<span class="note">카드 제목·요약·태그·링크</span></div><span class="lock">Pro</span></li>
+          <li><div>AI 기업 재무<span class="note">분기 매출·이익·현금흐름</span></div><span class="lock">Pro</span></li>
+          <li><div>베스트셀러 2026<span class="note">교보·영풍 월별 20위</span></div><span class="lock">Pro</span></li>
+          <li><div>창업 산업 구조<span class="note">업종별 월별 창업 수</span></div><span class="lock">Pro</span></li>
+          <li><div>범죄 통계<span class="note">분기별 발생·검거</span></div><span class="lock">Pro</span></li>
+          <li><div>공항 혼잡<span class="note">시간대별 탑승객·대기</span></div><span class="lock">Pro</span></li>
+          <li><div>월별 혼인 통계<span class="note">29개월 추이</span></div><span class="lock">Pro</span></li>
+          <li><div>가계금융복지<span class="note">2026 핵심 지표</span></div><span class="lock">Pro</span></li>
+          <li><div>법원경매 주택<span class="note">2026 물건 목록</span></div><span class="lock">Pro</span></li>
+          <li><div>법원경매 상업용<span class="note">2026 물건 목록</span></div><span class="lock">Pro</span></li>
+          <li><div>창업 개인사업자 원표<span class="note">2026 1~9월</span></div><span class="lock">Pro</span></li>
+          <li><div>창업 법인 원표<span class="note">2026 1~9월</span></div><span class="lock">Pro</span></li>
+        </ul>
+        <p class="hint">파일 링크는 로그인한 회원에게만 발급되고 15분 뒤 만료됩니다. 받은 파일은 재배포하지 마세요.</p>
+      </div>
+      <div>
+        <h2>이용 흐름</h2>
+        <p class="sec-desc">가입 절차는 세 단계입니다.</p>
+        <ol class="steps">
+          <li><b>카카오 로그인</b> 로그인하면 지금 등급이 화면에 표시됩니다.</li>
+          <li><b>입금 신청</b> 이메일·입금자명·희망 등급을 남깁니다. 계좌는 담당자가 메일로 안내합니다.</li>
+          <li><b>입금 확인 후 Pro</b> 확인되면 같은 카카오 계정에 Pro가 열리고 엑셀이 풀립니다.</li>
+        </ol>
+        <div class="state" style="margin-top:18px">
+          <span>계좌·금액은 신청 접수 후 <b>이메일로만</b> 안내합니다. 사이트에 계좌를 공개하지 않습니다.</span>
+        </div>
+        <p class="hint">이미 입금했다면 신청서의 메모에 입금 시각을 적어 주세요. 영업일 기준 1일 안에 확인합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" aria-labelledby="apply-title">
+    <h2 id="apply-title">입금 신청</h2>
+    <p class="sec-desc">카카오로 로그인하면 닉네임이 자동으로 채워집니다. 로그인 없이도 신청할 수 있지만, 등급은 카카오 계정에 연결됩니다.</p>
+    <div class="grid-two">
+      <form class="apply" data-apply-form novalidate>
+        <div class="field">
+          <label for="ap-nick">카카오 닉네임 (자동)</label>
+          <input id="ap-nick" name="nickname" type="text" readonly placeholder="로그인하면 자동으로 채워집니다">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="ap-email">이메일 <span aria-hidden="true" style="color:#FA5252">*</span></label>
+            <input id="ap-email" name="email" type="email" autocomplete="email" required placeholder="ansan@example.com">
+          </div>
+          <div class="field">
+            <label for="ap-depositor">입금자명 <span aria-hidden="true" style="color:#FA5252">*</span></label>
+            <input id="ap-depositor" name="depositor" type="text" required placeholder="통장에 찍히는 이름">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ap-tier">희망 등급 <span aria-hidden="true" style="color:#FA5252">*</span></label>
+          <select id="ap-tier" name="tier" required>
+            <option value="pro-personal">Pro 개인 · 월 19,000원</option>
+            <option value="b2b-team">B2B·팀 · 월 99,000원~</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ap-memo">메모 (선택)</label>
+          <textarea id="ap-memo" name="memo" placeholder="입금 시각, 사업자명, 필요한 자료 등"></textarea>
+        </div>
+        <button class="btn primary" type="submit" data-submit style="width:100%">신청 보내기</button>
+        <p class="hint">보내기 어려우면 <a href="mailto:ceo@stargateedu.co.kr?subject=STARGATE%20%EB%A9%A4%EB%B2%84%EC%8B%AD%20%EC%9E%85%EA%B8%88%20%EC%8B%A0%EC%B2%AD">ceo@stargateedu.co.kr</a>로 같은 내용을 보내 주세요.</p>
+        <div class="result" data-result role="status" aria-live="polite"></div>
+      </form>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:17px">신청 전에</h3>
+        <ul style="color:var(--mem-sub);font-size:14px;padding-left:18px;margin:0 0 18px">
+          <li>금액은 부가세 포함입니다.</li>
+          <li>Pro는 신청한 카카오 계정에 열립니다. 계정을 바꾸려면 먼저 알려 주세요.</li>
+          <li>해지·환불 문의는 같은 이메일로 받습니다.</li>
+          <li>자료는 개인 열람용입니다. 재판매·재배포는 안 됩니다.</li>
+        </ul>
+        <h3 style="margin:0 0 8px;font-size:17px">지금 상태</h3>
+        <div class="state"><span data-tier-text>확인 중…</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 것</h2>
+    <div class="faq" style="margin-top:16px">
+      <details>
+        <summary>카카오 로그인만 하면 Pro인가요?</summary>
+        <p>아니요. 로그인은 신원 확인용입니다. Pro는 입금 확인 후 담당자가 계정에 열어 드립니다. Free 상태에서도 대표 카드 10개는 볼 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>엑셀은 어떻게 받나요?</summary>
+        <p>Pro로 로그인하면 이 페이지의 엑셀 목록에 [받기]가 나타납니다. 링크는 15분 동안만 유효하고, 다시 받으면 새 링크가 발급됩니다.</p>
+      </details>
+      <details>
+        <summary>B2B·팀은 무엇이 다른가요?</summary>
+        <p>Pro 개인 전체에 팀 인원 계정 등록, 요청 자료·엑셀 커스텀, 도입 상담이 붙습니다. 인원과 기간에 따라 금액이 달라져 상담 후 확정합니다.</p>
+      </details>
+      <details>
+        <summary>왜 계좌를 바로 보여 주지 않나요?</summary>
+        <p>입금 계좌는 신청서를 남긴 분에게만 이메일로 안내합니다. 사이트에 계좌를 상시 노출하지 않기 위해서입니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 주식회사 별의문 · STARGATE Intelligence</span>
+    <span><a href="/privacy.html">개인정보처리방침</a> · <a href="/contact/">문의</a> · <a href="/strategy/">전략</a> · <a href="/research/">연구</a></span>
+  </footer>
+</div>
+<script src="/assets/kakao-config.js?v=20261212-kakao2"></script>
+<script src="/assets/kakao-auth.js?v=20261212-kakao2"></script>
+<script src="/assets/membership.js?v=20261212-members1" defer></script>
+</body>
+</html>

@@ -5,6 +5,12 @@
   "workers_dev": true,
   "preview_urls": false,
   "ai": {"binding":"AI"},
+  "rules": [
+    {"type": "Data", "globs": ["**/*.xlsx"]}
+  ],
+  "kv_namespaces": [
+    {"binding": "PRO_USERS", "id": "6491843689d643aeb6adf7adf9e2f1a4"}
+  ],
   "routes": [],
   "vars": {
     "CLICK_ALERTS_ENABLED": "true",

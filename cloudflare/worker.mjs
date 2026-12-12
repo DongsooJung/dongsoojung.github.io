@@ -3,8 +3,9 @@ import { AnalyticsStore, RequestError, prepareHistoryImport } from './analytics.
 import { handleRequest } from './routes.mjs';
 import { DashboardStore } from './dashboard-refresh.mjs';
 import { SiteAlerts } from './site-alerts.mjs';
-import {handleChatbot,channelOverlay} from '../server/sms/chatbot.mjs';
+import { handleChatbot,channelOverlay} from '../server/sms/chatbot.mjs';
 import {chatbotAdmin} from '../server/sms/chatbot-admin.mjs';
+import { handleMembers } from './members.mjs';
 
 export class VisitorAnalytics extends DurableObject {
   constructor(ctx, env) {
@@ -64,6 +65,7 @@ export default {
     const path=new URL(request.url).pathname;
     if(path==='/admin/kakao/')return chatbotAdmin(request,env);
     if(path.startsWith('/api/kakao/'))return handleChatbot(request,env);
+    if(path==='/api/members'||path.startsWith('/api/members/'))return handleMembers(request,env);
     return channelOverlay(await handleRequest(request,env,ctx),path);
   },
   scheduled(controller,env,ctx) {
