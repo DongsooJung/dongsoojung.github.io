@@ -465,7 +465,7 @@ async function naverReady(env) {
     const probe = new URL('https://nid.naver.com/oauth2.0/authorize');
     probe.searchParams.set('response_type', 'code');
     probe.searchParams.set('client_id', env.NAVER_CLIENT_ID);
-    probe.searchParams.set('redirect_uri', 'https://stargateedu.co.kr/auth/naver/');
+    probe.searchParams.set('redirect_uri', 'https://stargateedu.co.kr/auth/naver');
     probe.searchParams.set('state', 'probe');
     const response = await fetch(probe.toString(), { headers: { 'User-Agent': 'stargate-members/1.0' } });
     const text = await response.text();

@@ -22,7 +22,7 @@ window.STARGATE_KAKAO = {
   /* 네이버 로그인(네이버 디벨로퍼스 앱 iNvFSi9ppQJaEJpDiGGH · 네이버 로그인 API) */
   naver: {
     clientId: 'iNvFSi9ppQJaEJpDiGGH',
-    redirectUri: 'https://stargateedu.co.kr/auth/naver/',
+    redirectUri: 'https://stargateedu.co.kr/auth/naver',
     defaultReturn: '/membership/'
   },
   /* 구글 로그인(Google Identity Services · ID 토큰을 Worker가 검증) */
