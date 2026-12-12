@@ -245,12 +245,13 @@
   cursor: pointer;
 }
 .live-cmdk-chips {
+  flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--line, #e4e9f2);
-  max-height: 96px;
+  max-height: 120px;
   overflow: auto;
 }
 .live-cmdk-chips:empty { display: none; }

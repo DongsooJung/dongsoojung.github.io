@@ -482,7 +482,13 @@
     });
     palette.querySelector('[data-live-empty]').hidden = results.length > 0;
     var selected = list.querySelector('[aria-selected="true"]');
-    if (selected) selected.scrollIntoView({ block: 'nearest' });
+    if (selected) {
+      /* 목록만 스크롤한다(모달 전체가 움직여 배지 줄이 가려지지 않도록). */
+      var top = selected.offsetTop;
+      var bottom = top + selected.offsetHeight;
+      if (top < list.scrollTop) list.scrollTop = top;
+      else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+    }
   }
 
   function openPalette(badge) {
