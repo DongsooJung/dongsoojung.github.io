@@ -182,7 +182,7 @@
         data.memo ? '메모: ' + data.memo : ''
       ].filter(Boolean).join('\n');
       showResult('ok',
-        '<b>접수했습니다. 접수번호 ' + body.id + '</b><br>' + body.next +
+        '<b>접수했습니다. 접수번호 ' + body.id + '</b><br><br>' + body.next +
         '<pre>' + lines.replace(/</g, '&lt;') + '</pre>' +
         '<p class="hint" style="margin-top:8px">위 내용을 복사해 <a href="mailto:ceo@stargateedu.co.kr?subject=' +
         encodeURIComponent('STARGATE 멤버십 입금 신청 ' + body.id) + '&body=' + encodeURIComponent(lines) +
@@ -198,7 +198,22 @@
     });
   }
 
+  function bindLogout() {
+    /* 이 페이지의 사용자 칩은 HTML에 미리 있으므로, kakao-auth가 만든 칩과 달리
+       로그아웃 핸들러가 자동으로 붙지 않는다. 여기서 직접 연결한다. */
+    var chip = document.querySelector('[data-sg-user]');
+    if (!chip || chip.dataset.logoutBound === '1') return;
+    var button = chip.querySelector('[data-sg-logout]');
+    if (!button) return;
+    chip.dataset.logoutBound = '1';
+    button.addEventListener('click', function () {
+      var done = window.StargateAuth && window.StargateAuth.logout ? window.StargateAuth.logout() : Promise.resolve();
+      Promise.resolve(done).then(function () { location.reload(); }, function () { location.reload(); });
+    });
+  }
+
   function boot() {
+    bindLogout();
     if (LOGIN_BTN) LOGIN_BTN.addEventListener('click', login);
     $$('[data-pick-tier]').forEach(function (node) {
       node.addEventListener('click', function () {
