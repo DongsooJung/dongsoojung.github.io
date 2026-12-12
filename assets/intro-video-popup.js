@@ -293,10 +293,12 @@
 
   function start() {
     if (isHidden()) return;
+    /* '배움 마을' 팝업(0.4초 뒤)보다 먼저 떠서 첫 방문 팝업 자리를 인트로가 갖습니다.
+       인트로를 '오늘 하루 보지 않기'로 쉬는 날에는 배움 마을 팝업이 그대로 뜹니다. */
     setTimeout(function () {
       if (isHidden()) return;
       openAfterOtherDialogs();
-    }, force ? 260 : 700);
+    }, 250);
   }
 
   function init() {
