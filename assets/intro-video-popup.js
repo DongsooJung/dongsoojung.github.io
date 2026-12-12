@@ -1,12 +1,11 @@
-/* 메인 인트로 영상 팝업: 첫 방문 시 10초 인트로 영상을 띄웁니다.
-   - "오늘 하루 보지 않기"는 다음 날 0시까지 localStorage에 저장합니다.
-   - ?popup=intro 로 강제 표시하고, 히어로의 '인트로 영상 다시 보기' 버튼([data-stargate-intro-open])으로 언제든 다시 엽니다.
+/* 메인 인트로 영상 팝업: 자동으로 뜨지 않고 사용자가 열 때만 표시합니다.
+   - 히어로의 '인트로 영상 보기' 버튼([data-stargate-intro-open])을 누르면 열립니다.
+   - ?popup=intro (또는 ?intro=1) 로 주소에서 바로 열 수도 있습니다.
    - 소리는 브라우저 자동재생 정책에 맞춰 muted로 시작하고 '소리 켜기' 버튼으로 켭니다.
    - 다른 팝업(배움 마을)이 열려 있으면 닫힌 뒤에 이어서 엽니다. */
 (function () {
   'use strict';
 
-  var KEY = 'stargate-intro-video-hide-until';
   var VIDEO_SRC = '/assets/video/stargate_intro_10s.mp4';
   var POSTER_SRC = '/assets/video/stargate_intro_10s_poster.jpg';
 
@@ -27,22 +26,6 @@
   var soundOn = false;
   var dragging = false;
   var previousFocus = null;
-
-  function isHidden() {
-    if (force) return false;
-    try {
-      var until = Number(localStorage.getItem(KEY) || 0);
-      return !!(until && Date.now() < until);
-    } catch (_) { return false; }
-  }
-
-  function saveHiddenUntilTomorrow() {
-    try {
-      var d = new Date();
-      d.setHours(24, 0, 0, 0);
-      localStorage.setItem(KEY, String(d.getTime()));
-    } catch (_) {}
-  }
 
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) seconds = 0;
@@ -160,7 +143,6 @@
           '<button type="button" class="stg-intro-fs" aria-label="영상 전체 화면으로 보기">' + ICON_FS + '</button>' +
         '</div>' +
         '<div class="stg-intro-foot">' +
-          '<label class="stg-intro-hide"><input type="checkbox" class="stg-intro-hide-box"> <span>오늘 하루 보지 않기</span></label>' +
           '<button type="button" class="stg-intro-close">닫기</button>' +
         '</div>' +
       '</div>';
@@ -173,7 +155,6 @@
     el.seek = dlg.querySelector('.stg-intro-seek');
     el.sound = dlg.querySelector('.stg-intro-sound');
     el.fs = dlg.querySelector('.stg-intro-fs');
-    el.hideBox = dlg.querySelector('.stg-intro-hide-box');
     el.close = dlg.querySelector('.stg-intro-close');
     el.x = dlg.querySelector('.stg-intro-x');
 
@@ -251,7 +232,6 @@
   function close() {
     if (!dlg || !dlg.open) return;
     try { el.video.pause(); el.video.currentTime = 0; } catch (_) {}
-    if (el.hideBox && el.hideBox.checked) saveHiddenUntilTomorrow();
     if (typeof dlg.close === 'function') dlg.close();
     else dlg.removeAttribute('open');
     lockScroll(false);
@@ -273,7 +253,7 @@
       if (finished || document.querySelector('dialog[open]')) return;
       finished = true;
       observer.disconnect();
-      setTimeout(function () { if (!isHidden()) open(); }, 320);
+      setTimeout(function () { open(); }, 320);
     });
     try {
       observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
@@ -292,13 +272,10 @@
   }
 
   function start() {
-    if (isHidden()) return;
-    /* '배움 마을' 팝업(0.4초 뒤)보다 먼저 떠서 첫 방문 팝업 자리를 인트로가 갖습니다.
-       인트로를 '오늘 하루 보지 않기'로 쉬는 날에는 배움 마을 팝업이 그대로 뜹니다. */
-    setTimeout(function () {
-      if (isHidden()) return;
-      openAfterOtherDialogs();
-    }, 250);
+    /* 페이지 로드 시 자동으로 열지 않습니다. 첫 방문·새로고침에서는 닫힌 채로 두고,
+       사용자가 히어로 버튼을 누르거나 ?popup=intro 로 들어올 때만 엽니다. */
+    if (!force) return;
+    openAfterOtherDialogs();
   }
 
   function init() {
