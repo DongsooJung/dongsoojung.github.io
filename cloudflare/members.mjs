@@ -471,7 +471,7 @@ async function naverReady(env) {
   } catch (_) {
     return false;
   }
-  await env.PRO_USERS.put('flag:naver_login_ready', ready ? '1' : '0', { expirationTtl: 6 * 60 * 60 });
+  await env.PRO_USERS.put('flag:naver_login_ready', ready ? '1' : '0', { expirationTtl: 60 * 60 });
   return ready;
 }
 
