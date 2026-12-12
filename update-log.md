@@ -1,3 +1,27 @@
+## 2026-12-12
+
+**Repository status summary**
+
+- Last push: 2026-12-11 22:56 UTC (2026-12-12 07:56 KST) — `data: update airport congestion snapshot`
+- Open issues: 3 (including collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update airport congestion data | success | 2026-12-11 22:56 |
+| Update Gimpo airport congestion data | success | 2026-12-11 20:55 |
+| Update used-car public indicators | success | 2026-12-11 16:26 |
+| Update Google Trends data | success | 2026-12-11 16:10 |
+| Refresh IPO filing calendars | success | 2026-12-11 15:53 |
+| Update Naver Cafe popular articles | success | 2026-12-11 15:43 |
+| Refresh unlisted OpenDART intelligence | success | 2026-12-11 15:39 |
+| Update used-car market dashboard | success | 2026-12-11 15:38 |
+
+**Health of update loops**: Healthy. All recent scheduled data-refresh and health-check workflows completed successfully. Related collector-failure issues remain open. No failures or widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-11
 
 **Repository status summary**
