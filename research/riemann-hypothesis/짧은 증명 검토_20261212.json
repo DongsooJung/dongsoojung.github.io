@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "version": "20261212-short-proof-v1",
+  "checkedAt": "2026-12-12T06:34:40.633Z",
+  "sourcePublishedOnReported": "2026-11-25",
+  "reportUpdatedAt": "2026-11-27T17:27:00Z",
+  "sourceRepositoryReported": "https://github.com/lsernau/grh-lean",
+  "sourceCommitReported": "72fead10",
+  "leanVersionReported": "v4.35.0",
+  "mathlibCommitReported": "56a00585",
+  "editions": [
+    {
+      "id": "readable",
+      "label": "readable",
+      "reportedFiles": 803,
+      "reportedLines": 477124,
+      "reportedCodeLines": 299902,
+      "reportedExportBytes": 4485867644,
+      "reportedExportSha256": "baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1",
+      "remoteElapsed": "4:09:59",
+      "publicAxiomRows": [
+        {
+          "name": "riemannHypothesis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "riemannZeta_eq_zero_re",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LFunction_ne_zero_of_half_lt_re",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LFunction_eq_zero_re",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LFunction_eq_zero_re_of_isPrimitive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "remoteExitCode": 0,
+      "remoteLogUrl": "https://math.mit.edu/~drew/shortgrh/readable-lake-comparator-paranoid-remote.log"
+    },
+    {
+      "id": "compact",
+      "label": "compact",
+      "reportedFiles": 794,
+      "reportedLines": 112827,
+      "reportedCodeLines": 76149,
+      "reportedExportBytes": 5172274528,
+      "reportedExportSha256": "ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b",
+      "remoteElapsed": "2:11:19",
+      "publicAxiomRows": [
+        {
+          "name": "riemannHypothesis",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "riemannZeta_eq_zero_re",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LFunction_ne_zero_of_half_lt_re",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LFunction_eq_zero_re",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "LFunction_eq_zero_re_of_isPrimitive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "remoteExitCode": 0,
+      "remoteLogUrl": "https://math.mit.edu/~drew/shortgrh/compact-lake-comparator-paranoid-remote.log"
+    }
+  ],
+  "rawExportDigests": [
+    {
+      "sha256": "baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1",
+      "label": "readable solution"
+    },
+    {
+      "sha256": "ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b",
+      "label": "compact solution"
+    },
+    {
+      "sha256": "20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694",
+      "label": "challenge (both editions)"
+    }
+  ],
+  "readableMachineA": {
+    "status": "stopped_without_verdict",
+    "parentExitCode": 1,
+    "childExitCode": 143,
+    "guardAt": "2026-11-26T00:48:16Z",
+    "guardResidentKb": 70268912,
+    "machineMemoryGbReported": 128,
+    "standaloneLean4leanPeakGbReported": 332,
+    "reason": "공개 개요와 guard는 자원 보호를 위한 중단이라고 설명합니다. 로그의 rejected 문구를 수학적 거절로 해석하지 않습니다."
+  },
+  "provenance": "집계·원시export크기/해시는제공자보고/공개목록입니다. 두판본의공리로그각5행과원격comparator각종료0·로컬중단로그를직접대조했습니다.",
+  "equivalenceCaveat": "새 Mathlib56a00585와기존0df444a3는서로다릅니다. 제공자도하위정의변경과판본간형식적동치미확인을명시합니다. 이름·상위정의일치만으로전체의미동치를확정하지않습니다.",
+  "monthlyReference": {
+    "status": "not_applicable",
+    "reason": "형식증명판본과외부검증로그이며월간관측통계가아닙니다."
+  },
+  "ownReplay": {
+    "performed": false,
+    "repositoryCloned": false,
+    "exportsDownloaded": false,
+    "rawExportDigestsRecomputed": false,
+    "cloudComputeStarted": false
+  },
+  "sources": [
+    {
+      "id": "index.html",
+      "url": "https://math.mit.edu/~drew/shortgrh/",
+      "status": 200,
+      "requestedAt": "2026-12-12T06:32:35.622Z",
+      "collectedAt": "2026-12-12T06:32:36.512Z",
+      "bytes": 38907,
+      "sha256": "b19fb2febcf84f1cf0edfaf1981f0c13398f3affadea00f72c0c98a8c93e08d9",
+      "lastModified": null,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "id": "exports.sha256",
+      "url": "https://math.mit.edu/~drew/shortgrh/exports.sha256",
+      "status": 200,
+      "requestedAt": "2026-12-12T06:32:36.513Z",
+      "collectedAt": "2026-12-12T06:32:36.712Z",
+      "bytes": 259,
+      "sha256": "9ba41e35d5b0857fe18d5bbb4d8b1707bd5e6336e091470f60d5c5fbeba10d79",
+      "lastModified": "Thu, 26 Nov 2026 02:48:19 GMT",
+      "contentType": null
+    },
+    {
+      "id": "readable-axioms.log",
+      "url": "https://math.mit.edu/~drew/shortgrh/readable-axioms.log",
+      "status": 200,
+      "requestedAt": "2026-12-12T06:32:36.712Z",
+      "collectedAt": "2026-12-12T06:32:37.301Z",
+      "bytes": 1254,
+      "sha256": "78c2329a9d68ab0aa16fa381690525c18413a1c818536f54acbe7750bfa00d63",
+      "lastModified": "Thu, 26 Nov 2026 02:48:14 GMT",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "compact-axioms.log",
+      "url": "https://math.mit.edu/~drew/shortgrh/compact-axioms.log",
+      "status": 200,
+      "requestedAt": "2026-12-12T06:32:37.301Z",
+      "collectedAt": "2026-12-12T06:32:37.509Z",
+      "bytes": 1252,
+      "sha256": "b60d35c22c66934c0ad0b96ac7f33b08b06cd4012e119da75563c6c8d6bd1769",
+      "lastModified": "Thu, 26 Nov 2026 02:48:14 GMT",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "readable-lake-comparator-paranoid-remote.log",
+      "url": "https://math.mit.edu/~drew/shortgrh/readable-lake-comparator-paranoid-remote.log",
+      "status": 200,
+      "requestedAt": "2026-12-12T06:32:37.509Z",
+      "collectedAt": "2026-12-12T06:32:38.075Z",
+      "bytes": 65588,
+      "sha256": "7557041cd29ffe0b8e57d1fcb0d809c2827d2baf2e81f26d97f3f1f15b042881",
+      "lastModified": "Thu, 26 Nov 2026 02:47:54 GMT",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "compact-lake-comparator-paranoid-remote.log",
+      "url": "https://math.mit.edu/~drew/shortgrh/compact-lake-comparator-paranoid-remote.log",
+      "status": 200,
+      "requestedAt": "2026-12-12T06:32:38.075Z",
+      "collectedAt": "2026-12-12T06:32:38.858Z",
+      "bytes": 199379,
+      "sha256": "d4ec5069774b0dc38e910adfd57b3ead6f04ed7e5c704d2ddc1df6b3e0fd6cd2",
+      "lastModified": "Thu, 26 Nov 2026 00:49:14 GMT",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "readable-memory-guard.log",
+      "url": "https://math.mit.edu/~drew/shortgrh/readable-memory-guard.log",
+      "status": 200,
+      "requestedAt": "2026-12-12T06:32:38.858Z",
+      "collectedAt": "2026-12-12T06:32:39.057Z",
+      "bytes": 95,
+      "sha256": "79ac15a1a0701d92079b9818c480e71ad7a4c4e5e4834791cd91c1b817bb1c31",
+      "lastModified": "Thu, 26 Nov 2026 00:48:35 GMT",
+      "contentType": "text/plain"
+    },
+    {
+      "id": "readable-lake-comparator-paranoid-local.log",
+      "url": "https://math.mit.edu/~drew/shortgrh/readable-lake-comparator-paranoid-local.log",
+      "status": 200,
+      "requestedAt": "2026-12-12T06:32:39.057Z",
+      "collectedAt": "2026-12-12T06:32:39.262Z",
+      "bytes": 7902,
+      "sha256": "d916af2a678fdb7ae13fb01ac1f8335ca955e451050ceab0fb85adb5dbb22bbf",
+      "lastModified": "Thu, 26 Nov 2026 02:48:14 GMT",
+      "contentType": "text/plain"
+    }
+  ]
+}
