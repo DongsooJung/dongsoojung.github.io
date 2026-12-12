@@ -72,8 +72,20 @@ Bearer 토큰은 Worker가 발급한 `sg_...` 세션 토큰이고, 예전 세션
 | 네이버 | `naver.clientId` = `9385l34pbh`, 콜백 `/auth/naver/` | **Cloudflare Worker Secret `NAVER_CLIENT_SECRET`만** | 토큰 교환은 Worker에서만 |
 | 구글 | `google.clientId` = `391369862970-...apps.googleusercontent.com` | 없음(GIS ID 토큰) | `https://oauth2.googleapis.com/tokeninfo`로 `sub`·`aud` 검증 |
 
-네이버 디벨로퍼스 앱은 **네이버 로그인 API 사용 설정과 콜백 URL 등록이 필요**합니다(미등록이면 인가 화면이 404로 넘어감).
-구글은 Cloudflare 프로젝트 `stargate-blogger-api-pilot`의 OAuth 클라이언트(승인된 자바스크립트 원본 `https://stargateedu.co.kr`, 리다이렉트 `https://stargateedu.co.kr/auth/google/`)를 쓰고, 동의 화면은 프로덕션 단계로 게시했습니다.
+로그인 흐름은 세 갈래지만 끝은 같다.
+
+1. 카카오: JS SDK → `/auth/kakao/`에서 인가 코드를 카카오 토큰으로 교환 → Worker `/auth/kakao`에 액세스 토큰을 보내 세션 발급(실패해도 카카오 토큰 세션으로 계속 동작).
+2. 네이버: `/auth/naver/`로 리디렉트 → 콜백 페이지가 인가 코드를 Worker `/auth/naver`로 보내고, **Worker가 클라이언트 시크릿으로 토큰 교환** 후 세션 발급.
+3. 구글: GIS 리디렉트 모드(`login_uri=https://stargateedu.co.kr/auth/google/`) → 구글이 ID 토큰을 Worker `POST /auth/google/`로 보내고, Worker가 검증·세션 발급 후 `/membership/#sg=...`로 303. 멤버십 화면이 해시의 토큰을 저장하고 주소에서 지운다.
+
+### 현재 상태(2026-12-12)
+
+- 카카오: 동작 확인(비즈 앱 전환 완료).
+- 구글: 동작 확인(프로덕션 게시, `jds068888@gmail.com` = `google:101622645204132293897` 기본 Pro).
+- 네이버: **디벨로퍼스 앱 `9385l34pbh`에 네이버 로그인 API/콜백이 등록되지 않아 인가 화면이 `error=invalid_request&error_description=client info invalid.`로 떨어진다.**
+  네이버 로그인 API 사용 설정 + Callback URL `https://stargateedu.co.kr/auth/naver/` 등록이 필요하다. 등록되면 코드 수정 없이 바로 동작한다(Worker 시크릿·프론트 설정은 이미 배포됨).
+
+구글 OAuth 클라이언트는 Cloudflare 프로젝트 `stargate-blogger-api-pilot`에 있다(승인된 자바스크립트 원본 `https://stargateedu.co.kr`, 리다이렉트 `https://stargateedu.co.kr/auth/google/`, 동의 화면 프로덕션 게시).
 
 ## 엑셀 13종
 
