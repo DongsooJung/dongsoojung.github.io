@@ -241,8 +241,23 @@
     });
   }
 
+  function adoptSessionFromHash() {
+    /* 구글 로그인 리디렉트가 돌려준 세션 토큰(#sg=...)을 저장하고 주소에서 지운다. */
+    var hash = location.hash || '';
+    var match = /(?:^#|&)sg=(sg_[a-f0-9]+)/i.exec(hash);
+    if (!match) return false;
+    if (window.StargateAuth && typeof window.StargateAuth.acceptSession === 'function') {
+      window.StargateAuth.acceptSession(match[1], 'google');
+    }
+    try {
+      history.replaceState(null, '', location.pathname + location.search);
+    } catch (_) {}
+    return true;
+  }
+
   function boot() {
     bindLogout();
+    adoptSessionFromHash();
     if (LOGIN_BTN) LOGIN_BTN.addEventListener('click', login);
     if (NAVER_BTN) NAVER_BTN.addEventListener('click', loginNaver);
     mountGoogle();

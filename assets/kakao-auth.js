@@ -340,6 +340,21 @@
     });
   }
 
+  /** 리디렉트로 돌아온 일회성 세션 토큰(`#sg=...`)을 저장한다. */
+  function acceptSession(token, provider) {
+    if (!token) return null;
+    var session = {
+      provider: provider || 'google',
+      access_token: token,
+      session_token: token.startsWith('sg_') ? token : '',
+      expires_at: now() + 30 * 24 * 60 * 60,
+      user: { id: '', nickname: '' },
+      saved_at: new Date().toISOString()
+    };
+    writeSession(session);
+    return session;
+  }
+
   function logout() {
     var session = readSession();
     clearSession();
@@ -498,16 +513,10 @@
       loadGoogle().then(function (google) {
         google.accounts.id.initialize({
           client_id: CFG.google.clientId,
-          callback: function (response) {
-            if (!response || !response.credential) return;
-            stateEl.textContent = '구글 계정을 확인하고 있습니다…';
-            completeGoogle(response.credential).then(function () {
-              location.reload();
-            }).catch(function (error) {
-              stateEl.textContent = error.message || '구글 로그인에 실패했습니다.';
-            });
-          },
-          ux_mode: 'popup',
+          /* 리디렉트 모드: 구글이 ID 토큰을 Worker(POST /auth/google/)로 보내고,
+             Worker가 세션을 만든 뒤 /membership/#sg=... 로 돌려보낸다. */
+          ux_mode: 'redirect',
+          login_uri: 'https://stargateedu.co.kr/auth/google/',
           auto_select: false,
           cancel_on_tap_outside: true
         });
@@ -568,16 +577,8 @@
     loadGoogle().then(function (google) {
       google.accounts.id.initialize({
         client_id: CFG.google.clientId,
-        callback: function (response) {
-          if (!response || !response.credential) return;
-          completeGoogle(response.credential).then(function (session) {
-            if (typeof onDone === 'function') onDone(session);
-            else location.reload();
-          }).catch(function (error) {
-            if (typeof onError === 'function') onError(error);
-          });
-        },
-        ux_mode: 'popup',
+        ux_mode: 'redirect',
+        login_uri: 'https://stargateedu.co.kr/auth/google/',
         auto_select: false,
         cancel_on_tap_outside: true
       });
@@ -595,6 +596,7 @@
     exchangeCode: exchangeCode,
     completeNaver: completeNaver,
     completeGoogle: completeGoogle,
+    acceptSession: acceptSession,
     startLogin: startLogin,
     startNaver: startNaver,
     resolve: resolve,

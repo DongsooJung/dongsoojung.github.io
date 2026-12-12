@@ -470,6 +470,39 @@ function configResponse(env, origin) {
   }, 200, origin);
 }
 
+
+/** GIS 리디렉트 모드: 구글이 로그인 결과를 이 엔드포인트로 POST한다.
+ *  (credential = ID 토큰 · g_csrf_token = 이중 제출 쿠키 검증 값)
+ *  세션을 만들어 `/membership/#sg=<토큰>`으로 돌려보낸다. */
+export async function handleGoogleLoginPost(request, env) {
+  const url = new URL(request.url);
+  const fallback = `${url.origin}/membership/`;
+  let form;
+  try {
+    form = await request.formData();
+  } catch (_) {
+    return Response.redirect(`${fallback}?google_error=form`, 303);
+  }
+  const credential = String(form.get('credential') || '');
+  if (!credential) return Response.redirect(`${fallback}?google_error=credential`, 303);
+
+  /* CSRF 이중 제출: 쿠키의 g_csrf_token과 폼 값이 같아야 한다. */
+  const cookie = request.headers.get('cookie') || '';
+  const match = /(?:^|;\s*)g_csrf_token=([^;]+)/.exec(cookie);
+  const posted = String(form.get('g_csrf_token') || '');
+  if (match && posted && decodeURIComponent(match[1]) !== posted) {
+    return Response.redirect(`${fallback}?google_error=csrf`, 303);
+  }
+
+  const verified = await verifyGoogleCredential(env, credential);
+  if (!verified.ok) return Response.redirect(`${fallback}?google_error=verify`, 303);
+  const session = await mintSession(env, verified);
+  return new Response(null, {
+    status: 303,
+    headers: { Location: `${fallback}#sg=${encodeURIComponent(session.session_token)}`, 'Cache-Control': 'no-store' }
+  });
+}
+
 export async function handleMembers(request, env) {
   const url = new URL(request.url);
   const origin = request.headers.get('origin');

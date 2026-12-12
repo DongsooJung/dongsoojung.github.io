@@ -5,7 +5,7 @@ import { DashboardStore } from './dashboard-refresh.mjs';
 import { SiteAlerts } from './site-alerts.mjs';
 import { handleChatbot,channelOverlay} from '../server/sms/chatbot.mjs';
 import {chatbotAdmin} from '../server/sms/chatbot-admin.mjs';
-import { handleMembers } from './members.mjs';
+import { handleMembers, handleGoogleLoginPost } from './members.mjs';
 
 export class VisitorAnalytics extends DurableObject {
   constructor(ctx, env) {
@@ -66,6 +66,8 @@ export default {
     if(path==='/admin/kakao/')return chatbotAdmin(request,env);
     if(path.startsWith('/api/kakao/'))return handleChatbot(request,env);
     if(path==='/api/members'||path.startsWith('/api/members/'))return handleMembers(request,env);
+    // 구글 로그인(GIS 리디렉트 모드) 결과는 정적 페이지가 아니라 Worker가 받는다.
+    if(path==='/auth/google/'&&request.method==='POST')return handleGoogleLoginPost(request,env);
     return channelOverlay(await handleRequest(request,env,ctx),path);
   },
   scheduled(controller,env,ctx) {
