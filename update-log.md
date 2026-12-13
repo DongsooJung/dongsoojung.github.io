@@ -1,3 +1,27 @@
+## 2026-12-13
+
+**Repository status summary**
+
+- Last push: 2026-12-12 15:26 UTC (2026-12-13 00:26 KST) — `chore(google-trends): 급상승 검색어 상위 100 자동 갱신`
+- Open issues: 3 (including collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Remote Service Health Check | success | 2026-12-12 19:51 |
+| Update used-car public indicators | success | 2026-12-12 15:37 |
+| Update Google Trends data | success | 2026-12-12 15:26 |
+| Update used-car market dashboard | success | 2026-12-12 15:00 |
+| Update CLASS101 daily archive | success | 2026-12-12 14:59 |
+| Update Busan Airbnb dashboard | success | 2026-12-12 14:57 |
+| Update tutoring strategy dashboard | success | 2026-12-12 14:50 |
+| Update Inflearn daily archive | success | 2026-12-12 14:49 |
+
+**Health of update loops**: Healthy. All recent scheduled data-refresh and health-check workflows completed successfully. Related collector-failure issues remain open. No failures or widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-12
 
 **Repository status summary**
