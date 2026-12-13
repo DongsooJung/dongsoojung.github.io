@@ -2,7 +2,8 @@
   "schemaVersion": 1,
   "targetMonths": [
     "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11"
   ],
   "projects": [
     {
@@ -1428,11 +1429,11 @@
         "url": "https://data.seoul.go.kr/dataList/OA-21275/S/1/datasetView.do",
         "verification": "verified"
       },
-      "dataAsOf": "2026-10-16",
-      "dataPeriod": "2026-10",
-      "snapshotUpdatedAt": "2026-10-18T00:26:54.756382+00:00",
-      "collectedAt": "2026-10-18T00:25:57.911143+00:00",
-      "checkedAt": "2026-10-18T00:30:46.988856+00:00",
+      "dataAsOf": "2026-11-30",
+      "dataPeriod": "2026-11",
+      "snapshotUpdatedAt": "2026-12-13T11:39:20.582595+00:00",
+      "collectedAt": "2026-12-13T11:39:16.172300+00:00",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "verified",
       "freshness": "target_period_verified",
       "evidence": [
@@ -1446,12 +1447,31 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-10-18-urban-3.json",
           "checkedAt": "2026-10-18T00:30:46.988856+00:00"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "0217e1dcb0fe576e79942d444cd2aff2b85fb471a911a6d0d8c6aa2d4b614459",
+          "scope": "OA-21275 접수연도 2026 CSV(RCPT_YR=2026)를 새로 내려받아 취소 14,315·계약연도 밖 2,078·계약일 2026-12-01 이후 715행을 제외한 235,066행을 23개월·4유형으로 재집계. 10월 8,606건, 11월 부분 5,892건."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "b8dabbecb91826892246f9cd5ce9928a5018ccbfc7f509c173b55d8cc0ecdc74",
+          "scope": "OA-21275 접수연도 2025 CSV(135,056행) 동일 스키마 확인. 과거 월은 이번 수집분의 지연 신고로 값이 갱신됨(예: 2026-09 6,534→7,197건)."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-urban-volume.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00"
         }
       ],
       "issues": [
-        "가격 표본수와 거래 건수를 구분. 자치구 중앙값의 단순평균은 서울 전체 거래가 중앙값 아님.",
-        "2013 참고 도형·25구 조인 확인. 현행 경계 좌표 대조는 범위 밖. Moran 수치는 기술통계이며 유의성 검정·인과효과를 뜻하지 않음.",
-        "10월 부분 자료·접수연도 제한·동일 값 행 식별 한계는 거래량과 동일."
+        "11월은 진행월 부분이며 과거 월도 신고 지연·취소 정정으로 완결 미보장. 접수연도 2025·2026 자료의 계약일 2025-01-01~2026-11-30 범위 집계.",
+        "동일 값 추가행 4,065개는 거래 식별자가 없어 별도 거래일 수 있으므로 보존. 원장 ID 기반 중복 대조는 불가.",
+        "계약일 2026-12-01 이후 715행은 범위 밖으로 제외하고 건수만 기록."
       ],
       "key": "/choropleth/",
       "url": "/choropleth/",
@@ -1459,7 +1479,7 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "서울 공식 CSV · 동기간중앙값 · 2013참고경계",
-      "verifiedScope": "같은 공식 접수 CSV에서 취소 제외·양수 면적 아파트의 개별 만원/평을 계산해 25구 중앙값 대조. 현재2026-01-01~10-16·전년2025-01-01~10-16 범위 일치. 구별 거래수 합은 월별 아파트 2026 합과 일치.",
+      "verifiedScope": "2025·2026 접수 CSV 135,056·117,118행을 같은 필터로 재수집해 취소 14,315·계약연도 밖 2,078·계약일 이후 715행을 제외한 235,066행의 23개월·4유형 합계를 대조. 10월 8,606·11월 부분 5,892건.",
       "nextAction": "공식 CSV 재수집 시 동일 월일 비교와 분모·가격 표본수·25구 조인을 검증. 별도 경계 갱신 때 원본 버전과 인접행렬을 함께 대조."
     },
     {
@@ -1468,11 +1488,11 @@
         "url": "https://data.seoul.go.kr/dataList/OA-21275/S/1/datasetView.do",
         "verification": "verified"
       },
-      "dataAsOf": "2026-10-16",
-      "dataPeriod": "2026-10",
-      "snapshotUpdatedAt": "2026-10-18T00:26:54.756382+00:00",
-      "collectedAt": "2026-10-18T00:25:57.911143+00:00",
-      "checkedAt": "2026-10-18T00:30:46.988856+00:00",
+      "dataAsOf": "2026-11-30",
+      "dataPeriod": "2026-11",
+      "snapshotUpdatedAt": "2026-12-13T11:39:20.582595+00:00",
+      "collectedAt": "2026-12-13T11:39:16.172300+00:00",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "verified",
       "freshness": "target_period_verified",
       "evidence": [
@@ -1486,19 +1506,39 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-10-18-urban-3.json",
           "checkedAt": "2026-10-18T00:30:46.988856+00:00"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "0217e1dcb0fe576e79942d444cd2aff2b85fb471a911a6d0d8c6aa2d4b614459",
+          "scope": "OA-21275 접수연도 2026 CSV(RCPT_YR=2026)를 새로 내려받아 취소 14,315·계약연도 밖 2,078·계약일 2026-12-01 이후 715행을 제외한 235,066행을 23개월·4유형으로 재집계. 10월 8,606건, 11월 부분 5,892건."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "b8dabbecb91826892246f9cd5ce9928a5018ccbfc7f509c173b55d8cc0ecdc74",
+          "scope": "OA-21275 접수연도 2025 CSV(135,056행) 동일 스키마 확인. 과거 월은 이번 수집분의 지연 신고로 값이 갱신됨(예: 2026-09 6,534→7,197건)."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-urban-volume.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00"
         }
       ],
       "issues": [
-        "10월은 진행월 부분이며 과거 월도 신고 지연·취소 정정으로 완결 미보장. 접수연도 2025·2026 자료의 계약월 집계이며 미래 접수 건은 미포함.",
-        "동일 값 추가행 3,702개는 거래 식별자가 없어 별도 거래일 수 있으므로 보존. 원장 ID 기반 중복 대조는 불가."
+        "11월은 진행월 부분이며 과거 월도 신고 지연·취소 정정으로 완결 미보장. 접수연도 2025·2026 자료의 계약일 2025-01-01~2026-11-30 범위 집계.",
+        "동일 값 추가행 4,065개는 거래 식별자가 없어 별도 거래일 수 있으므로 보존. 원장 ID 기반 중복 대조는 불가.",
+        "계약일 2026-12-01 이후 715행은 범위 밖으로 제외하고 건수만 기록."
       ],
       "key": "/volume/",
       "url": "/volume/",
       "title": "서울 부동산 월별 거래량",
       "primary": "urban",
       "classification": "도시·공간",
-      "sourceHint": "서울 공식 CSV · 계약일2026-10-16까지",
-      "verifiedScope": "2025·2026 접수 CSV 각 135,034·101,898행을 공식 그리드 조회 전체 건수와 대조. 취소 13,481·계약 범위 밖 2,078행 제외 후 221,373행의 22개월·4유형 합계 대조. 9월 6,534·10월16일까지 부분 1,481건.",
+      "sourceHint": "서울 공식 CSV · 계약일2026-11-30까지",
+      "verifiedScope": "2025·2026 접수 CSV 135,056·117,118행을 같은 필터로 재수집해 취소 14,315·계약연도 밖 2,078·계약일 이후 715행을 제외한 235,066행의 23개월·4유형 합계를 대조. 10월 8,606·11월 부분 5,892건.",
       "nextAction": "같은 RCPT_YR 필터·현행 스키마로 후속 공식 CSV 수집 후 취소 정정·신고 지연·범위·공식 전체 건수를 재대조."
     },
     {
@@ -1567,9 +1607,9 @@
       "dataPeriod": "2026-06",
       "snapshotUpdatedAt": "2026-07-25T04:02:26.972Z",
       "collectedAt": null,
-      "checkedAt": "2026-10-31T22:37:30.561Z",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "older_snapshot_source_resolution_blocked",
+      "freshness": "blocked_api_key_unchanged",
       "evidence": [
         {
           "kind": "official-source",
@@ -1598,6 +1638,12 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-11-01-lh-estate.json",
           "checkedAt": "2026-10-31T22:37:30.561Z"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "scope": "11월 말 재확인: 국토부 실거래가 원API는 활용신청 승인키와 국내 접근이 필요해 원데이터 미확보. 6월 저장본을 유지하고 값·수집시각을 추정하지 않음."
         }
       ],
       "issues": [
@@ -1662,9 +1708,9 @@
       "dataPeriod": "2024-05~2026-09 전국 월별 혼인",
       "snapshotUpdatedAt": "2026-11-29T13:15:44.236Z",
       "collectedAt": "2026-11-29T13:09:48.183Z",
-      "checkedAt": "2026-11-29T13:15:44.236Z",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "verified",
-      "freshness": "september_provisional_source_checked",
+      "freshness": "september_latest_available_at_november_end",
       "evidence": [
         {
           "kind": "official-source",
@@ -1701,6 +1747,12 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-11-29-publication.json",
           "checkedAt": "2026-11-29T13:15:44.236Z"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://mods.go.kr/board.es?mid=a10301020200&bid=204",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "scope": "국가데이터처 인구동향 게시판 최신 글은 '2026년 9월 및 3분기'(게시 2026-11-25, list_no=448084). 10월분은 12월 하순 공표 예정으로 11월 말 기준 최신은 9월."
         }
       ],
       "issues": [
@@ -1817,9 +1869,9 @@
       "dataPeriod": "2026-09",
       "snapshotUpdatedAt": "2026-10-28T00:37:49.268222+00:00",
       "collectedAt": null,
-      "checkedAt": "2026-10-28T00:40:16.076Z",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "september_comprehensive_scopes_checked_remaining_demographics_pending",
+      "freshness": "september_page_retained_october_november_points_checked",
       "evidence": [
         {
           "kind": "audit-record",
@@ -1901,6 +1953,25 @@
           "url": "/research/source-reviews/2026-10-28-car-overview.json",
           "checkedAt": "2026-10-28T00:40:16.076Z",
           "scope": "9월종합내수/생산/수출·국산/수입·친환경4종내수/수출·7업체내수·원표1~9월누계및KAIDA수입승용개인/법인/연료를대조. KAMA확정공개본문과산업부잠정원표를다른판본으로유지. 전체시장개인/법인/연령/렌터카원수치검증아님."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.kama.or.kr/NewsController?cmd=V&boardmaster_id=industry&board_id=12395&menunum=0004",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "93f1c583987788d4cb9631189a8e4353040652880c4c727731288778121080a8",
+          "scope": "KAMA 2026년 10월 자동차산업 동향(확정, 2026-11-16): 내수 137,155대(+7.9%)·수출 257,366대(+26.8%)·생산 380,980대(+25.8%). 게시 표·차트는 9월 판본 유지."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-november-2026-sales",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "9831e49c94f8bb255480f42b326cbffb7c29a98b89b317af166b7170d98d4b26",
+          "scope": "현대차 2026년 11월 국내판매 56,813대(전년 동월 −6.9%), 10월 49,042대(−8.9%)."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00"
         }
       ],
       "issues": [
@@ -1914,7 +1985,7 @@
       "primary": "society",
       "classification": "경제·사회",
       "sourceHint": "9월 종합·친환경·업체·수입승용 개인/법인",
-      "nextAction": "완료한9월원표범위는반복대조하지않음. KAMA상세확정원표와과거월원표,9월전체시장구매주체·연령/렌터카원자료가실제확보될때범위를맞춰추가. 연간·운용대수/수입승용비율로9월전체시장을추정하지않음.",
+      "nextAction": "KAMA 11월 확정 발표와 산업부 11월 잠정 상세표(친환경차·업체별·수입 승용 구매주체)가 확보되면 종합 표·차트를 11월 판본으로 다시 만든다. 10·11월 값을 9월 표에 섞지 않는다.",
       "verifiedScope": "9월종합내수/생산/수출·국산/수입·친환경4종내수/수출·7업체내수·원표1~9월누계및KAIDA수입승용개인/법인/연료를대조. KAMA확정공개본문과산업부잠정원표를다른판본으로유지. 전체시장개인/법인/연령/렌터카원수치검증아님.",
       "components": {
         "marketSeptember": {
@@ -2342,10 +2413,10 @@
         "verification": "verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "혼재 · 세계은행 금·구리·미국 가스 2026-10 관측, 2026년 1~10월 부분 평균",
+      "dataPeriod": "혼재 · 세계은행 CMO 2026M11까지(Brent 95.3·원유평균 90.8·미국 천연가스 2.94 USD), 한은 ECOS 기준금리·CPI 2026-11, ECB 환율 2026-12-11",
       "snapshotUpdatedAt": null,
       "collectedAt": null,
-      "checkedAt": "2026-11-03T23:37:34.676253+00:00",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "verified",
       "freshness": "verified_scoped_mixed_periods",
       "evidence": [
@@ -3069,6 +3140,19 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-11-04-world-bank-fsc.json",
           "checkedAt": "2026-11-03T23:37:34.676253+00:00"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+          "scope": "세계은행 CMO 월별 원표를 내려받아 'Monthly Prices' 시트 마지막 행 2026M11 열 확인. 대상 월 이외 연간 계열은 기존 게시본 유지."
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://stargateedu.co.kr/exchange-rate/data.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "scope": "자동 수집 게시본: ECB 환율 updatedAt 2026-12-11(수집 2026-12-12), 한은 ECOS observedAt 2026-11, 시장 데이터 2026 부분 11개월 관측."
         }
       ],
       "issues": [
@@ -3338,12 +3422,12 @@
         "verification": "verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "2026-09",
+      "dataPeriod": "2026-10",
       "snapshotUpdatedAt": "2026-10-16",
       "collectedAt": "2026-10-15T13:11:53.587Z",
-      "checkedAt": "2026-10-16T10:33:48.637Z",
-      "reviewStatus": "verified",
-      "freshness": "target_period_verified",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+      "reviewStatus": "needs_review",
+      "freshness": "latest_available_2026_10_no_november_release",
       "evidence": [
         {
           "kind": "official-source",
@@ -3362,6 +3446,17 @@
           "url": "https://stargate.stargate8225.workers.dev/api/dashboards/trade",
           "checkedAt": "2026-10-16T10:33:48.637Z",
           "scope": "2026-07~09 API 수집본; 9월 총계·9개국과 8월 총계는 관세청 2026-09 확정 보도자료와 대조. 이전 기간은 이번 대조 범위에 포함하지 않음."
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://stargateedu.co.kr/trade/data.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "scope": "게시 데이터 latestYm=2026-10, collectedAt 2026-11-16T10:20:00Z(수출 115,410·수입 72,765·수지 42,645백만 달러). 관세청은 매월 15일경 전월 자료를 현행화하므로 11월 값은 12월 중순 이후 공표·수집 대상. 원API 재호출은 인증키가 없어 하지 못함."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00"
         }
       ],
       "issues": [],
@@ -3372,7 +3467,8 @@
       "classification": "경제·사회",
       "sourceHint": "관세청 API · 월간",
       "verifiedAt": "2026-10-16T10:33:48.637Z",
-      "verifiedDataHash": "5ef331bc2bb60f413c4c837317dc46984307223fb9823ede8f69b74272cb6359"
+      "verifiedDataHash": "5ef331bc2bb60f413c4c837317dc46984307223fb9823ede8f69b74272cb6359",
+      "nextAction": "12월 15일경 관세청 11월 현행화 후 CUSTOMS_API_KEY 또는 저장소 시크릿으로 11월 값을 수집·대조. 키 없이 추정값을 넣지 않음."
     },
     {
       "source": {
@@ -3489,9 +3585,9 @@
       "dataPeriod": "2026-10",
       "snapshotUpdatedAt": "2026-11-27",
       "collectedAt": "2026-11-27T11:46:29.456701+00:00",
-      "checkedAt": "2026-11-29T13:15:44.236Z",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "verified",
-      "freshness": "october_official_source_checked",
+      "freshness": "october_latest_available_at_november_end",
       "evidence": [
         {
           "kind": "official-source",
@@ -3632,6 +3728,12 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-11-29-publication.json",
           "checkedAt": "2026-11-29T13:15:44.236Z"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "scope": "11월 말 재확인: 한국관광공사 10월분은 2026-11-25 공표, 11월분은 12월 하순 예정. 게시본 2026-10(202개월)이 11월 말 기준 최신."
         }
       ],
       "issues": [
@@ -3782,9 +3884,9 @@
       "dataPeriod": "2023",
       "snapshotUpdatedAt": null,
       "collectedAt": "2026-07-26T20:33:58Z",
-      "checkedAt": "2026-11-03T23:35:09.524132+00:00",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "requires_followup",
+      "freshness": "blocked_api_key_unchanged",
       "evidence": [
         {
           "kind": "official-source",
@@ -3816,6 +3918,12 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-11-04-world-bank-fsc.json",
           "checkedAt": "2026-11-03T23:35:09.524132+00:00"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "scope": "11월 말 재확인: 기업재무정보 API는 서비스 승인 키 필요. 원응답 미확보로 2023 사업연도 저장본 유지, 값 대체 없음."
         }
       ],
       "issues": [
@@ -4416,13 +4524,13 @@
         "url": "https://www.immigration.go.kr/bbs/immigration/227/611544/artclView.do",
         "verification": "partially_verified"
       },
-      "dataAsOf": null,
-      "dataPeriod": "2026-09-30 월말 체류 / 2025-05 고용조사",
-      "snapshotUpdatedAt": "2026-11-05T05:42:23.015414+00:00",
-      "collectedAt": "2026-11-05T05:36:55.862Z",
-      "checkedAt": "2026-11-05T05:42:53.736453+00:00",
-      "reviewStatus": "needs_review",
-      "freshness": "scope_limited_review",
+      "dataAsOf": "2026-10-31",
+      "dataPeriod": "2026-10-31 월말 체류 (전월 2026-09-30·전년동월 2025-10-31 비교)",
+      "snapshotUpdatedAt": "2026-12-13T11:46:39.074805+00:00",
+      "collectedAt": "2026-12-13T11:46:39.074805+00:00",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+      "reviewStatus": "verified",
+      "freshness": "october_month_end_two_sources_matched",
       "evidence": [
         {
           "kind": "audit-record",
@@ -4551,6 +4659,25 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-11-05-immigration-source.json",
           "checkedAt": "2026-11-05T05:42:53.736453+00:00"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.immigration.go.kr/bbs/immigration/227/502254/download.do",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "d34fa6ef7087896fdadc7319c369fcc3b5fda7a4f5883bf6882c9348c7e3b19d",
+          "scope": "2026년 10월 말 체류외국인 원본 통계표(1.3 시트) 총계 2,988,070·F-2 72,951·F-5 235,142·F-6 159,258."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.immigration.go.kr/bbs/immigration/227/502359/download.do",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "sha256": "17cb54eed94d30cc302fb24fd8274e2268e108bd2d09751010f950306b80ce0d",
+          "scope": "통계월보 24쪽 자격별 표의 2026년 10월·전월·전년동월 값과 원본 통계표 4행이 전부 일치(독립 두 원문 대조)."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-immigration.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00"
         }
       ],
       "issues": [
@@ -7125,9 +7252,9 @@
       "dataPeriod": "2026년 1~6월 누계·5~6월 실적 / 1~4월 배분·7~9월 모형추정",
       "snapshotUpdatedAt": "2026-11-11T11:36:19Z",
       "collectedAt": "2026-11-22T11:23:49.527767+00:00",
-      "checkedAt": "2026-11-22T11:29:29.277Z",
+      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "historical_actuals_and_estimates",
+      "freshness": "no_q3_2026_release_estimates_retained",
       "sourceHint": "중기부 붙임3-1·3-2, 2026 상반기",
       "issues": [
         "1~4월 배분·7~9월 모형추정을 실적으로 해석할 수 없음",
@@ -7160,6 +7287,12 @@
           "sha256": "ad45f8e65d6ef4b3522b51c9d18fa1c6e6c407487b22624dc27319120f9aefcb",
           "scope": "공식 보고서 제목 검색 범위에서 상반기 1건. 검색 결과만으로 모든 미공표를 단정하지 않음",
           "checkedAt": "2026-11-22T11:29:29.277Z"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "scope": "11월 말 재확인: 중소벤처기업부 최신 공식 공표는 2026-08-27 '2026년 상반기 창업기업동향'(565,640개). 3분기 보도자료는 확인되지 않아 7~9월 모형추정을 유지하며 실제값으로 표시하지 않음."
         }
       ],
       "nextAction": "공식 7~9월 업종별 개인·법인 원표와 실제 공표일을 확보할 때 추정만 교체합니다. 공개 목록 재확인은 새로운 원문 또는 공표 일정 근거가 있을 때 진행합니다."

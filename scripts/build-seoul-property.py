@@ -24,7 +24,10 @@ def aggregate(sources,as_of,districts):
             city=row['자치구명'];kind=row['건물용도']
             if city not in districts or kind not in TYPES:raise ValueError('Unknown district or building use')
             date=datetime.strptime(row['계약일'],'%Y%m%d').date()
-            if date>end:raise ValueError('Future contract date')
+            if date>end:
+                # Contracts dated after the snapshot cutoff are outside the audited window.
+                datetime.strptime(row['취소일'],'%Y%m%d') if row['취소일'].strip() else None
+                stats['afterAsOfExcludedRows']+=1;continue
             if row['취소일'].strip():
                 datetime.strptime(row['취소일'],'%Y%m%d');stats['cancelledRows']+=1;continue
             if date.year not in [2025,2026]:stats['outsideContractYears']+=1;continue
@@ -63,7 +66,7 @@ def main():
         for r in rows:
             if r['건물용도']=='아파트' and not r['취소일'].strip() and r['계약일'][:4]=='2026' and r['계약일']<=args.as_of.replace('-',''):counts[r['자치구명']]+=1
     now=datetime.now(timezone.utc).isoformat()
-    meta={'source':'서울 열린데이터광장 OA-21275 공식 전체 CSV','sourceUrl':SOURCE,'receiptYears':[2025,2026],'contractAsOf':args.as_of,'period':'접수연도 2025·2026 자료 중 계약일 2025-01-01~'+args.as_of,'dataPeriod':'2026-10','collectedAt':args.collected_at,'snapshotUpdatedAt':now,'updated_note':'원본 CSV 대조 집계 · 10월 부분 자료 · 신고 지연 및 취소 정정 가능','definition':'접수연도 2025·2026 CSV에서 취소일이 있는 행을 제외하고 계약월로 집계. 동일 값 행도 별도 거래일 수 있어 보존. 원본 거래 식별자가 없어 원장 단위 중복 검증은 불가. 향후 접수된 과거 계약은 이번 범위 밖.','partialMonths':['2026-10'],'certifiedCompleteMonths':[],'files':[{'receiptYear':year,'sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'downloadUrl':'https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do','downloadMethod':'POST','filterCol':'RCPT_YR','txtFilter':str(year)} for year,file in [(2025,args.csv_2025),(2026,args.csv_2026)]],'validation':checks}
+    meta={'source':'서울 열린데이터광장 OA-21275 공식 전체 CSV','sourceUrl':SOURCE,'receiptYears':[2025,2026],'contractAsOf':args.as_of,'period':'접수연도 2025·2026 자료 중 계약일 2025-01-01~'+args.as_of,'dataPeriod':args.as_of[:7],'collectedAt':args.collected_at,'snapshotUpdatedAt':now,'updated_note':'원본 CSV 대조 집계 · '+args.as_of[:7]+' 진행월 부분 자료 · 신고 지연 및 취소 정정 가능','definition':'접수연도 2025·2026 CSV에서 취소일이 있는 행을 제외하고 계약월로 집계. 동일 값 행도 별도 거래일 수 있어 보존. 원본 거래 식별자가 없어 원장 단위 중복 검증은 불가. 향후 접수된 과거 계약은 이번 범위 밖.','partialMonths':[args.as_of[:7]],'certifiedCompleteMonths':[],'files':[{'receiptYear':year,'sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'downloadUrl':'https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do','downloadMethod':'POST','filterCol':'RCPT_YR','txtFilter':str(year)} for year,file in [(2025,args.csv_2025),(2026,args.csv_2026)]],'validation':checks}
     volume={'meta':meta,'months':months,'types':TYPES,'series':series,'total':totals}
     price_meta={**meta,'metric':'자치구별 개별 아파트 거래의 만원/평 중앙값; 구 중앙값의 평균은 서울 거래가 중앙값이 아님','comparisonPeriod':{'currentStart':'2026-01-01','currentEnd':args.as_of,'previousStart':'2025-01-01','previousEnd':'2025'+args.as_of[4:]},'priceDefinition':'취소되지 않은 아파트·양수 면적의 거래금액(만원)×3.305785/건물면적(㎡) 중앙값. 전년은 같은 월일 창으로 비교.','boundaryVersion':None,'layers':{'price':'2026 동기간 평단가 중앙값(만원/평)','vol':'2026-01-01~'+args.as_of+' 아파트 거래 건수','yoy':'전년 같은 월일 창의 평단가 중앙값 대비(%)'}}
     price={'meta':price_meta,'districts':{lookup[city]:{'ko':city,**values,'vol':counts[city]} for city,values in prices.items()}}
@@ -78,10 +81,10 @@ def main():
         (ROOT/'assets'/f'{name}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     with (ROOT/'assets/seoul_monthly_type.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(['계약월',*TYPES,'합계','잠정/완결','접수연도범위','계약자료상한','실제수집시각','원출처'])
-        for i,m in enumerate(months):w.writerow([m,*[series[t][i] for t in TYPES],totals[i],'진행월 부분 집계' if m=='2026-10' else '확정 완결 미보장', '2025·2026',args.as_of,args.collected_at,SOURCE])
+        for i,m in enumerate(months):w.writerow([m,*[series[t][i] for t in TYPES],totals[i],'진행월 부분 집계' if m==args.as_of[:7] else '확정 완결 미보장', '2025·2026',args.as_of,args.collected_at,SOURCE])
     with (ROOT/'assets/gu_prices.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(['자치구','평단가중앙값(만원/평)','현재아파트거래수','현재가격표본수','전년가격표본수','전년중앙값(만원/평)','동기간변동률(%)','현재기간','전년기간','실제수집시각','원출처'])
         for city in sorted(prices):
             v=prices[city];w.writerow([city,v['price'],counts[city],v['n'],v['previousN'],v['previousPrice'],v['yoy'],'2026-01-01~'+args.as_of,'2025-01-01~2025'+args.as_of[4:],args.collected_at,SOURCE])
-    print(json.dumps({'months':len(months),'latestMonth':months[-1],'latestMonthCounts':{t:series[t][-1] for t in TYPES},'septemberTotal':totals[months.index('2026-09')],'octoberPartialTotal':totals[-1],'districts':len(prices),'validation':checks},ensure_ascii=False))
+    print(json.dumps({'months':len(months),'latestMonth':months[-1],'latestMonthCounts':{t:series[t][-1] for t in TYPES},'septemberTotal':totals[months.index('2026-09')],'latestMonthCountsTotal':totals[-1],'districts':len(prices),'validation':checks},ensure_ascii=False))
 if __name__=='__main__':main()

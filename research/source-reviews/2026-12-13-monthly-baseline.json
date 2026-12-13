@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "step": "monthly-baseline-2026-11",
+  "checkedAt": "2026-12-13T11:45:00.000000+00:00",
+  "baseline": "2026-11-30",
+  "scope": "11월 말 기준 10건의 최신 공표 여부를 원출처에서 확인한 결과. 값이 바뀌지 않은 항목은 변경하지 않고 이유를 남김.",
+  "items": {
+    "/trade/": {
+      "status": "no_newer_official_release_available",
+      "latest": "2026-10",
+      "evidence": "게시 데이터 trade/data.json latestYm=2026-10, collectedAt 2026-11-16T10:20:00Z. 관세청 국가별 수출입 API는 매월 15일경 전월 자료를 현행화하므로 11월 값은 12월 중순 이후 확인 가능. 11월 수치는 어떤 형태로도 입력하지 않음.",
+      "values": {
+        "2026-10": {
+          "exportsMillionUSD": 115410,
+          "importsMillionUSD": 72765,
+          "balanceMillionUSD": 42645
+        }
+      }
+    },
+    "/exchange-rate/": {
+      "status": "current_via_automated_sources",
+      "latest": "2026-11",
+      "evidence": "ECB 일일 기준환율 게시본 2026-12-11자(수집 2026-12-12), 한국은행 ECOS 기준금리·CPI observedAt 2026-11, 세계은행 CMO 월별 원표 2026M11 열 확인(Brent 95.3, 원유평균 90.8, 미국 천연가스 2.94, 호주 유연탄 146.4 USD).",
+      "values": {
+        "CMO_2026M11": {
+          "brent": 95.3,
+          "crudeAvg": 90.8,
+          "gasUS": 2.94,
+          "coalAU": 146.4
+        }
+      }
+    },
+    "/research/startup-industries/": {
+      "status": "no_newer_official_release_available",
+      "latest": "2026 상반기(2026-08-27 공표)",
+      "evidence": "중소벤처기업부 2026년 3분기 창업기업동향 보도자료를 확인하지 못함. 최신 공식 공표는 2026-08-27 '2026년 상반기 창업기업동향'(상반기 565,640개). 7~9월 값은 기존 모형추정을 유지하며 실제값으로 교체하지 않음."
+    },
+    "/research/new-car-sales/": {
+      "status": "partial",
+      "latest": "2026-09(게시본) · 2026-10·11 확인치 추가",
+      "evidence": "KAMA 2026년 10월 자동차산업 동향(확정, 2026-11-16 공표): 내수 137,155대(+7.9%), 수출 257,366대(+26.8%), 생산 380,980대(+25.8%). 현대차 10월 국내 49,042대(−8.9%), 11월 국내 56,813대(−6.9%). 11월 KAMA 확정·산업부 잠정 상세표 미확보로 표·차트는 9월 판본 유지."
+    },
+    "/korea-tourism/": {
+      "status": "no_newer_official_release_available",
+      "latest": "2026-10",
+      "evidence": "한국관광공사 월간 입국 통계는 11월 25일 10월분을 공표했고 다음(11월) 공표는 12월 하순 예정. 게시 데이터는 2026-10까지 202개월이며 11월 말 시점 최신."
+    },
+    "/research/monthly-marriages/": {
+      "status": "no_newer_official_release_available",
+      "latest": "2026-09",
+      "evidence": "국가데이터처 인구동향은 2026-11-25 '2026년 9월 및 3분기'가 최신 게시물(list_no=448084). 10월분은 12월 하순 공표 예정이며 11월 말 기준 최신은 9월."
+    },
+    "/hwaseong-real-estate/": {
+      "status": "blocked_api_key",
+      "latest": "2026-06(저장본 유지)",
+      "evidence": "국토교통부 아파트 매매 실거래가 원API(data.go.kr 15126469)는 활용신청 승인키와 국내 IP가 필요. 공개 파일 다운로드는 로그인·캡차가 필요해 이번 환경에서 원데이터 확보 불가. 값·수집시각 추정하지 않음."
+    },
+    "/fsc-financial/": {
+      "status": "blocked_api_key",
+      "latest": "2023-12-31(저장본 유지)",
+      "evidence": "금융위원회 기업재무정보 API(data.go.kr 15043459)는 서비스 승인 키가 필요. 이번 환경에서 원응답 확보 불가로 사업연도·basDt·단위 대조 미완."
+    }
+  }
+}

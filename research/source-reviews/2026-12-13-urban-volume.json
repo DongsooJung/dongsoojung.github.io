@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "step": "urban-volume-2026-11",
+  "checkedAt": "2026-12-13T11:39:20.582595+00:00",
+  "sourceChecks": [
+    {
+      "key": "seoul-volume-doc",
+      "url": "https://data.seoul.go.kr/dataList/OA-21275/S/1/datasetView.do",
+      "checkedAt": "2026-12-13T11:39:20.582595+00:00",
+      "status": 200,
+      "note": "공식 데이터셋 설명 페이지(스키마·다운로드 방식) 확인"
+    },
+    {
+      "key": "seoul-csv-2025",
+      "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
+      "method": "POST",
+      "params": {
+        "infId": "OA-21275",
+        "infSeq": "2",
+        "filterCol": "RCPT_YR",
+        "txtFilter": "2025"
+      },
+      "checkedAt": "2026-12-13T11:39:20.582595+00:00",
+      "sha256": "b8dabbecb91826892246f9cd5ce9928a5018ccbfc7f509c173b55d8cc0ecdc74",
+      "bytes": 23402536
+    },
+    {
+      "key": "seoul-csv-2026",
+      "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
+      "method": "POST",
+      "params": {
+        "infId": "OA-21275",
+        "infSeq": "2",
+        "filterCol": "RCPT_YR",
+        "txtFilter": "2026"
+      },
+      "checkedAt": "2026-12-13T11:39:20.582595+00:00",
+      "sha256": "0217e1dcb0fe576e79942d444cd2aff2b85fb471a911a6d0d8c6aa2d4b614459",
+      "bytes": 20217110
+    }
+  ],
+  "seoulValidation": {
+    "inputRows": 252174,
+    "includedRows": 235066,
+    "cancelledRows": 14315,
+    "outsideContractYears": 2078,
+    "afterAsOfExcludedRows": 715,
+    "identicalValueExtraRowsRetained": 4065,
+    "receiptRows": {
+      "2025": 135056,
+      "2026": 117118
+    },
+    "contractDateRange": [
+      "2025-01-01",
+      "2026-11-30"
+    ]
+  },
+  "scope": "계약일 2025-01-01~2026-11-30, 접수연도 2025·2026. 2026-12-01 이후 계약은 범위 밖으로 제외하고 건수만 기록. 2026-11은 신고 진행 중 부분 집계이며 확정 완결을 주장하지 않음.",
+  "note": "공식 원본 CSV를 새로 내려받아 기존 집계 스크립트로 재집계. 값은 임의 보정 없음. 2025·2026 접수연도 필터는 서버측 필터이며 스크립트가 접수연도 일치를 재검증."
+}

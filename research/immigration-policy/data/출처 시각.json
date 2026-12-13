@@ -1,66 +1,64 @@
 {
-  "dataPeriod": "2026-09",
-  "dataAsOf": "2026-09-30",
-  "publicationDate": "2026-10-21",
-  "collectedAt": "2026-11-05T05:36:55.862Z",
-  "fileGeneratedAt": "2026-11-05T05:42:23.015414+00:00",
-  "checkedAt": "2026-11-05T05:42:23.015414+00:00",
+  "dataPeriod": "2026-10",
+  "dataAsOf": "2026-10-31",
+  "publicationDate": "2026-11-23",
+  "collectedAt": "2026-12-13T11:42:38.705122+00:00",
+  "fileGeneratedAt": "2026-12-13T11:42:38.705122+00:00",
+  "checkedAt": "2026-12-13T11:42:38.705122+00:00",
   "sourceFileUpdatedAt": null,
   "sources": [
     {
       "file": "monthly-page.html",
-      "url": "https://www.immigration.go.kr/bbs/immigration/227/611544/artclView.do",
+      "url": "https://www.immigration.go.kr/bbs/immigration/227/612544/artclView.do",
       "status": 200,
-      "finalUrl": "https://www.immigration.go.kr/bbs/immigration/227/611544/artclView.do",
-      "receivedAt": "2026-11-05T05:36:56.281Z",
-      "bytes": 29752,
-      "sha256": "c61977da56f24819ed8a4eea867c4fe82758c180652ca8bd17768d5d1c109776",
-      "contentType": "text/html;charset=UTF-8"
+      "note": "2026년 10월 출입국·외국인정책 통계월보 게시글(작성 2026.11.23, 수정 2026.11.25)"
     },
     {
-      "file": "monthly-list.html",
-      "url": "https://www.immigration.go.kr/immigration/1569/subview.do",
+      "file": "체류 원표_202610.xlsx",
+      "url": "https://www.immigration.go.kr/bbs/immigration/227/502254/download.do",
       "status": 200,
-      "finalUrl": "https://www.immigration.go.kr/immigration/1569/subview.do",
-      "receivedAt": "2026-11-05T05:36:56.996Z",
-      "bytes": 230307,
-      "sha256": "2246863f768ed49ff35629e5ea185ec13f6f7af777f1413998287a5bfdf28eb4",
-      "contentType": "text/html;charset=UTF-8"
+      "sha256": "d34fa6ef7087896fdadc7319c369fcc3b5fda7a4f5883bf6882c9348c7e3b19d",
+      "bytes": 119368,
+      "sheet": "1.3.",
+      "note": "2026.10.31 기준 국적(지역)·체류자격별 장단기체류외국인 원본 통계표"
     },
     {
-      "file": "체류 원표_202609.xlsx",
-      "url": "https://www.immigration.go.kr/bbs/immigration/227/500919/download.do",
+      "file": "월보 원문_202610.pdf",
+      "url": "https://www.immigration.go.kr/bbs/immigration/227/502359/download.do",
       "status": 200,
-      "finalUrl": "https://www.immigration.go.kr/bbs/immigration/227/500919/download.do",
-      "receivedAt": "2026-11-05T05:36:55.862Z",
-      "bytes": 75583,
-      "sha256": "cc136d6b966508d2edea2c61178775aad8c1ad436ad614dbf36b94406ca758fc",
-      "contentType": "application/x-msdownload;charset=UTF-8"
-    },
-    {
-      "file": "월보 원문_202609.hwpx",
-      "url": "https://www.immigration.go.kr/bbs/immigration/227/500921/download.do",
-      "status": 200,
-      "finalUrl": "https://www.immigration.go.kr/bbs/immigration/227/500921/download.do",
-      "receivedAt": "2026-11-05T05:36:56.659Z",
-      "bytes": 1773999,
-      "sha256": "1f35973afe8aeccfa3132cc4f7b6608653715f2e7556e84691a644741cd184eb",
-      "contentType": "application/x-msdownload;charset=UTF-8"
+      "sha256": "17cb54eed94d30cc302fb24fd8274e2268e108bd2d09751010f950306b80ce0d",
+      "bytes": 3342411,
+      "note": "월보 24쪽 체류외국인 자격별 현황 표에서 전월·전년 동월 값 확인"
     }
   ],
   "validation": {
     "nationalityGroups": 213,
-    "continents": 7,
     "dataRowsIncludingGrandTotal": 641,
     "sourceNumericColumns": 36,
-    "independentBulletinRows": 4,
-    "independentBulletinNumericComparisons": 20,
-    "rowSexContinentGrandTotalsMatched": true
+    "workbookVsBulletin": {
+      "total": [
+        2988070,
+        2988070
+      ],
+      "F-2": [
+        72951,
+        72951
+      ],
+      "F-5": [
+        235142,
+        235142
+      ],
+      "F-6": [
+        159258,
+        159258
+      ]
+    },
+    "crossCheck": "원본 통계표 xlsx 4행 D4·AE4·AH4·AI4와 월보 24쪽 자격별 표의 ’26년 10월·’25년 10월 값을 상호 대조해 전부 일치"
   },
   "limitations": [
     "월말 체류 인원이며 입국자 수·허가 건수·조사 추정치와 구분합니다.",
     "F-5 전체와 외국국적동포 중 F-5 인원은 다른 모집단입니다.",
-    "빈칸은 합계 검산에 한해 0으로 처리했습니다.",
+    "월보의 증감률은 반올림 표시값이며 원단위 재계산과 소수 첫째 자리에서 다를 수 있습니다.",
     "원표의 파일 수정시각은 미확인입니다."
   ]
 }

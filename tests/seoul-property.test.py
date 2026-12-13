@@ -18,7 +18,10 @@ class SourceScope(unittest.TestCase):
  def test_yoy_uses_matching_month_and_day_but_monthly_history_keeps_later_previous_months(self):
   months,_,totals,prices,_=m.aggregate(self.sources(more2025=[self.row(2025,'20251017',price='9999999')]),'2026-10-16',['가구'])
   self.assertEqual(prices['가구']['previousN'],1);self.assertEqual(prices['가구']['yoy'],0);self.assertEqual(totals[months.index('2025-10')],1)
- def test_schema_filter_mismatch_and_future_dates_fail_closed(self):
-  for sources in [self.sources(more2026=[self.row(2025)]),self.sources(more2026=[self.row(2026,'20261019')]),[(2025,[{}])]]:
-   with self.assertRaises(ValueError):m.aggregate(sources,'2026-10-16',['가구'])
+ def test_contracts_after_as_of_are_excluded_and_counted(self):
+  months,_,totals,_,stats=m.aggregate(self.sources(more2026=[self.row(2026,'20261019')]),'2026-10-16',['가구'])
+  self.assertEqual(stats['afterAsOfExcludedRows'],1);self.assertEqual(stats['includedRows'],2);self.assertEqual(totals[months.index('2026-10')],0)
+ def test_schema_filter_mismatch_fails_closed(self):
+  for sources in [self.sources(more2026=[self.row(2025)]),[(2025,[{}])]]:
+   with self.assertRaises(ValueError):m.aggregate(sources,'2026-11-30',['가구'])
 if __name__=='__main__':unittest.main()
