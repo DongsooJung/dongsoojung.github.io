@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "step": "urban-native-population-202610-publish",
+  "checkedAt": "2026-12-13T14:13:51+00:00",
+  "sourceBaseCommit": "49862bef1061c6877817c6c06e62a3cf15c19007",
+  "keys": [
+    "/ds-research-urban-analytics/"
+  ],
+  "urban": {
+    "archive": {
+      "datasetId": "OA-23016",
+      "url": "https://data.seoul.go.kr/dataList/OA-23016/A/1/datasetView.do",
+      "bytes": 35923265,
+      "sha256": "f5731f68be93c44a8cf6d54e3bb8c5dc2e21994a5ff0c784e00c7dc521add4d7",
+      "members": 31,
+      "memberDelimiters": {
+        "semicolon": 27,
+        "comma": 4
+      },
+      "commaFiles": [
+        "20261010",
+        "20261011",
+        "20261013",
+        "20261014"
+      ],
+      "listingModifiedOn": null,
+      "acquiredAt": "2026-12-13T13:16:05+00:00"
+    },
+    "parsed": {
+      "dateHours": 744,
+      "codes": 427,
+      "rowsChecked": 317688,
+      "perHourMin": 427,
+      "perHourMax": 427,
+      "duplicateKeys": 0,
+      "monthCoverage": "complete (31 days x 24 hours)",
+      "referenceDate": "20261031",
+      "referenceHour": "23",
+      "totalPopulationExact": "10525860.46",
+      "selectedMaskedCells": 9,
+      "monthlyMaskedCells": {
+        "남자 0~9세": 2477,
+        "여자 0~9세": 2323,
+        "남자 10~14세": 120,
+        "여자 10~14세": 39,
+        "여자 15~19세": 2
+      },
+      "jsonCsvTotalMatch": true
+    },
+    "nameReference": {
+      "archiveSha256": "53c9724b744807a28895b8b7d544f65bd4895a0bda1bf78408b9e03c0161b8c0",
+      "member": "SEOUL_ADMI/ADMI_202610.csv",
+      "memberSha256": "656a2fc7929d06cd098b41d0a2fc286d9b49a360d2a8495318cd51e83350cc64",
+      "referenceMonth": "2026-10",
+      "matchedCodes": 427,
+      "nationwideRows": 3564,
+      "namesEffectiveAtObservation": "not_verified",
+      "collectedAt": "2026-12-13T13:56:00+00:00"
+    },
+    "published": {
+      "page": "https://stargateedu.co.kr/ds-research-urban-analytics/",
+      "json": {
+        "url": "https://stargateedu.co.kr/ds-research-urban-analytics/native-population-202610.json",
+        "bytes": 484478,
+        "sha256": "1b3f45ce48728811810c4d29a4ced028881b808901b8420a5a415dd8f658da85"
+      },
+      "csv": {
+        "url": "https://stargateedu.co.kr/ds-research-urban-analytics/native-population-202610.csv",
+        "bytes": 100360,
+        "sha256": "0df82bd9f643ddec49be4075769deb57024ca2b58daf99448e68d3d3bff5409a"
+      },
+      "verifiedAt": "2026-12-13T14:13:51+00:00",
+      "verification": "배포본 JSON sha256이 생성본과 일치하고 화면 JS가 2026-10 기준·427코드·합계 10,525,860.46명·명칭 427/427을 렌더함을 확인"
+    },
+    "codeChanges": {
+      "repository": "DongsooJung/ds-research-urban-analytics",
+      "commits": [
+        "2d631f22eb4375fd55bcebeec663a8b730ef4a02",
+        "d598eb812bd3c4236878409f93e964be44056a66",
+        "9a4277d1cd498b44ffac0f4c038a030ea673f4bd",
+        "49862bef1061c6877817c6c06e62a3cf15c19007"
+      ],
+      "importer": "src/seoul_citydata/native_population.py — parse_header/detect_delimiter로 파일별 구분자를 헤더와 첫 데이터 행(32열 폭+해당 일자)으로 판정, 미상이면 행 폭 오류로 중단",
+      "tests": {
+        "framework": "pytest",
+        "passed": 75,
+        "added": [
+          "test_mixed_per_file_delimiters_are_detected",
+          "test_semicolon_row_is_not_read_as_a_single_comma_field",
+          "test_unknown_row_delimiter_is_rejected"
+        ]
+      },
+      "screen": "docs/index.html + 셸 템플릿 src/seoul_citydata/viz.py의 월·파일명·명칭 코드표 경로를 2026-10으로 갱신, 2026-09 파일은 이력으로 보존"
+    },
+    "remainingScope": [
+      "실시간 도시 45개 지점·지하철·따릉이·주차 지표의 수치 전수 대조는 이번 검증 범위가 아니다.",
+      "명칭·경계의 관측일 확정, 구 7월 자료와의 연결 시계열은 미확인.",
+      "2026-11 원본은 아직 반영하지 않았다."
+    ]
+  }
+}

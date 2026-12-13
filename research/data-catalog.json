@@ -187,36 +187,56 @@
       "source": {
         "label": "서울 열린데이터광장 도시·생활인구·대도시권 생활인구",
         "url": "https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do",
-        "verification": "partially_verified"
+        "verification": "verified"
       },
-      "dataAsOf": null,
-      "dataPeriod": "별도새원본9/30 23시·구내국인7/31종료·실시간지표별기준혼재",
-      "snapshotUpdatedAt": "2026-10-26T14:56:37.160774+00:00",
-      "collectedAt": null,
-      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
-      "reviewStatus": "needs_review",
-      "freshness": "october_source_available_publish_blocked",
+      "dataAsOf": "2026-10-31T23:00:00+09:00",
+      "dataPeriod": "별도새원본10/31 23시·구내국인7/31종료·실시간지표별기준혼재",
+      "snapshotUpdatedAt": "2026-12-13T13:53:06.995602+00:00",
+      "collectedAt": "2026-12-13T13:16:05+00:00",
+      "checkedAt": "2026-12-13T14:13:51+00:00",
+      "reviewStatus": "verified",
+      "freshness": "october_snapshot_published_and_verified",
       "evidence": [
         {
           "kind": "official-source",
           "url": "https://data.seoul.go.kr/dataSet/OA-23016",
-          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
-          "scope": "OA-23016 2026-10 압축파일 확보·31개 멤버 확인, 구분자 혼재로 import 실패"
+          "checkedAt": "2026-12-13T14:13:51+00:00",
+          "scope": "OA-23016 2026-10 ZIP 35,923,265바이트·31개 일별 CSV를 내려받아 파일별 구분자(;27·,4)를 감지하는 파서로 744개 일시·317,688행 전수 파싱"
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://stargateedu.co.kr/ds-research-urban-analytics/native-population-202610.json",
+          "checkedAt": "2026-12-13T14:13:51+00:00",
+          "scope": "배포본 JSON sha256 1b3f45ce…658da85가 생성본과 바이트 일치 · 2026-10-31 23시 427코드 · 시점 합계 10,525,860.46명"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://data.seoul.go.kr/dataVisual/seoul/seoulLivingPopulation.do",
+          "checkedAt": "2026-12-13T14:13:51+00:00",
+          "scope": "전국 행정동 코드정보 ZIP의 ADMI_202610.csv로 서울 427/427 코드·명칭 대조(전국 3,564행)"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-native-population-202610.json",
+          "checkedAt": "2026-12-13T14:13:51+00:00",
+          "scope": "원본 해시·구분자 혼재·검증 수치·테스트·커밋 기록"
         }
       ],
       "issues": [
-        "저장 스냅샷은 2026-09-30 23시·427코드이며 10월 반영은 미완.",
-        "2026-10 원본(OA-23016, 35,923,265바이트·일별 CSV 31개)은 내려받히지만 일자별 구분자가 ;와 ,로 섞여 기존 importer가 행 폭 오류로 거부함.",
-        "화면은 별도 저장소(DongsooJung/ds-research-urban-analytics)에서 배포되어 이번 푸시 대상이 아님."
+        "값은 2026-10-31 23시 한 시점 합계이며 월 누적·평균이 아니다. 구 7월 자료와 연결하거나 증감률을 만들지 않는다.",
+        "선택 시점 성·연령 비식별 9셀(*)을 보존했고 성비·연령 비율은 계산하지 않았다.",
+        "동명은 같은 달 공식 2026-10 코드표 기준이며 관측일의 명칭·경계 확정을 뜻하지 않는다.",
+        "원본 입수 시각은 파일 기록(2026-12-13 13:16 UTC)이며 공식 게시 목록의 등록일은 확인하지 않았다.",
+        "실시간 도시·지하철·따릉이·주차 지표의 수치 전수 대조와 2026-11 원본 반영은 이번 범위가 아니다."
       ],
       "key": "/ds-research-urban-analytics/",
       "url": "/ds-research-urban-analytics/",
       "title": "실시간 도시 관측",
       "primary": "urban",
       "classification": "도시·공간",
-      "sourceHint": "새9월427코드 · 동명은공식8월코드표참고",
-      "verifiedScope": "새250m기반내국인행정동9월원본30일/720시점/307440행을검사하고마지막9월30일23시427코드의13664셀및JSON/CSV를대조. 월누적/평균이나구7월대비증감이아님. 비식별7개보존/명칭미결합. 프로젝트전체원수치검증완료아님. 이번에는별도공식8월명칭427행/2562필드를대조.9월명칭·경계확정아님.",
-      "nextAction": "ds-research-urban-analytics 저장소의 importer가 일자별 구분자를 감지하도록 고친 뒤 2026-10 스냅샷을 만들어 게시. 실행 권한·저장소 범위 결정 필요.",
+      "sourceHint": "새10월427코드 · 동명은공식10월코드표참고",
+      "verifiedScope": "새250m기반내국인행정동10월원본31일/744시점/317,688행을검사하고10월31일23시427코드의비식별9셀과JSON/CSV를대조. 배포본JSON sha256 일치확인. 명칭은같은달공식2026-10코드표427/427대조이며관측일경계확정아님. 월누적/평균이나구7월대비증감이아니며 실시간도시·지하철·따릉이·주차수치의전수대조는이번범위가아님.",
+      "nextAction": "2026-11 원본이 게시되면 같은 절차(파일별 구분자 감지·전수 검증·화면 월·파일명 갱신)로 스냅샷을 갱신.",
       "previousReview": {
         "checkedAt": "2026-10-25T23:54:40.152Z",
         "dataPeriod": "혼재: 도시10/26·내국인생활인구7/31(생산종료)·대도시권10/21",
@@ -240,14 +260,28 @@
         },
         "nativeNameReference": {
           "reviewStatus": "verified",
-          "dataPeriod": "2026-08",
+          "dataPeriod": "2026-10",
           "dataAsOf": null,
-          "collectedAt": "2026-10-27T05:41:43.218568+00:00",
-          "snapshotUpdatedAt": "2026-10-27T05:45:27.068200+00:00",
-          "checkedAt": "2026-10-27T05:48:00.179Z",
-          "scope": "공식전국행정동ZIP의최신8월코드표에서서울427행/25구/2562필드와공개명칭JSON·CSV를대조. 9월원본427코드집합과정확일치. 참고동명만별도표시하며9월관측일명칭·경계/구7월과연속성은미확인.",
+          "collectedAt": "2026-12-13T13:56:00+00:00",
+          "snapshotUpdatedAt": "2026-12-13T13:53:17.793136+00:00",
+          "checkedAt": "2026-12-13T14:13:51+00:00",
+          "scope": "공식전국행정동ZIP의2026-10코드표에서서울427행과공개명칭JSON·CSV를10월원본427코드와대조. 같은달코드표이며관측일명칭·경계/구7월연속성은미확인.",
           "namesEffectiveAtObservation": "not_verified",
-          "audit": "/research/source-reviews/2026-10-27-urban-name-reference.json"
+          "audit": "/research/source-reviews/2026-12-13-native-population-202610.json"
+        },
+        "nativeOctober": {
+          "reviewStatus": "verified",
+          "dataPeriod": "2026-10",
+          "dataAsOf": "2026-10-31T23:00:00+09:00",
+          "collectedAt": "2026-12-13T13:16:05+00:00",
+          "snapshotUpdatedAt": "2026-12-13T13:53:06.995602+00:00",
+          "checkedAt": "2026-12-13T14:13:51+00:00",
+          "scope": "새250m기반내국인행정동10월원본31일/744시점/317,688행을검사하고10월31일23시427코드의비식별9셀및JSON/CSV를대조. 배포본바이트일치확인. 월누적/평균이나구7월대비증감이아님.",
+          "publishedFiles": {
+            "json": "https://stargateedu.co.kr/ds-research-urban-analytics/native-population-202610.json",
+            "csv": "https://stargateedu.co.kr/ds-research-urban-analytics/native-population-202610.csv"
+          },
+          "audit": "/research/source-reviews/2026-12-13-native-population-202610.json"
         }
       }
     },
