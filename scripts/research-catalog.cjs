@@ -2,6 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const labels = { urban:'도시·공간', society:'경제·사회', research:'연구·AI', essays:'난제·에세이', education:'교육·수학', operations:'운영·제품' };
+// Monthly baseline the research hub reviews against, kept in one place so the catalog,
+// the refresh plan and the rendered review page cannot drift apart.
+const targetMonths = ['2026-09','2026-10','2026-11'];
 // These fields are plain text. Preserve literal angle brackets; render() escapes
 // every value for HTML, and the browser status renderer uses textContent.
 const text = value => String(value || '').replaceAll('&amp;','&').trim();
@@ -21,7 +24,7 @@ function initialize() {
   return {...(byUrl.get(key)||{source:{label:null,url:null,verification:'pending'},dataAsOf:null,dataPeriod:null,snapshotUpdatedAt:null,collectedAt:null,checkedAt:null,reviewStatus:'pending',freshness:'unverified',evidence:[],issues:[]}),key,url,title:text(card.match(/<h3>([\s\S]*?)<\/h3>/)?.[1]),primary,classification:labels[primary],sourceHint:text(card.match(/class="project-footer"><span>([\s\S]*?)<\/span>/)?.[1])};
  });
  if(new Set(projects.map(p=>p.key)).size!==projects.length)throw Error('Duplicate project URL');
- const catalog={schemaVersion:1,targetMonths:['2026-09','2026-10'],projects};
+ const catalog={schemaVersion:1,targetMonths,projects};
  fs.writeFileSync(catalogFile,JSON.stringify(catalog,null,2)+'\n');
  {
   const steps=[{id:'setup',label:'가나다순·출처 목록·6개 게시본 1차 점검',status:'completed',completedAt:new Date().toISOString()}];
@@ -46,9 +49,10 @@ function render(catalog = JSON.parse(fs.readFileSync(catalogFile,'utf8'))) {
   return `<tr><th scope="row"><a href="${escape(p.url)}">${escape(p.title)}</a></th><td>${escape(p.classification)}</td><td>${source}</td><td>${escape(p.dataAsOf||p.dataPeriod||p.referenceDescription||(p.reviewStatus==='not_applicable'?'비적용':'미확인'))}</td><td>${escape(p.collectedAt||'미공개')}<br>게시본 갱신 ${escape(p.snapshotUpdatedAt||'미확인')}</td><td>${escape(statusLabels[p.reviewStatus]||p.reviewStatus)}${p.issues.length?'<br>'+escape(p.issues.join(' / ')):''}<br>${evidence}</td><td>${escape(p.checkedAt||'미확인')}</td></tr>`;
  }).join('\n');
  const count=catalog.projects.filter(p=>p.checkedAt).length;
+ const monthLabel=((catalog.targetMonths||[]).map(month=>`${Number(String(month).slice(5,7))}월`).join('·'))||'최근';
  const counts=catalog.projects.reduce((result,p)=>{result[p.reviewStatus]=(result[p.reviewStatus]||0)+1;return result;},{});
  const countText=Object.entries(statusLabels).filter(([key])=>counts[key]).map(([key,label])=>label+' '+counts[key]+'개').join(' · ');
- const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연구 허브 출처·자료 기준 점검</title><style>body{margin:0;background:#f5f7fb;color:#172033;font:15px/1.7 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:28px 20px}a{color:#1d4ed8}h1{font-size:28px}.table-wrap{overflow:auto;background:white;border:1px solid #d7deea;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:1100px;font-size:12px}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #d7deea;overflow-wrap:anywhere}thead{background:#eaf0fa}td{min-width:120px}tbody th{min-width:180px}p{max-width:1000px}</style><link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017"></head><body><main><a href="/research/">← 연구 허브</a><h1>출처·자료 기준 점검</h1><p>전체 ${catalog.projects.length}개 중 게시본 또는 원출처 확인 기록 ${count}개. 2026년 9월·10월 자료를 목표로 단계별 점검 중입니다. 게시본 확인은 공식 원출처 대조 완료와 구분합니다. 자료 기준은 관측 기간, 게시본 갱신은 파일에 기재된 날짜, 수집일은 실제 수집 시각이 공개된 경우만 표시합니다.</p><p class="review-counts">${escape(countText)}</p><p>각 상태는 확인일 당시의 대조 범위에 한정됩니다. 자동 수집으로 값이 바뀐 게시본은 과거 원출처 근거를 보존하고 재대조 대기로 구분합니다. 수집일·파일 갱신일만으로 자료 기준이나 원출처 검증일을 바꾸지 않습니다.</p><div class="table-wrap"><table><thead><tr><th>프로젝트</th><th>분류</th><th>출처</th><th>자료 기준</th><th>수집일·게시본 갱신</th><th>검증 상태·근거</th><th>확인일 (UTC)</th></tr></thead><tbody>${rows}</tbody></table></div></main></body></html>`;
+ const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연구 허브 출처·자료 기준 점검</title><style>body{margin:0;background:#f5f7fb;color:#172033;font:15px/1.7 system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:28px 20px}a{color:#1d4ed8}h1{font-size:28px}.table-wrap{overflow:auto;background:white;border:1px solid #d7deea;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:1100px;font-size:12px}th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #d7deea;overflow-wrap:anywhere}thead{background:#eaf0fa}td{min-width:120px}tbody th{min-width:180px}p{max-width:1000px}</style><link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017"></head><body><main><a href="/research/">← 연구 허브</a><h1>출처·자료 기준 점검</h1><p>전체 ${catalog.projects.length}개 중 게시본 또는 원출처 확인 기록 ${count}개. ${monthLabel} 자료를 목표로 단계별 점검 중입니다. 게시본 확인은 공식 원출처 대조 완료와 구분합니다. 자료 기준은 관측 기간, 게시본 갱신은 파일에 기재된 날짜, 수집일은 실제 수집 시각이 공개된 경우만 표시합니다.</p><p class="review-counts">${escape(countText)}</p><p>각 상태는 확인일 당시의 대조 범위에 한정됩니다. 자동 수집으로 값이 바뀐 게시본은 과거 원출처 근거를 보존하고 재대조 대기로 구분합니다. 수집일·파일 갱신일만으로 자료 기준이나 원출처 검증일을 바꾸지 않습니다.</p><div class="table-wrap"><table><thead><tr><th>프로젝트</th><th>분류</th><th>출처</th><th>자료 기준</th><th>수집일·게시본 갱신</th><th>검증 상태·근거</th><th>확인일 (UTC)</th></tr></thead><tbody>${rows}</tbody></table></div></main></body></html>`;
  fs.mkdirSync(path.join(root,'research/data-review'),{recursive:true});
  fs.writeFileSync(path.join(root,'research/data-review/index.html'),html+'\n');
  return {projects:catalog.projects.length,checked:count};

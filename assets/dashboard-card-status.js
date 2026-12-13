@@ -51,7 +51,11 @@
           entry.state.textContent = states[project.reviewStatus] || '점검 대기';
           if (project.issues.length) entry.state.title = project.issues.join(' ');
         });
-        summaryText.textContent = `원출처 대조 ${verified}/${cards.length} · 게시본 등 확인 기록 ${checked}/${cards.length} · 2026년 9·10월 자료 단계별 점검 중. `;
+        const months = Array.isArray(catalog.targetMonths) ? catalog.targetMonths : [];
+        const monthLabel = months.length
+          ? months.map((month) => `${Number(String(month).slice(5, 7))}월`).join('·')
+          : '최근';
+        summaryText.textContent = `원출처 대조 ${verified}/${cards.length} · 게시본 등 확인 기록 ${checked}/${cards.length} · ${monthLabel} 자료 단계별 점검 중. `;
       } catch (_) {
         summaryText.textContent = '출처 점검 목록을 불러오지 못했습니다. ';
         nodes.forEach(({ details }) => { details.textContent = '출처·자료 기준 확인 불가 · 전체 점검표를 확인하세요.'; });

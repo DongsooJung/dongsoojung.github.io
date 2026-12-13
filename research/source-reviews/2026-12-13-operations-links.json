@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "kind": "link-audit",
+  "id": "2026-12-13-operations-links",
+  "checkedAt": "2026-12-13T13:14:01Z",
+  "scope": "연구 허브 카탈로그(research/data-catalog.json)의 외부 근거 URL 474개와 내부 카드·근거 URL 128개를 2026-12-13에 전수 재조회했습니다. ① 운영·상태판 항목(부캉이 상황실·실시간 도시·문자 발송 콘솔·3AI Cybersecurity·공공데이터 수집 기록소·민원·국민참여 플랫폼·OneNote·Notion 상태판·Quote Maker·2026 구독 관리·수도권 숙박시설)의 실제 응답과 표시 내용, ② 깨진 링크의 복구 가능성과 원인 분류입니다. 값·통계의 재대조가 아니며, HTTP 200을 원출처 값 검증으로 해석하지 않습니다.",
+  "method": "curl GET(리다이렉트 추적, Accept-Language ko-KR, 15~30초 제한). 호스트당 1건씩 순차, 서로 다른 호스트만 병렬. 응답코드·최종 URL·본문 해시·바이트를 기록하고, 비200은 같은 날 두 번째 경로(curl 단독, 30~45초)로 재확인해 일시적 연결 실패와 실제 차단을 구분했습니다.",
+  "results": {
+    "externalUrls": 474,
+    "http200": 430,
+    "non200": 44,
+    "internalUrls": 128,
+    "internalHttp200": 126,
+    "byStatus": {
+      "203": 2,
+      "307": 6,
+      "400": 2,
+      "401": 3,
+      "403": 9,
+      "404": 9,
+      "406": 1,
+      "429": 3,
+      "noResponse": 9
+    }
+  },
+  "findings": [
+    {
+      "category": "복구 완료 — 법령 조문 단편 404",
+      "urls": [
+        "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0011&lsiSeq=251019&urlMode=lsScJoRltInfoR",
+        "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0021&lsiSeq=224695&urlMode=lsScJoRltInfoR",
+        "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0045&lsiSeq=249041&urlMode=lsScJoRltInfoR",
+        "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0010&lsiSeq=290729&urlMode=lsScJoRltInfoR"
+      ],
+      "observed": "4건 모두 HTTP 404. 같은 lsiSeq의 법령 본문 페이지(lsInfoP.do?lsiSeq=…)는 HTTP 200이며 문서명이 대조 대상과 일치(공공기관의 정보공개에 관한 법률·청원법·행정심판법·출입국관리법).",
+      "action": "근거 URL을 법령 본문 페이지로 교체하고 대조 범위에 교체 사실을 기록."
+    },
+    {
+      "category": "기록만 함 — 삭제된 매물 게시글",
+      "urls": [
+        "https://realty.daangn.com/articles/2977836",
+        "https://realty.daangn.com/articles/4175649",
+        "https://realty.daangn.com/articles/4298874",
+        "https://realty.daangn.com/articles/4692826"
+      ],
+      "observed": "4건 모두 HTTP 404. 부산 공유숙박 검토(/airbnb/)의 원출처 매물 게시글이 삭제됨. 대체 원문 없음.",
+      "action": "source-attempt(404) 근거와 이슈를 추가. 저장 스냅샷·당시 대조 기록은 유효하므로 검증 상태는 유지."
+    },
+    {
+      "category": "기록만 함 — 인증 필요 원출처",
+      "urls": [
+        "https://2026-plan.vercel.app/dashboard",
+        "https://metro-lodging-data.stargate8224.chatgpt.site",
+        "https://apis.data.go.kr/1160100/service/GetFinaStatInfoService_V2/getSummFinaStat_V2?bizYear=2025&numOfRows=10"
+      ],
+      "observed": "2026 구독 관리 401(23 bytes, 2026-10-20 기록과 같은 본문 해시), 수도권 숙박시설 401(인증 화면 4,507 bytes), 금융위 기업재무 OpenAPI 401(활용신청 승인키 필요). 앱 소유자·포털 승인 없이는 열람 불가.",
+      "action": "2026 구독 관리의 published-snapshot 설명이 200 응답을 시사하던 문구를 401로 정정하고 12-13 재확인 근거 추가. 두 항목은 source_unavailable 유지."
+    },
+    {
+      "category": "기록만 함 — POST 전용 다운로드 엔드포인트",
+      "urls": [
+        "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
+        "https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?useCache=false"
+      ],
+      "observed": "GET 직접 열람은 HTTP 400. OA-21275·OA-21285 자료는 POST 필터(RCPT_YR 등)로 내려받는 엔드포인트이며, 데이터셋 페이지(data.seoul.go.kr)는 200.",
+      "action": "해당 근거의 대조 범위에 POST 전용임을 명시(8곳)."
+    },
+    {
+      "category": "기록만 함 — 로봇 차단·세션 필요",
+      "urls": [
+        "https://www.police.go.kr/component/file/ND_fileDownload.do (5건)",
+        "https://www.police.go.kr/user/bbs/BD_selectBbsList.do (1건)",
+        "https://www.clean.go.kr/menu.es?mid=a10303000000",
+        "https://www.ipcc.ch/report/ar6/syr/",
+        "https://www.sciencedirect.com/science/article/pii/S0040195199000657",
+        "https://www.tandfonline.com/doi/pdf/10.1080/14786435.2025.2601922",
+        "https://www.journals.uchicago.edu/doi/abs/10.1086/380085",
+        "https://pubsonline.informs.org/doi/abs/10.1287/trsc.1050.0127",
+        "https://repository.library.noaa.gov/view/noaa/59651/noaa_59651_DS1.pdf",
+        "https://rss.onlinelibrary.wiley.com/doi/10.1111/j.2517-6161.1951.tb00088.x",
+        "https://laibson.scholars.harvard.edu/... (golden_eggs…)",
+        "https://www.econlib.org/library/YPDBooks/Jevons/jvnCQ.html?chapter_num=9"
+      ],
+      "observed": "경찰청 파일 5건과 신문고는 307 순환(세션 쿠키 필요). 쿠키를 유지한 재시도에서 경찰청 PDF 1건이 HTTP 200으로 내려받혀 브라우저에서는 열림. 출판사·학술 사이트 9건은 403(봇 차단), PubMed 2건은 203.",
+      "action": "링크 오류로 보지 않고 원인만 기록. 브라우저 열람 필요."
+    },
+    {
+      "category": "기록만 함 — 일시 오류·속도 제한",
+      "urls": [
+        "https://datalab.visitkorea.or.kr/site/portal/ex/bbs/View.do?...bcIdx=311583",
+        "https://trends.google.com/trends/explore?... (2건)",
+        "https://overpass-api.de/api/interpreter"
+      ],
+      "observed": "관광데이터랩 429는 재시도에서 200(속도 제한). Google Trends 429는 반복(자동 접근 차단). Overpass 406은 POST 질의가 필요한 API.",
+      "action": "링크 오류 아님. 자동 점검에서는 200으로 집계하지 않음."
+    },
+    {
+      "category": "기록만 함 — 응답 없음(이 환경 네트워크)",
+      "urls": [
+        "https://www.vworld.kr/dev/v4dv_2ddataguide2_s002.do?svcIde=ademd",
+        "https://dark-oxygen.net/landers-get-shipped-to-sea-for-first-dori-cruise/",
+        "https://www.stat.yale.edu/~jtc5/238/readings/Game%20Show%20Problem_Marilyn%20vos%20Savant.pdf",
+        "https://ir.pku.edu.cn/handle/20.500.11897/670161",
+        "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+        "https://fred.stlouisfed.org/series/IRSTCI01KRM156N",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS&cosd=1996-10-01",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01KRM156N&cosd=1996-10-01"
+      ],
+      "observed": "40초 제한에서도 연결·응답 없음. FRED는 45초에서 200을 받아 사이트 자체는 살아 있고 지연이 큼. vworld·dark-oxygen·예일 자료·북대 기관저장소는 이 작업 환경에서 응답 없음(지역·네트워크 차단 가능).",
+      "action": "닫힌 것으로 단정하지 않고 '이 환경에서 확인 불가'로 기록."
+    },
+    {
+      "category": "내부 링크",
+      "observed": "카드 69개와 근거 URL 128개의 stargateedu.co.kr 경로는 모두 HTTP 200. 2026 구독 관리·수도권 숙박시설 2개만 401(외부 서비스).",
+      "action": "수정 없음."
+    },
+    {
+      "category": "메타 정합성 — 갱신 계획과 카탈로그의 기록 시점 차이",
+      "observed": "research/refresh-plan.json의 step별 itemResults에 남은 마지막 상태와 현재 카탈로그가 2건 다름. /trade/는 계획 기록(2026-10-16)이 verified인데 카탈로그는 2026-11-16 이후 자동 수집값이라 needs_review이고(사유가 비어 있어 이번에 사유 추가), /research/immigration-policy/는 계획 기록(2026-11-05)이 needs_review인데 카탈로그는 2026-12-13 원출처 대조로 verified.",
+      "action": "계획 파일은 배치별 시점 기록이므로 이력은 고치지 않고, 현재 기준은 카탈로그임을 여기에 남김. /trade/ 배지에 사유가 없던 것은 사유 문장을 추가해 교정."
+    }
+  ],
+  "fixes": [
+    "research/data-catalog.json — 법령 단편 404 4건을 법령 본문 URL로 교체",
+    "research/data-catalog.json — 운영·상태판 6건 + 민원 플랫폼에 2026-12-13 게시본 스냅샷(해시·바이트) 추가",
+    "research/data-catalog.json — 2026 구독 관리·수도권 숙박시설 이슈·페이지 설명을 12-13 재확인 결과로 정정",
+    "research/data-catalog.json — 삭제된 당근 매물 4건과 인증 차단 2건에 source-attempt 기록 추가",
+    "research/data-catalog.json — 카드 URL 절대 표기 5건을 상대 경로로 통일",
+    "research/index.html — 연구·AI 필터 개수 10→11, 숙박·구독 카드 설명에 12-13 확인 사실 반영",
+    "assets/dashboard-card-status.js — 요약 문구의 월 표기를 카탈로그 targetMonths에서 계산",
+    "research/data-review/index.html — 카탈로그 기준으로 표 재생성"
+  ],
+  "environmentLimits": "이 기록은 공개 HTTP 응답만으로 작성했습니다. 발송·결제·계정 조회 같은 기능 실행, 로그인 후 화면, 원출처 값의 재대조는 포함하지 않습니다."
+}

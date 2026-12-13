@@ -70,6 +70,21 @@
           "url": "/research/source-reviews/2026-10-25-urban-evidence.json",
           "checkedAt": "2026-10-25T08:47:51.587Z",
           "scope": "수과원10월6일 종 판별 본문과 부산시10월25일 공지 메타데이터를 대조. 과거13URL 중 기사10개/16기록의 본문을 대조하고 사건/발행일·요약을 정정. X3개 원문·유도 결과기관 직접발표·현재 위치·보도 속 원통계는 미완료."
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://www.stargateedu.co.kr/research/bukangi/",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 200,
+          "sha256": "472e6662f2e925aaad6b7e5bced97367d459a4495f242c5fc4dbb544a4204203",
+          "bytes": 36115,
+          "scope": "2026-12-13 재점검: 상황실 게시본 HTTP 200. 원출처(수과원·부산시) 링크는 같은 날 재조회에서 200(부산 1건은 첫 시도 연결 실패 후 재시도 200). 값·사건 진행 결과를 새로 대조한 것은 아님."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
@@ -230,7 +245,7 @@
             "seq": "202609"
           },
           "sha256": "34564933d176268d47bcf577eb9c02d4605ff0402a44d20600762556730b5945",
-          "scope": "새250m기반내국인행정동9월원본30일/720시점/307440행을검사하고마지막9월30일23시427코드의13664셀및JSON/CSV를대조. 월누적/평균이나구7월대비증감이아님."
+          "scope": "새250m기반내국인행정동9월원본30일/720시점/307440행을검사하고마지막9월30일23시427코드의13664셀및JSON/CSV를대조. 월누적/평균이나구7월대비증감이아님. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
         },
         {
           "kind": "audit-record",
@@ -255,7 +270,7 @@
           },
           "checkedAt": "2026-10-27T05:48:00.179Z",
           "sha256": "69e8c5dad71dffbc6d0d9be8f9ad607e3d02e72a2577cbaf1b9ba795518226e4",
-          "scope": "공식전국행정동ZIP의최신8월코드표에서서울427행/25구/2562필드와공개명칭JSON·CSV를대조. 9월원본427코드집합과정확일치. 참고동명만별도표시하며9월관측일명칭·경계/구7월과연속성은미확인."
+          "scope": "공식전국행정동ZIP의최신8월코드표에서서울427행/25구/2562필드와공개명칭JSON·CSV를대조. 9월원본427코드집합과정확일치. 참고동명만별도표시하며9월관측일명칭·경계/구7월과연속성은미확인. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
         },
         {
           "kind": "audit-record",
@@ -781,7 +796,7 @@
           },
           "checkedAt": "2026-10-28T00:07:10.131018+00:00",
           "sha256": "990dca7c8818a7892a3f1b8410ba835da00c5f14836536743bd1c5fea26eed19",
-          "scope": "헤더만수신한이용불가원응답. 숫자검증증거로사용하지않음."
+          "scope": "헤더만수신한이용불가원응답. 숫자검증증거로사용하지않음. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
         },
         {
           "kind": "audit-record",
@@ -898,7 +913,7 @@
           },
           "checkedAt": "2026-10-28T00:07:10.131018+00:00",
           "sha256": "990dca7c8818a7892a3f1b8410ba835da00c5f14836536743bd1c5fea26eed19",
-          "scope": "헤더만수신한이용불가원응답. 숫자검증증거로사용하지않음."
+          "scope": "헤더만수신한이용불가원응답. 숫자검증증거로사용하지않음. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
         },
         {
           "kind": "audit-record",
@@ -989,7 +1004,7 @@
         "현행 코드 대조와 경계 좌표는 별도. 평택 저장 고덕동은 현행 파일에 없고 고덕1·2동 도형/선거구 귀속 미검증."
       ],
       "key": "/pyeongtaek-election/",
-      "url": "https://www.stargateedu.co.kr/pyeongtaek-election/",
+      "url": "/pyeongtaek-election/",
       "title": "평택시 선거구 읍면동 지도",
       "primary": "urban",
       "classification": "도시·공간",
@@ -1099,7 +1114,7 @@
         "현행 코드·동명은 일치하나 저장 좌표 기준일·수집일과 선거구 귀속 전수 검증은 미완료."
       ],
       "key": "/hwaseong-election/",
-      "url": "https://www.stargateedu.co.kr/hwaseong-election/",
+      "url": "/hwaseong-election/",
       "title": "화성시 선거구 읍면동 지도",
       "primary": "urban",
       "classification": "도시·공간",
@@ -1193,7 +1208,7 @@
         "현행 코드·동명은 일치하나 저장 좌표 기준일·수집일과 선거구 귀속 전수 검증은 미완료."
       ],
       "key": "/suwon-election/",
-      "url": "https://www.stargateedu.co.kr/suwon-election/",
+      "url": "/suwon-election/",
       "title": "수원시 선거구 읍면동 지도",
       "primary": "urban",
       "classification": "도시·공간",
@@ -1287,7 +1302,7 @@
         "현행 코드·동명은 일치하나 저장 좌표 기준일·수집일과 선거구 귀속 전수 검증은 미완료."
       ],
       "key": "/seongnam-election/",
-      "url": "https://www.stargateedu.co.kr/seongnam-election/",
+      "url": "/seongnam-election/",
       "title": "성남시 선거구 읍면동 지도",
       "primary": "urban",
       "classification": "도시·공간",
@@ -1413,7 +1428,7 @@
         "POI 식별·범위와 도로 중복 제거가 달라 이전 저장본과 증가율·시계열 비교를 하지 않습니다."
       ],
       "key": "/smart-city-gis/dashboard/",
-      "url": "https://stargateedu.co.kr/smart-city-gis/dashboard/",
+      "url": "/smart-city-gis/dashboard/",
       "title": "강남 보행성 · 15분도시 대시보드",
       "primary": "urban",
       "classification": "도시·공간",
@@ -1453,14 +1468,14 @@
           "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
           "checkedAt": "2026-12-13T11:46:39.074805+00:00",
           "sha256": "0217e1dcb0fe576e79942d444cd2aff2b85fb471a911a6d0d8c6aa2d4b614459",
-          "scope": "OA-21275 접수연도 2026 CSV(RCPT_YR=2026)를 새로 내려받아 취소 14,315·계약연도 밖 2,078·계약일 2026-12-01 이후 715행을 제외한 235,066행을 23개월·4유형으로 재집계. 10월 8,606건, 11월 부분 5,892건."
+          "scope": "OA-21275 접수연도 2026 CSV(RCPT_YR=2026)를 새로 내려받아 취소 14,315·계약연도 밖 2,078·계약일 2026-12-01 이후 715행을 제외한 235,066행을 23개월·4유형으로 재집계. 10월 8,606건, 11월 부분 5,892건. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
         },
         {
           "kind": "official-source",
           "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
           "checkedAt": "2026-12-13T11:46:39.074805+00:00",
           "sha256": "b8dabbecb91826892246f9cd5ce9928a5018ccbfc7f509c173b55d8cc0ecdc74",
-          "scope": "OA-21275 접수연도 2025 CSV(135,056행) 동일 스키마 확인. 과거 월은 이번 수집분의 지연 신고로 값이 갱신됨(예: 2026-09 6,534→7,197건)."
+          "scope": "OA-21275 접수연도 2025 CSV(135,056행) 동일 스키마 확인. 과거 월은 이번 수집분의 지연 신고로 값이 갱신됨(예: 2026-09 6,534→7,197건). · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
         },
         {
           "kind": "audit-record",
@@ -1512,14 +1527,14 @@
           "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
           "checkedAt": "2026-12-13T11:46:39.074805+00:00",
           "sha256": "0217e1dcb0fe576e79942d444cd2aff2b85fb471a911a6d0d8c6aa2d4b614459",
-          "scope": "OA-21275 접수연도 2026 CSV(RCPT_YR=2026)를 새로 내려받아 취소 14,315·계약연도 밖 2,078·계약일 2026-12-01 이후 715행을 제외한 235,066행을 23개월·4유형으로 재집계. 10월 8,606건, 11월 부분 5,892건."
+          "scope": "OA-21275 접수연도 2026 CSV(RCPT_YR=2026)를 새로 내려받아 취소 14,315·계약연도 밖 2,078·계약일 2026-12-01 이후 715행을 제외한 235,066행을 23개월·4유형으로 재집계. 10월 8,606건, 11월 부분 5,892건. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
         },
         {
           "kind": "official-source",
           "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
           "checkedAt": "2026-12-13T11:46:39.074805+00:00",
           "sha256": "b8dabbecb91826892246f9cd5ce9928a5018ccbfc7f509c173b55d8cc0ecdc74",
-          "scope": "OA-21275 접수연도 2025 CSV(135,056행) 동일 스키마 확인. 과거 월은 이번 수집분의 지연 신고로 값이 갱신됨(예: 2026-09 6,534→7,197건)."
+          "scope": "OA-21275 접수연도 2025 CSV(135,056행) 동일 스키마 확인. 과거 월은 이번 수집분의 지연 신고로 값이 갱신됨(예: 2026-09 6,534→7,197건). · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
         },
         {
           "kind": "audit-record",
@@ -2324,11 +2339,50 @@
           "url": "/research/source-reviews/2026-10-21-source-followup-1.json",
           "checkedAt": "2026-10-20T23:45:30.026Z",
           "scope": "직전 게시 후보6건의 공개 매물 원문 필드만 재대조. 점수는 기존 자체 규칙으로 재계산. 기준후보3건 연결상태·신규 전체 탐색·인허가·영업·매출은 이번 검증 범위 밖."
+        },
+        {
+          "kind": "source-attempt",
+          "url": "https://realty.daangn.com/articles/2977836",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 404,
+          "error": "HTTP 404",
+          "scope": "2026-12-13 재조회: 게시글 삭제(404). 게시 시점 스냅샷·검증 기록은 보존."
+        },
+        {
+          "kind": "source-attempt",
+          "url": "https://realty.daangn.com/articles/4175649",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 404,
+          "error": "HTTP 404",
+          "scope": "2026-12-13 재조회: 게시글 삭제(404). 게시 시점 스냅샷·검증 기록은 보존."
+        },
+        {
+          "kind": "source-attempt",
+          "url": "https://realty.daangn.com/articles/4298874",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 404,
+          "error": "HTTP 404",
+          "scope": "2026-12-13 재조회: 게시글 삭제(404). 게시 시점 스냅샷·검증 기록은 보존."
+        },
+        {
+          "kind": "source-attempt",
+          "url": "https://realty.daangn.com/articles/4692826",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 404,
+          "error": "HTTP 404",
+          "scope": "2026-12-13 재조회: 게시글 삭제(404). 게시 시점 스냅샷·검증 기록은 보존."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
         "직전 게시 후보6건의 공개 매물 원문 필드만 재대조. 점수는 기존 자체 규칙으로 재계산. 기준후보3건 연결상태·신규 전체 탐색·인허가·영업·매출은 이번 검증 범위 밖.",
-        "검증은 이 시각·이 저장본의 범위에 한정됩니다. 자동 갱신 뒤에는 현재 값의 원출처 재대조가 필요합니다."
+        "검증은 이 시각·이 저장본의 범위에 한정됩니다. 자동 갱신 뒤에는 현재 값의 원출처 재대조가 필요합니다.",
+        "원출처 당근 매물 게시글 4건이 2026-12-13 기준 404(게시글 삭제)여서 매물 원문 재확인 불가. 저장 스냅샷과 당시 대조 기록은 유효."
       ],
       "key": "/airbnb/",
       "url": "/airbnb/",
@@ -2393,10 +2447,24 @@
           "checkedAt": "2026-10-17T01:21:31.982110+00:00",
           "status": 401,
           "error": "HTTP error"
+        },
+        {
+          "kind": "source-attempt",
+          "url": "https://metro-lodging-data.stargate8224.chatgpt.site",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 401,
+          "error": "HTTP 401",
+          "scope": "2026-12-13 재확인: 인증 화면 4,507 bytes, 변동 없음"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
-        "외부 대시보드 HTTP 401 인증 요구로 데이터·출처·관측기간을 읽을 수 없음."
+        "외부 대시보드 HTTP 401 인증 요구(2026-10-17·2026-12-13 동일)로 데이터·출처·관측기간을 읽을 수 없음."
       ],
       "key": "https://metro-lodging-data.stargate8224.chatgpt.site",
       "url": "https://metro-lodging-data.stargate8224.chatgpt.site",
@@ -2404,7 +2472,8 @@
       "primary": "society",
       "classification": "경제·사회",
       "sourceHint": "행정안전부 · 관광데이터랩",
-      "nextAction": "공개 접근 또는 원본 데이터 제공이 가능해지면 출처·기간·단위 대조. 인증·게시 권한 없이 사이트를 변경하지 않음."
+      "nextAction": "공개 접근 또는 원본 데이터 제공이 가능해지면 출처·기간·단위 대조. 인증·게시 권한 없이 사이트를 변경하지 않음.",
+      "referenceDescription": "원출처 인증 차단(HTTP 401)으로 관측 기간 미확인"
     },
     {
       "source": {
@@ -3459,7 +3528,10 @@
           "checkedAt": "2026-12-13T11:46:39.074805+00:00"
         }
       ],
-      "issues": [],
+      "issues": [
+        "현재 게시 값(2026-10, 2026-11-16 수집·automated)은 마지막 원출처 대조(2026-10-16, 2026-09 값) 이후 바뀐 값이라 관세청 원응답 재대조가 필요합니다.",
+        "11월분은 관세청이 12월 중순에 현행화하므로 아직 제공되지 않았습니다. 승인키 없이 추정값을 넣지 않습니다."
+      ],
       "key": "/trade/",
       "url": "/trade/",
       "title": "국가별 수출입 대시보드",
@@ -3975,24 +4047,24 @@
         },
         {
           "kind": "official-source",
-          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0021&lsiSeq=224695&urlMode=lsScJoRltInfoR",
+          "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=224695",
           "checkedAt": "2026-11-04T14:43:37.298Z",
           "sha256": "f9cd5a8d9a9abaedcd1bf0a42e9827c643bc454e1a1d674ca68fa0506a472981",
-          "scope": "청원 처리 90일·1회 60일 연장과 산입 제외 기간"
+          "scope": "청원 처리 90일·1회 60일 연장과 산입 제외 기간 ▸ 조문 단편 URL(lsSideInfoP.do)이 404여서 같은 법령 본문 페이지(lsInfoP.do)로 교체(2026-12-13)."
         },
         {
           "kind": "official-source",
-          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0011&lsiSeq=251019&urlMode=lsScJoRltInfoR",
+          "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=251019",
           "checkedAt": "2026-11-04T14:43:37.359Z",
           "sha256": "bf67fa22c663851e9d7ceaea5dad2df17b5c033b512b53d2ab5239b013add9c0",
-          "scope": "정보공개 여부 결정 10일·10일 범위 연장"
+          "scope": "정보공개 여부 결정 10일·10일 범위 연장 ▸ 조문 단편 URL(lsSideInfoP.do)이 404여서 같은 법령 본문 페이지(lsInfoP.do)로 교체(2026-12-13)."
         },
         {
           "kind": "official-source",
-          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0045&lsiSeq=249041&urlMode=lsScJoRltInfoR",
+          "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=249041",
           "checkedAt": "2026-11-04T14:43:37.344Z",
           "sha256": "f96b1ffc14907c023ca90007d7a633c84befc6589c262d29574e79a4af2c45e0",
-          "scope": "행정심판 재결 60일·30일 연장"
+          "scope": "행정심판 재결 60일·30일 연장 ▸ 조문 단편 URL(lsSideInfoP.do)이 404여서 같은 법령 본문 페이지(lsInfoP.do)로 교체(2026-12-13)."
         },
         {
           "kind": "official-source",
@@ -4095,6 +4167,21 @@
           "documentVersion": "2026-11-30",
           "siteVersion": 4,
           "scope": "게시된 17개 창구·6개 근거 링크·검색·필터·CSV/PDF/JSON·모바일 검증. 실제 접수 검증 아님."
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://civic-participation-hub.stargate8224.chatgpt.site",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 200,
+          "sha256": "d7e16be4ef507c5590471ca5596130e338b534386e6ff8a54c1c161744fffa28",
+          "bytes": 160958,
+          "scope": "2026-12-13 재점검: 게시 사이트 HTTP 200. 6개 창구 안내 링크 중 법.go.kr 조문 단편 4개가 404여서 법령 본문 페이지로 교체. 민원 접수 기능 검증은 아님."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
@@ -4650,10 +4737,10 @@
         },
         {
           "kind": "official-source",
-          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0010&lsiSeq=290729&urlMode=lsScJoRltInfoR",
+          "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290729",
           "checkedAt": "2026-11-05T05:39:38.466Z",
           "sha256": "d722daab6f8fbd414d52c4f7c8d40f2603bb4d12ae26465cc087ff9ecd21c0bb",
-          "scope": "현행 시행령 및 별표의 기본 체류자격 구조와 법 제10조의3만 대조"
+          "scope": "현행 시행령 및 별표의 기본 체류자격 구조와 법 제10조의3만 대조 ▸ 조문 단편 URL(lsSideInfoP.do)이 404여서 같은 법령 본문 페이지(lsInfoP.do)로 교체(2026-12-13)."
         },
         {
           "kind": "audit-record",
@@ -4797,6 +4884,21 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-11-06-collector-source.json",
           "checkedAt": "2026-11-05T20:39:24.704Z"
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://www.stargateedu.co.kr/public-data-collector/",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 200,
+          "sha256": "a378aa799b2c7f7ce9fb69a5df91332f497cf55fe6b955f81133f525747e52d0",
+          "bytes": 25890,
+          "scope": "2026-12-13 재점검: 수집 기록소 HTTP 200(2026-11-06 범위 표기 그대로). 승인 원API 응답·서버 배포 버전은 여전히 미확인."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
@@ -6736,6 +6838,21 @@
           "sha256": "128aacd8020cfee08cf37e8a42ce7469620de7299df0e76a76c1701cecb8b3e6",
           "scope": "공식 서지·초록의 CSF 2.0 기반 사고대응 권고 및 Rev.2 대체. PDF 본문 전수 대조는 미수행",
           "checkedAt": "2026-11-19T00:04:53.350Z"
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://www.stargateedu.co.kr/cybersecurity/",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 200,
+          "sha256": "aae0c1b835c5e646e3d4e896313f25acf0bd8eb30a4c38316ecd7c6136054d80",
+          "bytes": 29551,
+          "scope": "2026-12-13 재점검: 공개 목업 페이지 HTTP 200. 탐지·오탐·처리량 측정은 여전히 미실시이며 목업임을 페이지가 밝힘."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
@@ -6746,7 +6863,12 @@
       "title": "3AI Cybersecurity Suite",
       "primary": "operations",
       "classification": "운영·제품",
-      "sourceHint": "LLM · RAG · SOC"
+      "sourceHint": "LLM · RAG · SOC",
+      "statisticalReferenceMonth": {
+        "status": "not_applicable",
+        "reason": "공개 목업·설계 문서이며 월별 통계 자료가 아님"
+      },
+      "referenceDescription": "월간 통계 기준월 비적용 · 운영 도구 2026-12-13 재점검"
     },
     {
       "source": {
@@ -6906,6 +7028,21 @@
           "sha256": "408d7738bf19dbfcf7134696de3f0f661f7ef479d2f3dc5fbbd9ba101c7a310f",
           "checkedAt": "2026-11-19T15:03:47.455891+00:00",
           "scope": "skillConfigured:true, aiBinding:true, channelDeployment:not_verified"
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://www.stargateedu.co.kr/sms/",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 200,
+          "sha256": "2ec5926d17f5fcd2440eed5a329e2f9aa01115d1746058543dfcafb86be2a044",
+          "bytes": 37263,
+          "scope": "2026-12-13 재점검: 콘솔 화면 HTTP 200. 운영 서버(Cloudflare Workers) /api/sms/session 200 signedIn:false, /api/kakao/health 200. 실제 발송·비용·수신 검증 아님."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
@@ -6916,7 +7053,12 @@
       "title": "고객 문자 발송 콘솔",
       "primary": "operations",
       "classification": "운영·제품",
-      "sourceHint": "SMS · LMS · 개인화"
+      "sourceHint": "SMS · LMS · 개인화",
+      "statisticalReferenceMonth": {
+        "status": "not_applicable",
+        "reason": "문자 발송 운영 콘솔이며 월별 통계 자료가 아님"
+      },
+      "referenceDescription": "월간 통계 기준월 비적용 · 운영 도구 2026-12-13 재점검"
     },
     {
       "source": {
@@ -6943,6 +7085,21 @@
           "checkedAt": "2026-10-20T01:31:03.963199+00:00",
           "sha256": "de8b84f91f3d8ff63daba75e0ed869c94c9baa5f9fae4c4b6f4cbc070f07bc61",
           "scope": "변경 전 응답; HTTP200도 원출처/기능 검증으로 간주하지 않음"
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://www.stargateedu.co.kr/quote-maker/",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 200,
+          "sha256": "61997f73af4331bcd7e937052590466adbfdd7bb8478fcdc9214680e3c1ae6cc",
+          "bytes": 35072,
+          "scope": "2026-12-13 재점검: 견적서 도구 HTTP 200. Expo 연결 정보는 2026-07-25 저장본 그대로이며 기기 실행 검증 아님."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
@@ -6979,18 +7136,33 @@
           "url": "https://2026-plan.vercel.app/dashboard",
           "checkedAt": "2026-10-20T01:31:03.965199+00:00",
           "sha256": "0fcfb12dfad07ba0b1ab80f7cd6c6c3c5aaea0804be09faee6ca0819e3769659",
-          "scope": "변경 전 응답; HTTP200도 원출처/기능 검증으로 간주하지 않음"
+          "scope": "2026-10-20·2026-12-13 두 번 모두 HTTP 401(23 bytes, 같은 본문 해시). 공개 200 응답으로 확인된 적이 없으며, HTTP 200이어도 원출처·기능 검증으로 간주하지 않음."
+        },
+        {
+          "kind": "source-attempt",
+          "url": "https://2026-plan.vercel.app/dashboard",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 401,
+          "error": "HTTP 401",
+          "scope": "2026-12-13 재확인: 변동 없음"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
-        "해당 앱 소유자의 정상 공개 접근 또는 명시적 인증 경로 확보 후 원문·데이터·현재 기능 대조."
+        "앱 소유자의 인증 없이는 공개 접근이 막혀(HTTP 401, 2026-10-20·2026-12-13 동일 응답) 내용·연결 계정·내보내기 기능을 확인하지 못함."
       ],
       "key": "https://2026-plan.vercel.app/dashboard",
       "url": "https://2026-plan.vercel.app/dashboard",
       "title": "2026 구독 관리 대시보드",
       "primary": "operations",
       "classification": "운영·제품",
-      "sourceHint": "Subscription · Analytics · PWA"
+      "sourceHint": "Subscription · Analytics · PWA",
+      "referenceDescription": "원출처 접근 차단(HTTP 401)으로 관측 기간 미확인"
     },
     {
       "source": {
@@ -7058,6 +7230,21 @@
           "sha256": "3d9518964c961a85aaf6f4f1212a639eaee2fc5f459ce60c326ae8c695b0659e",
           "scope": "공개 제품군 Operational 표기와 관리센터 연결 범위. 개인 OneNote 계정·노트북·동기화 검증은 아님",
           "checkedAt": "2026-11-20T10:29:02.174Z"
+        },
+        {
+          "kind": "published-snapshot",
+          "url": "https://www.stargateedu.co.kr/onenote-notion-status/",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "status": 200,
+          "sha256": "0babd72cef400c191ac487237dcbaddd0545b0ddc1656d3c48f08415ccd98b61",
+          "bytes": 15727,
+          "scope": "2026-12-13 재점검: 상태판 HTTP 200(2026-11-20 판본). Notion 공식 status JSON HTTP 200(19개 구성요소, indicator none). OneNote 개인 계정·동기화는 확인 불가 그대로."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-operations-links.json",
+          "checkedAt": "2026-12-13T13:14:01Z",
+          "scope": "연구 허브 카탈로그 외부 근거 474개·내부 카드 128개 URL 전수 재조회와 원인 분류."
         }
       ],
       "issues": [
@@ -7068,7 +7255,12 @@
       "title": "OneNote · Notion 상태판",
       "primary": "operations",
       "classification": "운영·제품",
-      "sourceHint": "Status API · Web Probe"
+      "sourceHint": "Status API · Web Probe",
+      "statisticalReferenceMonth": {
+        "status": "not_applicable",
+        "reason": "서비스 상태판이며 월별 통계 자료가 아님"
+      },
+      "referenceDescription": "월간 통계 기준월 비적용 · 운영 도구 2026-12-13 재점검"
     },
     {
       "source": {
