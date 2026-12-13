@@ -58,6 +58,7 @@ for (const [kind, config] of Object.entries(OPERATIONS)) {
       chunkEnd = new Date(chunkStart.getTime() - 60000);
     }
     const items = newestNotices(normalized, 100);
+    if (!items.length) throw new Error(`${config.label}: 최신 100건이 비어 있음 — 기존 파일을 유지합니다`);
     const payload = { ok: true, kind, kindLabel: config.label, days: 30, snapshotLimit: 100, chunkDays: 5, chunkCount, rowCount: items.length, sourceTotalCount, sort: 'noticeAt-desc', items, source: '조달청 나라장터 입찰공고정보서비스', updatedAt: now.toISOString() };
     
     const isValid = validateData(payload, (data) => data.ok && Array.isArray(data.items));

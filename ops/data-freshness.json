@@ -14,6 +14,8 @@
     {"path": "portfolio/data/notion-posts.json", "maxAgeHours": 168, "workflow": "update-portfolio-blog-from-notion.yml", "cadence": "daily, on change"},
     {"path": "assets/developer-log-snapshot.json", "maxAgeHours": 60, "workflow": "update-developer-log-snapshot.yml", "cadence": "daily"},
     {"path": "airbnb/candidates.json", "maxAgeHours": 60, "workflow": "update-airbnb-dashboard.yml", "cadence": "daily"},
-    {"path": "unlisted-stocks/data/opendart.json", "maxAgeHours": 168, "workflow": "update-unlisted-dart.yml", "cadence": "weekdays"}
+    {"path": "unlisted-stocks/data/opendart.json", "maxAgeHours": 168, "workflow": "update-unlisted-dart.yml", "cadence": "weekdays"},
+    {"path": "data/bidpublic/cnstwk.json", "maxAgeHours": 48, "workflow": "update-scsbid-data.yml", "cadence": "daily 21:20 UTC"},
+    {"path": "data/bidpublic/servc.json", "maxAgeHours": 48, "workflow": "update-scsbid-data.yml", "cadence": "daily 21:20 UTC"}
   ]
 }
