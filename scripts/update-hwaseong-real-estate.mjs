@@ -3,7 +3,7 @@ import path from "node:path";
 
 const API_ENDPOINT =
   "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade";
-const DEAL_MONTH = "202606";
+const DEAL_MONTH = String(process.env.DEAL_MONTH || "202611").replace("-", "").slice(0, 6);
 const BATCH_SIZE = 100;
 const API_KEY = process.env.DATA_GO_KR_API_KEY?.trim();
 const OUTPUT_DIR = path.resolve("hwaseong-real-estate/data");
@@ -157,6 +157,19 @@ function toCsv(rows) {
   ].join("\n");
 }
 
+// 기준월 월별 건수·메모는 별도 집계 패스에서 채우므로 기존 summary의 해당 필드를 이어받는다.
+const carriedOver = await fs
+  .readFile(path.join(OUTPUT_DIR, "summary.json"), "utf8")
+  .then((text) => {
+    const prior = JSON.parse(text);
+    const kept = {};
+    for (const key of ["monthlyTotals", "note"]) {
+      if (prior[key] !== undefined) kept[key] = prior[key];
+    }
+    return kept;
+  })
+  .catch(() => ({}));
+
 const { rows, totals } = await fetchAll();
 await fs.mkdir(OUTPUT_DIR, { recursive: true });
 
@@ -178,11 +191,13 @@ await fs.writeFile(
     {
       source: "국토교통부 아파트 매매 실거래가 자료",
       sourceUrl: "https://www.data.go.kr/data/15126469/openapi.do",
-      dealMonth: "2026-06",
+      dealMonth: `${DEAL_MONTH.slice(0, 4)}-${DEAL_MONTH.slice(4)}`,
       updatedAt: new Date().toISOString(),
       totalCount: rows.length,
       districtTotals: totals,
       batches,
+      cancelledCount: rows.filter((row) => row.cancellation_date).length,
+      ...carriedOver,
     },
     null,
     2,
@@ -191,7 +206,10 @@ await fs.writeFile(
 );
 
 await fs.writeFile(
-  path.join(OUTPUT_DIR, "hwaseong-apt-2026-06-initial-100.csv"),
+  path.join(
+    OUTPUT_DIR,
+    `hwaseong-apt-${DEAL_MONTH.slice(0, 4)}-${DEAL_MONTH.slice(4)}-initial-100.csv`,
+  ),
   `\ufeff${toCsv(rows.slice(0, BATCH_SIZE))}\n`,
   "utf8",
 );

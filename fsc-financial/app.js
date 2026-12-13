@@ -392,7 +392,7 @@
     });
     if (data.bizYear) els.year.value = String(data.bizYear);
     setStatus(`과거 저장본 ${items.length}건 · 사업연도 ${data.bizYear || '미확인'} · 수집 ${data.fetchedAt || '미공개'}`);
-    setNotice('2023년 저장본이며 이번 원표 수치 대조는 미완료입니다. 신규 조회에는 본인의 API 인증키가 필요합니다. 원화 금액 지표·차트는 KRW 행만 사용하며, 표·CSV에는 원문 통화를 보존합니다. 9·10월 월간 통계로 해석하지 마세요.', 'warn');
+    setNotice('2025 사업연도(2025-12-31 결산) 1페이지 100건 저장본입니다. 전체 90,082건 중 표본이며 신규 조회에는 API 인증키가 필요합니다. 원화 금액 지표·차트는 KRW 행만 사용하며, 표·CSV에는 원문 통화를 보존합니다. 2026년 상반기(6월 30일) 결산 공시는 823건이 접수되어 있습니다.', 'warn');
   }
 
   async function fetchPage(pageNo) {

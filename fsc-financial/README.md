@@ -5,7 +5,7 @@
 - 페이지: `/fsc-financial/`
 - API: `GetFinaStatInfoService_V2` / `getSummFinaStat_V2`
 - 키: 공개 소스에 인증키 없음. 본인의 발급 키가 있을 때 공식 API 조회
-- 저장본: `data.json` (2023년 1페이지 100건, 수집일 2026-07-26). 이번 원표 수치 대조는 미완료. KRW 99건·CNY 1건의 원문 통화를 보존하며 원화 금액 KPI와 차트는 KRW만 사용
+- 저장본: `data.json` (2025 사업연도 1페이지 100건, 수집일 2026-12-13, 원API totalCount 90,082). 2026년 상반기(6월 30일) 공시 823건도 접수되어 있음. KRW 99건·CNY 1건의 원문 통화를 보존하며 원화 금액 KPI와 차트는 KRW만 사용
 
 ## 로컬 확인
 

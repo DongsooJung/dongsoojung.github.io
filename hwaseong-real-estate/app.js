@@ -629,7 +629,9 @@
         ? state.region.resolution.legalDongFullName.replaceAll(" ", "_")
         : "화성시";
     const month =
-      state.mode === "region" ? state.region.dealMonth : "202606";
+      state.mode === "region"
+        ? state.region.dealMonth
+        : String(state.summary?.dealMonth || "2026-11").replace("-", "");
     anchor.download =
       `${area}_아파트_실거래가_${month}_${state.offset + 1}-${
         state.offset + rows.length

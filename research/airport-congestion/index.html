@@ -75,6 +75,6 @@
     }
     document.querySelectorAll('.seg').forEach(group=>group.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;group.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===e.target));state[group.id.split('-')[0]]=e.target.dataset.value;render()}));$('refresh').addEventListener('click',load);load();setInterval(load,60000);
   </script>
-<section class="source-followup" aria-labelledby="source-followup-title"><h2 id="source-followup-title">공표·원출처 재확인 · 2026-10-21</h2><p>공식 예측표4개와 출국장 대기 JSON2개를 저장본과 대조했습니다. 10월21·22일 각24시간과 대기20행의 원필드·터미널별 구간 합계를 확인했습니다. 예상 승객은 실제 이용 실적이 아니며 월간 전수 통계가 아닙니다. 실시간 응답은 이 저장본의 대조 이후에도 바뀔 수 있습니다.</p><p><a href="/research/source-reviews/2026-10-21-source-followup-1.json" download>원출처·대조 범위·수집 시각 JSON 내려받기</a></p></section>
+<section class="source-followup" aria-labelledby="source-followup-title"><h2 id="source-followup-title">공표·원출처 재확인 · 2026-10-21</h2><p>공식 예측표4개와 출국장 대기 JSON2개를 저장본과 대조했습니다. 10월21·22일 각24시간과 대기20행의 원필드·터미널별 구간 합계를 확인했습니다. 예상 승객은 실제 이용 실적이 아니며 월간 전수 통계가 아닙니다. 실시간 응답은 이 저장본의 대조 이후에도 바뀔 수 있습니다.</p><p>2026-12-13 재확인: 당일 자동 갱신본의 예보일(12.13·12.14)과 원출처 페이지 예보일이 일치합니다. <a href="/research/source-reviews/2026-12-13-realtime-api.json">재확인 기록</a></p><p><a href="/research/source-reviews/2026-10-21-source-followup-1.json" download>원출처·대조 범위·수집 시각 JSON 내려받기</a></p></section>
 </body>
 </html>

@@ -1,29 +1,29 @@
 {
   "source": "국토교통부 아파트 매매 실거래가 자료",
   "sourceUrl": "https://www.data.go.kr/data/15126469/openapi.do",
-  "dealMonth": "2026-06",
-  "updatedAt": "2026-07-25T04:02:26.972Z",
-  "totalCount": 2672,
+  "dealMonth": "2026-11",
+  "updatedAt": "2026-12-13T13:08:37.697Z",
+  "totalCount": 1051,
   "districtTotals": [
     {
       "code": "41591",
       "name": "만세구",
-      "total": 122
+      "total": 80
     },
     {
       "code": "41593",
       "name": "효행구",
-      "total": 160
+      "total": 192
     },
     {
       "code": "41595",
       "name": "병점구",
-      "total": 419
+      "total": 240
     },
     {
       "code": "41597",
       "name": "동탄구",
-      "total": 1971
+      "total": 539
     }
   ],
   "batches": [
@@ -79,88 +79,86 @@
     },
     {
       "offset": 1000,
-      "count": 100,
+      "count": 51,
       "file": "batch-1000.json"
-    },
-    {
-      "offset": 1100,
-      "count": 100,
-      "file": "batch-1100.json"
-    },
-    {
-      "offset": 1200,
-      "count": 100,
-      "file": "batch-1200.json"
-    },
-    {
-      "offset": 1300,
-      "count": 100,
-      "file": "batch-1300.json"
-    },
-    {
-      "offset": 1400,
-      "count": 100,
-      "file": "batch-1400.json"
-    },
-    {
-      "offset": 1500,
-      "count": 100,
-      "file": "batch-1500.json"
-    },
-    {
-      "offset": 1600,
-      "count": 100,
-      "file": "batch-1600.json"
-    },
-    {
-      "offset": 1700,
-      "count": 100,
-      "file": "batch-1700.json"
-    },
-    {
-      "offset": 1800,
-      "count": 100,
-      "file": "batch-1800.json"
-    },
-    {
-      "offset": 1900,
-      "count": 100,
-      "file": "batch-1900.json"
-    },
-    {
-      "offset": 2000,
-      "count": 100,
-      "file": "batch-2000.json"
-    },
-    {
-      "offset": 2100,
-      "count": 100,
-      "file": "batch-2100.json"
-    },
-    {
-      "offset": 2200,
-      "count": 100,
-      "file": "batch-2200.json"
-    },
-    {
-      "offset": 2300,
-      "count": 100,
-      "file": "batch-2300.json"
-    },
-    {
-      "offset": 2400,
-      "count": 100,
-      "file": "batch-2400.json"
-    },
-    {
-      "offset": 2500,
-      "count": 100,
-      "file": "batch-2500.json"
-    },
-    {
-      "offset": 2600,
-      "count": 72,
-      "file": "batch-2600.json"
     }
-  ]
+  ],
+  "apiTotals": {
+    "41591": {
+      "api_total": 80,
+      "collected": 80
+    },
+    "41593": {
+      "api_total": 192,
+      "collected": 192
+    },
+    "41595": {
+      "api_total": 240,
+      "collected": 240
+    },
+    "41597": {
+      "api_total": 539,
+      "collected": 539
+    }
+  },
+  "monthlyTotals": [
+    {
+      "month": "2026-07",
+      "total": 982,
+      "byDistrict": {
+        "41591": 115,
+        "41593": 203,
+        "41595": 506,
+        "41597": 158
+      },
+      "partial": false
+    },
+    {
+      "month": "2026-08",
+      "total": 679,
+      "byDistrict": {
+        "41591": 87,
+        "41593": 174,
+        "41595": 279,
+        "41597": 139
+      },
+      "partial": false
+    },
+    {
+      "month": "2026-09",
+      "total": 835,
+      "byDistrict": {
+        "41591": 95,
+        "41593": 171,
+        "41595": 320,
+        "41597": 249
+      },
+      "partial": false
+    },
+    {
+      "month": "2026-10",
+      "total": 1107,
+      "byDistrict": {
+        "41591": 125,
+        "41593": 193,
+        "41595": 411,
+        "41597": 378
+      },
+      "partial": false
+    },
+    {
+      "month": "2026-11",
+      "total": 1051,
+      "byDistrict": {
+        "41591": 80,
+        "41593": 192,
+        "41595": 240,
+        "41597": 539
+      },
+      "partial": true
+    }
+  ],
+  "cancelledCount": 20,
+  "note": "2026-11은 신고 지연이 포함된 부분 집계입니다. 2026-10은 1,107건으로 취소·정정 반영 후 확정에 가깝습니다.",
+  "medianPriceManwon": 63200
 }

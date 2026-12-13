@@ -10,14 +10,18 @@ const key = String(process.env.PPS_BIDPUBLIC_API_KEY || process.env.PPS_SCSBID_A
 if (!key) throw new Error('PPS_BIDPUBLIC_API_KEY 또는 공통 조달청 인증키가 필요합니다.');
 
 const now = new Date(); const start = new Date(now.getTime() - 30 * 86400000); const outputDir = resolve('data/bidpublic');
+// 나라장터 입찰공고 API는 한 번에 5일을 넘는 조회구간을 거부한다(오류 07 입력범위값 초과).
+// 2026-12-13 확인: 5일 구간은 정상, 6일 이상과 미래 시각 종료는 오류 07. numOfRows 최소값은 10.
+const MAX_WINDOW_MS = 5 * 86400000;
+const PAGE_SIZE = 100;
 await mkdir(outputDir, { recursive: true });
 
 let anyFailed = false;
 
-async function fetchPage(config, pageNo, numOfRows) {
+async function fetchPage(config, pageNo, numOfRows, bgn, end) {
   return retryWithBackoff(
     async () => {
-      const url = buildUrl(config.path, { pageNo, numOfRows, type: 'json', inqryDiv: 1, inqryBgnDt: kstYmdHm(start), inqryEndDt: kstYmdHm(now) }, key);
+      const url = buildUrl(config.path, { pageNo, numOfRows, type: 'json', inqryDiv: 1, inqryBgnDt: kstYmdHm(bgn), inqryEndDt: kstYmdHm(end) }, key);
       const response = await fetch(url, { 
         headers: { Accept: 'application/json, text/xml, */*', 'User-Agent': 'stargate-bidpilot-collector/1.0' },
         signal: AbortSignal.timeout(45000),
@@ -34,15 +38,27 @@ for (const [kind, config] of Object.entries(OPERATIONS)) {
   const outputPath = resolve(outputDir, `${kind}.json`);
   
   try {
-    const probe = await fetchPage(config, 1, 1);
-    const totalCount = probe.totalCount || probe.items.length;
-    const lastPage = Math.max(1, Math.ceil(totalCount / 100));
-    const pageNumbers = lastPage > 1 ? [lastPage - 1, lastPage] : [lastPage];
-    const pages = [];
-    for (const pageNo of pageNumbers) pages.push(await fetchPage(config, pageNo, 100));
-    const normalized = pages.flatMap((page) => page.items.map((row) => normalize(row, kind)));
+    // 최근 30일을 5일 구간으로 나눠 최신 구간부터 조회해 최신 100건이 모이면 멈춘다.
+    const normalized = [];
+    let sourceTotalCount = 0;
+    let chunkEnd = new Date(now);
+    const chunkCount = Math.ceil((now - start) / MAX_WINDOW_MS);
+    while (chunkEnd > start && normalized.length < PAGE_SIZE) {
+      const chunkStart = new Date(Math.max(start.getTime(), chunkEnd.getTime() - MAX_WINDOW_MS));
+      const probe = await fetchPage(config, 1, 10, chunkStart, chunkEnd);
+      const chunkTotal = probe.totalCount || probe.items.length;
+      sourceTotalCount += chunkTotal;
+      if (chunkTotal > 0) {
+        const lastPage = Math.max(1, Math.ceil(chunkTotal / PAGE_SIZE));
+        for (let pageNo = lastPage; pageNo >= 1 && normalized.length < PAGE_SIZE; pageNo -= 1) {
+          const page = await fetchPage(config, pageNo, PAGE_SIZE, chunkStart, chunkEnd);
+          normalized.push(...page.items.map((row) => normalize(row, kind)));
+        }
+      }
+      chunkEnd = new Date(chunkStart.getTime() - 60000);
+    }
     const items = newestNotices(normalized, 100);
-    const payload = { ok: true, kind, kindLabel: config.label, days: 30, snapshotLimit: 100, rowCount: items.length, sourceTotalCount: totalCount, sort: 'noticeAt-desc', items, source: '조달청 나라장터 입찰공고정보서비스', updatedAt: now.toISOString() };
+    const payload = { ok: true, kind, kindLabel: config.label, days: 30, snapshotLimit: 100, chunkDays: 5, chunkCount, rowCount: items.length, sourceTotalCount, sort: 'noticeAt-desc', items, source: '조달청 나라장터 입찰공고정보서비스', updatedAt: now.toISOString() };
     
     const isValid = validateData(payload, (data) => data.ok && Array.isArray(data.items));
     

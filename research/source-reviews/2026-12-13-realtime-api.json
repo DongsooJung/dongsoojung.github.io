@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "step": "realtime-api-2026-12-13",
+  "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+  "baseline": "2026-11-30 (실거래 계약월) · 2026-12-13 22:00 KST (실시간 수집)",
+  "scope": "2번 실시간·정기 API 스냅샷 12개 대시보드와 1번에서 보류했던 화성 실거래·금융위 기업재무를 공공데이터포털 승인키와 공개 원출처로 다시 수집·대조한 결과. 값이 바뀌지 않은 항목은 이유를 남기고 그대로 두었다.",
+  "apiKeyNotStored": true,
+  "items": {
+    "/hwaseong-real-estate/": {
+      "status": "collected_and_verified",
+      "latest": "2026-11 (신고 지연 포함 부분 집계)",
+      "evidence": "국토교통부 아파트 매매 실거래가 API(RTMSDataSvcAptTrade, data.go.kr 15126469)를 현행 4개 구 법정코드(41591 만세구·41593 효행구·41595 병점구·41597 동탄구)로 2026-07~2026-11 조회. 2026-11은 4개 구 전 페이지 수집 1,051행(해제 20행 포함)이며 구별 API totalCount와 수집 행수가 80·192·240·539로 일치. 월별 건수 7월 982 · 8월 679 · 9월 835 · 10월 1,107 · 11월 1,051.",
+      "values": {
+        "dealMonth": "2026-11",
+        "totalCount": 1051,
+        "cancelledCount": 20,
+        "medianPriceManwon": 63200,
+        "districtTotals": {
+          "41591": 80,
+          "41593": 192,
+          "41595": 240,
+          "41597": 539
+        },
+        "monthlyTotals": {
+          "2026-07": 982,
+          "2026-08": 679,
+          "2026-09": 835,
+          "2026-10": 1107,
+          "2026-11": 1051
+        }
+      },
+      "sourceUrl": "https://www.data.go.kr/data/15126469/openapi.do"
+    },
+    "/fsc-financial/": {
+      "status": "collected_and_verified",
+      "latest": "2025 사업연도 결산(2025-12-31) 1페이지",
+      "evidence": "금융위원회 기업 재무정보(요약재무제표) API(GetFinaStatInfoService_V2/getSummFinaStat_V2, data.go.kr 15043459)를 조회. bizYear=2025 totalCount 90,082건, 1페이지 100건 수집(통화 KRW 99·CNY 1). bizYear=2024는 117,212건, 2026은 823건(2026-06-30 반기 공시)이 접수된 상태.",
+      "values": {
+        "bizYear": "2025",
+        "totalCount": 90082,
+        "pageRows": 100,
+        "krw": 99,
+        "cny": 1
+      },
+      "sourceUrl": "https://www.data.go.kr/data/15043459/openapi.do"
+    },
+    "/research/gimpo-airport-congestion/": {
+      "status": "collected_and_verified",
+      "latest": "실시간 22:10 (관측일 필드 없음)",
+      "evidence": "한국공항공사 공항 혼잡도 정보_GW(apis.data.go.kr/B551178/airport-congestion/v1)를 승인키로 직접 조회. GMP 1건, PRC_HR 22:10, CGDR_ALL_LVL 0(정보 없음), A 0·B 0·C 1(원활). 원응답에도 관측 날짜 필드가 없어 dataAsOf는 null로 유지.",
+      "sourceUrl": "https://www.data.go.kr/data/15159598/openapi.do"
+    },
+    "/research/airport-congestion/": {
+      "status": "checked_automated_snapshot_current",
+      "latest": "2026-12-13 ~ 2026-12-14",
+      "evidence": "연구 저장본 latest.json generated_at 2026-12-13T05:04:22Z(예보일 20261213·20261214)로 당일 갱신본을 확인했고, 원출처 페이지(www.airport.kr/ap_ko/883/subview.do) HTTP 200에서 같은 예보일(12.13~12.15 표기)을 확인.",
+      "sourceUrl": "https://www.airport.kr/ap_ko/883/subview.do"
+    },
+    "/strategy/weather-calendar/": {
+      "status": "live_api_verified",
+      "latest": "2026-11-12 ~ 2026-12-28 (과거 31일 + 예보 16일)",
+      "evidence": "Open-Meteo forecast API를 화면과 같은 파라미터(past_days=31, forecast_days=16, Asia/Seoul)로 조회. 47일 창, 현재 2026-12-13T22:15 4.6℃, 오늘 최고 6.1℃·최저 0.1℃·강수 0.4mm. 저장 스냅샷 없는 조회형 화면이라 dataAsOf만 확인 시점으로 기록.",
+      "sourceUrl": "https://open-meteo.com/en/docs"
+    },
+    "/bid-pblanc-cnstwk/": {
+      "status": "collected_and_verified",
+      "latest": "2026-11-13 ~ 2026-12-13 (30일)",
+      "evidence": "조달청 나라장터 입찰공고정보 API를 승인키로 조회. 30일을 5일 구간 6개로 나눠 구간별 totalCount 합 16,696건(공사)을 확인하고 최신 100건을 정규화(near search: data/bidpublic/cnstwk.json, 12/11~12/13 공고). 5일을 넘는 조회구간과 미래 종료시각은 오류 07(입력범위값 초과), numOfRows<10은 같은 오류로 거부되어 수집기를 5일 분할로 고쳤다.",
+      "sourceUrl": "https://www.data.go.kr/data/15129394/openapi.do"
+    },
+    "/bid-pblanc-servc/": {
+      "status": "collected_and_verified",
+      "latest": "2026-11-13 ~ 2026-12-13 (30일)",
+      "evidence": "같은 API의 용역 조회(getBidPblancListInfoServc). 30일 5일 구간 totalCount 합 23,429건, 최신 100건 정규화(data/bidpublic/servc.json). 물품 14,266건·외자 84건도 같은 방식으로 갱신.",
+      "sourceUrl": "https://www.data.go.kr/data/15129394/openapi.do"
+    },
+    "/court-auction/": {
+      "status": "automated_snapshot_checked_source_reparse_pending",
+      "latest": "2026-12",
+      "evidence": "저장본 court-auction/data.json은 2026-12-12T11:51:09Z 자동 수집본(요청월 2026-12, 서울중앙지법 공고 4건·주택 218행, 철회 10건 제외)이다. 원출처 www.courtauction.go.kr/pgj/index.on은 2026-12-13 HTTP 200. 이번 회차는 파서 재실행(npm 패키지 설치 필요)을 하지 않아 값 재대조는 미완.",
+      "sourceUrl": "https://www.courtauction.go.kr/pgj/index.on"
+    },
+    "/lh-sale-info/": {
+      "status": "collected_and_verified",
+      "latest": "2026-10-13 ~ 2026-12-13 (60일)",
+      "evidence": "LH 분양임대공고문 조회 API(B552555/lhLeaseNoticeInfo1)를 승인키로 직접 조회. 60일 창 총 522공고(ALL_CNT), 1페이지 5건의 공고명·지역·주택유형(국민임대 등)·게시일·마감일 원필드 확인. 화면은 서버 프록시 실시간 조회 구조로 별도 저장 스냅샷이 없다.",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do"
+    },
+    "/google-trends/": {
+      "status": "collected_and_verified",
+      "latest": "2026-12-13 22:13 KST (48시간 이동창)",
+      "evidence": "fetch_data.py로 trends.google.com/trending 원응답을 다시 수집. 원응답 290건 → 중복 제거 상위 100건, 총 검색량 1,055,000, 1위 '날씨'. 직전 저장본(2026-12-12 15:26Z, 1,020,000)과 값이 달라 새 저장본으로 교체.",
+      "sourceUrl": "https://trends.google.com/trending?geo=KR&hl=ko&hours=48"
+    },
+    "/did/": {
+      "status": "series_rebuilt_source_responses_pending",
+      "latest": "2026-09-05 ~ 2026-12-13 (90개 수집일)",
+      "evidence": "build_google_trends_history.py로 변환 시계열을 다시 만들었다. 90개 수집일·48시간창 중첩 구조는 그대로이며 과거 Google 원응답 직접 대조는 여전히 미완이라 reviewStatus는 needs_review를 유지.",
+      "sourceUrl": "https://www.google.com/trends/"
+    },
+    "/naver-cafe-research/": {
+      "status": "collected_and_verified",
+      "latest": "2026-12-13 14시 집계분",
+      "evidence": "네이버 카페 공개 인기글 API를 다시 조회해 상위 20건 저장(sourceStatDate 2026121314). 원응답 199건 중 20건, 1위 '그라시움 여기서 -5억은 더 빠질듯' 조회 3,925·댓글 69·좋아요 8.",
+      "sourceUrl": "https://apis.naver.com/cafe-web/cafe2/WeeklyPopularArticleListV3.json?cafeId=12730407&mobileWeb=true&adUnit=PC_CAFE_BOARD&ad=false"
+    },
+    "/seoul-academy-map/": {
+      "status": "source_recovered_recollected",
+      "latest": "행별 적재일 최댓값 2026-11-29 (전수 기준일 미제공)",
+      "evidence": "서울 열린데이터 OA-20528 공식 CSV 다운로드(POST)가 2026-10-28 헤더만 반환하던 문제가 회복되어 22열·25,508행을 받았다(sha256 2a5a3955b4eaf877d56dd0fde3f327de570e5400faa1d1617d523f231ee648d5). 개원 25,508건, 학원지정번호 중복 0, 학원 15,283·교습소 10,225, 25개 자치구 합계 일치. 자치구 공란 38행은 도로명주소로 복원, 등록일자 2106년 1행은 원문 오류로 기록.",
+      "sourceUrl": "https://data.seoul.go.kr/dataList/OA-20528/S/1/datasetView.do"
+    },
+    "/gyeonggi-academy-map/": {
+      "status": "no_newer_official_release_available",
+      "latest": "2026-09-30",
+      "evidence": "경기도교육청 공지(nttSn=2377367)를 2026-12-13 다시 열어 첨부 목록을 확인했다. 최신은 여전히 '2026.9.30.기준' 학원·교습소 XLSX 2개이며 새 명부는 게시되지 않았다. 기존 집계 39,150개(학원 27,442·교습소 11,708)를 그대로 둔다.",
+      "sourceUrl": "https://goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2377367&bbsId=2675&mi=10961"
+    },
+    "/incheon-academy-map/": {
+      "status": "source_url_unavailable",
+      "latest": "2026-08-01 (저장본 유지)",
+      "evidence": "인천광역시교육청 공지(nttSn=3381948)와 첨부 XLSX 경로가 모두 77바이트 meta refresh로 https://www.ice.go.kr/law/main.do 에 넘긴다(2026-12-13 확인). 새 명부 확보 불가로 6,839개(학원 4,953·교습소 1,886)를 유지하고, 페이지에 원출처 접속 불가 사실을 표시했다.",
+      "sourceUrl": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3381948"
+    },
+    "/sudogwon-academy-map/": {
+      "status": "partial_mixed_reference_dates",
+      "latest": "서울 2026-11-29 적재 · 경기 2026-09-30 · 인천 2026-08-01",
+      "evidence": "서울만 25,508개(25,507 → +1)로 재집계했고 경기·인천은 신규 원본이 없어 유지했다. 시도별 기준일·정의가 달라 수도권 동시점 합계는 만들지 않는다.",
+      "sourceUrl": "https://data.seoul.go.kr/dataList/OA-20528/S/1/datasetView.do"
+    },
+    "/ds-research-urban-analytics/": {
+      "status": "october_source_available_publish_blocked",
+      "latest": "2026-09-30 23시 저장분 (10월 원본 확보만 확인)",
+      "evidence": "서울 열린데이터 OA-23016 2026-10 압축파일이 내려받힌다(250_LOCAL_RESD_ADMDONG_202610.zip, 35,923,265바이트, 일별 CSV 31개, 마지막 20261031). 다만 10월 원본은 일자별로 구분자가 ';'와 ','로 섞여 있어 기존 import_native_population.py가 'Native source row width changed'로 거부한다(예: 20261010 파일은 콤마). 화면은 별도 저장소 DongsooJung/ds-research-urban-analytics에서 배포되며 이번 작업의 푸시 대상 저장소가 아니어서 게시하지 않았다.",
+      "sourceUrl": "https://data.seoul.go.kr/dataList/OA-23016/A/1/datasetView.do"
+    }
+  },
+  "notes": [
+    "공공데이터포털 승인키는 저장소·커밋·로그에 남기지 않았고 금고의 DATA_GO_KR_API_KEY로만 사용했다.",
+    "합성·추정 수치는 넣지 않았다. 수집이 안 된 항목은 상태와 원인만 기록했다."
+  ]
+}

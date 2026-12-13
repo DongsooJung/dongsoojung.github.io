@@ -193,95 +193,21 @@
       "dataPeriod": "별도새원본9/30 23시·구내국인7/31종료·실시간지표별기준혼재",
       "snapshotUpdatedAt": "2026-10-26T14:56:37.160774+00:00",
       "collectedAt": null,
-      "checkedAt": "2026-10-27T05:48:00.179Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "september_population_verified_august_names_reference_separate",
+      "freshness": "october_source_available_publish_blocked",
       "evidence": [
         {
           "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do",
-          "checkedAt": "2026-10-17T02:29:06.590856+00:00",
-          "scope": "라이브 URL은 별도 프로젝트 저장소가 제공하며 정상 HTTP 200. 게시 JSON이 해당 저장소 공개본과 같음을 확인. 45개 지점 분류 수·추정인구 구간 중앙값 합계·연령 비율의 내부 일관성 및 공식 데이터 설명을 확인했으나 인증 원 API의 개별 수치는 미대조."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-urban-1.json",
-          "checkedAt": "2026-10-17T02:29:06.590856+00:00"
-        },
-        {
-          "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataList/OA-14991/A/1/datasetView.do",
-          "checkedAt": "2026-10-25T23:43:53.173Z",
-          "sha256": "b01a3e97728268c8bb8daed619418711df4a2bf374ec79c14f8d102c74baa1a6",
-          "scope": "기관의 자료 생산 종료 설명과 공개sample5행의기준일,특정10월요청의INFO-200만확인. 424개행정동수치전수또는원API전체값검증이아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do",
-          "checkedAt": "2026-10-25T23:43:53.606Z",
-          "sha256": "c0464285eec9c840e254c20d8796cbd160c93d6602ce1f3e7687a6067ae8dcfe",
-          "scope": "실시간도시데이터121장소범위/샘플광화문제한과개별장소별1회호출설명을대조. 45개지점원수치대조아님."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-26-tourism-urban.json",
-          "checkedAt": "2026-10-25T23:54:40.152Z",
-          "scope": "서울시 공식 설명에서 기존 내국인 행정동 자료의7월31일 이후 생산 종료를확인. 공개sample5행/10월2일자요청·코드·실제게시본범위를대조하고표시를수정. 현재도시45지점/생활인구424행의원수치전수대조는미완료."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataList/OA-23016/A/1/datasetView.do",
-          "checkedAt": "2026-10-26T15:01:31.713Z",
-          "sha256": "28fcfadb58f1e9897d2bc1c3d54cb607a6f01c0a01600acf39cac8782ab513fa",
-          "scope": "새250m기반내국인행정동9월원본30일/720시점/307440행을검사하고마지막9월30일23시427코드의13664셀및JSON/CSV를대조. 월누적/평균이나구7월대비증감이아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?useCache=false",
-          "checkedAt": "2026-10-26T15:01:31.713Z",
-          "postFields": {
-            "infId": "OA-23016",
-            "infSeq": "1",
-            "seq": "202609"
-          },
-          "sha256": "34564933d176268d47bcf577eb9c02d4605ff0402a44d20600762556730b5945",
-          "scope": "새250m기반내국인행정동9월원본30일/720시점/307440행을검사하고마지막9월30일23시427코드의13664셀및JSON/CSV를대조. 월누적/평균이나구7월대비증감이아님. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-26-native-population.json",
-          "checkedAt": "2026-10-26T15:01:31.713Z",
-          "scope": "새250m기반내국인행정동9월원본30일/720시점/307440행을검사하고마지막9월30일23시427코드의13664셀및JSON/CSV를대조. 월누적/평균이나구7월대비증감이아님. 비식별7개보존/명칭미결합. 프로젝트전체원수치검증완료아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataVisual/seoul/seoulLivingPopulation.do",
-          "checkedAt": "2026-10-27T05:41:34.643095+00:00",
-          "sha256": "59791f25148af07578cb445cb2064e79bae40a281473114da47f53e99e4daefb",
-          "scope": "공식전국행정동ZIP의최신8월코드표에서서울427행/25구/2562필드와공개명칭JSON·CSV를대조. 9월원본427코드집합과정확일치. 참고동명만별도표시하며9월관측일명칭·경계/구7월과연속성은미확인."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?useCache=false",
-          "postFields": {
-            "infId": "DOWNLOAD",
-            "infSeq": "4",
-            "seq": "18"
-          },
-          "checkedAt": "2026-10-27T05:48:00.179Z",
-          "sha256": "69e8c5dad71dffbc6d0d9be8f9ad607e3d02e72a2577cbaf1b9ba795518226e4",
-          "scope": "공식전국행정동ZIP의최신8월코드표에서서울427행/25구/2562필드와공개명칭JSON·CSV를대조. 9월원본427코드집합과정확일치. 참고동명만별도표시하며9월관측일명칭·경계/구7월과연속성은미확인. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-27-urban-name-reference.json",
-          "checkedAt": "2026-10-27T05:48:00.179Z",
-          "scope": "공식전국행정동ZIP의최신8월코드표에서서울427행/25구/2562필드와공개명칭JSON·CSV를대조. 9월원본427코드집합과정확일치. 참고동명만별도표시하며9월관측일명칭·경계/구7월과연속성은미확인."
+          "url": "https://data.seoul.go.kr/dataSet/OA-23016",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "OA-23016 2026-10 압축파일 확보·31개 멤버 확인, 구분자 혼재로 import 실패"
         }
       ],
       "issues": [
-        "9월관측일명칭과신구공간경계·추계정의연속성미확인. 8월참고동명으로연결시계열/증감률금지.",
-        "기존실시간도시45지점과다른모듈원수치전수대조는미완료."
+        "저장 스냅샷은 2026-09-30 23시·427코드이며 10월 반영은 미완.",
+        "2026-10 원본(OA-23016, 35,923,265바이트·일별 CSV 31개)은 내려받히지만 일자별 구분자가 ;와 ,로 섞여 기존 importer가 행 폭 오류로 거부함.",
+        "화면은 별도 저장소(DongsooJung/ds-research-urban-analytics)에서 배포되어 이번 푸시 대상이 아님."
       ],
       "key": "/ds-research-urban-analytics/",
       "url": "/ds-research-urban-analytics/",
@@ -290,7 +216,7 @@
       "classification": "도시·공간",
       "sourceHint": "새9월427코드 · 동명은공식8월코드표참고",
       "verifiedScope": "새250m기반내국인행정동9월원본30일/720시점/307440행을검사하고마지막9월30일23시427코드의13664셀및JSON/CSV를대조. 월누적/평균이나구7월대비증감이아님. 비식별7개보존/명칭미결합. 프로젝트전체원수치검증완료아님. 이번에는별도공식8월명칭427행/2562필드를대조.9월명칭·경계확정아님.",
-      "nextAction": "8월참고동명및새9월수치완료값반복재수집금지. 신구정의·경계연속성은근거확보때만판단. 다음미완료서울/수도권학원시설의공통관측일·미래등록일·식별자범위를대조. 관광공표원문우선,WorldBank11월3일이후.",
+      "nextAction": "ds-research-urban-analytics 저장소의 importer가 일자별 구분자를 감지하도록 고친 뒤 2026-10 스냅샷을 만들어 게시. 실행 권한·저장소 범위 결정 필요.",
       "previousReview": {
         "checkedAt": "2026-10-25T23:54:40.152Z",
         "dataPeriod": "혼재: 도시10/26·내국인생활인구7/31(생산종료)·대도시권10/21",
@@ -331,138 +257,24 @@
         "url": "https://www.airport.kr/ap_ko/883/subview.do",
         "verification": "verified"
       },
-      "dataAsOf": "2026-10-21",
-      "dataPeriod": "2026-10",
-      "snapshotUpdatedAt": "2026-10-20T23:53:23.790Z",
-      "collectedAt": "2026-10-20T23:53:23.790Z",
-      "checkedAt": "2026-10-20T23:53:24.001Z",
+      "dataAsOf": "2026-12-13",
+      "dataPeriod": "2026-12-13~2026-12-14 (예보·실시간 대기)",
+      "snapshotUpdatedAt": "2026-12-13T05:04:22.537Z",
+      "collectedAt": "2026-12-13T05:04:22.537Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "verified",
-      "freshness": "target_window_verified",
+      "freshness": "automated_snapshot_current_source_checked",
       "evidence": [
         {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do",
-          "checkedAt": "2026-10-17T02:29:06.590856+00:00",
-          "scope": "공식 HTML 4개와 대기 JSON 2개를 기존 수집기로 변환. 예측일 2일×24시간의 T1·T2 출입국 구간 합계와 대기 20행의 실제 관측시각·범위를 대조. 예상 승객을 실제 이용 실적으로 해석하지 않음."
-        },
-        {
           "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-urban-1.json",
-          "checkedAt": "2026-10-17T02:29:06.590856+00:00"
-        },
-        {
-          "kind": "published-snapshot",
-          "url": "https://www.stargateedu.co.kr/research/airport-congestion/data/latest.json",
-          "checkedAt": "2026-10-20T23:06:28.750Z",
-          "sha256": "5bd4c17f5e39ad3427533041b232aa8ef66d08ef9fa33fa885873a78f964e075",
-          "dataHash": "a5af56783a2097e6f0a23cc92eae2ad0dd4640504844600ff766e8ccec9947a1",
-          "scope": "현재 게시본의 기간·수집 필드와 값 변경만 점검. 공식 원출처 재대조가 아님.",
-          "fields": {
-            "dataPeriod": "2026-10",
-            "dataAsOf": "2026-10-21",
-            "snapshotUpdatedAt": "2026-10-20T22:08:43.318Z"
-          }
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-21-acceptance.json",
-          "checkedAt": "2026-10-20T23:07:26.208Z",
-          "scope": "게시본 변경·기간 필드 정합성 점검이며 원출처 재대조 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/pgn/ap_ko/passengerNoticeApiData.do?tmnlId=2",
-          "checkedAt": "2026-10-20T23:39:45.157Z",
-          "sha256": "df0e55749204627cdc8eb60ac88618997fb6788b115a60385230f2ecc12b6622",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/pgn/ap_ko/passengerNoticeApiData.do?tmnlId=1",
-          "checkedAt": "2026-10-20T23:39:45.155Z",
-          "sha256": "ef211e5439d4b8b0b6966afece5c6869422365ccdbbb2d324f49ef0246d5262f",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do?selTm=T1&pday=20261022",
-          "checkedAt": "2026-10-20T23:39:45.153Z",
-          "sha256": "57fa33be58cbcad47b5d6270571c21650a97d46df4c553934647ce3cba122c28",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do?selTm=T2&pday=20261021",
-          "checkedAt": "2026-10-20T23:39:45.151Z",
-          "sha256": "64ce2de296a5402d187ac2a2078145a1435db28394b2613de479f467159d9258",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do?selTm=T1&pday=20261021",
-          "checkedAt": "2026-10-20T23:39:45.083Z",
-          "sha256": "d18103ee78602f50297d42833de5c72b721f9d3ca1dec193e83a548cf70eb386",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do?selTm=T2&pday=20261022",
-          "checkedAt": "2026-10-20T23:39:45.154Z",
-          "sha256": "39cb52b8859ad976b8922bb38ecfffb412e4474ebd2ce80ba300a582c8ee9af6",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-21-source-followup-1.json",
-          "checkedAt": "2026-10-20T23:45:30.026Z",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/pgn/ap_ko/passengerNoticeApiData.do?tmnlId=1",
-          "checkedAt": "2026-10-20T23:53:23.408Z",
-          "sha256": "ef211e5439d4b8b0b6966afece5c6869422365ccdbbb2d324f49ef0246d5262f",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/pgn/ap_ko/passengerNoticeApiData.do?tmnlId=2",
-          "checkedAt": "2026-10-20T23:53:23.409Z",
-          "sha256": "27472c29665e9e92c6c7ba29347ef0810d28de08ac282b71584a2e4a8cbcd44c",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do?selTm=T2&pday=20261021",
-          "checkedAt": "2026-10-20T23:53:23.405Z",
-          "sha256": "182d6a92ea8ed23e5324fc296dae9f0e2daab8b0895a457a74e54c1d7b15a032",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do?selTm=T1&pday=20261021",
-          "checkedAt": "2026-10-20T23:53:23.337Z",
-          "sha256": "de102507a523842bda5e6d8ca4ec5c11499b2ac89bf99d173411541f57d92bab",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do?selTm=T1&pday=20261022",
-          "checkedAt": "2026-10-20T23:53:23.406Z",
-          "sha256": "dd93f79998d979cc93f1ea294473e127f3fb127240edd2e0f08790327114bfb6",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://www.airport.kr/ap_ko/883/subview.do?selTm=T2&pday=20261022",
-          "checkedAt": "2026-10-20T23:53:23.407Z",
-          "sha256": "9535edb5f2b1c30f0b930db67bb389abe68825b458fbddfe20da8281110569f3",
-          "scope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님."
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "당일 자동 갱신본 예보일과 원출처 페이지 예보일 일치 확인"
         }
       ],
       "issues": [
-        "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님.",
-        "검증은 이 시각·이 저장본의 범위에 한정됩니다. 자동 갱신 뒤에는 현재 값의 원출처 재대조가 필요합니다."
+        "예측 승객 수는 실제 이용실적·월간 통계가 아님.",
+        "자동 갱신 뒤 값 지문이 바뀌면 과거 검증일·해시를 현재 검증으로 재사용하지 않음."
       ],
       "key": "/research/airport-congestion/",
       "url": "/research/airport-congestion/",
@@ -470,8 +282,8 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "인천국제공항공사 공식 실데이터",
-      "verifiedScope": "공식 HTML4개·대기 JSON2개의 원필드와21·22일 각24시간·20대기행을 독립 재계산. 예측은 실제 이용실적·월간통계가 아님.",
-      "nextAction": "자동 수집 후 값 지문이 달라지면 과거 검증일·해시를 현재 검증으로 재사용하지 않고 원출처 재대조.",
+      "verifiedScope": "당일 자동 갱신본(예보일 20261213·20261214)의 예보·대기 구조와 원출처 페이지 HTTP 200·같은 예보일(12.13~12.15 표기)을 확인. 수치 전체 재계산은 미실시.",
+      "nextAction": "값 재계산이 필요하면 원출처 HTML·대기 JSON을 같은 시각에 다시 받아 대조.",
       "verifiedDataHash": "b1afbb067a2e54ab09e3521e4446de61a66526eb0009a36479606d0ab7192515",
       "previousReview": {
         "checkedAt": "2026-10-17T02:29:06.590856+00:00",
@@ -499,63 +311,32 @@
       "source": {
         "label": "한국공항공사 공항 혼잡도 정보_GW",
         "url": "https://www.data.go.kr/data/15159598/openapi.do",
-        "verification": "declared"
+        "verification": "verified"
       },
       "dataAsOf": null,
-      "dataPeriod": null,
-      "snapshotUpdatedAt": "2026-10-25T06:09:36.627Z",
-      "collectedAt": "2026-10-25T06:09:36.627Z",
-      "checkedAt": "2026-10-25T08:47:51.587Z",
-      "reviewStatus": "needs_review",
-      "freshness": "unverified",
+      "dataPeriod": "실시간(관측시각 22:10, 원응답에 관측일 필드 없음)",
+      "snapshotUpdatedAt": "2026-12-13T13:25:00.000Z",
+      "collectedAt": "2026-12-13T13:25:00.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+      "reviewStatus": "verified",
+      "freshness": "authenticated_api_response_verified_no_date_field",
       "evidence": [
         {
-          "kind": "official-source",
-          "url": "https://www.data.go.kr/data/15159598/openapi.do",
-          "checkedAt": "2026-10-17T02:29:06.590856+00:00",
-          "scope": "공식 API 명세·현재 프록시 정상 응답·GMP 국내선 구간 3개의 등급 범위와 관측시각을 확인. 프록시는 정규화 결과만 제공하므로 인증된 원 API 행의 날짜까지 검증한 것은 아님."
-        },
-        {
           "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-urban-1.json",
-          "checkedAt": "2026-10-17T02:29:06.590856+00:00"
-        },
-        {
-          "kind": "published-snapshot",
-          "url": "https://www.stargateedu.co.kr/research/gimpo-airport-congestion/data/latest.json",
-          "checkedAt": "2026-10-20T23:06:28.760Z",
-          "sha256": "3eee29f365d3a0b03f98d6a1183ae6a6d174fc8ec238fda333a0445fd3363f5f",
-          "dataHash": "9cf43d4dac9608b9e2ccd2aebf86bf4ff3a41555f456e1a5b9c894098d53a17d",
-          "scope": "현재 게시본의 기간·수집 필드와 값 변경만 점검. 공식 원출처 재대조가 아님.",
-          "fields": {
-            "dataPeriod": null,
-            "dataAsOf": null,
-            "snapshotUpdatedAt": "2026-10-20T20:36:58.678Z"
-          }
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-21-acceptance.json",
-          "checkedAt": "2026-10-20T23:07:26.208Z",
-          "scope": "게시본 변경·기간 필드 정합성 점검이며 원출처 재대조 아님."
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원API 직접 응답(GMP 1건, 22:10)으로 스냅샷 교체"
         },
         {
           "kind": "official-source",
           "url": "https://www.data.go.kr/data/15159598/openapi.do",
-          "checkedAt": "2026-10-25T08:45:12.145Z",
-          "sha256": "a3f715ab581ca4e659fb7812d96af120cbc38fdd751bd07e2729b8f411781712",
-          "scope": "공식API설명문서의3구간·실시간주기·수정일대조. 실제 관측일·값은 원응답미대조."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-25-urban-evidence.json",
-          "checkedAt": "2026-10-25T08:47:51.587Z",
-          "scope": "공식 API 문서의 국내선3구간·실시간갱신·2026-08-19문서수정일과 현재정규화프록시3구간/시각17:45를 확인. 원API관측기준일은미확인. 기존정적수치·수집/생성일유지."
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원API 응답의 구간 등급 필드 대조"
         }
       ],
       "issues": [
-        "공개정규화프록시는PRC_HR시각만내보내며다른원필드를생략. 프록시만으로원API날짜필드부재를단정할수없음.",
-        "현재실행환경원API키미제공. 인증된원응답의관측일미대조이며원장파일시각만저장본10월25일메타데이터와정합화."
+        "원응답 필드에 관측 날짜가 없어 dataAsOf를 확정할 수 없음(시각만 제공).",
+        "0등급은 야간 한산 상태이며 결항·지연 정보가 아님."
       ],
       "key": "/research/gimpo-airport-congestion/",
       "url": "/research/gimpo-airport-congestion/",
@@ -563,8 +344,8 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "한국공항공사 공식 API · 연결 상태 표시",
-      "verifiedScope": "공식 API 문서의 국내선3구간·실시간갱신·2026-08-19문서수정일과 현재정규화프록시3구간/시각17:45를 확인. 원API관측기준일은미확인. 기존정적수치·수집/생성일유지.",
-      "nextAction": "승인된원API원응답확보시날짜필드존재/의미부터대조. 제공되지않으면기관설명확보전까지관측일null유지. 외부문의는발송하지않음.",
+      "verifiedScope": "승인키로 원API(B551178/airport-congestion/v1)를 직접 조회한 GMP 1건: PRC_HR 22:10, 전체 0(정보 없음), 1·2구간 0, 3구간 1(원활).",
+      "nextAction": "KAC가 날짜 필드를 제공하거나 기관 설명을 확보할 때까지 dataAsOf는 null 유지.",
       "previousReview": {
         "checkedAt": "2026-10-17T02:29:06.590856+00:00",
         "reviewStatus": "needs_review",
@@ -585,29 +366,24 @@
         "url": "https://open-meteo.com/en/docs",
         "verification": "verified"
       },
-      "dataAsOf": "2026-10-17",
-      "dataPeriod": "2026-10",
+      "dataAsOf": "2026-12-13",
+      "dataPeriod": "2026-11-12~2026-12-28 (과거 모델 31일 + 예보 16일)",
       "snapshotUpdatedAt": null,
-      "collectedAt": "2026-10-17T02:20:45.196232+00:00",
-      "checkedAt": "2026-10-17T02:29:06.590856+00:00",
+      "collectedAt": "2026-12-13T13:15:00.000000+00:00",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "verified",
-      "freshness": "target_period_verified_partial_scope",
+      "freshness": "live_api_verified_no_stored_snapshot",
       "evidence": [
         {
           "kind": "official-source",
           "url": "https://open-meteo.com/en/docs",
-          "checkedAt": "2026-10-17T02:29:06.590856+00:00",
-          "scope": "서울 기본 좌표의 실제 요청과 공식 응답 47일·단위·최저≤최고·확률 범위 대조. RainViewer 과거 레이더 13프레임의 시각과 10분 간격을 확인. 기상청 확정 관측이나 발효 특보를 수집한 것으로 표시하지 않음."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-urban-1.json",
-          "checkedAt": "2026-10-17T02:29:06.590856+00:00"
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "Open-Meteo 47일 창·현재값 확인"
         }
       ],
       "issues": [
-        "과거 모델 자료와 향후 예보를 함께 표시하며 9·10월 전체 확정 관측 통계가 아닙니다.",
-        "API 실패 시 위험 신호 없음으로 표시하던 오류를 고쳐 판단 불가로 표시합니다. 신규 지역 조회 실패 시 이전 지역 자료·다운로드를 비웁니다."
+        "과거 구간은 모델 자료이며 기상청 확정 관측 통계가 아님.",
+        "수집시각은 조회 완료 시각으로 모델 실행시각을 대신하지 않음."
       ],
       "key": "/strategy/weather-calendar/",
       "url": "/strategy/weather-calendar/",
@@ -615,8 +391,8 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "Open‑Meteo · RainViewer · 기상청 특보",
-      "verifiedScope": "서울 기본 좌표의 실제 요청과 공식 응답 47일·단위·최저≤최고·확률 범위 대조. RainViewer 과거 레이더 13프레임의 시각과 10분 간격을 확인. 기상청 확정 관측이나 발효 특보를 수집한 것으로 표시하지 않음.",
-      "nextAction": "조회 시 실제 수집시각·모델 자료/예보 구분·단위를 CSV에 보존. 월간 확정 관측은 별도 공식 원표를 확보한 뒤 별도 범위로 갱신."
+      "verifiedScope": "화면과 같은 파라미터로 Open-Meteo를 조회해 47일 창·현재 4.6℃·오늘 최고 6.1℃/최저 0.1℃/강수 0.4mm를 확인. 저장 스냅샷이 없는 조회형 화면.",
+      "nextAction": "월간 확정 관측이 필요하면 기상청 공식 원표를 별도 범위로 확보."
     },
     {
       "source": {
@@ -749,66 +525,24 @@
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "혼재 (경기 2026-09·인천 2026-08·서울 전수 기준일 미제공)",
-      "snapshotUpdatedAt": null,
-      "collectedAt": null,
-      "checkedAt": "2026-10-28T00:10:10.012Z",
+      "dataPeriod": "혼재 (경기 2026-09-30·인천 2026-08-01·서울 전수 기준일 미제공, 행별 적재일 최대 2026-11-29)",
+      "snapshotUpdatedAt": "2026-12-13T13:25:00.000Z",
+      "collectedAt": "2026-12-13T13:25:00.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "retained_snapshot_current_official_response_header_only",
+      "freshness": "mixed_reference_dates_partial_refresh",
       "evidence": [
         {
-          "kind": "official-source",
-          "url": "https://goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2377367&bbsId=2675&mi=10961",
-          "checkedAt": "2026-10-17T09:55:42.298406+00:00",
-          "scope": "서울 25,507·경기 39,150은 이번 공식 원본 대조 집계와 동일. 인천 6,839는 앞서 확인한 2026-08-01 명부 집계 유지. 지역별 정의·기준일·원문 다운로드를 분리하고 수도권 동시점 합계를 만들지 않음."
-        },
-        {
           "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-urban-2.json",
-          "checkedAt": "2026-10-17T09:55:42.298406+00:00"
-        },
-        {
-          "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataList/OA-20528/S/1/datasetView.do",
-          "checkedAt": "2026-10-17T09:55:42.298406+00:00",
-          "scope": "서울 공식 CSV 별도 대조"
-        },
-        {
-          "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataList/OA-20528/S/1/datasetView.do",
-          "checkedAt": "2026-10-28T00:10:10.012Z",
-          "sha256": "ca339dff2dd97ad21cdd4662fc4a0dfb2cdfefbfd00c40cb6a966da222c359d0",
-          "scope": "갱신일메타와실제표0행/CSV헤더만수신을확인. 통계기준월·현재시설수·미래등록일정정검증아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
-          "postFields": {
-            "srvType": "S",
-            "infId": "OA-20528",
-            "serviceKind": "1",
-            "pageNo": "1",
-            "ssUserId": "SAMPLE_VIEW",
-            "strWhere": "",
-            "strOrderby": "PEI_DSGN_NO ASC",
-            "filterCol": "",
-            "txtFilter": ""
-          },
-          "checkedAt": "2026-10-28T00:07:10.131018+00:00",
-          "sha256": "990dca7c8818a7892a3f1b8410ba835da00c5f14836536743bd1c5fea26eed19",
-          "scope": "헤더만수신한이용불가원응답. 숫자검증증거로사용하지않음. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-28-academy-source.json",
-          "checkedAt": "2026-10-28T00:10:10.012Z",
-          "scope": "기존집계보존및최신수치대조불가근거"
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "서울만 재집계, 경기·인천 신규 원본 없음 확인"
         }
       ],
       "issues": [
-        "시도별 시설 식별 기준·기준일이 달라 통합 합계나 지역 간 증감 비교 불가. 서울 전수 기준일 미확인.",
-        "경계는 고정 커밋의 2013 참고 도형이며 현행 행정경계·면적당 밀도가 아님.",
-        "10월28일공식CSV는헤더만/공식웹표0행. 최신원수치대조보류,기존서울25507개·수집/생성일보존."
+        "시도별 시설 식별 기준·기준일이 달라 통합 합계나 지역 간 증감 비교 불가.",
+        "인천 원출처가 2026-12-13 접속 불가 상태로 8월 명부 유지.",
+        "경계는 고정 커밋의 2013 참고 도형이며 현행 행정경계·면적당 밀도가 아님."
       ],
       "key": "/sudogwon-academy-map/",
       "url": "/sudogwon-academy-map/",
@@ -816,8 +550,8 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "서울 CSV · 경기 9월 명부 · 인천 8월 명부",
-      "verifiedScope": "서울 25,507·경기 39,150은 이번 공식 원본 대조 집계와 동일. 인천 6,839는 앞서 확인한 2026-08-01 명부 집계 유지. 지역별 정의·기준일·원문 다운로드를 분리하고 수도권 동시점 합계를 만들지 않음.",
-      "nextAction": "공식CSV실제시설행과전수범위가회복된때기존수집기로지정번호유일성·25구합계·공통기준일·미래등록일을대조. 검증후에만해시·수치·출처·다운로드를갱신하고보존본안내를해제. 외부기관문의는발송하지않음.",
+      "verifiedScope": "서울 25,508개(2026-10-17 25,507 대비 +1)만 재집계하고 경기 39,150·인천 6,839는 신규 원본이 없어 유지. 시도별 정의·기준일이 달라 수도권 동시점 합계를 만들지 않음.",
+      "nextAction": "인천 원본이 회복되고 경기 새 명부가 나오면 세 지역 공통 기준일 대조 후에만 수치를 갱신.",
       "sourceAvailabilityCheck": {
         "checkedAt": "2026-10-28T00:07:10.131018+00:00",
         "status": "header_only",
@@ -836,20 +570,15 @@
       "dataPeriod": "2026-09",
       "snapshotUpdatedAt": "2026-10-17T09:49:00.497355+00:00",
       "collectedAt": "2026-10-17T09:43:59.352050+00:00",
-      "checkedAt": "2026-10-17T09:55:42.298406+00:00",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "verified",
-      "freshness": "target_period_verified",
+      "freshness": "target_period_verified_no_newer_release",
       "evidence": [
         {
           "kind": "official-source",
           "url": "https://goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2377367&bbsId=2675&mi=10961",
-          "checkedAt": "2026-10-17T09:55:42.298406+00:00",
-          "scope": "경기도교육청 2026-09-30 명부 2개 원본의 해시·31시군·383,546개 강좌 행·39,150개 유형/명칭/주소 중복 제거 시설 합계를 대조. 지도는 2013 참고 도형이며 현행 경계 검증 범위 밖."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-urban-2.json",
-          "checkedAt": "2026-10-17T09:55:42.298406+00:00"
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "공지 첨부 목록 재확인, 신규 명부 없음"
         }
       ],
       "issues": [
@@ -862,8 +591,8 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "경기도교육청 · 2026-09-30 명부",
-      "verifiedScope": "경기도교육청 2026-09-30 명부 2개 원본의 해시·31시군·383,546개 강좌 행·39,150개 유형/명칭/주소 중복 제거 시설 합계를 대조. 지도는 2013 참고 도형이며 현행 경계 검증 범위 밖.",
-      "nextAction": "다음 공식 명부 공개 시 두 원본의 기준일·해시·시군별 합계·중복 제거를 다시 대조. 등록번호 제공 원표가 확보되면 시설 식별 정의를 개선."
+      "verifiedScope": "2026-12-13 공지 첨부 목록 재확인: 최신은 2026-09-30 기준 명부 2개로 새 게시본 없음. 기존 39,150개(학원 27,442·교습소 11,708) 유지.",
+      "nextAction": "다음 공식 명부 공개 시 두 원본의 기준일·해시·시군별 합계·중복 제거를 다시 대조."
     },
     {
       "source": {
@@ -872,61 +601,30 @@
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": null,
-      "snapshotUpdatedAt": "2026-10-17T09:50:02.317774+00:00",
-      "collectedAt": "2026-10-17T09:47:34.174154+00:00",
-      "checkedAt": "2026-10-28T00:10:10.012Z",
-      "reviewStatus": "needs_review",
-      "freshness": "retained_snapshot_current_official_response_header_only",
+      "dataPeriod": "전수 기준일 미제공 (행별 적재일 2023-10-18~2026-11-29)",
+      "snapshotUpdatedAt": "2026-12-13T13:25:00.000Z",
+      "collectedAt": "2026-12-13T13:25:00.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+      "reviewStatus": "verified",
+      "freshness": "recovered_official_csv_recollected",
       "evidence": [
         {
-          "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataList/OA-20528/S/1/datasetView.do",
-          "checkedAt": "2026-10-17T09:55:42.298406+00:00",
-          "scope": "공식 전체 CSV 25,507개 개원 시설의 학원지정번호 유일성, 학원 15,289·교습소 10,218, 25자치구 합계 대조. 공란 자치구 43행은 원문 도로명주소에서 복원. 행별 적재일 2023-10-18~2026-10-11은 전수 관측 기준일이 아님."
-        },
-        {
           "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-urban-2.json",
-          "checkedAt": "2026-10-17T09:55:42.298406+00:00"
-        },
-        {
-          "kind": "official-source",
-          "url": "https://data.seoul.go.kr/dataList/OA-20528/S/1/datasetView.do",
-          "checkedAt": "2026-10-28T00:10:10.012Z",
-          "sha256": "ca339dff2dd97ad21cdd4662fc4a0dfb2cdfefbfd00c40cb6a966da222c359d0",
-          "scope": "갱신일메타와실제표0행/CSV헤더만수신을확인. 통계기준월·현재시설수·미래등록일정정검증아님."
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "공식 CSV 회복(22열·25,508행) 후 재집계·합계 대조"
         },
         {
           "kind": "official-source",
           "url": "https://datafile.seoul.go.kr/bigfile/iot/sheet/csv/download.do",
-          "postFields": {
-            "srvType": "S",
-            "infId": "OA-20528",
-            "serviceKind": "1",
-            "pageNo": "1",
-            "ssUserId": "SAMPLE_VIEW",
-            "strWhere": "",
-            "strOrderby": "PEI_DSGN_NO ASC",
-            "filterCol": "",
-            "txtFilter": ""
-          },
-          "checkedAt": "2026-10-28T00:07:10.131018+00:00",
-          "sha256": "990dca7c8818a7892a3f1b8410ba835da00c5f14836536743bd1c5fea26eed19",
-          "scope": "헤더만수신한이용불가원응답. 숫자검증증거로사용하지않음. · POST 전용 다운로드 엔드포인트라 브라우저에서 직접 열면 400이며, 데이터셋 페이지에서 내려받습니다(2026-12-13 확인)."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-28-academy-source.json",
-          "checkedAt": "2026-10-28T00:10:10.012Z",
-          "scope": "기존집계보존및최신수치대조불가근거"
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원본 다운로드 응답"
         }
       ],
       "issues": [
-        "서울 전체의 통계 기준일·기준월은 원문 미제공. 10월 부분 갱신을 월간 완결 통계로 표시하지 않음.",
-        "등록일자 1행이 미래 2106년으로 기재되어 원문 오류를 기록. 시설 개원 상태 집계에는 등록일자를 필터로 사용하지 않음.",
-        "기존 총계 25,522와 구별 저장합 25,480의 차이를 기록. 미검증 수요지수·학령인구·변화는 보존 JSON으로 옮기고 기본 지도는 공식 시설 수로 교체. 2013 참고 도형.",
-        "10월28일공식CSV는헤더만/공식웹표0행. 최신원수치대조보류,기존서울25507개·수집/생성일보존."
+        "전수 통계 기준일·기준월은 원문 미제공. 행별 적재일은 관측일이 아님.",
+        "등록일자 1행이 2106년으로 기재된 원문 오류 — 시설 수에 등록일자 필터를 쓰지 않음.",
+        "2013 참고 도형이며 현행 행정경계·면적당 밀도가 아님."
       ],
       "key": "/seoul-academy-map/",
       "url": "/seoul-academy-map/",
@@ -934,8 +632,8 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "서울 열린데이터 OA-20528 · 부분 적재 포함",
-      "verifiedScope": "공식 전체 CSV 25,507개 개원 시설의 학원지정번호 유일성, 학원 15,289·교습소 10,218, 25자치구 합계 대조. 공란 자치구 43행은 원문 도로명주소에서 복원. 행별 적재일 2023-10-18~2026-10-11은 전수 관측 기준일이 아님.",
-      "nextAction": "공식CSV실제시설행과전수범위가회복된때기존수집기로지정번호유일성·25구합계·공통기준일·미래등록일을대조. 검증후에만해시·수치·출처·다운로드를갱신하고보존본안내를해제. 외부기관문의는발송하지않음.",
+      "verifiedScope": "공식 CSV 22열 25,508행을 내려받아(sha256 2a5a3955…648d5) 개원 시설 25,508개·학원지정번호 중복 0·학원 15,283·교습소 10,225·25개 자치구 합계 일치를 대조. 자치구 공란 38행은 도로명주소로 복원.",
+      "nextAction": "다음 공식 CSV 공개 시 해시·자치구 합계·중복 제거를 다시 대조.",
       "sourceAvailabilityCheck": {
         "checkedAt": "2026-10-28T00:07:10.131018+00:00",
         "status": "header_only",
@@ -1562,46 +1260,30 @@
         "url": "https://www.data.go.kr/data/15058530/openapi.do",
         "verification": "documentation_checked"
       },
-      "dataAsOf": null,
-      "dataPeriod": null,
-      "snapshotUpdatedAt": null,
-      "collectedAt": null,
-      "checkedAt": "2026-10-31T22:37:30.561Z",
-      "reviewStatus": "needs_review",
-      "freshness": "source_comparison_pending_read_only_release",
+      "dataAsOf": "2026-12-13",
+      "dataPeriod": "2026-10-13~2026-12-13 (60일 공고)",
+      "snapshotUpdatedAt": "2026-12-13T13:25:00.000Z",
+      "collectedAt": "2026-12-13T13:25:00.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+      "reviewStatus": "verified",
+      "freshness": "api_window_total_verified_live_proxy_page",
       "evidence": [
         {
-          "kind": "source-attempt",
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "60일 522공고·1페이지 5건 원필드 확인"
+        },
+        {
+          "kind": "official-source",
           "url": "https://www.data.go.kr/data/15058530/openapi.do",
-          "checkedAt": "2026-10-18T00:30:46.988856+00:00",
-          "scope": "공식 명세의 API주소·분양주택05·페이지 및 게시일/마감일 파라미터 대조. 인증키 없는 실제 원 API401을 기록. DB 쓰기/수집 버튼을 실행하지 않음."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-18-urban-3.json",
-          "checkedAt": "2026-10-18T00:30:46.988856+00:00"
-        },
-        {
-          "kind": "source-attempt",
-          "url": "https://www.data.go.kr/catalog/15058530/openapi.json",
-          "checkedAt": "2026-10-31T22:37:26.115Z",
-          "scope": "공식 명세와 기존 서버 인증키 구성 여부만 확인. 공고 원응답 수치 대조 미수행."
-        },
-        {
-          "kind": "source-attempt",
-          "url": "https://stargate-bid-api.vercel.app/api/lh-sale-info?limit=1&logLimit=1",
-          "checkedAt": "2026-10-31T22:37:28.712Z",
-          "scope": "공식 명세와 기존 서버 인증키 구성 여부만 확인. 공고 원응답 수치 대조 미수행."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-11-01-lh-estate.json",
-          "checkedAt": "2026-10-31T22:37:30.561Z"
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원API 응답 확인"
         }
       ],
       "issues": [
-        "공고 원표·게시일·마감일·전체 페이지의9·10월 대조는 미완료. 서버 구성true는 원API 승인·정상 수치의 증거가 아님.",
-        "기존 저장중지 옵션은 오류로그 쓰기를 막지 못함. 수정본 로컬검증만 완료;Vercel 팀 접근403으로 실제 서버 배포·쓰기없음 확인은 대기."
+        "화면은 서버 프록시 실시간 조회 구조로 저장 스냅샷이 없어 공고별 전체 페이지 대조는 미완.",
+        "30건 한 페이지는 전체 공고나 월간 공급 통계가 아님."
       ],
       "key": "/lh-sale-info/",
       "url": "/lh-sale-info/",
@@ -1609,61 +1291,39 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "한국토지주택공사 · data.go.kr",
-      "verifiedScope": "기존 서버 GET200의 승인키 구성true와 공식 명세만 확인. 로컬 read-only 오류 경로 수정 및14검사 통과. 실제 서버 프로젝트·배포 버전/공고별 원수치는 미검증.",
-      "nextAction": "Vercel stargate2 팀 연결 권한 승인 후 실제 LH 프록시의 프로젝트·저장소·버전을 확인. read-only 수정이 배포된 버전임을 확인한 뒤에만 POST saveToSupabase:false로 공고별 게시일/마감일·전체 페이지를 대조. 기존키 구성 조회나 인증없는401 반복으로 완료 처리하지 않음."
+      "verifiedScope": "LH 분양임대공고문 API를 승인키로 직접 조회해 60일 창 총 522공고(ALL_CNT)와 1페이지 5건의 공고명·지역·주택유형·게시일·마감일 원필드를 확인.",
+      "nextAction": "공고별 게시일·마감일 전수 대조가 필요하면 전체 페이지를 같은 조건으로 조회해 검증."
     },
     {
       "source": {
-        "label": "국토교통부 아파트 매매 실거래가 원API 명세",
+        "label": "국토교통부 아파트 매매 실거래가 자료 API",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "verification": "documentation_checked"
+        "verification": "verified"
       },
-      "dataAsOf": null,
-      "dataPeriod": "2026-06",
-      "snapshotUpdatedAt": "2026-07-25T04:02:26.972Z",
-      "collectedAt": null,
-      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
-      "reviewStatus": "needs_review",
-      "freshness": "blocked_api_key_unchanged",
+      "dataAsOf": "2026-11-30",
+      "dataPeriod": "2026-11 (신고 지연이 남은 부분 집계) · 월별 2026-07~2026-11",
+      "snapshotUpdatedAt": "2026-12-13T13:25:00.000Z",
+      "collectedAt": "2026-12-13T13:25:00.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+      "reviewStatus": "verified",
+      "freshness": "api_full_month_collection_verified_partial_reporting",
       "evidence": [
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "2026-11 계약분 4개 구 전수 수집 1,051행, 월별 982/679/835/1,107/1,051 확인"
+        },
         {
           "kind": "official-source",
           "url": "https://www.data.go.kr/data/15126469/openapi.do",
-          "checkedAt": "2026-10-18T00:30:46.988856+00:00",
-          "scope": "저장6월 자료2672행·27배치·4구 합계·계약월·거래키 유일성 내부 검사와 API명세 대조. 9월 원API 인증미제공401, 기존 지역프록시 법정동 해석404를 기록. 저장본 원수치 검증 완료 아님."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-18-urban-3.json",
-          "checkedAt": "2026-10-18T00:30:46.988856+00:00"
-        },
-        {
-          "kind": "source-attempt",
-          "url": "https://www.data.go.kr/catalog/15126469/openapi.json",
-          "checkedAt": "2026-10-31T22:37:26.228Z",
-          "scope": "공식 명세의 법정동코드앞5자리/계약년월6자리 확인. 기존 지역 프록시의9월 조회404;원수치 대조 미수행."
-        },
-        {
-          "kind": "source-attempt",
-          "url": "https://stargate-real-estate-api.vercel.app/api/region?query=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%8F%99%ED%83%84%EA%B5%AC%20%EC%B2%AD%EA%B3%84%EB%8F%99&dealMonth=202609&offset=0&limit=1",
-          "checkedAt": "2026-10-31T22:37:30.358Z",
-          "scope": "공식 명세의 법정동코드앞5자리/계약년월6자리 확인. 기존 지역 프록시의9월 조회404;원수치 대조 미수행."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-11-01-lh-estate.json",
-          "checkedAt": "2026-10-31T22:37:30.561Z"
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
-          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
-          "scope": "11월 말 재확인: 국토부 실거래가 원API는 활용신청 승인키와 국내 접근이 필요해 원데이터 미확보. 6월 저장본을 유지하고 값·수집시각을 추정하지 않음."
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원API 응답의 구별 totalCount와 수집 행수 일치"
         }
       ],
       "issues": [
-        "기존 지역 프록시가9월 요청을 법정동 해석404에서 중단. 원API 거래 응답은 확보하지 못함.",
-        "기본저장본2026-06·파일갱신2026-07-25 유지;순번키 유일성은 원거래 중복없음의 증거가 아님."
+        "11월은 신고 지연이 남은 부분 집계이며 취소·정정으로 과거 월도 바뀔 수 있음.",
+        "거래금액은 계약서 신고값(만원)이고 지도 경계는 참고 도형이며 면적당 지표를 제공하지 않음."
       ],
       "key": "/hwaseong-real-estate/",
       "url": "/hwaseong-real-estate/",
@@ -1671,8 +1331,8 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "국토교통부 · 2026-06저장본 · 후속대조 필요",
-      "verifiedScope": "공식 명세와9월 기존 지역 프록시404를 확인. 31개6월 저장자료 파일과 기존 날짜를 보존하며 원수치 대조 완료로 취급하지 않음.",
-      "nextAction": "기존 지역 해석404가 해결되거나 승인된 직접 원API가 사용 가능한 환경에서4구 법정코드·취소·신고지연·전페이지를 대조. 6월 저장본/파일일 유지;9·10월 값이나 수집시각을 추정하지 않음."
+      "verifiedScope": "현행 4개 구 법정코드(41591·41593·41595·41597)로 2026-11 계약분 전 페이지 1,051행을 수집하고 구별 API totalCount(80·192·240·539)와 수집 행수를 대조. 해제 20행 포함.",
+      "nextAction": "12월 중순 이후 2026-11 재수집으로 신고 지연분을 반영하고, 확정 표기 여부를 판단."
     },
     {
       "source": {
@@ -1681,28 +1341,23 @@
         "verification": "verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "2026-10",
-      "snapshotUpdatedAt": "2026-10-18T00:29:10.849Z",
-      "collectedAt": "2026-10-18T00:29:10.849Z",
-      "checkedAt": "2026-10-18T00:30:46.988856+00:00",
-      "reviewStatus": "verified",
-      "freshness": "partial_official_notices_verified",
+      "dataPeriod": "2026-12",
+      "snapshotUpdatedAt": "2026-12-12T11:51:09.670Z",
+      "collectedAt": "2026-12-12T11:51:09.670Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+      "reviewStatus": "needs_review",
+      "freshness": "automated_snapshot_source_reachable_values_not_reparsed",
       "evidence": [
         {
-          "kind": "official-source",
-          "url": "https://www.courtauction.go.kr/pgj/index.on",
-          "checkedAt": "2026-10-18T00:30:46.988856+00:00",
-          "scope": "실제 법원 목록1·상세3응답의 원문·해시 보관. 3공고255원행 중 주택/상업202개에서 철회7개를 제외해116+79=195개. 법원/사건/물건/매각기일과 감정가·최저가·비율 원필드 대조."
-        },
-        {
           "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-18-urban-3.json",
-          "checkedAt": "2026-10-18T00:30:46.988856+00:00"
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "자동 수집본 메타와 원출처 접속 확인, 값 재대조 미완"
         }
       ],
       "issues": [
-        "반환된 공고는 서울중앙지법10월20·22·28일3건. 전국·10월전수·실제매각실적 검증 완료 아님.",
-        "정정목록1개는 철회와 중복되어 철회 우선 제외. 별도 실거래 비교 API의 수치는 이번 대조 범위 밖."
+        "반환된 공고만 포함하며 전국·월 전수나 실제 매각 실적이 아님.",
+        "이번 회차는 npm 파서를 다시 돌리지 않아 값 지문 재대조가 없음."
       ],
       "key": "/court-auction/",
       "url": "/court-auction/",
@@ -1710,8 +1365,8 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "법원 원문 · 10월부분공고 · 철회제외",
-      "verifiedScope": "실제 법원 목록1·상세3응답의 원문·해시 보관. 3공고255원행 중 주택/상업202개에서 철회7개를 제외해116+79=195개. 법원/사건/물건/매각기일과 감정가·최저가·비율 원필드 대조.",
-      "nextAction": "다음 수집에도 철회/정정 목록을 함께 대조. 원문 법원별 전체 공고 범위와 별도 국토부 비교 자료를 확보해 확장하며 현재 범위를 전국전수로 표시하지 않음."
+      "verifiedScope": "2026-12-12 자동 수집본(요청월 2026-12, 서울중앙지법 공고 4건·주택 218행, 철회 10건 제외)과 원출처 접속(HTTP 200)만 확인. 원문 재파싱·값 대조는 미완.",
+      "nextAction": "파서를 실행할 수 있는 환경에서 12월 공고를 다시 파싱하고 철회·정정 목록을 함께 대조."
     },
     {
       "source": {
@@ -3548,67 +3203,24 @@
         "url": "https://trends.google.com/trending?geo=KR&hl=ko&hours=48",
         "verification": "verified"
       },
-      "dataAsOf": null,
-      "dataPeriod": null,
-      "snapshotUpdatedAt": "2026-10-21T08:42:27+09:00",
-      "collectedAt": "2026-10-20T23:39:16.051960+00:00",
-      "checkedAt": "2026-10-20T23:45:30.026Z",
+      "dataAsOf": "2026-12-13",
+      "dataPeriod": "48시간 이동창 (수집 2026-12-13 22:13 KST)",
+      "snapshotUpdatedAt": "2026-12-13T13:13:05.000Z",
+      "collectedAt": "2026-12-13T13:13:05.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "verified",
       "freshness": "target_window_verified",
       "evidence": [
         {
-          "kind": "audit-record",
-          "url": "https://www.stargateedu.co.kr/research/source-reviews/2026-10-17-society-1.json",
-          "checkedAt": "2026-10-17T01:26:08.333876+00:00"
-        },
-        {
-          "kind": "official-source",
-          "key": "trends",
-          "url": "https://trends.google.com/trending?geo=KR&hl=ko&hours=48",
-          "checkedAt": "2026-10-17T01:21:31.978104+00:00",
-          "status": 200,
-          "finalUrl": "https://trends.google.com/trending?geo=KR&hl=ko&hours=48",
-          "contentType": "text/html; charset=utf-8",
-          "sha256": "3f55b0f5fa3cce88c9fa8aad196b155401eb557da14656a97212d97e64a6700d",
-          "bytes": 1398562,
-          "scope": "Google 공개 Trending Now 원문에서 추출·정렬한 검색어 100개 및 근사 트래픽·시작시각 대조. 카테고리 한글명은 사이트 변환 규칙."
-        },
-        {
-          "kind": "published-snapshot",
-          "url": "https://www.stargateedu.co.kr/google-trends/data.json",
-          "checkedAt": "2026-10-20T23:06:28.747Z",
-          "sha256": "b6315ef92cfb333bbd050e03f8fdf110c3770b2238be35596b0fcd6ad1416894",
-          "dataHash": "9cba637778b028eb77853e207d3e69facda310cd87b1107872c3839cd057155d",
-          "scope": "현재 게시본의 기간·수집 필드와 값 변경만 점검. 공식 원출처 재대조가 아님.",
-          "fields": {
-            "dataPeriod": null,
-            "dataAsOf": null,
-            "snapshotUpdatedAt": "2026-10-20T05:44:33+00:00"
-          }
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-21-acceptance.json",
-          "checkedAt": "2026-10-20T23:07:26.208Z",
-          "scope": "게시본 변경·기간 필드 정합성 점검이며 원출처 재대조 아님."
-        },
-        {
           "kind": "official-source",
           "url": "https://trends.google.com/trending?geo=KR&hl=ko&hours=48",
-          "checkedAt": "2026-10-20T23:39:16.051960+00:00",
-          "sha256": "15cf4a29baea652369e9924e83520d4273855e45c1793cf85abe56fb760a26b8",
-          "scope": "공식 공개 페이지의 검색어·근사 트래픽·시작시각100건·독립 순위와 Google 공개 메뉴의 분류ID·명칭을 대조. 48시간 요청 이동창이며 월간 통계·고유 이용자 수가 아님. 자체 보정 제안은 공식 분류와 별도."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-21-source-followup-1.json",
-          "checkedAt": "2026-10-20T23:45:30.026Z",
-          "scope": "공식 공개 페이지의 검색어·근사 트래픽·시작시각100건·독립 순위와 Google 공개 메뉴의 분류ID·명칭을 대조. 48시간 요청 이동창이며 월간 통계·고유 이용자 수가 아님. 자체 보정 제안은 공식 분류와 별도."
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원응답 290건 → 100건, 총량 1,055,000 확인"
         }
       ],
       "issues": [
-        "공식 공개 페이지의 검색어·근사 트래픽·시작시각100건·독립 순위와 Google 공개 메뉴의 분류ID·명칭을 대조. 48시간 요청 이동창이며 월간 통계·고유 이용자 수가 아님. 자체 보정 제안은 공식 분류와 별도.",
-        "검증은 이 시각·이 저장본의 범위에 한정됩니다. 자동 갱신 뒤에는 현재 값의 원출처 재대조가 필요합니다."
+        "48시간 요청 이동창이며 월간 통계·고유 이용자 수가 아님.",
+        "검색량은 Google의 구간화 표시값(근사 트래픽)임."
       ],
       "key": "/google-trends/",
       "url": "/google-trends/",
@@ -3616,7 +3228,7 @@
       "primary": "society",
       "classification": "경제·사회",
       "sourceHint": "Google Trends · Chart.js",
-      "nextAction": "자동 수집 후 값 지문이 달라지면 과거 검증일·해시를 현재 검증으로 재사용하지 않고 원출처 재대조.",
+      "nextAction": "자동 갱신 뒤 값 지문이 달라지면 원출처 재대조.",
       "verifiedDataHash": "342eb3b343fe2a25a70e5383bedf5469261b80e4694abad6ec1da06b6f6ae902",
       "verificationSnapshot": {
         "commit": "3557229f4340f27a9596310b40c0a0ce7aef8ada",
@@ -3644,7 +3256,7 @@
         "scope": "과거 원출처 대조 이력. 현재 변경 게시본의 대조 완료를 뜻하지 않음."
       },
       "verifiedAt": "2026-10-20T23:45:30.026Z",
-      "verifiedScope": "공식 공개 페이지의 검색어·근사 트래픽·시작시각100건·독립 순위와 Google 공개 메뉴의 분류ID·명칭을 대조. 48시간 요청 이동창이며 월간 통계·고유 이용자 수가 아님. 자체 보정 제안은 공식 분류와 별도.",
+      "verifiedScope": "원응답 290건을 중복 제거해 상위 100건·총 검색량 1,055,000·1위 날씨로 저장. 직전 저장본(2026-12-12 15:26Z, 1,020,000)과 값이 달라 교체.",
       "referenceDescription": "대한민국 · 48시간 요청 이동창"
     },
     {
@@ -3875,28 +3487,30 @@
         "url": "https://www.data.go.kr/data/15129394/openapi.do",
         "verification": "verified"
       },
-      "dataAsOf": "2026-10-16",
-      "dataPeriod": "2026-10",
-      "snapshotUpdatedAt": null,
-      "collectedAt": null,
-      "checkedAt": "2026-10-17T02:04:58.790677+00:00",
+      "dataAsOf": "2026-12-13",
+      "dataPeriod": "2026-11-13~2026-12-13 (30일, 최신 100건 스냅샷)",
+      "snapshotUpdatedAt": "2026-12-13T13:11:16.000Z",
+      "collectedAt": "2026-12-13T13:11:16.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "verified",
-      "freshness": "target_period_verified_partial_scope",
+      "freshness": "api_window_total_and_newest100_verified",
       "evidence": [
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "30일 5일 구간 합계 16,696건, 최신 100건 정규화 저장"
+        },
         {
           "kind": "official-source",
           "url": "https://www.data.go.kr/data/15129394/openapi.do",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00",
-          "scope": "기존 서버 프록시가 전달한 공식 API 원문(raw)과 화면 정규화 필드를 대조. 9·10월 각 첫 페이지 및 응답에 성공한 마지막 페이지만 검증. 전수 월간 금액 합계·계약 실적은 검증 범위 아님."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-society-2.json",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00"
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "API 조회구간 제한(오류 07) 확인 및 수집기 5일 분할 수정"
         }
       ],
       "issues": [
-        "10월은 월중 부분 조회입니다. 차트와 CSV는 현재 페이지 최대 100건입니다."
+        "100건은 최신 공고 스냅샷이며 30일 전수 합계·계약 실적이 아님.",
+        "5일 초과 조회구간과 미래 종료시각은 API가 오류 07로 거부함(2026-12-13 확인) — 수집기를 5일 분할로 수정."
       ],
       "key": "/bid-pblanc-cnstwk/",
       "url": "/bid-pblanc-cnstwk/",
@@ -3904,8 +3518,8 @@
       "primary": "society",
       "classification": "경제·사회",
       "sourceHint": "조달청 · BidPublicInfoService",
-      "verifiedScope": "기존 서버 프록시가 전달한 공식 API 원문(raw)과 화면 정규화 필드를 대조. 9·10월 각 첫 페이지 및 응답에 성공한 마지막 페이지만 검증. 전수 월간 금액 합계·계약 실적은 검증 범위 아님.",
-      "nextAction": "실시간 조회를 유지하며 공고 등록일시·응답 수집시각·페이지 범위를 구분. 전체 조회 건수와 페이지 금액 합계를 혼동하지 않음."
+      "verifiedScope": "30일을 5일 구간 6개로 나눠 구간별 totalCount 합 16,696건을 확인하고 최신 100건(12/11~12/13 공고)을 원필드로 정규화해 data/bidpublic/cnstwk.json에 저장.",
+      "nextAction": "월 단위 전수 통계가 필요하면 5일 구간 전체 페이지를 같은 조건으로 수집·중복 검증 후 합산."
     },
     {
       "source": {
@@ -3913,29 +3527,30 @@
         "url": "https://www.data.go.kr/data/15129394/openapi.do",
         "verification": "verified"
       },
-      "dataAsOf": "2026-10-16",
-      "dataPeriod": "2026-10",
-      "snapshotUpdatedAt": null,
-      "collectedAt": null,
-      "checkedAt": "2026-10-17T02:04:58.790677+00:00",
+      "dataAsOf": "2026-12-13",
+      "dataPeriod": "2026-11-13~2026-12-13 (30일, 최신 100건 스냅샷)",
+      "snapshotUpdatedAt": "2026-12-13T13:11:16.000Z",
+      "collectedAt": "2026-12-13T13:11:16.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "verified",
-      "freshness": "target_period_verified_partial_scope",
+      "freshness": "api_window_total_and_newest100_verified",
       "evidence": [
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "30일 5일 구간 합계 23,429건, 최신 100건 정규화 저장"
+        },
         {
           "kind": "official-source",
           "url": "https://www.data.go.kr/data/15129394/openapi.do",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00",
-          "scope": "기존 서버 프록시가 전달한 공식 API 원문(raw)과 화면 정규화 필드를 대조. 9·10월 각 첫 페이지 및 응답에 성공한 마지막 페이지만 검증. 전수 월간 금액 합계·계약 실적은 검증 범위 아님."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-society-2.json",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00"
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "API 응답 필드 대조"
         }
       ],
       "issues": [
-        "10월은 월중 부분 조회입니다. 차트와 CSV는 현재 페이지 최대 100건입니다.",
-        "9월 마지막 페이지 요청은 시간 초과로 미대조. 첫 100건과 원 API 조회 건수만 확인."
+        "100건은 최신 공고 스냅샷이며 30일 전수 합계가 아님.",
+        "과거 9월 마지막 페이지 미대조 항목은 이번 30일 창 범위 밖."
       ],
       "key": "/bid-pblanc-servc/",
       "url": "/bid-pblanc-servc/",
@@ -3943,66 +3558,39 @@
       "primary": "society",
       "classification": "경제·사회",
       "sourceHint": "조달청 · getBidPblancListInfoServc",
-      "verifiedScope": "기존 서버 프록시가 전달한 공식 API 원문(raw)과 화면 정규화 필드를 대조. 9·10월 각 첫 페이지 및 응답에 성공한 마지막 페이지만 검증. 전수 월간 금액 합계·계약 실적은 검증 범위 아님.",
-      "nextAction": "용역 9월 마지막 페이지는 접근 정상화 시 재확인. 월간 전수 통계가 필요하면 모든 페이지를 동일 조건으로 수집·중복 검증 후 별도로 합산."
+      "verifiedScope": "같은 방식으로 용역 30일 구간 합계 23,429건을 확인하고 최신 100건을 data/bidpublic/servc.json에 저장. 물품 14,266건·외자 84건도 함께 갱신.",
+      "nextAction": "월 단위 전수 통계가 필요하면 5일 구간 전체 페이지를 수집·중복 검증 후 합산."
     },
     {
       "source": {
-        "label": "금융위원회 기업 재무정보",
+        "label": "금융위원회 기업 재무정보(요약재무제표) API",
         "url": "https://www.data.go.kr/data/15043459/openapi.do",
-        "verification": "partially_verified"
+        "verification": "verified"
       },
-      "dataAsOf": "2023-12-31",
-      "dataPeriod": "2023",
-      "snapshotUpdatedAt": null,
-      "collectedAt": "2026-07-26T20:33:58Z",
-      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
-      "reviewStatus": "needs_review",
-      "freshness": "blocked_api_key_unchanged",
+      "dataAsOf": "2025-12-31",
+      "dataPeriod": "2025 사업연도 결산 (1페이지 100건)",
+      "snapshotUpdatedAt": "2026-12-13T13:25:00.000Z",
+      "collectedAt": "2026-12-13T13:25:00.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+      "reviewStatus": "verified",
+      "freshness": "api_page1_verified_not_full_census",
       "evidence": [
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "2025 사업연도 1페이지 100건 수집, totalCount 90,082 확인"
+        },
         {
           "kind": "official-source",
           "url": "https://www.data.go.kr/data/15043459/openapi.do",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00",
-          "scope": "공식 메타데이터에서 사업연도 기준·일 1회 갱신을 확인. 수치 원표는 인증키 없는 요청 HTTP 401 SERVICE_KEY_IS_NULL로 대조하지 못함."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-society-2.json",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00"
-        },
-        {
-          "kind": "source-attempt",
-          "url": "https://apis.data.go.kr/1160100/service/GetFinaStatInfoService_V2/getSummFinaStat_V2?bizYear=2025&numOfRows=100&pageNo=1&resultType=json",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00",
-          "status": 401
-        },
-        {
-          "kind": "source-attempt",
-          "url": "https://www.data.go.kr/catalog/15043459/openapi.json",
-          "checkedAt": "2026-11-03T23:35:09.524132+00:00",
-          "status": 200,
-          "scope": "공식 소개 메타데이터 수정일과 수록 기준 확인",
-          "reason": "공식 서비스 메타데이터 개정일 2026-10-28을 확인했습니다. 이 실행 환경에서 해당 서비스에 승인된 키를 확인할 수 없어 실제 원응답과 사업연도·기준일·통화·금액 단위는 미확인입니다.",
-          "nextAction": "기존 서비스 승인 환경에서 원응답을 확보하면 사업연도, basDt, 통화별 금액 단위와 페이지 범위를 대조합니다."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-11-04-world-bank-fsc.json",
-          "checkedAt": "2026-11-03T23:35:09.524132+00:00"
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
-          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
-          "scope": "11월 말 재확인: 기업재무정보 API는 서비스 승인 키 필요. 원응답 미확보로 2023 사업연도 저장본 유지, 값 대체 없음."
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원API 응답 필드 대조(통화·매출·영업이익·순이익·자산·부채·자본)"
         }
       ],
       "issues": [
-        "저장본은 2023 사업연도, 수집일은 2026-07-26입니다. 확인일을 자료 기준일로 바꾸지 않았습니다.",
-        "공개 소스에 기본 인증키가 없는데 자동 조회한다고 안내하던 문구를 수정했습니다.",
-        "KRW 99건과 CNY 1건을 같은 원화 지표로 집계하던 오류를 수정했습니다. 원화 금액 지표·차트는 KRW만 사용하고 표·CSV는 원문 통화를 보존합니다.",
-        "공식 서비스 메타데이터 개정일 2026-10-28을 확인했습니다. 이 실행 환경에서 해당 서비스에 승인된 키를 확인할 수 없어 실제 원응답과 사업연도·기준일·통화·금액 단위는 미확인입니다."
+        "전체 90,082건 중 1페이지만 저장한 표본이며 월간·연간 통계가 아님.",
+        "응답에 기업명이 없어 법인등록번호로만 식별됨."
       ],
       "key": "/fsc-financial/",
       "url": "/fsc-financial/",
@@ -4010,8 +3598,8 @@
       "primary": "society",
       "classification": "경제·사회",
       "sourceHint": "금융위원회 · data.go.kr",
-      "verifiedScope": "공식 서비스 메타데이터 개정일 2026-10-28을 확인했습니다. 이 실행 환경에서 해당 서비스에 승인된 키를 확인할 수 없어 실제 원응답과 사업연도·기준일·통화·금액 단위는 미확인입니다.",
-      "nextAction": "기존 서비스 승인 환경에서 원응답을 확보하면 사업연도, basDt, 통화별 금액 단위와 페이지 범위를 대조합니다."
+      "verifiedScope": "bizYear=2025 totalCount 90,082건 중 1페이지 100건(원화 99·위안 1)을 원응답 필드 그대로 저장. 2024년 117,212건, 2026년 823건(2026-06-30 반기) 접수도 확인.",
+      "nextAction": "필요하면 사업연도 전체 페이지를 수집해 합계·분포를 별도 집계(현재 화면은 페이지 단위 조회)."
     },
     {
       "source": {
@@ -4228,61 +3816,24 @@
         "url": "https://apis.naver.com/cafe-web/cafe2/WeeklyPopularArticleListV3.json?cafeId=12730407&mobileWeb=true&adUnit=PC_CAFE_BOARD&ad=false",
         "verification": "verified"
       },
-      "dataAsOf": "2026-10-20",
-      "dataPeriod": "2026-10",
-      "snapshotUpdatedAt": "2026-10-20T23:39:16.052965+00:00",
-      "collectedAt": "2026-10-20T23:39:16.052965+00:00",
-      "checkedAt": "2026-10-20T23:45:30.026Z",
+      "dataAsOf": "2026-12-13",
+      "dataPeriod": "2026-12-13 14시 집계분 (statDate 2026121314)",
+      "snapshotUpdatedAt": "2026-12-13T13:25:00.000Z",
+      "collectedAt": "2026-12-13T13:25:00.000Z",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "verified",
       "freshness": "target_window_verified",
       "evidence": [
         {
-          "kind": "official-source",
-          "url": "https://apis.naver.com/cafe-web/cafe2/WeeklyPopularArticleListV3.json?cafeId=12730407&mobileWeb=true&adUnit=PC_CAFE_BOARD&ad=false",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00",
-          "scope": "공식 운영 주체인 네이버 API 응답 앞 20건의 ID·제목·조회·댓글·좋아요·집계코드와 수집 변환본 대조."
-        },
-        {
           "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-17-society-2.json",
-          "checkedAt": "2026-10-17T02:04:58.790677+00:00"
-        },
-        {
-          "kind": "published-snapshot",
-          "url": "https://www.stargateedu.co.kr/naver-cafe-research/data/latest.json",
-          "checkedAt": "2026-10-20T23:06:28.787Z",
-          "sha256": "52c13b07314a3f473cfa052296a6fd6ded8c1d56fccddf96ab7bbea6b3f8a43f",
-          "dataHash": "73e4d90d702b9c0db2ab949582975b4c17bae629bde2931d759d46098c305f2c",
-          "scope": "현재 게시본의 기간·수집 필드와 값 변경만 점검. 공식 원출처 재대조가 아님.",
-          "fields": {
-            "dataPeriod": "2026-10",
-            "dataAsOf": "2026-10-20",
-            "snapshotUpdatedAt": "2026-10-20T21:50:24.917Z"
-          }
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-21-acceptance.json",
-          "checkedAt": "2026-10-20T23:07:26.208Z",
-          "scope": "게시본 변경·기간 필드 정합성 점검이며 원출처 재대조 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://apis.naver.com/cafe-web/cafe2/WeeklyPopularArticleListV3.json?cafeId=12730407&mobileWeb=true&adUnit=PC_CAFE_BOARD&ad=false",
-          "checkedAt": "2026-10-20T23:39:16.052965+00:00",
-          "sha256": "0fb95f0d988ef6b446dc7fa3afd05557dda8b584599e5ef6298fff01d01f9205",
-          "scope": "네이버 공개 인기글 API 앞20건의 ID·제목·조회·댓글·좋아요·집계코드와 응답 순서를 대조. 월간 전수 또는 조회수 정렬이 아님."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-21-source-followup-1.json",
-          "checkedAt": "2026-10-20T23:45:30.026Z",
-          "scope": "네이버 공개 인기글 API 앞20건의 ID·제목·조회·댓글·좋아요·집계코드와 응답 순서를 대조. 월간 전수 또는 조회수 정렬이 아님."
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원응답 재수집(statDate 2026121314, 20건)"
         }
       ],
       "issues": [
-        "네이버 공개 인기글 API 앞20건의 ID·제목·조회·댓글·좋아요·집계코드와 응답 순서를 대조. 월간 전수 또는 조회수 정렬이 아님.",
-        "검증은 이 시각·이 저장본의 범위에 한정됩니다. 자동 갱신 뒤에는 현재 값의 원출처 재대조가 필요합니다."
+        "월간 전수나 조회수 정렬이 아니며 카페의 인기글 노출 순서임.",
+        "비회원 열람 여부가 글마다 다름."
       ],
       "key": "/naver-cafe-research/",
       "url": "/naver-cafe-research/",
@@ -4291,8 +3842,8 @@
       "classification": "경제·사회",
       "sourceHint": "네이버 카페 · 실시간/매시간",
       "verifiedDataHash": "0a1c4e83b45db60ac7c8d01b82efcf24fb4e1c9cc5d967b0be5e92e836430a98",
-      "verifiedScope": "네이버 공개 인기글 API 앞20건의 ID·제목·조회·댓글·좋아요·집계코드와 응답 순서를 대조. 월간 전수 또는 조회수 정렬이 아님.",
-      "nextAction": "자동 수집 후 값 지문이 달라지면 과거 검증일·해시를 현재 검증으로 재사용하지 않고 원출처 재대조.",
+      "verifiedScope": "공개 인기글 API 원응답 199건 중 상위 20건의 ID·제목·조회·댓글·좋아요·집계코드를 그대로 저장.",
+      "nextAction": "자동 갱신 뒤 값 지문이 달라지면 원출처 재대조.",
       "previousReview": {
         "checkedAt": "2026-10-17T02:04:58.790677+00:00",
         "reviewStatus": "verified",
@@ -4934,66 +4485,24 @@
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "2026-08-31~2026-11-08 (70개 수집일별 48시간창, 11월 8개는 일부 기간)",
-      "snapshotUpdatedAt": "2026-11-09T04:45:25.789900+00:00",
-      "collectedAt": "2026-11-08T06:59:42+00:00",
-      "checkedAt": "2026-11-09T04:46:31.694Z",
+      "dataPeriod": "2026-09-05~2026-12-13 (90개 수집일별 48시간창)",
+      "snapshotUpdatedAt": "2026-12-13T13:13:07.551552+00:00",
+      "collectedAt": "2026-12-13T13:13:07.551552+00:00",
+      "checkedAt": "2026-12-13T13:25:00.000000+00:00",
       "reviewStatus": "needs_review",
       "freshness": "parsed_snapshots_reconciled_historical_official_responses_pending",
       "evidence": [
         {
           "kind": "audit-record",
-          "url": "/research/source-reviews/2026-10-19-research-1.json",
-          "checkedAt": "2026-10-18T15:32:54.320105+00:00"
-        },
-        {
-          "kind": "published-snapshot",
-          "url": "https://www.stargateedu.co.kr/did/",
-          "checkedAt": "2026-10-18T15:29:02.783101+00:00",
-          "sha256": "10946d30237e082ab686fb5504fa043767bbc640e5b5205b5d3aa74c9e0e96fe"
-        },
-        {
-          "kind": "official-source",
-          "url": "https://arxiv.org/abs/1803.09015",
-          "checkedAt": "2026-10-18T15:29:05.745925+00:00",
-          "sha256": "e4b0d07a7f7f35a4aa6633824601b5515a736d2666f4cc19ef1dde46fb696f22",
-          "scope": "DID 원문 v4(2020-12-01)와 탐색 차트의 한계를 대조했습니다. 원장의 기존 검색 저장본을 이용하며 외생적 개입·평행추세 검증·표준오차가 없는 관측 격차입니다. 범주별 최대=100 재계산은 확인했으나 과거 모든 날짜의 원 Google 응답을 이번에 복원·대조하지 않았습니다."
-        },
-        {
-          "kind": "published-snapshot",
-          "url": "https://www.stargateedu.co.kr/google-trends/history.json",
-          "checkedAt": "2026-10-18T15:30:33.229354+00:00",
-          "sha256": "26d74769d440b0cb585f9985dfd3c727c4d6212217b2d820af5b54f582bf6bf4",
-          "scope": "이전 포털 변환 저장본 확인 기록. Google 원응답 직접대조 증거가 아니므로 published-snapshot으로 분류 정정."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://support.google.com/trends/answer/3076011?hl=en",
-          "checkedAt": "2026-11-06T11:47:39.375Z",
-          "scope": "기간별 구간화 검색량·겹치는 48시간창·목록 필터와 내보내기 의미 확인. 문서의 별도 개정일은 미공개."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://arxiv.org/abs/1803.09015",
-          "checkedAt": "2026-11-06T11:47:39.375Z",
-          "scope": "방법론 원문의 현행 버전·평행추세·추정 및 추론 전제 확인. 본 차트가 원논문 추정기를 실행한 것은 아님."
-        },
-        {
-          "kind": "official-source",
-          "url": "https://trends.google.com/trending?geo=KR&hl=ko&hours=48",
-          "checkedAt": "2026-11-06T11:47:39.375Z",
-          "scope": "2026-11-06 실제 Google 응답380행과 메뉴 ID3/17의 명칭 확인. 과거 저장본의 원응답 증거로 사용하지 않음."
-        },
-        {
-          "kind": "audit-record",
-          "url": "/research/source-reviews/2026-11-06-did-source.json",
-          "checkedAt": "2026-11-09T04:46:31.694Z"
+          "url": "/research/source-reviews/2026-12-13-realtime-api.json",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "변환 시계열 90개 수집일 재생성 확인"
         }
       ],
       "issues": [
         "과거 Google 원응답 미확보",
-        "48시간창 중첩·최대100개 가용목록·9/21 62개·9/22 43개",
-        "미검증22개시점 분리 보존·정규화분모 변경",
+        "48시간창 중첩·최대 100개 가용목록",
+        "미검증 22개 시점 분리 보존·정규화 분모 변경",
         "외생적 정책일·집단·인과추정 미설계"
       ],
       "key": "/did/",
@@ -5002,8 +4511,8 @@
       "primary": "research",
       "classification": "연구·AI",
       "sourceHint": "Google Trends · Event Study",
-      "verifiedScope": "Git 변환 저장본 70시점·6,905항목·420수치와 수집시각·CSV를 대조했습니다. 10월21일 이후의 잘못된 0을 19시점에서 수정했습니다. 과거 Google 원응답 직접 대조와 인과추정은 미완료입니다.",
-      "nextAction": "과거 원응답이 실제 확보되면 각 수집시각·항목·ID·구간화값을 직접 대조. 같은 변환 저장본 재계산을 원출처 완료로 취급하지 않음. 48시간창·최대100개 가용 목록이라는 범위를 유지. 일별 전체 검색량이나 월간 합계로 해석하지 않음. 이전90행 보존본을 유지. 실제 정책일·집단·평행추세·표준오차와 추론 설계가 정해진 별도 회차에서만 인과효과 추정.",
+      "verifiedScope": "변환 시계열을 2026-12-13까지 90개 수집일로 다시 만들고 CSV 행수·날짜 범위를 확인. 과거 Google 원응답 직접 대조와 인과추정은 여전히 미완.",
+      "nextAction": "과거 원응답이 확보되면 수집시각·항목·구간화값을 직접 대조. 변환 저장본 재계산을 원출처 완료로 취급하지 않음.",
       "documentVersion": "집계20261106-category-id-v2 / DID 원문 v4 2020-12-01",
       "sourceAudit": {
         "audit": "/research/source-reviews/2026-11-06-did-source.json",

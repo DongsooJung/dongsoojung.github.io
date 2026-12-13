@@ -247,7 +247,7 @@
           <button class="sync-btn" id="next-btn" type="button"><span>다음 100건 불러오기</span><span aria-hidden="true">↗</span></button>
           <button class="csv-btn" id="csv-btn" type="button">현재 CSV 내려받기</button>
         </div>
-        <p class="notice" id="notice" role="status">2026년 6월 초기 100건을 불러오는 중입니다.</p>
+        <p class="notice" id="notice" role="status">2026년 11월 초기 100건을 불러오는 중입니다.</p>
       </div>
 
       <aside class="hero-panel" aria-label="데이터 수집 현황">
@@ -276,7 +276,7 @@
           </label>
           <label class="region-field">
             <span>DEAL MONTH</span>
-            <input id="region-month" name="dealMonth" type="month" value="2026-06" min="2006-01" required>
+            <input id="region-month" name="dealMonth" type="month" value="2026-11" min="2006-01" required>
           </label>
           <button class="region-submit" id="region-submit" type="submit">거래량 조회</button>
         </form>
@@ -356,7 +356,7 @@
 
   <footer>
     <p>Source · 국토교통부 실거래가 · VWorld 법정동 경계 <span>2026.02.01 화성시 법정구역 개편 반영</span></p>
-    <p>DATA MONTH <span id="footer-month">2026-06</span> · UNIT KRW 10K</p>
+    <p>DATA MONTH <span id="footer-month">2026-11</span> · UNIT KRW 10K</p>
   </footer>
 
   <script src="app.js"></script>
@@ -550,7 +550,7 @@
       const lines=[columns.map(([,label])=>csvEscape(label)).join(','),...rows.map(row=>columns.map(([key])=>csvEscape(key==='global_index'?row[key]+1:row[key])).join(','))];
       const blob=new Blob([`\ufeff${lines.join('\n')}\n`],{type:'text/csv;charset=utf-8'});
       const anchor=document.createElement('a');anchor.href=URL.createObjectURL(blob);
-      anchor.download=`화성시_아파트_실거래가_2026-06_${state.offset+1}-${state.offset+rows.length}.csv`;
+      anchor.download=`화성시_아파트_실거래가_2026-11_${state.offset+1}-${state.offset+rows.length}.csv`;
       anchor.click();URL.revokeObjectURL(anchor.href);
     }
 
@@ -577,5 +577,5 @@
     init();
   })();
   </script>
-<section class="source-review" aria-label="출처·자료 기준" style="margin:20px auto;padding:16px;max-width:1200px;border:1px solid currentColor;border-radius:12px;font:13px/1.7 system-ui;overflow-wrap:anywhere"><strong>화성 저장본 · 2026년 6월 계약 자료 보존</strong><p>현재 기본 저장본은 2026-06 계약분 2,672행이며 파일 갱신일은 2026-07-25입니다. 9·10월 자료가 아닙니다. 이번 9월 조회도 지역 해석 단계에서 실패해 원API 거래 응답을 확보하지 못했습니다. 기존 저장본과 날짜·다운로드를 보존합니다. 현행 4구 법정코드, 취소 거래와 신고 지연, 전체 페이지를 확인한 원표가 필요합니다. 지도·저장본·지역 조회의 범위와 계약월을 각각 확인하세요.</p><a href="/research/source-reviews/2026-11-01-lh-estate.json">원출처 대조 기록</a></section></body>
+<section class="source-review" aria-label="출처·자료 기준" style="margin:20px auto;padding:16px;max-width:1200px;border:1px solid currentColor;border-radius:12px;font:13px/1.7 system-ui;overflow-wrap:anywhere"><strong>화성 저장본 · 2026년 11월 계약 자료(부분)</strong><p>기본 저장본은 국토교통부 아파트 매매 실거래가 API에서 2026-11 계약분을 4개 구(만세구 41591·효행구 41593·병점구 41595·동탄구 41597) 코드로 전수 조회한 1,051행입니다(해제 20행 포함). 11월은 신고 지연이 남아 있는 부분 집계이며, 월별 건수는 7월 982 · 8월 679 · 9월 835 · 10월 1,107 · 11월 1,051건입니다. 취소·정정과 신고 지연으로 과거 월도 바뀔 수 있습니다. 지도 경계는 참고 도형이며 저장본·지역 조회의 계약월을 각각 확인하세요.</p><a href="/research/source-reviews/2026-12-13-realtime-api.json">원출처 대조 기록</a></section></body>
 </html>
