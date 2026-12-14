@@ -304,6 +304,12 @@
           "url": "/research/source-reviews/2026-12-13-realtime-api.json",
           "checkedAt": "2026-12-13T13:25:00.000000+00:00",
           "scope": "당일 자동 갱신본 예보일과 원출처 페이지 예보일 일치 확인"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.airport.kr/ap_ko/883/subview.do",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "원출처 페이지 HTTP 200·같은 예보일(12.13~12.15 표기) 확인"
         }
       ],
       "issues": [
@@ -3863,6 +3869,12 @@
           "url": "/research/source-reviews/2026-12-13-realtime-api.json",
           "checkedAt": "2026-12-13T13:25:00.000000+00:00",
           "scope": "원응답 재수집(statDate 2026121314, 20건)"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://apis.naver.com/cafe-web/cafe2/WeeklyPopularArticleListV3.json?cafeId=12730407&mobileWeb=true&adUnit=PC_CAFE_BOARD&ad=false",
+          "checkedAt": "2026-12-13T13:25:00.000000+00:00",
+          "scope": "공개 인기글 API 원응답 재조회(statDate 2026121314, 199건 중 상위 20건) 확인"
         }
       ],
       "issues": [

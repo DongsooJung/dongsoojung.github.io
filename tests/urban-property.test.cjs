@@ -10,10 +10,10 @@ test('latest data month is not assumed to be the current or an incomplete calend
 });
 test('published price and monthly aggregates reconcile without treating sample counts as transaction counts',()=>{
  const d=json('assets/seoul_monthly_type.json'),p=json('assets/gu_prices.json'),geo=json('assets/seoul_gu.json');
- assert.equal(validateMonthly(d).referenceIndex,d.months.indexOf('2026-09'));assert.equal(d.total[d.months.indexOf('2026-09')],6534);assert.equal(d.total.at(-1),1481);assert.equal(d.months.length,22);
+ assert.equal(validateMonthly(d).referenceIndex,d.months.indexOf('2026-10'));assert.equal(d.total[d.months.indexOf('2026-09')],7197);assert.equal(d.total.at(-1),5892);assert.equal(d.months.length,23);
  assert.equal(d.total.reduce((a,b)=>a+b),d.meta.validation.includedRows);
- assert.equal(d.meta.validation.inputRows,d.meta.validation.includedRows+d.meta.validation.cancelledRows+d.meta.validation.outsideContractYears);
- assert.equal(d.meta.validation.identicalValueExtraRowsRetained,3702);assert.deepEqual(d.meta.certifiedCompleteMonths,[]);
+ assert.equal(d.meta.validation.inputRows,d.meta.validation.includedRows+d.meta.validation.cancelledRows+d.meta.validation.outsideContractYears+(d.meta.validation.afterAsOfExcludedRows||0));
+ assert.equal(d.meta.validation.identicalValueExtraRowsRetained,4065);assert.deepEqual(d.meta.certifiedCompleteMonths,[]);
  assert.ok(joinDistricts(geo.features,p.districts));assert.equal(p.meta.boundaryVersion,'2013');
  assert.equal(Object.values(p.districts).reduce((a,r)=>a+r.vol,0),d.months.reduce((a,m,i)=>a+(m.startsWith('2026')?d.series.아파트[i]:0),0));
  const bad=structuredClone(p.districts);bad['Gangnam-gu'].price=null;assert.throws(()=>joinDistricts(geo.features,bad),/조인/);delete bad['Gangnam-gu'];assert.throws(()=>joinDistricts(geo.features,bad),/범위/);

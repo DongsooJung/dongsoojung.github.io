@@ -17,7 +17,7 @@ for(const city of cities)test(`${city}: complete consistent layer only; partial 
  const meta=json(`${city}-election/data/source-review.json`);assert.equal(meta.boundary.sourceVersion,null);assert.equal(meta.basis.monthlyBasisApplicable,false);assert.deepEqual(meta.boundary.coverageCheck.apiCodeLengths,[8]);
 });
 test('published tables, map arrays and downloads reconcile to source aggregates without invented months',()=>{
- for(const [region,total,n] of [['seoul',25507,25],['gyeonggi',39150,31]]){
+ for(const [region,total,n] of [['seoul',25508,25],['gyeonggi',39150,31]]){
   const d=json(`data/academy/${region}.json`);assert.equal(d.totals.total,total);assert.equal(d.districts.length,n);
   for(const k of ['academyCount','teachingRoomCount','total'])assert.equal(d.districts.reduce((sum,g)=>sum+g[k],0),d.totals[k]);
   const html=read(`${region}-academy-map/index.html`);for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
@@ -25,8 +25,8 @@ test('published tables, map arrays and downloads reconcile to source aggregates 
   assert.equal((read(`data/academy/${region}.csv`).trim().split('\n')).length,n+1);assert.match(html,/2013/);assert.match(html,/download/);
   assert.ok(d.districts.every(r=>Object.keys(r).every(k=>['name','academyCount','teachingRoomCount','total'].includes(k))));
  }
- const s=json('data/academy/seoul.json');assert.equal(s.dataAsOf,null);assert.equal(s.dataPeriod,null);assert.equal(s.sourceLatestRowLoadedAt,'2026-10-11');assert.equal(s.validation.districtsRecoveredFromRoadAddress,43);
+ const s=json('data/academy/seoul.json');assert.equal(s.dataAsOf,null);assert.equal(s.dataPeriod,null);assert.equal(s.sourceLatestRowLoadedAt,'2026-11-29');assert.equal(s.validation.districtsRecoveredFromRoadAddress,38);
  const g=json('data/academy/gyeonggi.json');assert.equal(g.dataAsOf,'2026-09-30');assert.equal(g.validation.inputRows,g.validation.duplicateCourseRows+g.totals.total);assert.equal(g.validation.correctedAddressPrefixRows,4);
  assert.equal(json('data/academy/seoul-legacy-model.json').verified,false);
- const cap=read('sudogwon-academy-map/index.html');for(const [name,total] of [['seoul',25507],['gg',39150]])assert.equal(Object.values(JSON.parse(cap.match(new RegExp('const '+name+'=(\\{.*?\\});'))[1])).reduce((a,b)=>a+b,0),total);
+ const cap=read('sudogwon-academy-map/index.html');for(const [name,total] of [['seoul',25508],['gg',39150]])assert.equal(Object.values(JSON.parse(cap.match(new RegExp('const '+name+'=(\\{.*?\\});'))[1])).reduce((a,b)=>a+b,0),total);
 });
