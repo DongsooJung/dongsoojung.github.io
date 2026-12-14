@@ -1,3 +1,27 @@
+## 2026-12-14
+
+**Repository status summary**
+
+- Last push: 2026-12-13 23:52 UTC (2026-12-14 08:52 KST) — `fix: link released Stargate iOS app from homepage`
+- Open issues: 4 (including new collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update Naver Cafe popular articles | success | 2026-12-13 22:12 |
+| Update airport congestion data | success | 2026-12-13 20:58 |
+| Update Gimpo airport congestion data | success | 2026-12-13 17:48 |
+| Update used-car public indicators | success | 2026-12-13 14:28 |
+| Update Google Trends data | success | 2026-12-13 14:13 |
+| Update used-car market dashboard | success | 2026-12-13 13:46 |
+| Update CLASS101 daily archive | success | 2026-12-13 13:43 |
+| Update Busan Airbnb dashboard | success | 2026-12-13 13:42 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. An isolated failure occurred in Collect and verify GH sale-info (opened new collector-failure issue #360). Related older collector-failure issues remain open. No widespread outages observed.
+
+---
+
 ## 2026-12-13 (updated)
 
 **Repository status summary**
