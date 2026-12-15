@@ -20,6 +20,8 @@ header{height:76px;display:flex;align-items:center;border-bottom:1px solid rgba(
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.story{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));cursor:pointer;transition:.2s transform,.2s border-color,.2s box-shadow;text-align:left;color:inherit;padding:0}.story:hover,.story:focus-visible{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 18px 48px rgba(0,0,0,.27);outline:none}.cover{aspect-ratio:1.42;position:relative;padding:22px;overflow:hidden}.cover:before{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-45px;top:-55px}.cover .num{position:absolute;right:16px;bottom:-13px;font:700 5.8rem Hahmlet;color:rgba(255,255,255,.08)}.cover .cat{font:600 9px "IBM Plex Mono";letter-spacing:.13em;color:rgba(255,255,255,.75)}.cover h3{position:absolute;left:22px;bottom:20px;right:42px;font:700 1.55rem/1.22 Hahmlet;margin:0;letter-spacing:-.04em}.ai{background:linear-gradient(145deg,#182d61,#6653a8)}.edu{background:linear-gradient(145deg,#0b4d47,#1b8571)}.city{background:linear-gradient(145deg,#173f67,#29779b)}.business{background:linear-gradient(145deg,#65321f,#a76035)}.policy{background:linear-gradient(145deg,#3f2b66,#7a5096)}.data{background:linear-gradient(145deg,#123f54,#197e8b)}.story-body{padding:19px 20px 21px}.story-body h3{font:600 1.03rem/1.42 Hahmlet;margin:0 0 9px}.story-body p{color:var(--sub);font-size:12.5px;line-height:1.62;margin:0 0 17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.story-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px}.story-foot b{color:var(--blue)}.empty{display:none;grid-column:1/-1;padding:70px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
 .newsletter{margin-top:52px;border:1px solid var(--line);border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;background:linear-gradient(135deg,rgba(119,167,255,.11),rgba(80,219,181,.07))}.newsletter h2{font:700 1.4rem Hahmlet;margin:0 0 5px}.newsletter p{margin:0;color:var(--sub);font-size:13px}.newsletter a{border:1px solid var(--blue);border-radius:11px;padding:11px 15px;color:var(--blue);font-weight:600;font-size:12px}footer{margin-top:70px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
 dialog{width:min(760px,calc(100% - 28px));max-height:88vh;border:1px solid var(--line);border-radius:22px;background:#0c182b;color:var(--ink);padding:0;box-shadow:0 40px 120px rgba(0,0,0,.6)}dialog::backdrop{background:rgba(2,7,16,.8);backdrop-filter:blur(6px)}.modal-cover{min-height:190px;padding:30px;position:relative}.modal-cover h2{font:700 clamp(1.8rem,4vw,3rem)/1.17 Hahmlet;max-width:590px;margin:24px 0 0;letter-spacing:-.045em}.modal-content{padding:30px}.modal-content .summary{color:var(--sub);font-size:1.02rem}.slides{display:grid;gap:10px;margin:25px 0}.slide{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:13px;background:#0f2037}.slide b{color:var(--mint);font:600 11px "IBM Plex Mono"}.slide p{margin:0;color:#d6e2f3;font-size:13px}.modal-actions{display:flex;gap:9px;justify-content:flex-end}.modal-actions button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:9px 13px;cursor:pointer}.close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(3,10,23,.35);color:white;font-size:21px;cursor:pointer;z-index:2}
+#story-sources{padding-inline-start:1.25em;margin:18px 0}
+#story-sources a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.edition{display:none}.featured{grid-template-columns:1fr}.feature-art{min-height:310px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{align-items:stretch;flex-direction:column}.search{min-width:0}.topnav a:not(.home){display:none}}@media(max-width:600px){.wrap{padding:0 16px 60px}.hero{padding:48px 0 28px}.hero h1{font-size:2.65rem}.feature-copy{padding:28px}.feature-art{padding:26px;min-height:275px}.feature-word{left:26px;bottom:26px}.grid{grid-template-columns:1fr}.newsletter{grid-template-columns:1fr;padding:25px}footer{display:block}footer span{display:block;margin-top:5px}.modal-content{padding:22px}.cover h3{font-size:1.45rem}}
 </style>
 <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
@@ -70,7 +72,7 @@ dialog{width:min(760px,calc(100% - 28px));max-height:88vh;border:1px solid var(-
 <dialog id="reader" aria-labelledby="modal-title">
   <button class="close" id="close" aria-label="닫기">×</button>
   <div class="modal-cover ai" id="modal-cover"><span class="cat" id="modal-cat"></span><h2 id="modal-title"></h2></div>
-  <div class="modal-content"><p class="summary" id="modal-summary"></p><div class="slides" id="slides"></div><div class="modal-actions"><button id="share">링크 복사</button><button id="close2">닫기</button></div></div>
+  <div class="modal-content"><p class="summary" id="modal-summary"></p><div class="slides" id="slides"></div><ul id="story-sources" aria-label="공식 출처" hidden></ul><div class="modal-actions"><button id="share">링크 복사</button><button id="close2">닫기</button></div></div>
 </dialog>
 <script>
 const stories={
@@ -85,7 +87,21 @@ problem:{cat:"교육 · 사고법",cls:"edu",title:"정답보다 먼저 구조�
 };
 const dialog=document.getElementById("reader"),title=document.getElementById("modal-title"),cat=document.getElementById("modal-cat"),summary=document.getElementById("modal-summary"),slides=document.getElementById("slides"),cover=document.getElementById("modal-cover");
 let current="";
-function openStory(id){const s=stories[id];if(!s)return;current=id;title.textContent=s.title;cat.textContent=s.cat;summary.textContent=s.summary;cover.className="modal-cover "+s.cls;slides.innerHTML=s.slides.map((v,i)=>'<div class="slide"><b>'+String(i+1).padStart(2,"0")+'</b><p>'+v+'</p></div>').join("");dialog.showModal();history.replaceState(null,"","#"+id)}
+const storySources = document.getElementById("story-sources");
+function renderSources(sources) {
+  storySources.replaceChildren();
+  for (const source of sources || []) {
+    if (typeof source?.label !== "string" || !/^https:\/\//i.test(source.url || "")) continue;
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.textContent = source.label;
+    const item = document.createElement("li");
+    item.append(link);
+    storySources.append(item);
+  }
+  storySources.hidden = !storySources.childElementCount;
+}
+function openStory(id){const s=stories[id];if(!s)return;current=id;title.textContent=s.title;cat.textContent=s.cat;summary.textContent=s.summary;cover.className="modal-cover "+s.cls;slides.innerHTML=s.slides.map((v,i)=>'<div class="slide"><b>'+String(i+1).padStart(2,"0")+'</b><p>'+v+'</p></div>').join("");renderSources(s.sources);dialog.showModal();history.replaceState(null,"","#"+id)}
 document.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>openStory(el.dataset.open)));
 function closeDialog(){dialog.close();history.replaceState(null,"",location.pathname)}
 document.getElementById("close").onclick=closeDialog;document.getElementById("close2").onclick=closeDialog;dialog.addEventListener("click",e=>{if(e.target===dialog)closeDialog()});
@@ -130,7 +146,8 @@ async function loadRepositoryStories(){
       cls:item.theme,
       title:item.title,
       summary:item.summary,
-      slides:item.slides.map(String)
+      slides:item.slides.map(String),
+      sources:Array.isArray(item.sources)?item.sources:[]
     };
     fragment.append(buildCmsCard(item));
   });
