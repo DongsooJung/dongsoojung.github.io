@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "step": "trade-source-20261215",
+  "key": "/trade/",
+  "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+  "publicationDate": "2026-12-15",
+  "publicationTimeReported": "2026-12-15T09:00:00+09:00",
+  "referencePeriods": {
+    "totals": "2026-11",
+    "revisedComparisonMonth": "2026-10",
+    "cumulative": "2026-01/11",
+    "countryDetail": "2026-10",
+    "countryCollectedAt": "2026-11-16T10:20:00.036189+00:00"
+  },
+  "sourceBaseCommit": "ba43d0c81b34d10f0cd0bc190cc24ef1d4133275",
+  "reviewStatus": "needs_review",
+  "verifiedScope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존.",
+  "originalTable": {
+    "columns": [
+      "2025-11",
+      "2025-01/11",
+      "2026-10",
+      "2026-11",
+      "2026-01/11"
+    ],
+    "rows": {
+      "exp": [
+        60753,
+        639816,
+        115375,
+        121674,
+        1051813
+      ],
+      "imp": [
+        51285,
+        574528,
+        72748,
+        73024,
+        708561
+      ],
+      "bal": [
+        9468,
+        65289,
+        42627,
+        48650,
+        343252
+      ]
+    },
+    "publicationDate": "2026-12-15",
+    "unit": "USD million",
+    "crossCheck": "PDF page 1 and independent HWPX cells: 15 values match"
+  },
+  "previousTotals": {
+    "2026-10": {
+      "ym": "2026-10",
+      "exp": 115410,
+      "imp": 72765,
+      "bal": 42645
+    },
+    "2026-11": null
+  },
+  "sources": [
+    {
+      "id": "release.html",
+      "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10186545&nttSnUrl=055104141f73c4536c59a69ad7fcddda",
+      "status": 200,
+      "bytes": 118354,
+      "sha256": "80f5193401e371f86c9d65c0840cd6d66f064b0190f845d77842be58c4151476",
+      "collectedAt": "2026-12-15T02:44:39.557Z",
+      "lastModified": null
+    },
+    {
+      "id": "release.pdf",
+      "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=94ffc106a323a38e72e49a246e0a3fa8",
+      "status": 200,
+      "bytes": 757549,
+      "sha256": "d9b0771c9c34cf618b9463ad1eec76f165539c99686470b6299a68582c3f0f50",
+      "collectedAt": "2026-12-15T02:44:39.832Z",
+      "lastModified": null
+    },
+    {
+      "id": "release.hwpx",
+      "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=dc05cb3aebcb6976eb2670bb6e57fc17",
+      "status": 200,
+      "bytes": 349340,
+      "sha256": "0994b4558d240c1e8635e41df4078f7ff3d9531e0bb527647f90e46ee51f5c35",
+      "collectedAt": "2026-12-15T02:44:39.931Z",
+      "lastModified": null
+    }
+  ],
+  "validation": {
+    "originalValues": 15,
+    "independentExtraction": "PDF text and HWPX table cells",
+    "arithmetic": "Each displayed exp - imp agrees with bal within independent million-dollar rounding tolerance 1; current 10/11 and 2026 YTD match exactly",
+    "countriesUnchanged": true,
+    "preservedPriorSeriesRows": 201,
+    "browser": {
+      "status": "passed",
+      "fallbackReason": "Aside failed to connect; headless Edge used",
+      "latestYm": "2026-11",
+      "countryLatestYm": "2026-10",
+      "csvRows": 203,
+      "csvBom": true,
+      "downloads": 3,
+      "uniqueCards": 69,
+      "alphabeticalFilters": 7,
+      "essays": 9,
+      "mobileOverflow": false,
+      "pageErrors": []
+    },
+    "pdf": {
+      "status": "passed",
+      "pages": 1,
+      "textChecks": 8,
+      "visualReview": "All Korean text, values, table columns and production links are readable; no clipping or overlap"
+    },
+    "regressionTests": {
+      "passed": 15
+    },
+    "sourceSelectionCases": 6,
+    "collectorCases": [
+      "country preservation",
+      "idempotence",
+      "bad balance rejection",
+      "JSON/fallback roundtrip"
+    ],
+    "roundingLimitation": "2025 YTD discrepancy is within independently rounded million-dollar tolerance 1; underlying decimals and specific cause were not verified"
+  },
+  "remaining": [
+    "국가별 11월 원API 전체 응답과 범위",
+    "다른 과거 월 원출처 전수 대조",
+    "서버 프록시의 최신 11월 제공 및 실제 배포는 별도 확인"
+  ],
+  "collectionNote": "원문 파일 수신시각·원문 배포표기·자료 기준월을 구분합니다. 인증키·새 키·유료 실행·외부 메시지는 사용하지 않았습니다."
+}

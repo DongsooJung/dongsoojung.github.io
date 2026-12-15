@@ -3181,17 +3181,17 @@
     },
     {
       "source": {
-        "label": "관세청 국가별 수출입실적 API",
-        "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10179763&nttSnUrl=94e483116f9b898190458b9bf79546a3",
-        "verification": "verified"
+        "label": "관세청 11월 확정 공표 PDF·HWPX / 국가별 10월 API 보관본",
+        "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10186545&nttSnUrl=055104141f73c4536c59a69ad7fcddda",
+        "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "2026-10",
-      "snapshotUpdatedAt": "2026-10-16",
-      "collectedAt": "2026-10-15T13:11:53.587Z",
-      "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+      "dataPeriod": "전체 총계 2026-11·공식 누계 2026-01~11 / 국가별 상세 2026-10",
+      "snapshotUpdatedAt": "2026-12-15T02:47:38.612511+00:00",
+      "collectedAt": "2026-12-15T02:44:39.931Z",
+      "checkedAt": "2026-12-15T02:47:38.612511+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "latest_available_2026_10_no_november_release",
+      "freshness": "november_aggregate_release_verified_country_october_retained",
       "evidence": [
         {
           "kind": "official-source",
@@ -3221,21 +3221,68 @@
           "kind": "audit-record",
           "url": "/research/source-reviews/2026-12-13-monthly-baseline.json",
           "checkedAt": "2026-12-13T11:46:39.074805+00:00"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10186545&nttSnUrl=055104141f73c4536c59a69ad7fcddda",
+          "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+          "collectedAt": "2026-12-15T02:44:39.557Z",
+          "sha256": "80f5193401e371f86c9d65c0840cd6d66f064b0190f845d77842be58c4151476",
+          "scope": "12월15일 실제 공표 본문·첨부 링크"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=94ffc106a323a38e72e49a246e0a3fa8",
+          "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+          "collectedAt": "2026-12-15T02:44:39.832Z",
+          "sha256": "d9b0771c9c34cf618b9463ad1eec76f165539c99686470b6299a68582c3f0f50",
+          "scope": "PDF1쪽/HWPX 독립 셀 총괄15값 대조"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=dc05cb3aebcb6976eb2670bb6e57fc17",
+          "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+          "collectedAt": "2026-12-15T02:44:39.931Z",
+          "sha256": "0994b4558d240c1e8635e41df4078f7ff3d9531e0bb527647f90e46ee51f5c35",
+          "scope": "PDF1쪽/HWPX 독립 셀 총괄15값 대조"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-15-trade.json",
+          "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+          "scope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존."
         }
       ],
       "issues": [
-        "현재 게시 값(2026-10, 2026-11-16 수집·automated)은 마지막 원출처 대조(2026-10-16, 2026-09 값) 이후 바뀐 값이라 관세청 원응답 재대조가 필요합니다.",
-        "11월분은 관세청이 12월 중순에 현행화하므로 아직 제공되지 않았습니다. 승인키 없이 추정값을 넣지 않습니다."
+        "11월 총계·공식 누계와 10월 정정 총계는 원출처 대조 완료입니다. 국가별 11월·다른 과거 월 전체는 미대조입니다.",
+        "국가별 상세의 10월 API 보관 수집일 11월16일과 이번 총계 원문 수집일12월15일을 분리합니다.",
+        "서버 응답이 과거 월이면 더 최신 공식 정적 보관본을 표시합니다. 원장의 부분 검증을 전체 verified로 승격하지 않습니다."
       ],
       "key": "/trade/",
       "url": "/trade/",
       "title": "국가별 수출입 대시보드",
       "primary": "society",
       "classification": "경제·사회",
-      "sourceHint": "관세청 API · 월간",
-      "verifiedAt": "2026-10-16T10:33:48.637Z",
-      "verifiedDataHash": "5ef331bc2bb60f413c4c837317dc46984307223fb9823ede8f69b74272cb6359",
-      "nextAction": "12월 15일경 관세청 11월 현행화 후 CUSTOMS_API_KEY 또는 저장소 시크릿으로 11월 값을 수집·대조. 키 없이 추정값을 넣지 않음."
+      "sourceHint": "총계11월 확정·국가별10월 보관본",
+      "nextAction": "이번 확정 공표 총괄 15값은 정정·새 판본 전 반복하지 않습니다. 기존 승인 원API 실행 경로가 확보되면 11월 국가별 전수 응답·달러 원값 총계·페이지 범위를 대조하고 국가별 최신월을 갱신합니다.",
+      "previousReviews": [
+        {
+          "checkedAt": "2026-12-13T11:46:39.074805+00:00",
+          "dataPeriod": "2026-10",
+          "source": {
+            "label": "관세청 국가별 수출입실적 API",
+            "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10179763&nttSnUrl=94e483116f9b898190458b9bf79546a3",
+            "verification": "verified"
+          },
+          "verifiedAt": "2026-10-16T10:33:48.637Z",
+          "verifiedDataHash": "5ef331bc2bb60f413c4c837317dc46984307223fb9823ede8f69b74272cb6359",
+          "issues": [
+            "현재 게시 값(2026-10, 2026-11-16 수집·automated)은 마지막 원출처 대조(2026-10-16, 2026-09 값) 이후 바뀐 값이라 관세청 원응답 재대조가 필요합니다.",
+            "11월분은 관세청이 12월 중순에 현행화하므로 아직 제공되지 않았습니다. 승인키 없이 추정값을 넣지 않습니다."
+          ]
+        }
+      ],
+      "verifiedScope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존."
     },
     {
       "source": {
