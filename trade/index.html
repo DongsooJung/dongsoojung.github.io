@@ -136,7 +136,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
   <link rel="stylesheet" href="/assets/site-theme.css">
   <script src="/assets/site-theme.js"></script>
 <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
-</head>
+<style>#official-release-review{overflow-wrap:anywhere}.note{overflow-wrap:anywhere}.note code{white-space:normal;word-break:break-word}.card{min-width:0}.tbl-scroll{max-width:100%}#official-release-review table{width:100%;min-width:0}@media print{body{background:#fff!important}body>*:not(.wrap),button{display:none!important}#official-release-review{background:#fff!important;box-shadow:none!important}@page{size:A4;margin:16mm}body{background:#fff;color:#14243a}.wrap{padding:0}.wrap>*:not(#official-release-review){display:none!important}#official-release-review{display:block!important;margin:0!important;border:0;font-size:10pt;line-height:1.65;color:#14243a}#official-release-review h2{font-size:17pt}#official-release-review h3{font-size:12pt}#official-release-review table{font-size:9pt}#official-release-review th,#official-release-review td{color:#14243a;white-space:normal}#official-release-review a{color:#086c98}}@media(max-width:600px){#official-release-review table{font-size:11px;table-layout:fixed}#official-release-review th:first-child{width:31%}#official-release-review td{white-space:nowrap!important;overflow-wrap:normal}#official-release-review th,#official-release-review td{padding:5px;white-space:normal}.tile .delta{white-space:normal}}</style></head>
 <body>
 <div class="wrap">
 
@@ -277,6 +277,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
     자세한 내용은 <a href="https://github.com/DongsooJung/dongsoojung.github.io/tree/main/trade" target="_blank" rel="noopener">README</a> 참고.
   </div>
 
+<section id="official-release-review" class="note" style="margin-top:28px"><h2>11월 확정 공표 · 2026.12.15 대조</h2><p><a href="https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10186545&nttSnUrl=055104141f73c4536c59a69ad7fcddda">관세청 공식 발표</a>는 2026년 11월 전체 월간 통계입니다. 12월 15일 09시 배포 표기는 원문의 안내이며 수집·대조 시각과 구분합니다.</p><table aria-label="확정 공표 총계"><thead><tr><th>기간</th><th>수출</th><th>수입</th><th>무역수지</th></tr></thead><tbody><tr><th>2026년 10월 정정</th><td>115,375</td><td>72,748</td><td>42,627</td></tr><tr><th>2026년 11월</th><td>121,674</td><td>73,024</td><td>48,650</td></tr><tr><th>2026년 1~11월 공식 누계</th><td>1,051,813</td><td>708,561</td><td>343,252</td></tr></tbody></table><p>단위: 백만 달러. PDF 1쪽과 HWPX 표의 5개 기간 × 수출·수입·수지 15값이 일치합니다. 2025년 1~11월의 수출−수입과 공표 수지에는 독립 반올림으로 허용되는 1백만 달러 차이가 있어 원문 값을 보존했습니다. 원시 소수값을 확인하지 않아 개별 원인은 확정하지 않습니다.</p><h3>총계와 국가별 상세의 기준월</h3><p><strong>전체 총계는 11월, 국가별 상세는 기존 API 보관본 10월까지입니다.</strong> 국가별 11월 값을 추정하거나 10월 값을 옮기지 않았습니다. 국가별 수집일은 11월 16일이며 이번 PDF·HWPX 수집·대조일은 12월 15일입니다.</p><p>10월 총계는 기존 수출 115,410·수입 72,765·수지 42,645에서 이번 확정판의 값으로 바뀌었습니다. 다른 과거 월의 원출처 재대조와 국가별 11월 원API는 미완료입니다. 공식 누계는 이번 원문 값을 사용하며 서로 다른 판본의 월별 보관본 합계를 공식 누계로 표시하지 않습니다.</p><p><a href="/research/source-reviews/2026-12-15-trade.json" download>출처·검증 JSON</a> · <a href="data.json" download>월별·국가별 보관 JSON</a> · <a href="무역 확정 공표 검토_20261215.pdf" download>검토 PDF</a></p><p>현재 검증 범위는 총괄 원표 15값이며 국가별 전수나 과거 203개월 전체 검증을 뜻하지 않습니다. 원장 상태는 needs_review를 유지합니다.</p></section>
   <footer>
     <span>© 2026 Dongsoo Jung · Stargate Corporation</span>
     <span>
@@ -412,20 +413,28 @@ let state = { range:'all', metric:'exp', month:null, cty:null };
 let charts = {};
 let cloudflareDataFallback = false;
 
+let staticOfficialPreferred = false;
+function chooseTradePayload(local, remote){
+  const valid = x => x && Array.isArray(x.series) && x.series.length && /^\d{4}-\d{2}$/.test(x.latestYm||'');
+  if(!valid(local)) return valid(remote)?remote:null;
+  if(!valid(remote)) return local;
+  if(remote.latestYm!==local.latestYm) return remote.latestYm>local.latestYm?remote:local;
+  return (remote.updatedAt||'')>(local.updatedAt||'')?remote:local;
+}
+function currentOfficialRelease(){
+  const r=DATA.officialRelease, row=DATA.series.find(x=>x.ym===DATA.latestYm), expected=r?.totals?.[DATA.latestYm];
+  return r?.period===DATA.latestYm && expected && ['exp','imp','bal'].every(k=>row?.[k]===expected[k])?r:null;
+}
 async function loadData(){
-  cloudflareDataFallback = false;
+  cloudflareDataFallback = false; staticOfficialPreferred=false;
+  let local=window.FALLBACK_DATA, remote=null;
+  try{ const r=await fetch('./data.json',{cache:'no-store'});if(r.ok)local=await r.json(); }catch(_){}
   if(window.StargateDashboardData?.enabled){
-    try{return await window.StargateDashboardData.load('trade');}
-    catch(_){cloudflareDataFallback=true;}
+    try{remote=await window.StargateDashboardData.load('trade');}catch(_){cloudflareDataFallback=true;}
   }
-  try{
-    const r = await fetch('./data.json', {cache:'no-cache'});
-    if (!r.ok) throw new Error(r.status);
-    return await r.json();
-  }catch(e){
-    console.warn('data.json 로드 실패 — 내장 폴백 사용', e);
-    return window.FALLBACK_DATA;
-  }
+  const chosen=chooseTradePayload(local,remote);
+  staticOfficialPreferred=chosen===local && !!local?.officialRelease;
+  return chosen;
 }
 
 const cRows = ym => (DATA.countries && DATA.countries[ym]) || [];
@@ -470,6 +479,8 @@ function momOf(ym, key){
   return (cur/prev - 1) * 100;
 }
 function yoyOf(ym, key){
+  const official=currentOfficialRelease();
+  if(official && ym===official.period && official.previousYearMonth[key])return (DATA.series.find(r=>r.ym===ym)[key]/official.previousYearMonth[key]-1)*100;
   const prev = DATA.series.find(r => r.ym === `${+ym.slice(0,4)-1}${ym.slice(4)}`);
   const cur  = DATA.series.find(r => r.ym === ym);
   if (!prev || !cur || !prev[key]) return null;
@@ -507,7 +518,8 @@ function renderKPIs(){
   const spark = k => DATA.series.slice(Math.max(0,idx-11), idx+1).map(r=>toB(r[k]));
   const yr = latest.slice(0,4);
   const ytd = DATA.series.filter(r=>r.ym.startsWith(yr) && r.ym<=latest);
-  const ytdExp = ytd.reduce((a,r)=>a+r.exp,0), ytdBal = ytd.reduce((a,r)=>a+r.bal,0);
+  const official=currentOfficialRelease();
+  const ytdExp=official?official.cumulative.exp:ytd.reduce((a,r)=>a+r.exp,0), ytdBal=official?official.cumulative.bal:ytd.reduce((a,r)=>a+r.bal,0);
 
   const deltaTag = (v,suffix) => v==null ? `<span>${suffix} —</span>`
     : `<b class="${v>=0?'up':'down'}">${v>=0?'▲':'▼'} ${Math.abs(v).toLocaleString('ko-KR',{maximumFractionDigits:1})}%</b> <span>${suffix}</span>`;
@@ -520,7 +532,7 @@ function renderKPIs(){
     {lb:'무역수지', keyColor:row.bal>=0?POS:NEG, val:`${fmtSign(toB(row.bal))}<small>억 달러</small>`,
      valColor:row.bal>=0?POS:NEG,
      delta:`<span>${row.bal>=0?'흑자':'적자'} · ${ymKorean(latest)}</span>`, spark:spark('bal'), color:row.bal>=0?POS:NEG},
-    {lb:`${yr}년 누계 (1월~)`, keyColor:MUTED, val:`${fmt(toB(ytdExp),0)}<small>억$ 수출</small>`,
+    {lb:`${yr}년 누계 (${official?'공식 공표':'월별 보관본 합산'})`, keyColor:MUTED, val:`${fmt(toB(ytdExp),0)}<small>억$ 수출</small>`,
      delta:`<span>누계 무역수지 <b style="color:${ytdBal>=0?POS:NEG}">${fmtSign(toB(ytdBal),0)}억$</b></span>`, spark:null},
   ];
   tiles.forEach((t,i)=>{
@@ -753,7 +765,7 @@ function downloadCSV(name, header, rows){
 document.getElementById('csvBtn').addEventListener('click', ()=>{
   downloadCSV('trade-monthly.csv',
     ['월','수출(백만달러)','수입(백만달러)','무역수지(백만달러)','구분'],
-    DATA.series.map(r=>[r.ym, r.exp, r.imp, r.bal, r.approx?'예시치':(r.provisional?'산업통상부 잠정':'관세청 공표')]));
+    DATA.series.map(r=>[r.ym, r.exp, r.imp, r.bal, r.approx?'예시치':(r.provisional?'산업통상부 잠정':(r.publicationDate?'2026-12-15 확정 공표':'기존 API 보관본'))]));
 });
 document.getElementById('csvCtyBtn').addEventListener('click', ()=>{
   const ym = state.month;

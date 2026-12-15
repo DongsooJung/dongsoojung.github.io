@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-11-16",
- "sourceMode": "api",
+ "updatedAt": "2026-12-15",
+ "sourceMode": "official",
  "unit": "USD million",
- "latestYm": "2026-10",
+ "latestYm": "2026-11",
  "series": [
   {
    "ym": "2010-01",
@@ -1212,9 +1212,17 @@
   },
   {
    "ym": "2026-10",
-   "exp": 115410,
-   "imp": 72765,
-   "bal": 42645
+   "exp": 115375,
+   "imp": 72748,
+   "bal": 42627,
+   "publicationDate": "2026-12-15"
+  },
+  {
+   "ym": "2026-11",
+   "exp": 121674,
+   "imp": 73024,
+   "bal": 48650,
+   "publicationDate": "2026-12-15"
   }
  ],
  "countries": {
@@ -58184,9 +58192,50 @@
   ]
  },
  "countryLatestYm": "2026-10",
- "aggregateSource": "관세청 API · 달러 원값 전체 합산 후 백만 달러 반올림",
- "source": "관세청 국가별 수출입실적 API",
- "sourceUrl": "https://apis.data.go.kr/1220000/nationtrade/getNationtradeList",
- "collectedAt": "2026-11-16T10:20:00.036189+00:00",
- "roundingNote": "국가별 상위 40개와 전체 총계는 범위가 다릅니다. 백만 달러 단위 독립 반올림으로 수출−수입과 수지에 최대 1 차이가 날 수 있습니다."
+ "aggregateSource": "12월15일 공표 원표의 10·11월 총계 / 다른 월은 기존 보관본",
+ "source": "관세청 월간 확정 보도자료(PDF·HWPX) / 기존 국가별 API 보관본",
+ "sourceUrl": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10186545&nttSnUrl=055104141f73c4536c59a69ad7fcddda",
+ "collectedAt": "2026-12-15T02:44:39.931Z",
+ "roundingNote": "국가별 상위 40개와 전체 총계는 범위가 다릅니다. 백만 달러 단위 독립 반올림으로 수출−수입과 수지에 최대 1 차이가 날 수 있습니다.",
+ "countryCollectedAt": "2026-11-16T10:20:00.036189+00:00",
+ "officialRelease": {
+  "period": "2026-11",
+  "publicationDate": "2026-12-15",
+  "publicationTimeReported": "2026-12-15T09:00:00+09:00",
+  "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+  "collectedAt": "2026-12-15T02:44:39.931Z",
+  "sourceUrl": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10186545&nttSnUrl=055104141f73c4536c59a69ad7fcddda",
+  "totals": {
+   "2026-10": {
+    "exp": 115375,
+    "imp": 72748,
+    "bal": 42627
+   },
+   "2026-11": {
+    "exp": 121674,
+    "imp": 73024,
+    "bal": 48650
+   }
+  },
+  "cumulative": {
+   "period": "2026-01/11",
+   "exp": 1051813,
+   "imp": 708561,
+   "bal": 343252
+  },
+  "previousYearMonth": {
+   "period": "2025-11",
+   "exp": 60753,
+   "imp": 51285,
+   "bal": 9468
+  },
+  "previousYearCumulative": {
+   "period": "2025-01/11",
+   "exp": 639816,
+   "imp": 574528,
+   "bal": 65289
+  },
+  "verifiedValues": 15,
+  "auditUrl": "/research/source-reviews/2026-12-15-trade.json"
+ }
 }

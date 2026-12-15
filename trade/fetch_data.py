@@ -141,6 +141,29 @@ def fetch_month(service_key, ym):
     return parse_month(raw)
 
 
+def write_data(data):
+    DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (DATA_PATH.parent / "fallback-data.js").write_text(
+        "window.FALLBACK_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
+
+
+def apply_official_totals(data, release):
+    """독립 원표 대조가 끝난 총계만 반영하며 국가별 상세는 보존한다."""
+    by_ym = {r["ym"]: r for r in data["series"]}
+    previous = {}
+    for ym, values in release["totals"].items():
+        if set(values) != {"exp", "imp", "bal"}:
+            raise ValueError("총계 필드 불일치")
+        if any(type(v) is not int for v in values.values()) or values["exp"] < 0 or values["imp"] < 0 or abs(values["exp"] - values["imp"] - values["bal"]) > 1:
+            raise ValueError("공표 총계 산술 불일치")
+        previous[ym] = by_ym.get(ym)
+        by_ym[ym] = {"ym": ym, **values, "publicationDate": release["publicationDate"]}
+    data["countryCollectedAt"] = data.get("countryCollectedAt") or data.get("collectedAt")
+    data["series"] = sorted(by_ym.values(), key=lambda r: r["ym"])
+    data.update(latestYm=max(by_ym), sourceMode="official", source="관세청 월간 확정 보도자료(PDF·HWPX) / 기존 국가별 API 보관본", sourceUrl=release["sourceUrl"], aggregateSource="12월15일 공표 원표의 10·11월 총계 / 다른 월은 기존 보관본", updatedAt=release["checkedAt"][:10], collectedAt=release["collectedAt"], officialRelease=release)
+    return previous
+
+
 def main():
     service_key = os.environ.get("CUSTOMS_API_KEY", "").strip()
     if not service_key:
@@ -209,15 +232,12 @@ def main():
         data["sourceUrl"] = API_URL
         data["aggregateSource"] = "관세청 API · 달러 원값 전체 합산 후 백만 달러 반올림"
         data["collectedAt"] = datetime.now(timezone.utc).isoformat()
+        data["countryCollectedAt"] = data["collectedAt"]
         data["roundingNote"] = "국가별 상위 40개와 전체 총계는 범위가 다릅니다. 백만 달러 단위 독립 반올림으로 수출−수입과 수지에 최대 1 차이가 날 수 있습니다."
         for key in ("sourceVerification", "verifiedAt", "verifiedPeriods"):
             data.pop(key, None)
 
-    DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (DATA_PATH.parent / "fallback-data.js").write_text(
-        "window.FALLBACK_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n",
-        encoding="utf-8",
-    )
+    write_data(data)
     print(f"완료: {updated}개월 갱신, 총 {len(series)}개월.")
     return 0
 
