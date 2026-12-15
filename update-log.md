@@ -1,3 +1,27 @@
+## 2026-12-15
+
+**Repository status summary**
+
+- Last push: 2026-12-14 15:22 UTC (2026-12-15 00:22 KST) — `chore(google-trends): 급상승 검색어 상위 100 자동 갱신`
+- Open issues: 4 (including collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Remote Service Health Check | success | 2026-12-14 15:45 |
+| Update used-car public indicators | success | 2026-12-14 15:42 |
+| Update Google Trends data | success | 2026-12-14 15:22 |
+| Refresh IPO filing calendars | success | 2026-12-14 14:57 |
+| Update Naver Cafe popular articles | success | 2026-12-14 14:51 |
+| Refresh unlisted OpenDART intelligence | success | 2026-12-14 14:48 |
+| Update used-car market dashboard | success | 2026-12-14 14:47 |
+| Update CLASS101 daily archive | success | 2026-12-14 14:42 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. An isolated failure occurred in Content drafts (Claude, WordPress draft only). Related older collector-failure issues remain open. No widespread outages observed.
+
+---
+
 ## 2026-12-14
 
 **Repository status summary**
