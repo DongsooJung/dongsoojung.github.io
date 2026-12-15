@@ -1,8 +1,11 @@
-/* 메인 팝업: 우주인 학생과 선생님 마을. "오늘 하루 보지 않기"는 localStorage에 다음 날 0시까지 저장합니다. ?popup=village 로 강제 표시. */
+/* 메인 팝업: USACO 카드뉴스 및 우주인 학생과 선생님 마을. ?popup=village 로 마을 바로 보기. */
 (function () {
   'use strict';
   var KEY = 'stargate-agent-village-hide-until';
-  var force = new URLSearchParams(location.search).get('popup') === 'village';
+  var params = new URLSearchParams(location.search);
+  var force = params.get('popup') === 'village';
+  if (!force && (params.get('popup') === 'intro' || params.get('intro') === '1')) return;
+  var VILLAGE_DELAY_MS = 15000;
   try {
     var until = Number(localStorage.getItem(KEY) || 0);
     if (!force && until && Date.now() < until) return;
@@ -48,7 +51,8 @@
     var previousFocus = document.activeElement;
     var dlg = document.createElement('dialog');
     dlg.className = 'avp';
-    dlg.setAttribute('aria-labelledby', 'avp-title');
+    dlg.setAttribute('aria-labelledby', force ? 'avp-title' : 'avp-news-title');
+    var transitionTimer;
     var crew = '';
     for (var i = 0; i < CREW.length; i++) {
       var c = CREW[i];
@@ -60,10 +64,19 @@
     dlg.innerHTML =
       '<div class="avp-card">' +
         '<button type="button" class="avp-x" aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
-        '<div class="avp-scene">' + stars() +
+        '<section class="avp-news" aria-labelledby="avp-news-title"' + (force ? ' hidden' : '') + '>' +
+          '<span class="avp-news-label">스타게이트에듀 카드뉴스</span>' +
+          '<h2 id="avp-news-title" tabindex="-1">2026–2027 USACO<br>C++ 응시 안내</h2>' +
+          '<p>첫 온라인 대회는 2027년 1월 8~11일(미국 동부시간)입니다. 한국에서 참가할 때 필요한 계정 등록과 C++ 제출 방법을 확인하세요.</p>' +
+          '<div class="avp-news-actions">' +
+            '<a href="/cardnews/#usaco-2026-2027-cpp">카드뉴스 읽기</a>' +
+            '<button type="button" class="avp-next">우주인 마을 보기</button>' +
+          '</div>' +
+        '</section>' +
+        '<div class="avp-scene"' + (force ? '' : ' hidden') + '>' + stars() +
           '<span class="avp-planet" aria-hidden="true"></span>' +
           '<div class="avp-head"><span class="avp-eyebrow">STARGATE 배움 마을</span>' +
-          '<h2 id="avp-title">우주인 학생과 선생님 마을</h2>' +
+          '<h2 id="avp-title" tabindex="-1">우주인 학생과 선생님 마을</h2>' +
           '<p>우주인 학생과 선생님이 함께 배우고 성장하는 작은 마을</p></div>' +
           '<ul class="avp-crew">' + crew + '</ul>' +
           '<span class="avp-ground" aria-hidden="true"></span>' +
@@ -75,7 +88,20 @@
       '</div>';
     document.body.appendChild(dlg);
 
+    function stopTransition() {
+      clearTimeout(transitionTimer);
+    }
+
+    function showVillage() {
+      stopTransition();
+      dlg.querySelector('.avp-news').hidden = true;
+      dlg.querySelector('.avp-scene').hidden = false;
+      dlg.setAttribute('aria-labelledby', 'avp-title');
+      dlg.querySelector('#avp-title').focus({ preventScroll: true });
+    }
+
     function close() {
+      stopTransition();
       if (dlg.open && typeof dlg.close === 'function') dlg.close();
       dlg.remove();
       if (previousFocus && previousFocus !== document.body && previousFocus.isConnected && typeof previousFocus.focus === 'function') {
@@ -102,7 +128,20 @@
         if (e.key === 'Escape') { e.preventDefault(); close(); }
       });
     }
-    dlg.querySelector('.avp-close').focus();
+    if (force) {
+      dlg.querySelector('.avp-close').focus();
+      return;
+    }
+    dlg.querySelector('#avp-news-title').focus({ preventScroll: true });
+    dlg.querySelector('.avp-next').addEventListener('click', showVillage);
+    dlg.addEventListener('pointerdown', stopTransition);
+    dlg.addEventListener('keydown', stopTransition);
+    dlg.addEventListener('focusin', stopTransition);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      transitionTimer = setTimeout(function () {
+        if (!document.hidden) showVillage();
+      }, VILLAGE_DELAY_MS);
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(open, 400); });
