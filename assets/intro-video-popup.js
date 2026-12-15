@@ -133,7 +133,6 @@
         '<div class="stg-intro-stage">' +
           '<video class="stg-intro-video" playsinline muted loop preload="none" poster="' + POSTER_SRC + '" aria-label="스타게이트에듀 소개 영상"></video>' +
           '<button type="button" class="stg-intro-bigplay" aria-label="영상 재생" hidden>' + ICON_PLAY + '</button>' +
-          '<span class="stg-intro-badge">AI 생성 영상</span>' +
         '</div>' +
         '<div class="stg-intro-controls">' +
           '<button type="button" class="stg-intro-play" aria-label="영상 일시정지" aria-pressed="true">' + ICON_PAUSE + '</button>' +
