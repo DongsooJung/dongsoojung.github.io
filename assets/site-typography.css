@@ -1,0 +1,142 @@
+/* ============================================================================
+   기준 글자 크기 · 조판 (2026-12-16)
+   ----------------------------------------------------------------------------
+   기존에는 body{zoom:1.4}로 페이지 전체를 1.4배 확대해 글자를 키웠습니다.
+   zoom은 미디어쿼리가 계산되는 폭까지 줄여(390px 기기 → 실효 278px) 모바일에서
+   "확대된 데스크탑"처럼 보이게 했고, 팝업·여백이 화면을 넘는 원인이었습니다.
+   그래서 zoom을 없애고, 디자인이 원래 의도한 읽기 크기에 맞춰 각 요소의
+   글자 크기만 아래에서 한 단계씩 올립니다. 여백·레이아웃은 100% 실제 화면 폭을
+   그대로 쓰므로 브레이크포인트가 정상 동작합니다.
+   - 팝업(.avp-, .stg-intro-)과 개발용 배지(.stargate-click-count)는 자체 크기를
+     쓰므로 여기서 건드리지 않습니다.
+   - 새 요소를 추가할 때는 이 파일 맨 아래에 규칙을 덧붙이세요.
+   ========================================================================== */
+
+/* 넓은 화면에서 본문 단이 너무 좁아 보이지 않도록 폭만 소폭 넓힙니다. */
+.wrap{max-width:1360px}
+
+.nav .theme-switch select{font-size:14px}
+.brand .logo{font-size:20px}
+.brand .name{font-size:17.5px}
+.nav .links{font-size:15px}
+.theme-toggle .icon{font-size:14px}
+.chip{font-size:13.5px}
+.btn{font-size:14.5px}
+.id .avatar{font-size:26px}
+.id .meta .ro{font-size:14px}
+.kv{font-size:15px}
+.kv dt{font-size:13.5px}
+.sec .desc{font-size:15.5px}
+.expertise-card .num{font-size:12px}
+.expertise-card p{font-size:14.5px}
+.evidence strong{font-size:17.5px}
+.evidence span{font-size:13px}
+.hub-kicker{font-size:12px}
+.hub-card p{font-size:14.5px}
+.hub-meta span{font-size:13px}
+.hub-meta b{font-size:14px}
+.proj .thumb .emo{font-size:48px}
+.proj .ttl{font-size:17.5px}
+.proj .sub{font-size:14.5px}
+.proj .tag{font-size:13.5px}
+.proj .go{font-size:14.5px}
+.proj .badge{font-size:13px}
+.project-category-count{font-size:12px}
+.box ul{font-size:15px}
+footer{font-size:14px}
+.app-store-install small{font-size:13.5px}
+.app-store-install b{font-size:20px}
+.portal-view-btn{font-size:14px}
+body.portal-dashboard-mode.portal-list-mode #projects-grid .proj .ttl{font-size:16.5px}
+body.portal-dashboard-mode.portal-list-mode #projects-grid .proj .sub{font-size:14px}
+body.portal-dashboard-mode.portal-list-mode #projects-grid .proj .tag{font-size:12px}
+body.portal-dashboard-mode.portal-list-mode #projects-grid .proj .go{font-size:13.5px}
+body.portal-dashboard-mode.portal-list-mode .portal-dashboard-meta{font-size:12px}
+.portal-dashboard-meta strong{font-size:12px}
+.portal-dashboard-summary .ops-stat span{font-size:12px}
+.portal-dashboard-summary .ops-stat strong{font-size:21px}
+.customer-care-copy .customer-care-note{font-size:14px}
+.customer-group-link{font-size:15px}
+.customer-care-actions .customer-admin-link{font-size:14px}
+.app-hero-new{font-size:13.5px}
+.app-hero-text b{font-size:17.5px}
+.app-hero-text span{font-size:14.5px}
+.app-install-qr{font-size:13.5px}
+.app-install-copy p{font-size:16.5px}
+.play-install-btn small{font-size:13.5px}
+.play-install-btn b{font-size:20px}
+body.portal-dashboard-mode #projects h2{font-size:28px}
+body.portal-dashboard-mode #projects .desc{font-size:14px}
+body.portal-dashboard-mode:not(.portal-list-mode) #projects-grid .proj .thumb .emo{font-size:32px}
+body.portal-dashboard-mode:not(.portal-list-mode) #projects-grid .proj .ttl{font-size:17.5px}
+body.portal-dashboard-mode:not(.portal-list-mode) #projects-grid .proj .sub{font-size:14.5px}
+body.portal-dashboard-mode:not(.portal-list-mode) #projects-grid .proj .tag{font-size:11px}
+body.portal-dashboard-mode:not(.portal-list-mode) #projects-grid .proj .go{font-size:13.5px}
+.project-book-status{font-size:14px}
+.personal-projects label{font-size:15px}
+.pp-note, .pp-empty{font-size:14px}
+.pp-section h3{font-size:19px}
+.pp-title{font-size:17.5px}
+.pp-meta{font-size:13.5px}
+.pp-summary{font-size:15px}
+.pp-detail{font-size:15px}
+.homepage-music-hint{font-size:14px}
+.sg-needs__title{font-size:28px}
+.sg-needs .sg-card strong{font-size:24px}
+.sg-needs .sg-card span{font-size:17.5px}
+.sg-price__list{font-size:16.5px}
+.sg-price__final{font-size:26px}
+.sg-badge{font-size:14px}
+.sg-tabs > *{font-size:19px}
+.sg-btn{font-size:19px}
+.sg-slide span{font-size:15px}
+.sg-cats a{font-size:13.5px}
+.sg-cats .ico{font-size:27px}
+.sg-head a{font-size:14.5px}
+.sg-empty{font-size:16.5px}
+.app-tabbar a{font-size:13px}
+.sg-top .sg-mode{font-size:12px}
+.hm-program-body h3{font-size:19px}
+.hm-program-body p{font-size:15.5px}
+.hm-program-body b{font-size:15.5px}
+.hm-split-copy p{font-size:16.5px}
+.live-eyebrow{font-size:15px}
+.live-sub{font-size:17.5px}
+.live-open{font-size:17.5px}
+.live-open kbd, .live-cmdk-foot kbd{font-size:15px}
+.live-stat span{font-size:15.5px}
+.live-stat strong.is-text{font-size:20.5px}
+.live-bar-label{font-size:17px}
+.live-bar-count{font-size:16.5px}
+.live-chip{font-size:15.5px}
+.live-foot{font-size:15.5px}
+.live-cmdk-head input{font-size:23px}
+.live-cmdk-close{font-size:15.5px}
+.live-result-emoji{font-size:24px}
+.live-result-title{font-size:18.5px}
+.live-result-sub{font-size:16.5px}
+.live-result-meta{font-size:15px}
+.live-cmdk-empty{font-size:17.5px}
+.live-cmdk-foot{font-size:15.5px}
+.live-drawer-x{font-size:25px}
+.live-drawer-emoji{font-size:34px}
+.live-drawer-eyebrow{font-size:15px}
+.live-drawer-badge{font-size:15.5px}
+.live-drawer-summary{font-size:19.5px}
+.live-drawer-meta{font-size:17px}
+.live-btn{font-size:19.5px}
+.live-qv{font-size:15px}
+.intro-replay-ic{font-size:11px}
+
+@media (max-width: 480px){
+  .brand .name{font-size:16.5px}
+}
+@media (min-width: 700px){
+  .sg-mode-web{font-size:13.5px}
+}
+@media (max-width: 560px){
+  .nav .brand .name{font-size:15px}
+}
+@media (max-width: 380px){
+  .nav .brand .name{font-size:13.5px}
+}

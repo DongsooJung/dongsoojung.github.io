@@ -45,7 +45,6 @@ cards = [
     ("./reading/", "Millie reading journal", "A personal archive of finished books with ratings, highlights and reviews, searchable by title, author and genre."),
     ("./math-library/", "Mathematics textbook library", "Explore 437 textbooks in 20 categories using an interactive treemap, sunburst, collapsible tree and bar chart."),
     ("/quote-maker/", "Haru Quote Maker", "Create PDF quotations on the web or in Expo Go, with a free daily allowance and Pro features."),
-    ("https://damooaai-6vqmrysf.manus.space/", "Damoa AI tools dashboard", "Track AI tool usage, monthly subscriptions, savings opportunities and billing dates in one place."),
     ("https://www.stargateedu.co.kr/ds-research-urban-analytics/", "Seoul real-time urban data dashboard", "Analyze population, congestion, weather and commercial activity at Seoul hotspots using the city's real-time urban data API."),
     ("/court-auction/", "Court auctions and property transactions", "Compare auction notices with transactions and analyze a year of confirmed auction results, market trends and regional differences."),
     ("https://github.com/DongsooJung/smart-city-gis", "Spatial Econometrics Lab", "A GIS research codebase for accessibility, walkability, land-use mix, DID, spatial autocorrelation and choropleth maps."),

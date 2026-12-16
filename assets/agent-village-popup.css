@@ -1,7 +1,8 @@
 /* 메인 팝업: 우주인 임원 마을 */
-.avp{margin:auto;padding:0;border:0;background:transparent;max-width:min(760px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);overflow:auto;color:#1F2433}
+.avp{margin:auto;padding:0;border:0;background:transparent;max-width:min(760px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;box-sizing:border-box;color:#1F2433}
 .avp::backdrop{background:rgba(10,14,28,.62)}
-.avp-card{position:relative;background:#FFFDF7;border:2px solid #1F2433;border-radius:22px;overflow:hidden;font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+.avp-card{position:relative;background:#FFFDF7;border:2px solid #1F2433;border-radius:22px;overflow:hidden;min-width:0;font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+.avp-scene,.avp-news,.avp-foot{min-width:0;max-width:100%}
 .avp-x{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}
 .avp-x:hover{background:rgba(255,255,255,.26)}
 .avp-x svg{width:22px;height:22px}

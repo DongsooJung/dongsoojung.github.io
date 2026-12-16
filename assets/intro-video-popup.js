@@ -39,14 +39,8 @@
     catch (_) { return false; }
   }
 
-  /* 본문에 zoom(라이트 테마 1.4배 확대)이 걸려 있으면 모달도 함께 확대되어 화면 밖으로 넘칩니다.
-     그때만 모달 자체 배율을 되돌려(1/zoom) 화면 안에 들어오게 합니다. */
-  function fitToViewport() {
-    if (!dlg) return;
-    var z = 1;
-    try { z = parseFloat(getComputedStyle(document.body).zoom) || 1; } catch (_) {}
-    dlg.style.zoom = z > 1 ? String(1 / z) : '';
-  }
+  /* 팝업은 화면 폭 안에 들어오도록 CSS(max-width:calc(100vw - 24px))로 맞춥니다.
+     (2026-12-16: body zoom:1.4를 없애면서 배율 보정 코드는 제거했습니다.) */
 
   function lockScroll(on) {
     var root = document.documentElement;
@@ -124,7 +118,7 @@
     dlg.setAttribute('aria-describedby', 'stg-intro-desc');
     dlg.innerHTML =
       '<div class="stg-intro-card">' +
-        '<button type="button" class="stg-intro-x" aria-label="인트로 영상 팝업 닫기">' + ICON_X + '</button>' +
+        '<button type="button" class="stg-intro-x" aria-label="인트로 영상 팝업 닫기" data-analytics-count-ignore>' + ICON_X + '</button>' +
         '<div class="stg-intro-head">' +
           '<span class="stg-intro-kicker">STARGATE EDU · INTRO</span>' +
           '<h2 id="stg-intro-title">스타게이트에듀를 소개합니다</h2>' +
@@ -142,7 +136,7 @@
           '<button type="button" class="stg-intro-fs" aria-label="영상 전체 화면으로 보기">' + ICON_FS + '</button>' +
         '</div>' +
         '<div class="stg-intro-foot">' +
-          '<button type="button" class="stg-intro-close">닫기</button>' +
+          '<button type="button" class="stg-intro-close" data-analytics-count-ignore>닫기</button>' +
         '</div>' +
       '</div>';
 
@@ -207,7 +201,6 @@
       return;
     }
     previousFocus = document.activeElement;
-    fitToViewport();
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
     lockScroll(true);
@@ -280,7 +273,6 @@
   function init() {
     build();
     bindTriggers();
-    window.addEventListener('resize', fitToViewport);
     document.addEventListener('visibilitychange', function () {
       if (document.hidden && el.video && !el.video.paused) el.video.pause();
     });

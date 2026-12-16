@@ -1,6 +1,16 @@
 (() => {
   'use strict';
 
+  /* 클릭 수 배지(버튼 우상단 숫자)는 개발자 모드에서만 보입니다.
+     ?debug=1 · ?debug=counts · ?debug=all 로 들어왔을 때만 배지를 붙이고,
+     일반 방문자에게는 배지 없이 라벨만 기록합니다. */
+  const SHOW_CLICK_COUNTS = (() => {
+    try {
+      const d = (new URLSearchParams(location.search).get('debug') || '').toLowerCase();
+      return d === '1' || d === 'counts' || d === 'count' || d === 'all' || d === 'true';
+    } catch (_) { return false; }
+  })();
+
   const supabaseUrl = 'https://inftexpcnfinglwlrvsj.supabase.co';
   const publishableKey = 'sb_publishable_-D0A-aWNMTMTHXeL0oqBXg_9Tz0bdvs';
   const cloudflareOrigin = 'https://stargate.stargate8225.workers.dev';
@@ -173,20 +183,28 @@
   function decorateCounts(root = document) {
     countableElements(root).forEach((element) => {
       if (element.matches('[data-analytics-ignore],[data-analytics-count-ignore]')) {
-        element.querySelector(':scope > .stargate-click-count')?.remove();
+        clearDecoration(element);
+        return;
+      }
+      /* 팝업(dialog) 안의 버튼은 건드리지 않습니다. 예전에는 닫기 X 버튼에
+         position:relative!important 와 배지가 붙어 버튼이 화면 밖으로 밀렸습니다. */
+      if (element.closest('dialog')) {
+        clearDecoration(element);
         return;
       }
       const label = elementLabel(element);
       if (!label) return;
       element.dataset.analyticsLabel = label;
-      const target = targetUrl(element);
-      const count = usageFor(element);
-      let badge = element.querySelector(':scope > .stargate-click-count');
-      if (!count) {
-        badge?.remove();
-        element.classList.remove('stargate-analytics-counted');
+      if (!SHOW_CLICK_COUNTS) {
+        clearDecoration(element);
         return;
       }
+      const count = usageFor(element);
+      if (!count) {
+        clearDecoration(element);
+        return;
+      }
+      let badge = element.querySelector(':scope > .stargate-click-count');
       if (!badge) {
         badge = document.createElement('span');
         badge.className = 'stargate-click-count';
@@ -199,6 +217,11 @@
       badge.title = `최근 사용 ${Number(count).toLocaleString('ko-KR')}회`;
       element.classList.add('stargate-analytics-counted');
     });
+  }
+
+  function clearDecoration(element) {
+    element.querySelector(':scope > .stargate-click-count')?.remove();
+    element.classList.remove('stargate-analytics-counted');
   }
 
   function notifyUsage() {
@@ -457,7 +480,7 @@
     },
   };
 
-  injectCountStyle();
+  if (SHOW_CLICK_COUNTS) injectCountStyle();
   decorateCounts();
   new MutationObserver((mutations) => {
     mutations.forEach((mutation) => mutation.addedNodes.forEach((node) => {

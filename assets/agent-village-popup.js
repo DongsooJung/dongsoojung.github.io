@@ -63,7 +63,7 @@
     }
     dlg.innerHTML =
       '<div class="avp-card">' +
-        '<button type="button" class="avp-x" aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+        '<button type="button" class="avp-x" aria-label="팝업 닫기" data-analytics-count-ignore><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
         '<section class="avp-news" aria-labelledby="avp-news-title"' + (force ? ' hidden' : '') + '>' +
           '<span class="avp-news-label">스타게이트에듀 카드뉴스</span>' +
           '<h2 id="avp-news-title" tabindex="-1">2026–2027 USACO<br>C++ 응시 안내</h2>' +
@@ -82,8 +82,8 @@
           '<span class="avp-ground" aria-hidden="true"></span>' +
         '</div>' +
         '<div class="avp-foot">' +
-          '<button type="button" class="avp-today">오늘 하루 보지 않기</button>' +
-          '<button type="button" class="avp-close">닫기</button>' +
+          '<button type="button" class="avp-today" data-analytics-count-ignore>오늘 하루 보지 않기</button>' +
+          '<button type="button" class="avp-close" data-analytics-count-ignore>닫기</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(dlg);

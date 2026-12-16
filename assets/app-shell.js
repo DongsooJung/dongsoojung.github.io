@@ -56,6 +56,15 @@
 
   const ext = (href) => (href.startsWith('http') ? ' rel="noopener"' : '');
 
+  /* 개발자 모드(?debug=1): 화면 미리보기([모바일]·[폴드])와 버전 표시는 일반 방문자에게
+     보이지 않아야 하므로, 개발자 모드에서만 붙입니다. */
+  const DEV_MODE = (() => {
+    try {
+      const d = (new URLSearchParams(location.search).get('debug') || '').toLowerCase();
+      return !!d && d !== '0' && d !== 'false' && d !== 'off';
+    } catch (_) { return false; }
+  })();
+
   function buildTop() {
     if (document.querySelector('.sg-top')) return;
     const top = document.createElement('header');
@@ -93,13 +102,15 @@
       <div class="sg-head" id="sg-projects"><h2 data-sg-title>추천 서비스</h2><a href="#" data-sg-all data-analytics-ignore>전체보기 ›</a></div>`;
     wrap.prepend(home);
 
-    // 하단 버전 표시: 누르면 개발자 로그로 이동
-    const foot = document.createElement('a');
-    foot.className = 'sg-foot';
-    foot.href = '/work-log/';
-    foot.dataset.analyticsLabel = '앱 버전 개발자 로그';
-    foot.innerHTML = '<span>STARGATE</span><b>v0.0.3</b><span>개발자 로그 ›</span>';
-    wrap.append(foot);
+    // 하단 버전 표시: 누르면 개발자 로그로 이동 (개발자 모드 전용)
+    if (DEV_MODE) {
+      const foot = document.createElement('a');
+      foot.className = 'sg-foot';
+      foot.href = '/work-log/';
+      foot.dataset.analyticsLabel = '앱 버전 개발자 로그';
+      foot.innerHTML = '<span>STARGATE</span><b>v0.0.3</b><span>개발자 로그 ›</span>';
+      wrap.append(foot);
+    }
 
     const empty = document.createElement('p');
     empty.className = 'sg-empty';
@@ -195,8 +206,9 @@
     buildTabbar();
   }
 
-  // 웹 화면 왼쪽 위(로고 앞)에 [모바일] [폴드] 버튼 추가
+  // 웹 화면 왼쪽 위(로고 앞)에 [모바일] [폴드] 버튼 추가 — 개발자 모드 전용
   function buildWebToggle() {
+    if (!DEV_MODE) return;
     const nav = document.querySelector('.nav');
     if (!nav || nav.querySelector('.sg-mode')) return;
     const brand = nav.querySelector('.brand');

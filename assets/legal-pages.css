@@ -1,0 +1,71 @@
+/* ============================================================================
+   약관·정책 페이지 공용 스타일 (2026-12-16)
+   /terms/ · /refund-policy/ — 포털(/)과 같은 라이트 테마 토큰을 씁니다.
+   ========================================================================== */
+
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --panel:#ffffff; --line:#d9e1ec; --line2:#c7d1df;
+  --ink:#172033; --sub:#506079; --muted:#718096;
+  --acc:#3f67d8; --acc2:#3156bd; --soft:#f4f7fc;
+  --font-sans:"IBM Plex Sans KR","IBM Plex Sans","Apple SD Gothic Neo",system-ui,sans-serif;
+  --font-display:"Hahmlet","IBM Plex Sans KR",serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:20px 22px 80px}
+
+/* 상단 내비게이션 — 포털과 같은 톤 */
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:6px 0 16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;color:var(--ink)}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#3156bd 0%,#5478df 55%,#8a63d2 100%);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display);font-weight:700;font-size:16px}
+.brand .name{font-family:var(--font-display);font-size:16px}
+.nav .links{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.nav .links a{color:var(--sub)}
+.nav .links a:hover,.nav .links a[aria-current="page"]{color:var(--ink);text-decoration:none}
+
+/* 문서 머리 */
+.doc-head{padding:38px 0 10px}
+.eyebrow{display:inline-block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.doc-head h1{font-family:var(--font-display);font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.22;letter-spacing:-.03em;margin:10px 0 8px}
+.doc-head p{margin:0;color:var(--sub);font-size:15.5px;max-width:68ch}
+.meta{margin-top:14px;color:var(--muted);font-size:13px;font-family:var(--font-mono)}
+
+/* 요약 박스 */
+.summary{margin:22px 0 6px;padding:18px 20px;border:1px solid var(--line2);border-radius:14px;background:var(--soft)}
+.summary h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+.summary ul{margin:0;padding-left:18px;color:var(--sub);font-size:14.5px}
+.summary li{margin:4px 0}
+
+/* 본문 */
+section.doc{padding-top:30px}
+section.doc > h2{font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.02em;margin:34px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+section.doc > h2:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+section.doc h3{font-size:15.5px;margin:18px 0 6px}
+section.doc p,section.doc li{font-size:14.8px;color:#2b3648}
+section.doc ul,section.doc ol{padding-left:20px;margin:8px 0}
+section.doc li{margin:5px 0}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:14.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:600;color:var(--ink)}
+.tbl td{color:#2b3648}
+.note{margin-top:14px;padding:12px 16px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px;color:var(--sub)}
+.back-top{display:inline-block;margin-top:26px;font-size:13.5px;color:var(--muted)}
+
+/* 푸터 — 포털(/)과 같은 사업자 정보 블록 */
+footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub)}
+footer .foot-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+footer .foot-links a{color:var(--sub)}
+footer .foot-links a[aria-current="page"]{color:var(--ink);font-weight:600}
+footer .business-info{display:block;color:var(--muted);font-size:12.5px;line-height:1.75;word-break:keep-all}
+
+@media(max-width:640px){
+  .wrap{padding:16px 16px 64px}
+  .nav .links{width:100%;margin-left:0;gap:12px;font-size:13.5px}
+  .doc-head{padding-top:26px}
+  .tbl th,.tbl td{padding:9px 10px;font-size:13.5px}
+}

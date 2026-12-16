@@ -114,7 +114,7 @@ body{
     radial-gradient(1000px 600px at 10% -10%, rgba(79,127,255,.18), transparent 60%),
     radial-gradient(800px 500px at 100% 0%, rgba(179,136,255,.12), transparent 60%),
     radial-gradient(700px 500px at 50% 120%, rgba(99,214,160,.08), transparent 60%);
-  background-attachment:fixed;zoom:1.4;
+  background-attachment:fixed;
   transition:color .2s ease,background-color .2s ease;
 }
 :root[data-theme="light"] body{
@@ -512,6 +512,11 @@ body.portal-dashboard-mode .project-book-pages button{flex-shrink:0}
 @media(max-width:900px){body.portal-dashboard-mode:not(.portal-list-mode) #projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){body.portal-dashboard-mode:not(.portal-list-mode) #projects-grid{grid-template-columns:1fr}}
 
+/* 개발용 컨트롤은 ?debug=1 로 들어온 개발자 모드에서만 보입니다(일반 방문자 비노출).
+   대상: 화면 미리보기 [모바일]·[폴드](app-shell.js가 주입), 버전 0.0.3 배지, STARGATE VIEW 전환. */
+html:not([data-sg-dev]) .portal-view-switcher,
+html:not([data-sg-dev]) .brand .tag{display:none!important}
+
 </style>
 <link rel="stylesheet" href="/assets/personal-projects.css?v=20261021-v003">
 <style>
@@ -523,14 +528,21 @@ body.portal-dashboard-mode .project-book-pages button{flex-shrink:0}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630"><link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
 <script>
-/* 화면 모드: 기본은 웹. 왼쪽 위 [모바일]·[폴드] 버튼으로 전환하면 localStorage에 저장됩니다. ?view=mobile|fold|web 으로도 지정 가능합니다. */
-(function(){try{var k='stargateViewMode',v=new URLSearchParams(location.search).get('view'),r=document.documentElement;
+/* 개발자 모드: 주소에 ?debug=1(또는 ?debug=counts)을 붙였을 때만 [모바일]·[폴드] 화면 미리보기,
+   버전 배지, 클릭 수 배지 같은 개발용 UI를 켭니다. 일반 방문자에게는 보이지 않습니다.
+   ?debug=1&view=mobile|fold|web 으로 미리보기 모드를 지정할 수 있고, 고른 모드는 저장됩니다. */
+(function(){try{
+var p=new URLSearchParams(location.search),d=(p.get('debug')||'').toLowerCase(),r=document.documentElement;
+if(!d||d==='0'||d==='false'||d==='off')return;
+if(d==='counts'||d==='count')return; /* 클릭 수 배지만 켜는 모드 — 헤더 개발용 컨트롤은 그대로 숨김 */
+r.setAttribute('data-sg-dev','1');
+var k='stargateViewMode',v=p.get('view');
 if(v==='mobile'||v==='fold'||v==='web')localStorage.setItem(k,v);
 var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-app');if(m==='fold')r.classList.add('is-fold')}catch(e){}})();
 </script>
 <link rel="stylesheet" href="/assets/app-shell.css?v=20261021-v003">
 <link rel="stylesheet" href="/assets/home-media.css?v=20261215-1">
-<script src="/assets/app-shell.js?v=20261021-v003" defer></script>
+<script src="/assets/app-shell.js?v=20261216-devonly" defer></script>
 </head>
 <body>
 
@@ -1228,17 +1240,6 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
       </a>
 
 
-      <a class="proj" href="https://damooaai-6vqmrysf.manus.space/" target="_blank" rel="noopener" data-project-category="사업">
-        <div class="badge">AI OPS · NEW</div>
-        <div class="thumb" style="background:radial-gradient(340px 180px at 20% 20%,rgba(169,139,255,.5),transparent 60%),radial-gradient(260px 150px at 82% 82%,rgba(77,166,255,.38),transparent 60%),linear-gradient(135deg,#10152a,#1d2447)"><span class="emo">🧠</span></div>
-        <div class="body">
-          <div class="ttl">다모아 AI · AI 툴 대시보드</div>
-          <div class="sub">흩어진 AI 도구의 활용 현황, 월 구독 비용, 절감 후보와 결제 일정을 한 화면에서 관리합니다.</div>
-          <div class="row"><span class="tag">Manus · AI Tool Operations</span><span class="go">열기 ↗</span></div>
-        </div>
-      </a>
-
-
       <a class="proj" href="https://stargateedu.co.kr/ds-research-urban-analytics/" data-project-category="연구" data-home-featured="2">
         <div class="badge">LIVE</div>
         <div class="thumb" style="background:linear-gradient(135deg,#0a0e27,#1baf7a)"><span class="emo">🏙️</span></div>
@@ -1466,10 +1467,12 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
       <a class="app-store-footer" href="https://apps.apple.com/kr/app/id6846329888" target="_blank" rel="noopener noreferrer" data-analytics-label="하단 App Store iOS 앱 설치" aria-label="App Store에서 스타게이트 iOS 앱 설치하기, 새 창">App Store(iOS)</a> ·
       <a href="mailto:support@stargateedu.co.kr">support@stargateedu.co.kr</a> ·
       <a href="/privacy.html">개인정보처리방침</a> ·
+      <a href="/terms/">이용약관</a> ·
+      <a href="/refund-policy/">환불정책</a> ·
       <a href="/callback/">전화 상담 예약</a>
       <a href="/consult/">상담 문의</a>
     </span>
-    <span class="business-info">상호 : 주식회사 별의문 · 대표자명 : 정동수 · 사업자번호 : 848-86-03835 · 통신판매업신고번호 : 2025-서울강남-05246호 · 주소 : 서울시 강남구 강남대로 112길 47, 2층 · 전화 : 070-8027-8025 · 개인정보보호책임자 : 정동수(대표이사) · 이메일 : support@stargateedu.co.kr</span>
+    <span class="business-info">상호 : 주식회사 별의문 · 대표자명 : 정동수 · 사업자등록번호 : 848-86-03835 · 통신판매업신고번호 : 2025-서울강남-05246호 · 주소 : 서울시 강남구 강남대로112길 47, 2층 · 전화 : 070-8027-8025 · 개인정보보호책임자 : 정동수(대표이사) · 이메일 : support@stargateedu.co.kr</span>
     <div class="visitor-footer" id="visitor-footer">
       <a id="visitor-summary-link" class="visitor-footer-link" href="/visitors/" rel="nofollow" aria-label="방문·지역 통계">방문자 통계 <span class="visitor-counts">오늘 <strong id="visitor-today-count">-</strong> · 누적 <strong id="visitor-total-count">-</strong></span></a>
     </div>
@@ -1882,7 +1885,7 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script src="/assets/visitor-counter.js?v=20261201-footer" defer></script>
-<script src="/assets/usage-analytics.js?v=20261118-inquiry-1" defer></script>
+<script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
 <script>
 (()=>{
   const mainBtn=document.getElementById("portal-view-main");
@@ -2059,11 +2062,12 @@ if ('serviceWorker' in navigator) {
 <script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
 <script src="/assets/home-media.js?v=20261127-2" defer></script>
 <link rel="stylesheet" href="/assets/hub-live.css?v=20261212-live3">
-<link rel="stylesheet" href="/assets/agent-village-popup.css?v=20261215-1">
-<link rel="stylesheet" href="/assets/intro-video-popup.css?v=20261215-1">
+<link rel="stylesheet" href="/assets/agent-village-popup.css?v=20261216-fit">
+<link rel="stylesheet" href="/assets/intro-video-popup.css?v=20261216-fit">
+<link rel="stylesheet" href="/assets/site-typography.css?v=20261216">
 <script src="/assets/hub-live.js?v=20261212-live3" defer></script>
-<script src="/assets/agent-village-popup.js?v=20261215-1" defer></script>
-<script src="/assets/intro-video-popup.js?v=20261215-1" defer></script>
+<script src="/assets/agent-village-popup.js?v=20261216-fit" defer></script>
+<script src="/assets/intro-video-popup.js?v=20261216-fit" defer></script>
 </body>
 </html>
 
