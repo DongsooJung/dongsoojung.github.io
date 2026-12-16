@@ -61,7 +61,8 @@
   const DEV_MODE = (() => {
     try {
       const d = (new URLSearchParams(location.search).get('debug') || '').toLowerCase();
-      return !!d && d !== '0' && d !== 'false' && d !== 'off';
+      /* ?debug=counts 는 클릭 수 배지만 켜는 모드라 미리보기 버튼은 붙이지 않습니다. */
+      return !!d && d !== '0' && d !== 'false' && d !== 'off' && d !== 'counts' && d !== 'count';
     } catch (_) { return false; }
   })();
 
