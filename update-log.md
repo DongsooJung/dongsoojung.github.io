@@ -1,3 +1,27 @@
+## 2026-12-16
+
+**Repository status summary**
+
+- Last push: 2026-12-15 20:04 UTC (2026-12-16 05:04 KST) — `chore(google-trends): 급상승 검색어 상위 100 자동 갱신`
+- Open issues: 4 (including collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update used-car public indicators | success | 2026-12-15 20:21 |
+| Update Google Trends data | success | 2026-12-15 20:04 |
+| Refresh IPO filing calendars | success | 2026-12-15 19:53 |
+| Refresh unlisted OpenDART intelligence | success | 2026-12-15 19:48 |
+| Update used-car market dashboard | success | 2026-12-15 19:46 |
+| Update CLASS101 daily archive | success | 2026-12-15 19:45 |
+| Update Busan Airbnb dashboard | success | 2026-12-15 19:43 |
+| Update tutoring strategy dashboard | success | 2026-12-15 19:33 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh workflows completed successfully. An isolated failure occurred in Vercel production request. Related older collector-failure issues remain open. No widespread outages observed.
+
+---
+
 ## 2026-12-15
 
 **Repository status summary**
