@@ -138,7 +138,7 @@
     var session = currentSession();
     if (!session || !session.access_token) {
       state.member = null;
-      setState('로그인하면 지금 등급을 확인할 수 있습니다. Free는 대표 카드 10개를 봅니다.', true);
+      setState('로그인하면 지금 등급을 확인할 수 있습니다. 전략·연구 웹 카드는 로그인 없이 볼 수 있고, 엑셀·원자료는 Pro에서 열립니다.', true);
       if (TIER_TEXT) TIER_TEXT.textContent = 'Free · 로그인 전';
       return Promise.resolve();
     }
@@ -159,7 +159,7 @@
         if (TIER_TEXT) TIER_TEXT.textContent = label + ' · ' + name + ' (' + result.body.id + ')';
         return loadFiles();
       }
-      setState(name + '님은 Free 등급입니다. Pro로 올리면 113개 전체와 엑셀 13종이 열립니다.', false);
+      setState(name + '님은 Free 등급입니다. 웹 카드는 그대로 보실 수 있고, Pro로 올리면 엑셀·원자료 13종을 받을 수 있습니다.', false);
       if (TIER_TEXT) TIER_TEXT.textContent = 'Free · ' + name + ' (' + result.body.id + ')';
       return Promise.resolve();
     }).catch(function () {
