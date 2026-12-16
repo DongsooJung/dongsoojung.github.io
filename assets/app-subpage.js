@@ -33,8 +33,17 @@
   const modeButton = (mode, icon, label, extra = '') =>
     `<button class="sg-mode ${extra}" type="button" data-view-mode="${mode}" aria-label="${label} 화면으로 보기" data-analytics-label="${label} 화면 전환">${SVG(icon, '')}<span>${label}</span></button>`;
 
-  // 웹 화면: 내비 맨 앞에 [모바일] [폴드] 버튼
+  /* 개발자 모드(?debug=1)에서만 화면 미리보기 버튼·버전 표시를 붙입니다(일반 방문자 비노출). */
+  const DEV_MODE = (() => {
+    try {
+      const d = (new URLSearchParams(location.search).get('debug') || '').toLowerCase();
+      return !!d && d !== '0' && d !== 'false' && d !== 'off' && d !== 'counts' && d !== 'count';
+    } catch (_) { return false; }
+  })();
+
+  // 웹 화면: 내비 맨 앞에 [모바일] [폴드] 버튼 — 개발자 모드 전용
   function buildWebToggle() {
+    if (!DEV_MODE) return;
     const nav = document.querySelector('.nav');
     if (!nav || nav.querySelector('.sg-mode')) return;
     const box = document.createElement('div');
@@ -88,6 +97,7 @@
   }
 
   function buildFoot() {
+    if (!DEV_MODE) return;
     const wrap = document.querySelector('.wrap');
     if (!wrap || wrap.querySelector('.sg-foot')) return;
     const foot = document.createElement('a');
