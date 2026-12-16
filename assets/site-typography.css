@@ -140,3 +140,14 @@ body.portal-dashboard-mode:not(.portal-list-mode) #projects-grid .proj .go{font-
 @media (max-width: 380px){
   .nav .brand .name{font-size:13.5px}
 }
+
+/* 좤은 화면에서 상단 내비가 차지하는 높이를 줄입니다(선택 컨트롤 줄임·가로 스크롤 막대 숨김). */
+@media (max-width: 600px){
+  .nav{gap:8px 10px}
+  .nav .theme-switch select{font-size:12.5px;min-height:30px;padding:4px 22px 4px 9px}
+  .nav .font-switch select{max-width:120px}
+  .nav .text-size-switch select{min-width:58px}
+  .theme-toggle{font-size:12.5px;min-height:30px;padding:4px 9px}
+  .nav .links{scrollbar-width:none}
+  .nav .links::-webkit-scrollbar{display:none}
+}
