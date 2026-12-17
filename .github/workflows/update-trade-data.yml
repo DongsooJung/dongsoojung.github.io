@@ -118,8 +118,10 @@ jobs:
           TRADE_AUDIT_DIR: ${{ runner.temp }}/trade-audit
         run: python3 trade/fetch_data.py --audit-month "$TRADE_AUDIT_MONTH"
       - name: Upload public-data response and scope metadata
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: trade-audit-${{ github.run_id }}
           path: ${{ runner.temp }}/trade-audit/
           retention-days: 14
+          if-no-files-found: error

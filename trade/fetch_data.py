@@ -167,20 +167,25 @@ def audit_month(service_key, ym, output_dir):
     items = list(root.iter("item"))
     country_items = [x for x in items if "총계" not in (text(x,"statCd"),text(x,"statCdCntnKor1"),text(x,"year"))]
     declared_count = int(root.findtext(".//totalCount") or "0")
+    scope_errors = []
     if declared_count > 500 or declared_count not in (len(items), len(country_items)):
-        raise ValueError("한 페이지 원응답 범위 불일치")
+        scope_errors.append("declared_count_mismatch")
     years = sorted({text(x,"year") for x in country_items})
     if not years or any(re.sub(r"[^0-9]", "", y) != ym.replace("-", "") for y in years):
-        raise ValueError("원응답 기준월 불일치")
+        scope_errors.append("row_period_mismatch")
     after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in watched}
     if before != after:
         raise ValueError("게시 파일 변경 감지")
     body = raw.encode("utf-8")
     info = {"schemaVersion":1,"period":ym,"requestedAt":requested_at,"collectedAt":datetime.now(timezone.utc).isoformat(),"sourceUrl":API_URL,"query":{"strtYymm":ym.replace("-",""),"endYymm":ym.replace("-",""),"numOfRows":500,"pageNo":1},"requests":1,"usedExistingProxy":bool(PROXY_BASE),"declaredCount":declared_count,"sourceRows":len(items),"countryRows":len(country_items),"observedYears":years,"totals":result[0],"topCountryRows":len(result[1]),"rawSha256":hashlib.sha256(body).hexdigest(),"rawBytes":len(body),"repositoryFilesUnchanged":before==after}
+    info["scopeValidated"] = not scope_errors
+    info["validationErrors"] = scope_errors
     output.mkdir(parents=True,exist_ok=True)
     (output / ("national-" + ym.replace("-", "") + ".xml")).write_bytes(body)
     (output / "audit.json").write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"period":ym,"requests":1,"sourceRows":len(items),"countryRows":len(country_items),"repositoryFilesUnchanged":True}))
+    if scope_errors:
+        raise ValueError("원응답 범위 대조 필요")
     return info
 
 
