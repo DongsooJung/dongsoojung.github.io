@@ -38,6 +38,15 @@
     .course, .consult { background: #fff; border: 1px solid var(--line); border-radius: .65rem; padding: 1.15rem; }
     .course p, .consult p { margin: .55rem 0 0; }
     .course .grade { margin: 0 0 .35rem; color: #07675b; font-size: .9rem; font-weight: 750; }
+    .seminar { margin-bottom: 1.5rem; background: #fffdf5; border: 1px solid #f0d9a8; border-left: .4rem solid #d69a1e; border-radius: .65rem; padding: 1.2rem 1.35rem; }
+    .seminar .kicker { margin: 0 0 .3rem; color: #8a5a00; font-size: .9rem; font-weight: 750; }
+    .seminar h2 { margin-bottom: .5rem; }
+    .seminar-dates { display: flex; flex-wrap: wrap; gap: .4rem .75rem; margin: .7rem 0 .85rem; padding: 0; list-style: none; }
+    .seminar-dates li { border-radius: .45rem; padding: .45rem .75rem; background: var(--navy); color: #fff; font-size: .95rem; font-weight: 700; }
+    .seminar-meta { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; margin: .8rem 0 0; font-size: .95rem; }
+    .seminar-meta dt { color: var(--muted); font-weight: 700; }
+    .seminar-meta dd { margin: 0; }
+    .seminar .button { margin-top: 1rem; background: var(--navy); color: #fff; }
     .consult { margin-top: 1.25rem; }
     .consult h2 { margin-bottom: .6rem; }
     .secondary { display: inline-block; margin: 1rem 0 0 .75rem; font-weight: 700; text-underline-offset: .2em; }
@@ -57,7 +66,8 @@
       h1 { font-size: 2rem; }
       .content { padding-block: .65rem; }
       .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .course, .consult { break-inside: avoid; }
+      .course, .consult, .seminar { break-inside: avoid; }
+      .seminar { background: white; }
       .print-link { display: block; }
     }
   </style>
@@ -80,9 +90,25 @@
           <strong><time datetime="2026-12-28">2026.12.28(월)</time> ~ <time datetime="2027-02-27">2027.02.27(토)</time></strong>
         </div>
         <a class="button" href="#consult">사전 상담 방법 보기</a>
+        <a class="secondary" href="#seminar">학부모·학생 설명회 안내 (12/20·12/27 19:00)</a>
       </div>
     </section>
     <div class="wrap content">
+      <section class="seminar" id="seminar" aria-labelledby="seminar-title">
+        <p class="kicker">ZOOM 실시간 온라인 · 학부모 및 학생 대상</p>
+        <h2 id="seminar-title">겨울방학 학부모 및 학생 설명회 (ZOOM)</h2>
+        <p>겨울방학 집중반 운영 방식과 KOI·영재학교 대비 학습 로드맵을 학부모와 학생이 함께 확인하는 설명회입니다. 반 편성과 상담 절차도 이 자리에서 안내드립니다.</p>
+        <ul class="seminar-dates">
+          <li><time datetime="2026-12-20T19:00+09:00">2026년 12월 20일(일) 19:00</time></li>
+          <li><time datetime="2026-12-27T19:00+09:00">2026년 12월 27일(일) 19:00</time></li>
+        </ul>
+        <dl class="seminar-meta">
+          <dt>대상</dt><dd>학부모 및 학생</dd>
+          <dt>진행</dt><dd>ZOOM 실시간 온라인 (접속 링크는 신청자에게 개별 안내)</dd>
+          <dt>신청·문의</dt><dd><a href="#consult">사전 상담 신청 안내 보기</a></dd>
+        </dl>
+        <a class="button" href="#consult">설명회 사전 신청 · 문의</a>
+      </section>
       <section aria-labelledby="course-title">
         <h2 id="course-title">모집 예정 과정</h2>
         <div class="courses">
