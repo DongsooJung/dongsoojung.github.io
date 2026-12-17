@@ -3181,17 +3181,17 @@
     },
     {
       "source": {
-        "label": "관세청 11월 국가별 원응답235행·공식 명세 / 기존 총괄 공표 대조",
-        "url": "https://www.data.go.kr/data/15101612/openapi.do",
+        "label": "관세청9월 원응답237행 / 기존11월235행·총괄공표 대조",
+        "url": "https://apis.data.go.kr/1220000/nationtrade/getNationtradeList",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
       "dataPeriod": "2026-11 총계·국가별 최신 / 전체 보관 시계열2010-01~2026-11",
       "snapshotUpdatedAt": "2026-12-16",
       "collectedAt": "2026-12-16T13:49:26.064542+00:00",
-      "checkedAt": "2026-12-17T00:55:00.550Z",
+      "checkedAt": "2026-12-17T23:40:57.593751+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "november_country_response_verified_other_periods_pending",
+      "freshness": "september_and_november_country_verified_october_pending",
       "evidence": [
         {
           "kind": "official-source",
@@ -3275,20 +3275,38 @@
           "url": "/research/source-reviews/2026-12-17-trade-country.json",
           "checkedAt": "2026-12-17T00:55:00.550Z",
           "scope": "국가코드 필터 없는 2026-11 원응답 235행·235고유코드·705개 원달러 금액을 독립 파서로 대조하고, 원달러 전체 합산 후 반올림한 총계와 게시 상위40행·120금액 일치를 확인. 공식 명세는 비페이지형이며 totalCount는 미제공."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://apis.data.go.kr/1220000/nationtrade/getNationtradeList",
+          "query": {
+            "strtYymm": "202609",
+            "endYymm": "202609"
+          },
+          "collectedAt": "2026-12-17T23:38:47.481652+00:00",
+          "checkedAt": "2026-12-17T23:40:57.593751+00:00",
+          "sha256": "007e1bb42ca4fda80f91aa5cdb57612bd5666aa1638db4982feefbc9607a5a33",
+          "scope": "2026-09 비페이지형 API의 반환237행·237고유 국가/지역코드·711개 원달러 금액과 전체합, 게시상위40행·120금액을 독립 XML/Decimal로 대조. 변경0개. 완료한11월 범위는 반복하지 않음."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-18-trade-september.json",
+          "checkedAt": "2026-12-17T23:40:57.593751+00:00",
+          "scope": "2026-09 비페이지형 API의 반환237행·237고유 국가/지역코드·711개 원달러 금액과 전체합, 게시상위40행·120금액을 독립 XML/Decimal로 대조. 변경0개. 완료한11월 범위는 반복하지 않음."
         }
       ],
       "issues": [
-        "이번 원응답235행과 게시상위40행은 대조 완료이며 다른 과거 월은 별도 범위입니다.",
-        "원API의 totalCount 미제공을 0건이나 페이지 누락으로 단정하지 않습니다.",
-        "게시본 수집12월16일·이번 원응답 수집/대조12월17일·총괄 공표12월15일을 구분합니다. 기존 게시 수치·수집일은 보존했습니다."
+        "9월237행과 기존11월235행은 각각 명시된 대조범위이며10월·다른과거월은 별도 미완료입니다.",
+        "총계는 원달러 전행 합산 후 반올림하며 상위40개는 총계와 범위가 다릅니다.",
+        "게시본 수집12월16일·이번 원응답 수집12월18일KST와 대조일을 구분합니다. 수치·기존수집일은 보존했습니다."
       ],
       "key": "/trade/",
       "url": "/trade/",
       "title": "국가별 수출입 대시보드",
       "primary": "society",
       "classification": "경제·사회",
-      "sourceHint": "11월 원응답235행·게시상위40행 대조",
-      "nextAction": "완료한 11월 원응답235행은 정정·값 지문 변경 전 반복하지 않습니다. 목표기간 중 9·10월의 변경 게시값은 기존 GitHub 읽기 전용 audit_month 실행으로 한 달씩 대조할 수 있습니다. 북한통계는12월22일 이후 실제 공표본 확인.",
+      "sourceHint": "9월237행·11월235행 원응답 대조",
+      "nextAction": "완료한9월·11월 범위는 정정·값지문 변경 전 반복하지 않습니다. 다음10월 미완료 국가별 범위는 기존GitHub audit_month 읽기전용모드로 대조합니다. 북한통계는12월22일이후 실제 공표본 확인.",
       "previousReviews": [
         {
           "checkedAt": "2026-12-13T11:46:39.074805+00:00",
@@ -3321,9 +3339,26 @@
             "서버 응답이 과거 월이면 더 최신 공식 정적 보관본을 표시합니다. 원장의 부분 검증을 전체 verified로 승격하지 않습니다."
           ],
           "verifiedScope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존."
+        },
+        {
+          "source": {
+            "label": "관세청 11월 국가별 원응답235행·공식 명세 / 기존 총괄 공표 대조",
+            "url": "https://www.data.go.kr/data/15101612/openapi.do",
+            "verification": "partially_verified"
+          },
+          "checkedAt": "2026-12-17T00:55:00.550Z",
+          "collectedAt": "2026-12-16T13:49:26.064542+00:00",
+          "snapshotUpdatedAt": "2026-12-16",
+          "dataPeriod": "2026-11 총계·국가별 최신 / 전체 보관 시계열2010-01~2026-11",
+          "issues": [
+            "이번 원응답235행과 게시상위40행은 대조 완료이며 다른 과거 월은 별도 범위입니다.",
+            "원API의 totalCount 미제공을 0건이나 페이지 누락으로 단정하지 않습니다.",
+            "게시본 수집12월16일·이번 원응답 수집/대조12월17일·총괄 공표12월15일을 구분합니다. 기존 게시 수치·수집일은 보존했습니다."
+          ],
+          "verifiedScope": "국가코드 필터 없는 2026-11 원응답 235행·235고유코드·705개 원달러 금액을 독립 파서로 대조하고, 원달러 전체 합산 후 반올림한 총계와 게시 상위40행·120금액 일치를 확인. 공식 명세는 비페이지형이며 totalCount는 미제공."
         }
       ],
-      "verifiedScope": "국가코드 필터 없는 2026-11 원응답 235행·235고유코드·705개 원달러 금액을 독립 파서로 대조하고, 원달러 전체 합산 후 반올림한 총계와 게시 상위40행·120금액 일치를 확인. 공식 명세는 비페이지형이며 totalCount는 미제공."
+      "verifiedScope": "2026-09 비페이지형 API의 반환237행·237고유 국가/지역코드·711개 원달러 금액과 전체합, 게시상위40행·120금액을 독립 XML/Decimal로 대조. 변경0개. 완료한11월 범위는 반복하지 않음. 기존11월235행 대조는12월17일 기록을 보존."
     },
     {
       "source": {

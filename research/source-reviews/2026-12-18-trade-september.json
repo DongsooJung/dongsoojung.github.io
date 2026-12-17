@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "step": "trade-september-20261218",
+  "key": "/trade/",
+  "checkedAt": "2026-12-17T23:40:57.593751+00:00",
+  "sourceBaseCommit": "23d613429c6e54860cb714ff4a06aae625b82b24",
+  "reviewStatus": "needs_review",
+  "verifiedScope": "2026-09 비페이지형 API의 반환237행·237고유 국가/지역코드·711개 원달러 금액과 전체합, 게시상위40행·120금액을 독립 XML/Decimal로 대조. 변경0개. 완료한11월 범위는 반복하지 않음.",
+  "referencePeriod": "2026-09",
+  "publishedSnapshot": {
+    "updatedAt": "2026-12-16",
+    "collectedAt": "2026-12-16T13:49:26.064542+00:00",
+    "countryCollectedAt": "2026-12-16T13:49:26.064542+00:00",
+    "latestYm": "2026-11",
+    "countryLatestYm": "2026-11"
+  },
+  "response": {
+    "schemaVersion": 1,
+    "period": "2026-09",
+    "requestedAt": "2026-12-17T23:38:46.401440+00:00",
+    "collectedAt": "2026-12-17T23:38:47.481652+00:00",
+    "sourceUrl": "https://apis.data.go.kr/1220000/nationtrade/getNationtradeList",
+    "query": {
+      "strtYymm": "202609",
+      "endYymm": "202609"
+    },
+    "requests": 1,
+    "usedExistingProxy": true,
+    "declaredCount": null,
+    "sourceRows": 237,
+    "countryRows": 237,
+    "observedYears": [
+      "2026.09"
+    ],
+    "totals": {
+      "exp": 121273,
+      "imp": 71102,
+      "bal": 50171
+    },
+    "topCountryRows": 40,
+    "rawSha256": "007e1bb42ca4fda80f91aa5cdb57612bd5666aa1638db4982feefbc9607a5a33",
+    "rawBytes": 51985,
+    "repositoryFilesUnchanged": true,
+    "countProvided": false,
+    "pagingContract": "Official service lists serviceKey, strtYymm, endYymm and optional cntyCd; no page parameters",
+    "apiDocumentation": "https://www.data.go.kr/data/15101612/openapi.do",
+    "scopeValidated": true,
+    "validationErrors": []
+  },
+  "independentValidation": {
+    "sourceRows": 237,
+    "uniqueCodes": 237,
+    "rawAmountsCompared": 711,
+    "rawTotalsUsd": {
+      "exp": 121272980398,
+      "imp": 71101778473,
+      "bal": 50171201925
+    },
+    "rawBalanceIdentityDifferenceUsd": 0,
+    "roundedTotalsMillionUsd": {
+      "exp": 121273,
+      "imp": 71102,
+      "bal": 50171
+    },
+    "publishedTopRowsMatched": 40,
+    "publishedAmountsMatched": 120,
+    "publishedValuesChanged": 0,
+    "totalCountProvided": false,
+    "rawSha256": "007e1bb42ca4fda80f91aa5cdb57612bd5666aa1638db4982feefbc9607a5a33"
+  },
+  "execution": {
+    "url": "https://github.com/DongsooJung/dongsoojung.github.io/actions/runs/50184986953",
+    "head": "23d613429c6e54860cb714ff4a06aae625b82b24",
+    "auditJob": "success",
+    "updateJob": "skipped",
+    "requests": 1,
+    "publishedWrites": 0
+  },
+  "sources": [
+    {
+      "kind": "official-source",
+      "url": "https://apis.data.go.kr/1220000/nationtrade/getNationtradeList",
+      "query": {
+        "strtYymm": "202609",
+        "endYymm": "202609"
+      },
+      "collectedAt": "2026-12-17T23:38:47.481652+00:00",
+      "checkedAt": "2026-12-17T23:40:57.593751+00:00",
+      "sha256": "007e1bb42ca4fda80f91aa5cdb57612bd5666aa1638db4982feefbc9607a5a33",
+      "scope": "2026-09 비페이지형 API의 반환237행·237고유 국가/지역코드·711개 원달러 금액과 전체합, 게시상위40행·120금액을 독립 XML/Decimal로 대조. 변경0개. 완료한11월 범위는 반복하지 않음."
+    },
+    {
+      "kind": "raw-response",
+      "url": "/trade/국가별 원응답_202609.xml",
+      "sha256": "007e1bb42ca4fda80f91aa5cdb57612bd5666aa1638db4982feefbc9607a5a33"
+    }
+  ],
+  "limitations": [
+    "237개는 반환 국가·지역 코드 수이며 주권국가 수가 아님. 미반환 코드는0으로 추정하지 않음.",
+    "상위40개를 전체총계로 합산하지 않음. 원달러237행 전체합을 백만달러로 반올림함.",
+    "실제 totalCount·numOfRows·pageNo 미제공이며 건수미제공은0건이 아님. 공식명세 대조는12월17일 기록의 범위.",
+    "9월과 기존11월 대조범위를 구분하고10월과 다른 과거월은 미완료로 전체needs_review 유지."
+  ],
+  "validation": {
+    "sourceRawHashMatched": true,
+    "publishedAmountsChanged": 0,
+    "publishedFilesRewritten": false,
+    "browser": {
+      "base": "http://127.0.0.1:8798",
+      "checkedAt": "2026-12-17T23:42:39.615Z",
+      "unique": 70,
+      "filters": {
+        "all": 70,
+        "urban": 21,
+        "society": 15,
+        "research": 11,
+        "essays": 9,
+        "education": 8,
+        "operations": 6
+      },
+      "reportDownloads": 3,
+      "csvRows": 203,
+      "countryCsvRows": 40,
+      "latestYm": "2026-11",
+      "countryLatestYm": "2026-11",
+      "mobileOverflow": false,
+      "pageErrors": []
+    },
+    "pdf": {
+      "pages": 1,
+      "textChecked": true,
+      "linksChecked": true,
+      "visualChecked": true
+    },
+    "collectorRegressionTests": 11,
+    "catalogHubTests": 15,
+    "unrelatedProjectsPreserved": 69,
+    "publishedDataByteIdentical": true,
+    "historicalNovemberPdfByteIdentical": true,
+    "septemberCountryCsvRowsAndValuesMatched": 40
+  }
+}
