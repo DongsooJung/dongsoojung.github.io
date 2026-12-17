@@ -21,6 +21,8 @@
 """
 
 import json
+import hashlib
+import re
 import os
 import sys
 import time
@@ -122,7 +124,7 @@ def parse_month(raw):
     return million(total), [million(row) for row in rows[:TOP_N]]
 
 
-def fetch_month(service_key, ym):
+def fetch_month_response(service_key, ym):
     """해당 연월의 전체 국가 실적을 (총계, 국가행 리스트)로 반환. 미공표면 None."""
     query = {"strtYymm": ym, "endYymm": ym, "numOfRows": "500", "pageNo": "1"}
     headers = {"User-Agent": "stargateedu-dashboard", "Accept": "application/xml"}
@@ -138,7 +140,48 @@ def fetch_month(service_key, ym):
             raw = resp.read().decode("utf-8")
     except urllib.error.HTTPError as exc:
         raise RuntimeError(f"HTTP {exc.code}: 관세청 응답 실패") from None
-    return parse_month(raw)
+    return raw
+
+
+def fetch_month(service_key, ym):
+    return parse_month(fetch_month_response(service_key, ym))
+
+
+def audit_month(service_key, ym, output_dir):
+    """한 달 원응답만 임시 산출물로 보관하며 게시 데이터는 쓰지 않는다."""
+    if not service_key or not re.fullmatch(r"20[0-9]{2}-(0[1-9]|1[0-2])", ym):
+        raise ValueError("승인키 또는 한 달 입력 필요")
+    output = Path(output_dir).resolve()
+    if output.is_relative_to(DATA_PATH.parent.resolve()):
+        raise ValueError("대조 산출물은 게시 데이터 경로 밖에 저장")
+    watched = [DATA_PATH, DATA_PATH.parent / "fallback-data.js"]
+    before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in watched}
+    requested_at = datetime.now(timezone.utc).isoformat()
+    raw = fetch_month_response(service_key, ym.replace("-", ""))
+    if service_key in raw or urllib.parse.quote(service_key, safe="") in raw:
+        raise ValueError("원응답에 인증정보 포함")
+    result = parse_month(raw)
+    if result is None:
+        raise ValueError("빈 원응답")
+    root = ET.fromstring(raw)
+    items = list(root.iter("item"))
+    country_items = [x for x in items if "총계" not in (text(x,"statCd"),text(x,"statCdCntnKor1"),text(x,"year"))]
+    declared_count = int(root.findtext(".//totalCount") or "0")
+    if declared_count > 500 or declared_count not in (len(items), len(country_items)):
+        raise ValueError("한 페이지 원응답 범위 불일치")
+    years = sorted({text(x,"year") for x in country_items})
+    if not years or any(re.sub(r"[^0-9]", "", y) != ym.replace("-", "") for y in years):
+        raise ValueError("원응답 기준월 불일치")
+    after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in watched}
+    if before != after:
+        raise ValueError("게시 파일 변경 감지")
+    body = raw.encode("utf-8")
+    info = {"schemaVersion":1,"period":ym,"requestedAt":requested_at,"collectedAt":datetime.now(timezone.utc).isoformat(),"sourceUrl":API_URL,"query":{"strtYymm":ym.replace("-",""),"endYymm":ym.replace("-",""),"numOfRows":500,"pageNo":1},"requests":1,"usedExistingProxy":bool(PROXY_BASE),"declaredCount":declared_count,"sourceRows":len(items),"countryRows":len(country_items),"observedYears":years,"totals":result[0],"topCountryRows":len(result[1]),"rawSha256":hashlib.sha256(body).hexdigest(),"rawBytes":len(body),"repositoryFilesUnchanged":before==after}
+    output.mkdir(parents=True,exist_ok=True)
+    (output / ("national-" + ym.replace("-", "") + ".xml")).write_bytes(body)
+    (output / "audit.json").write_text(json.dumps(info,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"period":ym,"requests":1,"sourceRows":len(items),"countryRows":len(country_items),"repositoryFilesUnchanged":True}))
+    return info
 
 
 def write_data(data):
@@ -243,4 +286,11 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if len(sys.argv) == 3 and sys.argv[1] == "--audit-month":
+        try:
+            audit_month(os.environ.get("CUSTOMS_API_KEY", "").strip(), sys.argv[2], os.environ["TRADE_AUDIT_DIR"])
+        except Exception as exc:
+            print("읽기 전용 원응답 대조 실패: " + type(exc).__name__, file=sys.stderr)
+            sys.exit(1)
+    else:
+        sys.exit(main())

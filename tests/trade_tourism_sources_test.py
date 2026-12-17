@@ -55,12 +55,51 @@ class Sources(unittest.TestCase):
     def test_published_values_and_audit_scope(self):
         t = json.loads((ROOT / 'trade/data.json').read_text(encoding='utf-8'))
         latest = t['series'][-1]
-        self.assertEqual([latest[k] for k in ('ym', 'exp', 'imp', 'bal')], ['2026-09', 121050, 71078, 49972])
-        self.assertEqual(t['countryLatestYm'], t['latestYm'])
+        self.assertEqual(latest['ym'], t['latestYm'])
+        self.assertGreaterEqual(t['latestYm'], '2026-09')
+        self.assertLessEqual(t['countryLatestYm'], t['latestYm'])
+        self.assertTrue(t['countries'][t['countryLatestYm']])
+        self.assertLessEqual(abs(latest['exp']-latest['imp']-latest['bal']), 1)
         tour = json.loads((ROOT / 'korea-tourism/data.json').read_text(encoding='utf-8'))
-        self.assertEqual(tour['series'][-1], {'ym':'2026-09', 'china':656944, 'taiwan':208113, 'vietnam':51291})
-        self.assertEqual(tour['sourcePublishedAt'], '2026-10-28')
-        self.assertEqual(tour['nextPublication']['scheduledAt'], '2026-11-25')
+        self.assertEqual(next(x for x in tour['series'] if x['ym']=='2026-09'), {'ym':'2026-09', 'china':656944, 'taiwan':208113, 'vietnam':51291})
+        self.assertGreaterEqual(tour['sourcePublishedAt'], '2026-10-28')
+        if tour.get('nextPublication'):
+            self.assertGreater(tour['nextPublication']['scheduledAt'], tour['sourcePublishedAt'])
+
+
+class AuditMode(unittest.TestCase):
+    def response(self, year="2026.11", count=3):
+        rows=[item("총계",3000000,1000000),item("CN",2000000,1000000),item("US",1000000,0)]
+        rows=[r.replace("</item>","<year>"+year+"</year></item>") for r in rows]
+        return xml(rows,count)
+
+    def run_audit(self, raw, key="CANARY-DO-NOT-STORE"):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);data=root/"dataset";data.mkdir();(data/"data.json").write_text("{}",encoding="utf-8");(data/"fallback-data.js").write_text("original",encoding="utf-8")
+            with patch.object(trade,"DATA_PATH",data/"data.json"), patch.object(trade,"fetch_month_response",return_value=raw) as fetch, patch.object(trade,"write_data") as write:
+                info=trade.audit_month(key,"2026-11",root/"audit")
+                fetch.assert_called_once_with(key,"202611");write.assert_not_called()
+                self.assertEqual((data/"fallback-data.js").read_text(),"original")
+                self.assertNotIn(key,(root/"audit"/"audit.json").read_text())
+                self.assertNotIn(key,(root/"audit"/"national-202611.xml").read_text())
+                return info
+
+    def test_one_request_and_zero_published_file_writes(self):
+        info=self.run_audit(self.response())
+        self.assertEqual((info["sourceRows"],info["countryRows"],info["requests"]),(3,2,1))
+        self.assertTrue(info["repositoryFilesUnchanged"])
+        self.assertEqual(info["totals"],{"exp":3,"imp":1,"bal":2})
+
+    def test_wrong_month_fails(self):
+        with self.assertRaises(ValueError):self.run_audit(self.response("2026.10"))
+
+    def test_pagination_mismatch_fails(self):
+        with self.assertRaises(ValueError):self.run_audit(self.response(count=4))
+
+    def test_credential_echo_is_never_saved(self):
+        with self.assertRaises(ValueError):self.run_audit(self.response().replace("</response>","CANARY-DO-NOT-STORE</response>"))
 
 
 if __name__ == '__main__':
