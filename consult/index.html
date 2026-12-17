@@ -19,6 +19,7 @@
     @media(max-width:420px){.card{padding:25px 20px;border-radius:20px}.eyebrow{margin-top:25px}}
   </style>
 <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+<script defer src="/assets/conversion-track.js"></script>
 </head>
 <body>
   <main class="card">
@@ -27,6 +28,7 @@
       <p class="eyebrow">SOCIAL LOGIN · CONSULT</p>
       <h1>카카오·네이버로<br><span>빠르게 상담 신청</span></h1>
       <p class="lead">소셜 계정에서 이름을 불러온 뒤 휴대전화번호만 입력하면 상담 신청이 완료됩니다.</p>
+      <p class="status" id="topicNote" hidden style="margin:4px 2px 0;color:#f3d98e"></p>
       <div class="social">
         <button class="kakao" id="kakaoBtn" type="button">카카오로 시작하기</button>
         <button class="naver" id="naverBtn" type="button">N 네이버로 시작하기</button>
@@ -36,6 +38,7 @@
       <form id="leadForm" novalidate>
         <div class="field"><label for="name">이름 <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required><p class="prefill" id="namePre">✓ 소셜 계정 정보로 입력되었습니다.</p></div>
         <div class="field"><label for="phone">휴대전화번호 <span class="req">*</span></label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required></div>
+        <div class="field"><label for="course">희망 과정 <span style="color:var(--muted);font-weight:400">(선택)</span></label><select id="course" name="course" style="width:100%;height:50px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:rgba(8,11,27,.58);color:var(--text);font:15px var(--font)"><option value="">아직 모름 · 상담에서 정하기</option><option value="winter-gifted">2027 겨울 영재반</option><option value="koi-mid">KOI 중등 실적반</option><option value="koi-high">KOI 고등부반</option><option value="spatial-report">입지·상권 리포트</option><option value="bidpilot">BidPilot·제안서·수주</option><option value="membership">멤버십·자료 구독</option><option value="other">기타</option></select></div>
         <div class="hp"><label for="website">웹사이트</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="consent"><input id="consent" type="checkbox" required><span>상담 접수 및 안내를 위한 이름·휴대전화번호 수집과 상담 종료 후 1년 보관에 동의합니다. <span class="req">(필수)</span></span></label>
         <p class="error" id="formError" role="alert" hidden></p>
@@ -127,13 +130,15 @@
       });
     }
 
-    // 유입 경로(UTM)를 기존 source 문자열 뒤에 붙인다. leads 테이블 컬럼은 바꾸지 않는다.
+    // 유입 경로(UTM·주제)를 기존 source 문자열 뒤에 붙인다. leads 테이블 컬럼은 바꾸지 않는다.
     // 카카오·네이버 로그인으로 페이지를 떠났다 돌아와도 유지되도록 sessionStorage에 보관한다.
+    // research·strategy 페이지의 data-conversion-step 링크가 utm_*·topic·from·course를 실어 보낸다.
+    const CARRY_KEYS=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","topic","from","course"];
     const leadSource=(()=>{
       const base="stargateedu.co.kr/consult";
       try{
         const q=new URLSearchParams(location.search);
-        const found=["utm_source","utm_medium","utm_campaign"]
+        const found=CARRY_KEYS
           .filter(k=>q.get(k))
           .map(k=>`${k}=${q.get(k).replace(/[^\w.\-]/g,"").slice(0,80)}`);
         if(found.length){
@@ -145,6 +150,23 @@
         return saved?`${base}?${saved}`:base;
       }catch(e){return base}
     })();
+
+    const TOPIC_FALLBACK={"spatial-report":"입지·상권 리포트","koi-camp":"겨울 집중반·KOI 코칭","bidpilot":"BidPilot·제안서·수주","membership":"멤버십 Pro","ebook":"전자책·교재"};
+    function applyTopicUi(){
+      const topicParam=(()=>{try{return new URLSearchParams(location.search).get("topic")||""}catch(e){return ""}})();
+      const topicLabel=(window.stgTopicLabel&&window.stgTopicLabel(topicParam))||TOPIC_FALLBACK[topicParam]||topicParam;
+      if(topicLabel){
+        const note=$("topicNote");
+        note.textContent=`문의 주제: ${topicLabel} · 상담에서 과정·수강료·일정을 함께 안내합니다.`;
+        note.hidden=false;
+      }
+      const courseParam=(()=>{try{return new URLSearchParams(location.search).get("course")||""}catch(e){return ""}})();
+      if(courseParam&&$("course")){const opt=[...$("course").options].find(o=>o.value===courseParam);if(opt)$("course").value=courseParam}
+      if(window.stgTrack)window.stgTrack("consult_view",{topic:topicParam,course:courseParam,source:leadSource});
+    }
+    if(window.stgTrack)applyTopicUi();
+    else document.addEventListener("DOMContentLoaded",applyTopicUi,{once:true});
+    const topicParam=(()=>{try{return new URLSearchParams(location.search).get("topic")||""}catch(e){return ""}})();
 
     $("leadForm").addEventListener("submit",async event=>{
       event.preventDefault();
@@ -168,10 +190,14 @@
       button.disabled=true;button.textContent="전송 중…";
       const submittedAt=new Date().toISOString();
       const ticketId=makeTicketId();
+      const courseValue=($("course")&&$("course").value)||"";
+      const sourceWithCourse=courseValue&&!/(^|[&?])course=/.test(leadSource)
+        ? `${leadSource}${leadSource.includes("?")?"&":"?"}course=${courseValue}`
+        : leadSource;
       const payload={
         name,phone,consent:"Y",
         provider:social.provider,social_id:social.id,
-        source:leadSource,
+        source:sourceWithCourse,
         submitted_at:submittedAt,
         status:"new"
       };
@@ -223,6 +249,7 @@
       }
 
       // Show success regardless of SMS result (lead is already saved)
+      if(window.stgTrack)window.stgTrack("consult_submit",{topic:topicParam,course:courseValue,source:sourceWithCourse,ticket_id:ticketId});
       $("successName").textContent=name;
       $("formView").hidden=true;
       $("successView").classList.add("show");

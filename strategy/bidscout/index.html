@@ -18,6 +18,7 @@ label{display:block;font-size:13px;font-weight:800;margin:12px 0 6px}input,texta
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}th{color:var(--muted);font-size:12px}.go{color:var(--ok);font-weight:900}.stop{color:var(--bad);font-weight:900}.empty{color:var(--muted);padding:24px 0;text-align:center}
 </style>
 <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+<script defer src="/assets/conversion-track.js"></script>
 </head>
 <body><main class="wrap">
   <div class="top"><div><a class="back" href="/">← STARGATE EDU</a><h1>BidScout</h1><p class="lead">나라장터·위시켓 공고를 STARGATE 수행 역량 기준으로 판정합니다.</p></div><span class="badge" id="status">연결 확인 중</span></div>
@@ -33,6 +34,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;b
 }</textarea><button class="btn gold" id="ingest" style="margin-top:10px;width:100%">공고 적합도 판정</button></section>
     <section class="card wide"><h2>판정 결과</h2><div class="message" id="message" aria-live="polite">서비스 상태를 확인하고 있습니다.</div><div style="overflow:auto"><table><thead><tr><th>판정</th><th>점수</th><th>수주확률</th><th>공고</th><th>판정 근거</th></tr></thead><tbody id="results"><tr><td colspan="5" class="empty">아직 실행 결과가 없습니다.</td></tr></tbody></table></div></section>
   </div>
+    <section id="cta-bidpilot" aria-labelledby="cta-bidpilot-title" style="max-width:1120px;margin:34px auto 12px;padding:26px 24px;border:1px solid rgba(217,164,65,.5);border-radius:18px;background:linear-gradient(135deg,#0b1738,#142150);color:#fff;box-sizing:border-box">
+      <p style="margin:0 0 8px;font:800 11px/1 system-ui,-apple-system,'Noto Sans KR',sans-serif;letter-spacing:.18em;color:#f1c77a">BID SCOUT → BIDPILOT</p>
+      <h2 id="cta-bidpilot-title" style="margin:0 0 10px;font-size:21px;line-height:1.35;color:#fff">공고를 찾았으면, 다음은 제안과 수주 기록입니다</h2>
+      <p style="margin:0 0 18px;font-size:14.5px;line-height:1.7;color:#cfd5e8">BidPilot은 나라장터·위시켓 공고를 법인 수행 역량 기준으로 판정하고 제안 검토로 넘깁니다. 어떤 공고에 지원했고 견적이 얼마였고 계약·입금이 어떻게 끝났는지는 수주 트래커에 공고 → 마감 → 지원 → 견적 → 계약 → 입금 6단으로 남깁니다.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <a href="/bidpilot/" style="display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:12px;background:#d9a441;color:#0b1738;font-weight:800;text-decoration:none;font-size:14px">BidPilot 대시보드 →</a>
+    <a href="/consult/?topic=bidpilot&from=bidscout" data-conversion-step="research_to_consult" data-conversion-topic="bidpilot" style="display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:14px">제안·수주 상담 신청</a>
+      </div>
+      <p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:#8f9ab8">이 화면의 판정 결과가 비어 있는 것은 엔진이 없어서가 아니라 수주 레코드가 아직 채워지지 않았기 때문입니다.</p>
+    </section>
 </main>
 <script src="./runtime-config.js"></script>
 <script>
