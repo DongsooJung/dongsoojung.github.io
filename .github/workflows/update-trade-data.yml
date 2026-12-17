@@ -6,6 +6,10 @@ on:
     - cron: '0 3 16 * *'
   workflow_dispatch:
     inputs:
+      audit_month:
+        description: '(선택) YYYY-MM 한 달 원응답만 읽기 전용 대조 — 게시 데이터·커밋 변경 없음'
+        required: false
+        default: ''
       api_key:
         description: '(선택) data.go.kr 인증키(Decoding) — CUSTOMS_API_KEY 시크릿이 없을 때 1회용으로 사용. 공개 저장소에서는 실행 기록에 남으므로 사용 후 키 재발급 권장'
         required: false
@@ -32,6 +36,7 @@ permissions:
 
 jobs:
   update:
+    if: ${{ !inputs.audit_month }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -97,3 +102,26 @@ jobs:
             fi
             sleep $((attempt * 5))
           done
+
+  audit:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.audit_month != '' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Audit one official month without updating published files
+        env:
+          CUSTOMS_API_KEY: ${{ secrets.CUSTOMS_API_KEY }}
+          CUSTOMS_PROXY_BASE: ${{ secrets.CUSTOMS_PROXY_BASE }}
+          TRADE_AUDIT_MONTH: ${{ inputs.audit_month }}
+          TRADE_AUDIT_DIR: ${{ runner.temp }}/trade-audit
+        run: python3 trade/fetch_data.py --audit-month "$TRADE_AUDIT_MONTH"
+      - name: Upload public-data response and scope metadata
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: trade-audit-${{ github.run_id }}
+          path: ${{ runner.temp }}/trade-audit/
+          retention-days: 14
+          if-no-files-found: error

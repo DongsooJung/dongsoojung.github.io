@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "step": "trade-country-20261217",
+  "key": "/trade/",
+  "checkedAt": "2026-12-17T00:55:00.550Z",
+  "sourceBaseCommit": "5086e3b36c6e4bcddeed8063e4d4b649d6bc33f6",
+  "reviewStatus": "needs_review",
+  "verifiedScope": "국가코드 필터 없는 2026-11 원응답 235행·235고유코드·705개 원달러 금액을 독립 파서로 대조하고, 원달러 전체 합산 후 반올림한 총계와 게시 상위40행·120금액 일치를 확인. 공식 명세는 비페이지형이며 totalCount는 미제공.",
+  "referencePeriod": "2026-11",
+  "publishedSnapshot": {
+    "updatedAt": "2026-12-16",
+    "collectedAt": "2026-12-16T13:49:26.064542+00:00",
+    "countryCollectedAt": "2026-12-16T13:49:26.064542+00:00",
+    "countryLatestYm": "2026-11",
+    "seriesMonths": 203
+  },
+  "response": {
+    "schemaVersion": 1,
+    "period": "2026-11",
+    "requestedAt": "2026-12-17T00:52:04.364752+00:00",
+    "collectedAt": "2026-12-17T00:52:04.870764+00:00",
+    "sourceUrl": "https://apis.data.go.kr/1220000/nationtrade/getNationtradeList",
+    "query": {
+      "strtYymm": "202611",
+      "endYymm": "202611"
+    },
+    "requests": 1,
+    "usedExistingProxy": true,
+    "declaredCount": null,
+    "sourceRows": 235,
+    "countryRows": 235,
+    "observedYears": [
+      "2026.11"
+    ],
+    "totals": {
+      "exp": 121674,
+      "imp": 73024,
+      "bal": 48650
+    },
+    "topCountryRows": 40,
+    "rawSha256": "73e2a46ebba3808859aba1211117ab6a738ed66285cad76b79b4c41276271c33",
+    "rawBytes": 51536,
+    "repositoryFilesUnchanged": true,
+    "countProvided": false,
+    "pagingContract": "Official service lists serviceKey, strtYymm, endYymm and optional cntyCd; no page parameters",
+    "apiDocumentation": "https://www.data.go.kr/data/15101612/openapi.do",
+    "scopeValidated": true,
+    "validationErrors": []
+  },
+  "independentValidation": {
+    "sourceRows": 235,
+    "uniqueCodes": 235,
+    "rawAmountsCompared": 705,
+    "rawTotalsUsd": {
+      "exp": 121673762603,
+      "imp": 73023538178,
+      "bal": 48650224425
+    },
+    "rawBalanceIdentityDifferenceUsd": 0,
+    "roundedTotalsMillionUsd": {
+      "exp": 121674,
+      "imp": 73024,
+      "bal": 48650
+    },
+    "publishedTopRowsMatched": 40,
+    "publishedAmountsMatched": 120,
+    "publishedValuesChanged": 0,
+    "totalCountProvided": false,
+    "rawSha256": "73e2a46ebba3808859aba1211117ab6a738ed66285cad76b79b4c41276271c33"
+  },
+  "execution": {
+    "url": "https://github.com/DongsooJung/dongsoojung.github.io/actions/runs/49945337202",
+    "head": "f2e77bce89ce3043ccfa14e31dadcca336f2c1ae",
+    "auditJob": "success",
+    "updateJob": "skipped",
+    "rawArtifact": "trade-audit-49945337202",
+    "requestsInFinalRun": 1,
+    "publishedWrites": 0,
+    "sourceValidationAttempts": 3,
+    "diagnostic": "초기 범위 검사는 없는 totalCount를 0으로 오인해 실패했습니다. 공식 명세와 실제 XML을 확인해 미제공과 0을 구분했고 최종 실행이 통과했습니다."
+  },
+  "sources": [
+    {
+      "kind": "official-source",
+      "url": "https://apis.data.go.kr/1220000/nationtrade/getNationtradeList",
+      "query": {
+        "strtYymm": "202611",
+        "endYymm": "202611"
+      },
+      "collectedAt": "2026-12-17T00:52:04.870764+00:00",
+      "sha256": "73e2a46ebba3808859aba1211117ab6a738ed66285cad76b79b4c41276271c33",
+      "scope": "승인 시크릿을 사용한 실제 원응답; 서비스키는 저장하지 않음"
+    },
+    {
+      "kind": "official-source",
+      "url": "https://www.data.go.kr/data/15101612/openapi.do",
+      "checkedAt": "2026-12-17T00:55:00.550Z",
+      "scope": "요청변수 serviceKey·strtYymm·endYymm·선택 cntyCd 네 개와 금액·국가분류 정의; 페이지 변수 미명시"
+    },
+    {
+      "kind": "raw-response",
+      "url": "/trade/국가별 원응답_202611.xml",
+      "sha256": "73e2a46ebba3808859aba1211117ab6a738ed66285cad76b79b4c41276271c33"
+    }
+  ],
+  "limitations": [
+    "235개는 이번 API 반환 국가·지역 코드 수이며 주권국가 수를 뜻하지 않음. 미반환 코드를 0으로 추정하지 않음.",
+    "상위40개는 전체235행의 일부이며 총계는 원달러235행 전체 합산 후 반올림함.",
+    "원API 응답은 totalCount·numOfRows·pageNo를 제공하지 않으며 공식 요청 명세에도 페이지 변수가 없음.",
+    "과거 다른 월의 원출처 재대조는 별도이며 전체 needs_review 유지."
+  ],
+  "validation": {
+    "localRegressionTests": 11,
+    "sourceRawHashMatched": true,
+    "publishedAmountsChanged": 0,
+    "publishedFilesRewritten": false,
+    "browser": {
+      "base": "http://127.0.0.1:8797",
+      "checkedAt": "2026-12-17T00:58:17.640Z",
+      "unique": 70,
+      "filters": {
+        "all": 70,
+        "urban": 21,
+        "society": 15,
+        "research": 11,
+        "essays": 9,
+        "education": 8,
+        "operations": 6
+      },
+      "reportDownloads": 3,
+      "csvRows": 203,
+      "countryCsvRows": 40,
+      "latestYm": "2026-11",
+      "countryLatestYm": "2026-11",
+      "mobileOverflow": false,
+      "pageErrors": []
+    },
+    "pdf": {
+      "pages": 1,
+      "textChecked": true,
+      "linksChecked": true,
+      "visualChecked": true
+    },
+    "checklistAlignment": {
+      "previousRows": 69,
+      "currentRows": 70,
+      "preservedRows": 68,
+      "tradeUpdated": 1,
+      "existingKoiRowAdded": 1,
+      "koiSourceReverified": false,
+      "educationQueueAdded": true,
+      "homeCount": {
+        "before": 69,
+        "after": 70,
+        "dirtyCheckoutUntouched": true
+      }
+    },
+    "catalogHubTests": 15
+  }
+}
