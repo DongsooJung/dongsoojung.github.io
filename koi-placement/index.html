@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOI 알고리즘 입반테스트 · 레벨 진단 | 스타게이트에듀</title>
+<meta name="description" content="스타게이트에듀 KOI 정보올림피아드 알고리즘 입반테스트. 15문항 40분 진단으로 영역별 실력과 맞춤 반(기초·정규·KOI대비·심화)을 즉시 판정합니다.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="48x48">
+<link rel="canonical" href="https://stargateedu.co.kr/koi-placement/">
+<style>
+:root{
+  --bg:#0a0d14; --panel:#0f172a; --panel2:#131d35;
+  --line:#1f2a44; --line2:#2b3a5c;
+  --ink:#e6edf3; --sub:#a3b1c6; --muted:#74839b;
+  --acc:#7aa2ff; --acc2:#4f7fff; --warm:#ffb86b; --good:#63d6a0; --bad:#ff7b72;
+  --grad:linear-gradient(135deg,#4f7fff 0%,#7aa2ff 55%,#b388ff 100%);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:"Pretendard","Apple SD Gothic Neo","Segoe UI",system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6;
+  background-image:
+    radial-gradient(900px 500px at 10% -10%, rgba(79,127,255,.16), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(179,136,255,.11), transparent 60%);
+}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:24px 18px 96px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink)}
+.brand .logo{width:32px;height:32px;border-radius:8px;background:var(--grad);color:#0b1020;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+.nav-links{display:flex;gap:14px;font-size:13px}
+.nav-links a{color:var(--sub)}
+.hero{padding:34px 0 24px}
+.kicker{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(79,127,255,.14);border:1px solid rgba(79,127,255,.35);color:var(--acc);margin-bottom:12px}
+h1{margin:0 0 10px;font-size:clamp(26px,4.5vw,38px);line-height:1.18;letter-spacing:-.5px}
+.lead{margin:0;color:var(--sub);font-size:15.5px;max-width:66ch}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0 28px}
+.meta-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.meta-card small{display:block;font-size:12px;color:var(--muted)}
+.meta-card b{font-size:16px;color:var(--ink)}
+
+.toolbar{
+  position:sticky;top:10px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;margin-bottom:22px;border-radius:14px;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.35)
+}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;color:var(--warm)}
+.progress-txt{font-size:13px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--grad);color:#0b1020;border:none}
+.btn.primary:hover{filter:brightness(1.06);text-decoration:none}
+.btn:hover{border-color:var(--acc);text-decoration:none}
+
+.q-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.q-card.correct{border-color:rgba(99,214,160,.55)}
+.q-card.wrong{border-color:rgba(255,123,114,.55)}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.q-tag{font-size:12px;font-weight:700;color:var(--acc);background:rgba(79,127,255,.12);padding:3px 9px;border-radius:999px}
+.q-pts{font-size:12px;color:var(--muted);font-weight:700}
+.q-title{margin:0 0 12px;font-size:16.5px;font-weight:700;color:var(--ink)}
+pre{margin:10px 0 14px;padding:14px;border-radius:10px;background:#070b12;border:1px solid var(--line);overflow-x:auto;font-size:13px;line-height:1.5;color:#dbe7ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.choices{display:grid;gap:8px}
+.choice{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(19,29,53,.55);cursor:pointer;transition:.12s}
+.choice:hover{border-color:var(--acc)}
+.choice input{margin-top:4px;accent-color:#7aa2ff}
+.choice.is-answer{border-color:var(--good);background:rgba(99,214,160,.1)}
+.choice.is-picked-wrong{border-color:var(--bad);background:rgba(255,123,114,.1)}
+.explain{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.03);border-left:3px solid var(--acc);font-size:13.5px;color:var(--sub)}
+.explain.show{display:block}
+
+.result-box{display:none;background:var(--panel);border:1px solid var(--acc);border-radius:18px;padding:26px;margin:24px 0}
+.result-box.show{display:block}
+.score-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.score-num{font-size:42px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.level-badge{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(99,214,160,.15);color:var(--good);border:1px solid rgba(99,214,160,.35)}
+.part-bars{display:grid;gap:10px;margin:16px 0 20px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 68px;align-items:center;gap:10px;font-size:13px}
+.bar-track{height:10px;border-radius:999px;background:#080d17;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;background:var(--grad)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:600px){.bar-row{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="/">
+      <span class="logo">SG</span>
+      <span>STARGATE EDU</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">홈</a>
+      <a href="/koi-coach/">KOI 코칭</a>
+      <a href="/koi-ebooks-2026/">KOI 저서 2종</a>
+      <a href="/callback/?from=koi-placement">상담 예약</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="kicker">KOI · 알고리즘 레벨 진단</span>
+    <h1>KOI 알고리즘 입반테스트</h1>
+    <p class="lead">한국정보올림피아드(KOI) 및 알고리즘 수업 배정을 위한 15문항·40분 진단 테스트입니다. 제출 즉시 총점, 3개 영역별 성취도, 추천 반과 교재를 안내합니다.</p>
+
+    <div class="meta-grid">
+      <div class="meta-card"><small>문항 수 · 만점</small><b>15문항 · 100점</b></div>
+      <div class="meta-card"><small>권장 시간</small><b>40분 (타이머 자동)</b></div>
+      <div class="meta-card"><small>평가 영역</small><b>구현·탐색/자료구조·DP/그래프</b></div>
+      <div class="meta-card"><small>배정 단계</small><b>입문 · 정규 · KOI대비 · 심화</b></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div>
+      <span class="timer" id="timer">40:00</span>
+      <span class="progress-txt" id="progressTxt"> · 0 / 15문항 선택</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn" id="resetBtn">초기화</button>
+      <button type="button" class="btn primary" id="submitBtn">채점 및 반 배정 보기</button>
+    </div>
+  </div>
+
+  <section class="result-box" id="resultBox" aria-live="polite"></section>
+
+  <main id="quizList"></main>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: 1, part: "Part 1 · 구현·복잡도", pts: 5,
+    q: "제한 시간이 1초이고 입력 크기 N = 100,000일 때, 일반적으로 C++(약 1초당 10^8 연산 기준)에서 시간 초과 없이 안정적으로 통과하는 최악 시간 복잡도는?",
+    choices: ["O(N^2)", "O(N log N)", "O(2^N)", "O(N^3)"],
+    ans: 1,
+    exp: "N = 10^5일 때 N log2 N ≈ 1.7 × 10^6으로 1초 내 여유롭게 통과합니다. N^2은 10^10 연산으로 시간 초과입니다."
+  },
+  {
+    id: 2, part: "Part 1 · 구현·복잡도", pts: 5,
+    q: "다음 C++ 코드가 출력하는 값은?",
+    code: "int s = 0;\nfor (int i = 1; i <= 5; i++) {\n    for (int j = i; j <= 5; j++) {\n        if ((i + j) % 2 == 0) s++;\n    }\n}\ncout << s;",
+    choices: ["6", "7", "8", "9"],
+    ans: 3,
+    exp: "i+j가 짝수이려면 두 수의 홀짝이 같아야 합니다. 홀수(1,3,5) 쌍 (1,1),(1,3),(1,5),(3,3),(3,5),(5,5) 6개 + 짝수(2,4) 쌍 (2,2),(2,4),(4,4) 3개 = 총 9개입니다."
+  },
+  {
+    id: 3, part: "Part 1 · 구현·복잡도", pts: 5,
+    q: "재귀 함수 f(n)이 아래와 같이 정의될 때, f(5)를 계산하기 위해 f가 호출되는 총 횟수는? (최초 호출 f(5) 포함)",
+    code: "int f(int n) {\n    if (n <= 1) return 1;\n    return f(n - 1) + f(n - 2);\n}",
+    choices: ["9회", "13회", "15회", "17회"],
+    ans: 2,
+    exp: "호출 횟수 C(n): C(0)=C(1)=1, C(2)=3, C(3)=5, C(4)=9, C(5)=1+C(4)+C(3)=1+9+5=15회입니다."
+  },
+  {
+    id: 4, part: "Part 1 · 구현·복잡도", pts: 5,
+    q: "정수 x = 26(이진수 11010)일 때, 비트 연산 (x & (x - 1))의 결과는?",
+    choices: ["24", "18", "10", "2"],
+    ans: 0,
+    exp: "x & (x - 1)은 가장 낮은 자리의 1비트를 0으로 지웁니다. 11010(2)에서 최하위 1비트를 지우면 11000(2) = 24입니다."
+  },
+  {
+    id: 5, part: "Part 1 · 구현·복잡도", pts: 5,
+    q: "크기가 N × M인 격자에서 (r, c)가 범위를 벗어나지 않았는지 검사하는 올바른 조건은? (행 0 ~ N-1, 열 0 ~ M-1 기준)",
+    choices: [
+      "0 <= r <= N && 0 <= c <= M",
+      "0 <= r && r < N && 0 <= c && c < M",
+      "0 < r && r < N && 0 < c && c < M",
+      "0 <= r || r < N || 0 <= c || c < M"
+    ],
+    ans: 1,
+    exp: "0-indexed 격자에서는 행이 0 이상 N 미만, 열이 0 이상 M 미만이어야 유효한 칸입니다."
+  },
+  {
+    id: 6, part: "Part 2 · 탐색·자료구조", pts: 7,
+    q: "길이가 N인 배열 A에서 구간 [L, R]의 합을 Q번 질의한다. 배열 변경이 없을 때, 누적합(Prefix Sum) 배열을 쓰면 전처리와 질의당 시간 복잡도는?",
+    choices: [
+      "전처리 O(N), 질의 O(N)",
+      "전처리 O(N log N), 질의 O(1)",
+      "전처리 O(N), 질의 O(1)",
+      "전처리 O(1), 질의 O(log N)"
+    ],
+    ans: 2,
+    exp: "S[i] = S[i-1] + A[i]를 O(N)에 전처리하면, 임의 구간합 S[R] - S[L-1]을 O(1)에 구할 수 있습니다."
+  },
+  {
+    id: 7, part: "Part 2 · 탐색·자료구조", pts: 7,
+    q: "오름차순 정렬된 배열 [2, 5, 7, 7, 7, 10, 14]에서 C++ lower_bound(begin, end, 7) - begin 이 반환하는 인덱스는? (0-indexed)",
+    choices: ["1", "2", "4", "5"],
+    ans: 1,
+    exp: "lower_bound는 7 이상이 처음 등장하는 위치의 반복자를 반환하므로 첫 번째 7의 인덱스 2를 반환합니다."
+  },
+  {
+    id: 8, part: "Part 2 · 탐색·자료구조", pts: 7,
+    q: "다음 괄호 문자열 중 스택을 이용해 올바른 괄호 문자열(VPS)로 판정되는 것은?",
+    choices: ["(()))(", "([)]", "{[()()]}", "((())"],
+    ans: 2,
+    exp: "{[()()]}만 여는 괄호와 닫는 괄호의 짝과 중첩 순서가 모두 일치합니다. ([)]는 교차되어 올바르지 않습니다."
+  },
+  {
+    id: 9, part: "Part 2 · 탐색·자료구조", pts: 7,
+    q: "하나의 회의실에서 N개의 회의 [시작, 끝] 중 겹치지 않게 최대 개수를 배정하는 그리디 전략으로 항상 정해를 보장하는 정렬 기준은?",
+    choices: [
+      "시작 시간이 빠른 순",
+      "회의 길이(끝 - 시작)가 짧은 순",
+      "끝나는 시간이 빠른 순 (같으면 시작 빠른 순)",
+      "끝나는 시간이 늦은 순"
+    ],
+    ans: 2,
+    exp: "끝나는 시간이 가장 빠른 회의를 먼저 선택해야 남은 시간이 최대화되어 최적 부분 구조를 만족합니다."
+  },
+  {
+    id: 10, part: "Part 2 · 탐색·자료구조", pts: 7,
+    q: "양의 정수로만 이루어진 배열에서 합이 S 이상이 되는 가장 짧은 연속 부분 배열의 길이를 찾으려 한다. 투 포인터(Two Pointers) 풀이가 가능한 이유와 시간 복잡도는?",
+    choices: [
+      "모든 원소가 양수라 오른쪽 포인터 이동 시 합이 단조 증가하므로 O(N)",
+      "모든 원소가 양수라 매번 정렬을 유지할 수 있으므로 O(N log N)",
+      "음수가 없어도 구간 합이 늘어나거나 줄어들 수 있으므로 O(N^2)",
+      "이분 탐색이 불가능하므로 O(2^N)"
+    ],
+    ans: 0,
+    exp: "원소가 양수이면 구간을 늘릴 때 합이 증가하고 줄일 때 감소하는 단조성이 성립해, 두 포인터가 각각 최대 N번 이동하는 O(N) 풀이가 가능합니다."
+  },
+  {
+    id: 11, part: "Part 3 · 그래프·DP·정수론", pts: 8,
+    q: "가중치가 모두 1인 무방향 그래프에서 시작 정점 S로부터 모든 정점까지의 최단 거리를 구할 때 가장 적합한 알고리즘은?",
+    choices: ["DFS (깊이 우선 탐색)", "BFS (너비 우선 탐색)", "벨만-포드", "플로이드-워셜"],
+    ans: 1,
+    exp: "간선 가중치가 동일(1)할 때는 BFS가 거리 0, 1, 2, ... 순으로 방문하므로 O(V + E)에 최단 거리를 보장합니다."
+  },
+  {
+    id: 12, part: "Part 3 · 그래프·DP·정수론", pts: 8,
+    q: "한 번에 1칸 또는 2칸을 오를 수 있을 때, N = 6칸짜리 계단을 오르는 서로 다른 방법의 수는? (순서 구분)",
+    choices: ["8가지", "11가지", "13가지", "21가지"],
+    ans: 2,
+    exp: "dp[i] = dp[i-1] + dp[i-2], dp[1]=1, dp[2]=2, dp[3]=3, dp[4]=5, dp[5]=8, dp[6]=13가지입니다."
+  },
+  {
+    id: 13, part: "Part 3 · 그래프·DP·정수론", pts: 8,
+    q: "무게 제한 W = 7인 배낭에 (무게 3, 가치 4), (무게 4, 가치 5), (무게 5, 가치 7)인 3개의 물건을 각각 최대 1개씩 담을 때 얻을 수 있는 최대 가치는?",
+    choices: ["7", "9", "11", "12"],
+    ans: 1,
+    exp: "0/1 배낭 문제입니다. (3,4) + (4,5)를 담으면 무게 7 ≤ 7, 가치 9로 최대입니다. (5,7)과 함께는 무게 초과로 담을 수 없습니다."
+  },
+  {
+    id: 14, part: "Part 3 · 그래프·DP·정수론", pts: 8,
+    q: "두 자연수 A = 84, B = 60에 대해 유클리드 호제법으로 구한 최대공약수 gcd(84, 60)과 최소공배수 lcm(84, 60)의 합은?",
+    choices: ["420", "432", "444", "516"],
+    ans: 1,
+    exp: "gcd(84, 60) = gcd(60, 24) = gcd(24, 12) = 12입니다. lcm(84, 60) = (84 × 60) / 12 = 420이므로 합은 12 + 420 = 432입니다."
+  },
+  {
+    id: 15, part: "Part 3 · 그래프·DP·정수론", pts: 8,
+    q: "노드 6개(1~6)로 구성된 그래프에 간선 (1,2), (2,3), (4,5), (5,6)만 추가한 뒤 유니온 파인드(Union-Find)를 수행했다. find(1) == find(3)과 find(2) == find(5)의 결과는 순서대로?",
+    choices: ["true, true", "true, false", "false, true", "false, false"],
+    ans: 1,
+    exp: "{1,2,3}과 {4,5,6} 두 개의 연결 요소로 나뉘므로 find(1) == find(3)은 true, find(2) == find(5)는 false입니다."
+  }
+];
+
+const quizList = document.getElementById("quizList");
+const resultBox = document.getElementById("resultBox");
+const progressTxt = document.getElementById("progressTxt");
+const timerEl = document.getElementById("timer");
+let secLeft = 40 * 60;
+let submitted = false;
+
+function render() {
+  quizList.innerHTML = QUESTIONS.map((item, idx) => `
+    <article class="q-card" id="qcard-${item.id}">
+      <div class="q-head">
+        <span class="q-tag">${item.part}</span>
+        <span class="q-pts">Q${idx + 1} · ${item.pts}점</span>
+      </div>
+      <p class="q-title">${idx + 1}. ${item.q}</p>
+      ${item.code ? `<pre>${item.code.replace(/</g, "&lt;")}</pre>` : ""}
+      <div class="choices">
+        ${item.choices.map((c, ci) => `
+          <label class="choice" id="ch-${item.id}-${ci}">
+            <input type="radio" name="q${item.id}" value="${ci}">
+            <span>${c.replace(/</g, "&lt;")}</span>
+          </label>
+        `).join("")}
+      </div>
+      <div class="explain" id="exp-${item.id}"></div>
+    </article>
+  `).join("");
+  updateProgress();
+}
+
+function updateProgress() {
+  const picked = QUESTIONS.filter(q => document.querySelector(`input[name="q${q.id}"]:checked`)).length;
+  progressTxt.textContent = ` · ${picked} / ${QUESTIONS.length}문항 선택`;
+}
+
+quizList.addEventListener("change", updateProgress);
+
+const tick = setInterval(() => {
+  if (submitted || secLeft <= 0) return;
+  secLeft -= 1;
+  const m = String(Math.floor(secLeft / 60)).padStart(2, "0");
+  const s = String(secLeft % 60).padStart(2, "0");
+  timerEl.textContent = `${m}:${s}`;
+  if (secLeft === 0) grade();
+}, 1000);
+
+function getPlacement(score) {
+  if (score >= 85) {
+    return {
+      band: "실전 파이널 · 상위권 심화반 (Step 7)",
+      desc: "그래프·DP·자료구조 기반이 탄탄합니다. KOI 2차/본선 실전 모의고사와 고난도 DP·트리·기하 집중 코칭을 권장합니다.",
+      bookTitle: "KOI 본선 기출 풀이집 (2016–2025)",
+      bookUrl: "https://product.kyobobook.co.kr/detail/S000222123994"
+    };
+  }
+  if (score >= 65) {
+    return {
+      band: "KOI 1·2차 대비반 (Step 5~6)",
+      desc: "탐색·자료구조는 안정적이며, 그래프·DP·정수론 실전 문제 풀이를 확장하면 본선권 도약이 가능한 수준입니다.",
+      bookTitle: "KOI 본선 기출 풀이집 (2016–2025)",
+      bookUrl: "https://product.kyobobook.co.kr/detail/S000222123994"
+    };
+  }
+  if (score >= 40) {
+    return {
+      band: "알고리즘 정규반 (Step 3~4)",
+      desc: "기초 구현 감각은 갖추었으며, 누적합·이분탐색·그리디·기초 BFS/DP 표준 구현을 체계화해야 하는 단계입니다.",
+      bookTitle: "KOI 100개 핵심 알고리즘 가이드",
+      bookUrl: "https://product.kyobobook.co.kr/detail/S000222123993"
+    };
+  }
+  return {
+    band: "기초 입문반 (Step 1~2 · C++/Python & 구현)",
+    desc: "반복문·재귀·시간복잡도·기초 자료구조부터 차근차근 다진 뒤 KOI 핵심 알고리즘으로 넘어가는 것을 권장합니다.",
+    bookTitle: "KOI 100개 핵심 알고리즘 가이드",
+    bookUrl: "https://product.kyobobook.co.kr/detail/S000222123993"
+  };
+}
+
+function grade() {
+  submitted = true;
+  let total = 0;
+  const parts = {
+    "Part 1 · 구현·복잡도": { got: 0, max: 25 },
+    "Part 2 · 탐색·자료구조": { got: 0, max: 35 },
+    "Part 3 · 그래프·DP·정수론": { got: 0, max: 40 }
+  };
+
+  QUESTIONS.forEach(q => {
+    const checked = document.querySelector(`input[name="q${q.id}"]:checked`);
+    const picked = checked ? Number(checked.value) : -1;
+    const card = document.getElementById(`qcard-${q.id}`);
+    const exp = document.getElementById(`exp-${q.id}`);
+    card.classList.remove("correct", "wrong");
+    document.getElementById(`ch-${q.id}-${q.ans}`).classList.add("is-answer");
+
+    if (picked === q.ans) {
+      total += q.pts;
+      parts[q.part].got += q.pts;
+      card.classList.add("correct");
+      exp.innerHTML = `<strong style="color:var(--good)">정답 (+${q.pts}점)</strong> · ${q.exp}`;
+    } else {
+      if (picked >= 0) document.getElementById(`ch-${q.id}-${picked}`).classList.add("is-picked-wrong");
+      card.classList.add("wrong");
+      exp.innerHTML = `<strong style="color:var(--bad)">오답 (정답: ${q.choices[q.ans].replace(/</g, "&lt;")})</strong> · ${q.exp}`;
+    }
+    exp.classList.add("show");
+  });
+
+  const p = getPlacement(total);
+  const bars = Object.entries(parts).map(([name, v]) => {
+    const pct = Math.round((v.got / v.max) * 100);
+    return `
+      <div class="bar-row">
+        <span>${name}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <strong style="text-align:right">${v.got} / ${v.max}</strong>
+      </div>
+    `;
+  }).join("");
+
+  resultBox.innerHTML = `
+    <div class="score-row">
+      <div class="score-num">${total}점 <span style="font-size:18px;color:var(--sub)">/ 100</span></div>
+      <span class="level-badge">추천 반: ${p.band}</span>
+    </div>
+    <p style="margin:0 0 12px;color:var(--sub)">${p.desc}</p>
+    <div class="part-bars">${bars}</div>
+    <p style="margin:0;font-size:13.5px;color:var(--muted)">추천 교재: <a href="${p.bookUrl}" target="_blank" rel="noopener noreferrer">${p.bookTitle} ↗</a></p>
+    <div class="cta-row">
+      <a class="btn primary" href="/callback/?from=koi-placement">결과 가지고 전화 상담 예약 →</a>
+      <a class="btn" href="https://open.kakao.com/o/suuKwjTi" target="_blank" rel="noopener noreferrer">1:1 오픈카톡으로 결과 문의 ↗</a>
+      <a class="btn" href="/koi-coach/">KOI 수업 로드맵 보기</a>
+    </div>
+  `;
+  resultBox.classList.add("show");
+  resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("submitBtn").addEventListener("click", grade);
+document.getElementById("resetBtn").addEventListener("click", () => {
+  submitted = false;
+  secLeft = 40 * 60;
+  timerEl.textContent = "40:00";
+  resultBox.classList.remove("show");
+  resultBox.innerHTML = "";
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+render();
+</script>
+</body>
+</html>
