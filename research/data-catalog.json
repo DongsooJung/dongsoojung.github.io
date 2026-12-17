@@ -3181,17 +3181,17 @@
     },
     {
       "source": {
-        "label": "관세청 11월 확정 공표 PDF·HWPX / 국가별 10월 API 보관본",
-        "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10186545&nttSnUrl=055104141f73c4536c59a69ad7fcddda",
+        "label": "관세청 11월 국가별 원응답235행·공식 명세 / 기존 총괄 공표 대조",
+        "url": "https://www.data.go.kr/data/15101612/openapi.do",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "전체 총계 2026-11·공식 누계 2026-01~11 / 국가별 상세 2026-10",
-      "snapshotUpdatedAt": "2026-12-15T02:47:38.612511+00:00",
-      "collectedAt": "2026-12-15T02:44:39.931Z",
-      "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+      "dataPeriod": "2026-11 총계·국가별 최신 / 전체 보관 시계열2010-01~2026-11",
+      "snapshotUpdatedAt": "2026-12-16",
+      "collectedAt": "2026-12-16T13:49:26.064542+00:00",
+      "checkedAt": "2026-12-17T00:55:00.550Z",
       "reviewStatus": "needs_review",
-      "freshness": "november_aggregate_release_verified_country_october_retained",
+      "freshness": "november_country_response_verified_other_periods_pending",
       "evidence": [
         {
           "kind": "official-source",
@@ -3251,20 +3251,44 @@
           "url": "/research/source-reviews/2026-12-15-trade.json",
           "checkedAt": "2026-12-15T02:47:38.612511+00:00",
           "scope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://apis.data.go.kr/1220000/nationtrade/getNationtradeList",
+          "query": {
+            "strtYymm": "202611",
+            "endYymm": "202611"
+          },
+          "collectedAt": "2026-12-17T00:52:04.870764+00:00",
+          "sha256": "73e2a46ebba3808859aba1211117ab6a738ed66285cad76b79b4c41276271c33",
+          "scope": "승인 시크릿을 사용한 실제 원응답; 서비스키는 저장하지 않음",
+          "checkedAt": "2026-12-17T00:55:00.550Z"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.data.go.kr/data/15101612/openapi.do",
+          "checkedAt": "2026-12-17T00:55:00.550Z",
+          "scope": "요청변수 serviceKey·strtYymm·endYymm·선택 cntyCd 네 개와 금액·국가분류 정의; 페이지 변수 미명시"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-17-trade-country.json",
+          "checkedAt": "2026-12-17T00:55:00.550Z",
+          "scope": "국가코드 필터 없는 2026-11 원응답 235행·235고유코드·705개 원달러 금액을 독립 파서로 대조하고, 원달러 전체 합산 후 반올림한 총계와 게시 상위40행·120금액 일치를 확인. 공식 명세는 비페이지형이며 totalCount는 미제공."
         }
       ],
       "issues": [
-        "11월 총계·공식 누계와 10월 정정 총계는 원출처 대조 완료입니다. 국가별 11월·다른 과거 월 전체는 미대조입니다.",
-        "국가별 상세의 10월 API 보관 수집일 11월16일과 이번 총계 원문 수집일12월15일을 분리합니다.",
-        "서버 응답이 과거 월이면 더 최신 공식 정적 보관본을 표시합니다. 원장의 부분 검증을 전체 verified로 승격하지 않습니다."
+        "이번 원응답235행과 게시상위40행은 대조 완료이며 다른 과거 월은 별도 범위입니다.",
+        "원API의 totalCount 미제공을 0건이나 페이지 누락으로 단정하지 않습니다.",
+        "게시본 수집12월16일·이번 원응답 수집/대조12월17일·총괄 공표12월15일을 구분합니다. 기존 게시 수치·수집일은 보존했습니다."
       ],
       "key": "/trade/",
       "url": "/trade/",
       "title": "국가별 수출입 대시보드",
       "primary": "society",
       "classification": "경제·사회",
-      "sourceHint": "총계11월 확정·국가별10월 보관본",
-      "nextAction": "이번 확정 공표 총괄 15값은 정정·새 판본 전 반복하지 않습니다. 기존 승인 원API 실행 경로가 확보되면 11월 국가별 전수 응답·달러 원값 총계·페이지 범위를 대조하고 국가별 최신월을 갱신합니다.",
+      "sourceHint": "11월 원응답235행·게시상위40행 대조",
+      "nextAction": "완료한 11월 원응답235행은 정정·값 지문 변경 전 반복하지 않습니다. 목표기간 중 9·10월의 변경 게시값은 기존 GitHub 읽기 전용 audit_month 실행으로 한 달씩 대조할 수 있습니다. 북한통계는12월22일 이후 실제 공표본 확인.",
       "previousReviews": [
         {
           "checkedAt": "2026-12-13T11:46:39.074805+00:00",
@@ -3280,9 +3304,26 @@
             "현재 게시 값(2026-10, 2026-11-16 수집·automated)은 마지막 원출처 대조(2026-10-16, 2026-09 값) 이후 바뀐 값이라 관세청 원응답 재대조가 필요합니다.",
             "11월분은 관세청이 12월 중순에 현행화하므로 아직 제공되지 않았습니다. 승인키 없이 추정값을 넣지 않습니다."
           ]
+        },
+        {
+          "source": {
+            "label": "관세청 11월 확정 공표 PDF·HWPX / 국가별 10월 API 보관본",
+            "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10186545&nttSnUrl=055104141f73c4536c59a69ad7fcddda",
+            "verification": "partially_verified"
+          },
+          "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+          "collectedAt": "2026-12-15T02:44:39.931Z",
+          "snapshotUpdatedAt": "2026-12-15T02:47:38.612511+00:00",
+          "dataPeriod": "전체 총계 2026-11·공식 누계 2026-01~11 / 국가별 상세 2026-10",
+          "issues": [
+            "11월 총계·공식 누계와 10월 정정 총계는 원출처 대조 완료입니다. 국가별 11월·다른 과거 월 전체는 미대조입니다.",
+            "국가별 상세의 10월 API 보관 수집일 11월16일과 이번 총계 원문 수집일12월15일을 분리합니다.",
+            "서버 응답이 과거 월이면 더 최신 공식 정적 보관본을 표시합니다. 원장의 부분 검증을 전체 verified로 승격하지 않습니다."
+          ],
+          "verifiedScope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존."
         }
       ],
-      "verifiedScope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존."
+      "verifiedScope": "국가코드 필터 없는 2026-11 원응답 235행·235고유코드·705개 원달러 금액을 독립 파서로 대조하고, 원달러 전체 합산 후 반올림한 총계와 게시 상위40행·120금액 일치를 확인. 공식 명세는 비페이지형이며 totalCount는 미제공."
     },
     {
       "source": {
