@@ -92,6 +92,12 @@ class AuditMode(unittest.TestCase):
         self.assertTrue(info["repositoryFilesUnchanged"])
         self.assertEqual(info["totals"],{"exp":3,"imp":1,"bal":2})
 
+    def test_nonpaged_response_does_not_invent_a_zero_count(self):
+        info=self.run_audit(self.response().replace("<totalCount>3</totalCount>",""))
+        self.assertIsNone(info["declaredCount"])
+        self.assertFalse(info["countProvided"])
+        self.assertTrue(info["scopeValidated"])
+
     def test_wrong_month_fails(self):
         with self.assertRaises(ValueError):self.run_audit(self.response("2026.10"))
 

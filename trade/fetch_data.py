@@ -126,7 +126,7 @@ def parse_month(raw):
 
 def fetch_month_response(service_key, ym):
     """해당 연월의 전체 국가 실적을 (총계, 국가행 리스트)로 반환. 미공표면 None."""
-    query = {"strtYymm": ym, "endYymm": ym, "numOfRows": "500", "pageNo": "1"}
+    query = {"strtYymm": ym, "endYymm": ym}
     headers = {"User-Agent": "stargateedu-dashboard", "Accept": "application/xml"}
     if PROXY_BASE:
         # 서울 리전 프록시 경유 — 인증키는 헤더로 전달(URL 로그 노출 방지)
@@ -166,9 +166,10 @@ def audit_month(service_key, ym, output_dir):
     root = ET.fromstring(raw)
     items = list(root.iter("item"))
     country_items = [x for x in items if "총계" not in (text(x,"statCd"),text(x,"statCdCntnKor1"),text(x,"year"))]
-    declared_count = int(root.findtext(".//totalCount") or "0")
+    count_text = root.findtext(".//totalCount")
+    declared_count = int(count_text) if count_text is not None and count_text.strip() else None
     scope_errors = []
-    if declared_count > 500 or declared_count not in (len(items), len(country_items)):
+    if len(items) > 500 or (declared_count is not None and declared_count not in (len(items), len(country_items))):
         scope_errors.append("declared_count_mismatch")
     years = sorted({text(x,"year") for x in country_items})
     if not years or any(re.sub(r"[^0-9]", "", y) != ym.replace("-", "") for y in years):
@@ -177,7 +178,10 @@ def audit_month(service_key, ym, output_dir):
     if before != after:
         raise ValueError("게시 파일 변경 감지")
     body = raw.encode("utf-8")
-    info = {"schemaVersion":1,"period":ym,"requestedAt":requested_at,"collectedAt":datetime.now(timezone.utc).isoformat(),"sourceUrl":API_URL,"query":{"strtYymm":ym.replace("-",""),"endYymm":ym.replace("-",""),"numOfRows":500,"pageNo":1},"requests":1,"usedExistingProxy":bool(PROXY_BASE),"declaredCount":declared_count,"sourceRows":len(items),"countryRows":len(country_items),"observedYears":years,"totals":result[0],"topCountryRows":len(result[1]),"rawSha256":hashlib.sha256(body).hexdigest(),"rawBytes":len(body),"repositoryFilesUnchanged":before==after}
+    info = {"schemaVersion":1,"period":ym,"requestedAt":requested_at,"collectedAt":datetime.now(timezone.utc).isoformat(),"sourceUrl":API_URL,"query":{"strtYymm":ym.replace("-",""),"endYymm":ym.replace("-","")},"requests":1,"usedExistingProxy":bool(PROXY_BASE),"declaredCount":declared_count,"sourceRows":len(items),"countryRows":len(country_items),"observedYears":years,"totals":result[0],"topCountryRows":len(result[1]),"rawSha256":hashlib.sha256(body).hexdigest(),"rawBytes":len(body),"repositoryFilesUnchanged":before==after}
+    info["countProvided"] = declared_count is not None
+    info["pagingContract"] = "Official service lists serviceKey, strtYymm, endYymm and optional cntyCd; no page parameters"
+    info["apiDocumentation"] = "https://www.data.go.kr/data/15101612/openapi.do"
     info["scopeValidated"] = not scope_errors
     info["validationErrors"] = scope_errors
     output.mkdir(parents=True,exist_ok=True)
