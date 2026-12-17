@@ -209,6 +209,7 @@ a{color:var(--acc); text-decoration:none} a:hover{text-decoration:underline}
 .id .avatar{width:62px;height:62px;border-radius:50%;background:var(--grad1);
   display:flex;align-items:center;justify-content:center;color:#0b1020;
   font-family:var(--font-display);font-weight:700;font-size:22px}
+.id img.avatar{object-fit:cover;object-position:center top;border:0;display:block;background:var(--line)}
 .id .meta .nm{font-family:var(--font-display);font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
 .id .meta .ro{font-size:12px;color:var(--sub);font-weight:500}
 .kv{display:grid;grid-template-columns:90px 1fr;row-gap:8px;column-gap:10px;font-size:13px}
@@ -625,6 +626,7 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
         <a class="chip" href="/research/p-vs-np/">P vs NP 난제 · 3-SAT 실험 ↗</a>
       </div>
       <div class="cta">
+        <a class="btn ghost" href="https://mirror-telescope-5ce.notion.site/Dongsoo-Jung-46553d892f84825691ac01f565b51e4c" target="_blank" rel="noopener noreferrer" data-analytics-label="대표 공개 프로필(노션) 새 창">노션 프로필 ↗</a>
         <a class="btn ghost" href="/strategy/">
           ↗ 전략 인사이트
         </a>
@@ -635,6 +637,11 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
           <span class="intro-replay-ic" aria-hidden="true">▶</span> 인트로 영상 보기
         </button>
       </div>
+      <a class="app-hero-banner zoom-hero-banner" href="/winter-class/#seminar" data-analytics-label="히어로 학부모 및 학생 설명회(ZOOM) 배너" aria-label="학부모 및 학생 설명회 ZOOM 12월 20일, 12월 27일 오후 7시 안내 보기">
+        <span class="app-hero-new">설명회</span>
+        <span class="app-hero-text"><b>학부모 및 학생 설명회 (ZOOM)</b><span>12/20(일) · 12/27(일) 19:00 · 실시간 온라인</span></span>
+        <span class="app-hero-go">안내 →</span>
+      </a>
       <a class="app-hero-banner zoom-hero-banner" href="/winter-class/" data-analytics-label="겨울방학 집중반 모집 공고">
         <span class="app-hero-new">모집</span>
         <span class="app-hero-text"><b>2027 시즌 겨울방학 집중반</b><span>KOI 중등부·고등부, 영재학교 대비 사전 상담</span></span>
@@ -666,7 +673,7 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
     </figure>
     <aside class="card">
       <div class="id">
-        <div class="avatar">별</div>
+        <img class="avatar" src="/assets/media/img/dongsoo-profile.png" width="62" height="62" alt="정동수 대표 프로필 사진" loading="lazy" decoding="async">
         <div class="meta">
           <div class="nm">별의문 · STARGATE</div>
           <div class="ro">Stargate Corp CEO · 도시공간 데이터 연구자</div>
@@ -678,6 +685,7 @@ var m=localStorage.getItem(k);if(m==='mobile'||m==='fold')r.classList.add('is-ap
         <dt>경력</dt><dd>공군 시설장교(서울공항 PM) · 공군참모총장상 · 토목기사</dd>
         <dt>교육</dt><dd>대치동 KOI 수학정보올림피아드 강사</dd>
       </dl>
+      <a class="btn ghost" style="margin-top:14px" href="https://mirror-telescope-5ce.notion.site/Dongsoo-Jung-46553d892f84825691ac01f565b51e4c" target="_blank" rel="noopener noreferrer" data-analytics-label="대표 공개 프로필(노션) 프로필 카드">공개 프로필 · 노션 ↗</a>
     </aside>
     </div>
   </section>
