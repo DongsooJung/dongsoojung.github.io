@@ -85,6 +85,7 @@
       try { u = new URL(href, location.origin); } catch (e) { continue; }
       for (var k in ctx) {
         if (!Object.prototype.hasOwnProperty.call(ctx, k)) continue;
+        if (k === 'course') continue; /* 희망 과정은 상담 페이지에서만 정한다 */
         if (!u.searchParams.get(k)) u.searchParams.set(k, ctx[k]);
       }
       a.setAttribute('href', u.pathname + (u.search ? u.search : ''));
