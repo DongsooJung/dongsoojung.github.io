@@ -42,7 +42,15 @@ export class VisitorAnalytics extends DurableObject {
       return next;
     });
   }
-  // 1:1 문의 게시판: 버킷별(windowMs 안에 max회) 요청 제한. 글 작성과 비밀번호 시도에 쓴다.
+  // 대표와의 전화상담: 신청 번호도 하나의 Durable Object에서만 증가시켜 겹치지 않게 한다.
+  async phoneConsultSequence() {
+    return this.ctx.storage.transaction(async storage => {
+      const next=(await storage.get('phoneConsultSequence') || 0)+1;
+      await storage.put('phoneConsultSequence',next);
+      return next;
+    });
+  }
+  // 1:1 문의 게시판·전화상담: 버킷별(windowMs 안에 max회) 요청 제한. 글 작성과 비밀번호 시도에 쓴다.
   async inquiryLimit(bucket,max,windowMs) {
     const now=Date.now();
     return this.ctx.storage.transaction(async storage => {

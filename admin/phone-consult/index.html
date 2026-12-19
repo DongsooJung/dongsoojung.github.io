@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-size=cover">
+  <title>대표 전화상담 관리 · STARGATE EDU</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="스타게이트에듀 대표와의 전화상담 신청 접수 관리 화면입니다.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+  <link rel="stylesheet" href="/inquiry/inquiry.css?v=20261219c">
+  <style>
+    .pc-list-head,.pc-row{display:grid;grid-template-columns:52px 68px 100px 120px 150px 150px minmax(0,1fr) 112px;gap:10px;align-items:center}
+    .pc-list-head{padding:10px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:600}
+    .pc-row{width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;padding:14px 4px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+    .pc-row:hover{background:var(--soft)}
+    .pc-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .pc-row .num,.pc-row .date{color:var(--sub);font-variant-numeric:tabular-nums}
+    .pc-row .msg{color:var(--sub)}
+    .pc-badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+    .pc-badge.new{color:var(--brand);background:#EEF1FA;border-color:#DCE2F5}
+    .pc-badge.done{color:var(--good);background:#EBF9F1;border-color:#BFE8D2}
+    .detail-grid{margin:16px 0 0;display:grid;gap:8px;font-size:14px}
+    .detail-grid div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+    .detail-grid b{color:var(--sub);font-weight:600;white-space:nowrap}
+    .detail-grid span{text-align:right;overflow-wrap:anywhere}
+    .detail-block{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+    .detail-block h3{margin:0 0 6px;font-size:13px;color:var(--sub)}
+    .notify-warn{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#FFF7E6;border:1px solid #FFE2A8;color:var(--warn);font-size:12.5px;overflow-wrap:anywhere}
+    .dialog-actions .primary{padding:10px 14px;font-size:13px}
+    @media (max-width:760px){
+      .pc-list-head{display:none}
+      .pc-row{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"num status date" "name name name" "phone phone phone" "when when topic" "msg msg msg";row-gap:5px;padding:13px 2px}
+      .pc-row .num{grid-area:num}.pc-row .status{grid-area:status}.pc-row .date{grid-area:date;justify-self:end}
+      .pc-row .name{grid-area:name;font-weight:700;font-size:15px}
+      .pc-row .phone{grid-area:phone}.pc-row .when{grid-area:when}.pc-row .topic{grid-area:topic;justify-self:end}
+      .pc-row .msg{grid-area:msg;white-space:normal}
+    }
+  </style>
+</head>
+<body class="is-admin">
+<header class="site-head">
+  <a class="brand" href="/">✦ STARGATE EDU</a>
+  <nav aria-label="주 메뉴">
+    <a href="/inquiry/">1:1 문의</a>
+    <a href="/admin/inquiry/">문의 관리</a>
+    <a href="/admin/phone-consult/" aria-current="page">전화상담 관리</a>
+    <a href="/admin/board/">방문자 게시판 관리</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">ADMIN · PHONE CONSULT</p>
+    <h1>대표 전화상담 관리</h1>
+    <p class="lead">홈페이지에서 접수된 대표 전화상담 신청을 확인하고 처리 상태를 바꿉니다. 이 화면은 Cloudflare Access 관리자 인증 뒤에서만 열립니다.</p>
+  </section>
+
+  <section class="board" aria-labelledby="board-title">
+    <div class="board-head">
+      <h2 id="board-title">접수된 전화상담 신청</h2>
+    </div>
+    <form id="filters" class="filters" role="search">
+      <label class="grow"><span class="sr-only">검색</span><input id="q" type="search" name="q" maxlength="50" placeholder="이름, 연락처, 상담 내용, 접수 번호 검색"></label>
+      <label><span class="sr-only">처리 상태</span><select id="status-filter" name="status"><option value="">전체 상태</option><option value="new">신규</option><option value="done">처리 완료</option></select></label>
+      <button type="submit">검색</button>
+    </form>
+    <p id="list-summary" class="summary" role="status" aria-live="polite">전화상담 신청 목록을 불러오고 있습니다.</p>
+    <div class="pc-list-head" aria-hidden="true">
+      <span>번호</span><span>상태</span><span>이름</span><span>연락처</span><span>희망 일시</span><span>주제</span><span>상담 내용</span><span>접수일</span>
+    </div>
+    <div id="list" class="list"></div>
+    <p id="empty" class="empty" hidden>접수된 전화상담 신청이 없습니다.</p>
+  </section>
+</main>
+<footer class="site-foot">
+  <span>© 2026 Stargate Corporation</span>
+  <span class="foot-links">
+    <a href="/admin/inquiry/">문의 관리</a> ·
+    <a href="/admin/board/">방문자 게시판 관리</a> ·
+    <a href="/">홈</a>
+  </span>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-head">
+    <div class="badges"><span id="detail-number" class="number-tag"></span><span id="detail-status-badge"></span></div>
+    <button type="button" class="quiet" data-close="detail">닫기</button>
+  </div>
+  <h2 id="detail-title"></h2>
+  <div class="detail-grid">
+    <div><b>연락처</b><span id="detail-phone"></span></div>
+    <div><b>통화 희망</b><span id="detail-when"></span></div>
+    <div><b>상담 주제</b><span id="detail-topic"></span></div>
+    <div><b>접수일</b><span id="detail-created"></span></div>
+    <div><b>유입 경로</b><span id="detail-source"></span></div>
+  </div>
+  <div class="detail-block"><h3>상담 내용</h3><p id="detail-message" style="margin:0"></p></div>
+  <p id="notify-warn" class="notify-warn" hidden></p>
+  <form id="note-form">
+    <label>처리 상태
+      <select id="admin-status"><option value="new">신규</option><option value="done">처리 완료</option></select>
+    </label>
+    <label>관리 메모
+      <textarea id="admin-note" rows="3" maxlength="1000" placeholder="통화 결과나 후속 안내를 기록해 주세요."></textarea>
+    </label>
+    <p id="note-status" class="form-status" role="status" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button type="submit" class="primary">저장</button>
+      <button type="button" id="delete" class="danger">삭제</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var WORKER_HOSTS = ['stargateedu.co.kr', 'www.stargateedu.co.kr'];
+  if (WORKER_HOSTS.indexOf(location.hostname) !== -1) {
+    location.replace('https://stargate.stargate8225.workers.dev/admin/phone-consult/' + location.hash);
+    return;
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var API = '/api/admin/phone-consult';
+  var current = null;
+  var busy = false;
+
+  function request(path, options) {
+    var opts = options || {};
+    var headers = new Headers(opts.headers || {});
+    if (opts.body) headers.set('Content-Type', 'application/json');
+    return fetch(API + path, { method: opts.method || 'GET', headers: headers, body: opts.body, cache: 'no-store' })
+      .then(function (response) {
+        return response.json().catch(function () { return null; }).then(function (data) {
+          if (!response.ok) throw new Error((data && data.error) || '요청을 처리하지 못했습니다.');
+          return data || {};
+        });
+      });
+  }
+
+  function pad(value) { return String(value).padStart(2, '0'); }
+  function formatDate(value, withTime) {
+    var date = new Date(value);
+    if (!value || isNaN(date.getTime())) return '-';
+    var day = date.getFullYear() + '.' + pad(date.getMonth() + 1) + '.' + pad(date.getDate());
+    if (!withTime) return day;
+    return day + ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+  }
+  function formatPhone(value) {
+    var digits = String(value || '').replace(/\D/g, '');
+    return digits.length === 11 ? digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7) : digits;
+  }
+  function slotLabel(slot) { return slot === '아무 때나' ? '시간 무관 (10~20시)' : String(slot || '').replace('-', ' ~ '); }
+  function badge(status) {
+    var el = document.createElement('span');
+    el.className = 'pc-badge ' + (status === 'done' ? 'done' : 'new');
+    el.textContent = status === 'done' ? '처리 완료' : '신규';
+    return el;
+  }
+  function span(className, text) {
+    var el = document.createElement('span');
+    el.className = className;
+    el.textContent = text == null || text === '' ? '-' : String(text);
+    return el;
+  }
+
+  function rowFor(item) {
+    var row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'pc-row';
+    row.dataset.id = item.id;
+    row.appendChild(span('num', item.number ? '#' + item.number : ''));
+    var status = document.createElement('span');
+    status.className = 'status';
+    status.appendChild(badge(item.status));
+    row.appendChild(status);
+    row.appendChild(span('name', item.name));
+    row.appendChild(span('phone', formatPhone(item.phone)));
+    row.appendChild(span('when', (item.preferredDate || '') + ' ' + slotLabel(item.preferredSlot)));
+    row.appendChild(span('topic', item.topic));
+    row.appendChild(span('msg', item.message || ''));
+    row.appendChild(span('date', formatDate(item.createdAt)));
+    row.addEventListener('click', function () { openDetail(item.id); });
+    return row;
+  }
+
+  function load() {
+    var params = new URLSearchParams();
+    var q = $('q').value.trim();
+    var status = $('status-filter').value;
+    if (q) params.set('q', q);
+    if (status) params.set('status', status);
+    $('list-summary').textContent = '전화상담 신청 목록을 불러오고 있습니다.';
+    return request(params.toString() ? '?' + params.toString() : '').then(function (data) {
+      var items = data.consultations || [];
+      $('list').replaceChildren();
+      for (var i = 0; i < items.length; i += 1) $('list').appendChild(rowFor(items[i]));
+      $('empty').hidden = items.length > 0;
+      $('list-summary').textContent = data.total ? '전체 ' + data.total + '건' : '접수된 전화상담 신청이 없습니다.';
+    }).catch(function (error) {
+      $('list-summary').textContent = error.message || '전화상담 신청 목록을 불러오지 못했습니다.';
+    });
+  }
+
+  function showDetail(item) {
+    current = item;
+    $('detail-number').textContent = item.number ? '#' + item.number : '';
+    $('detail-status-badge').replaceChildren(badge(item.status));
+    $('detail-title').textContent = item.name + ' 님';
+    $('detail-phone').textContent = formatPhone(item.phone);
+    $('detail-when').textContent = (item.preferredDate || '') + ' ' + slotLabel(item.preferredSlot);
+    $('detail-topic').textContent = item.topic || '-';
+    $('detail-created').textContent = formatDate(item.createdAt, true);
+    $('detail-source').textContent = item.source || '-';
+    $('detail-message').textContent = item.message || '상담 내용이 입력되지 않았습니다.';
+    $('admin-status').value = item.status === 'done' ? 'done' : 'new';
+    $('admin-note').value = item.adminNote || '';
+    $('note-status').textContent = '';
+    var warn = $('notify-warn');
+    if (item.notifyStatus && item.notifyStatus !== 'sent') {
+      var labels = { failed: '대표 알림 문자 발송 실패', not_configured: '문자 발송 설정 없음', pending: '문자 발송 처리 중', partial: '일부만 발송' };
+      warn.textContent = (labels[item.notifyStatus] || '알림 상태: ' + item.notifyStatus) + (item.notifyError ? ' · ' + item.notifyError : '') + ' · 접수 내용은 저장되어 있습니다.';
+      warn.hidden = false;
+    } else {
+      warn.hidden = true;
+    }
+    if (!$('detail').open) $('detail').showModal();
+  }
+
+  function openDetail(id) {
+    request('/' + encodeURIComponent(id)).then(function (data) {
+      showDetail(data.consultation);
+    }).catch(function (error) {
+      $('list-summary').textContent = error.message || '신청 내용을 열지 못했습니다.';
+    });
+  }
+
+  $('filters').addEventListener('submit', function (event) {
+    event.preventDefault();
+    load();
+  });
+  $('status-filter').addEventListener('change', load);
+  document.querySelectorAll('[data-close]').forEach(function (button) {
+    button.addEventListener('click', function (event) {
+      var target = $(event.currentTarget.getAttribute('data-close'));
+      if (target) target.close();
+    });
+  });
+
+  $('note-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!current || busy) return;
+    busy = true;
+    request('/' + encodeURIComponent(current.id), {
+      method: 'PATCH',
+      body: JSON.stringify({ status: $('admin-status').value, adminNote: $('admin-note').value })
+    }).then(function (data) {
+      showDetail(data.consultation);
+      $('note-status').textContent = '저장했습니다.';
+      return load();
+    }).catch(function (error) {
+      $('note-status').textContent = error.message || '저장하지 못했습니다.';
+    }).then(function () { busy = false; });
+  });
+
+  $('delete').addEventListener('click', function () {
+    if (!current || busy) return;
+    if (!window.confirm('이 전화상담 신청을 삭제할까요? 삭제 후 복구할 수 없습니다.')) return;
+    busy = true;
+    request('/' + encodeURIComponent(current.id), { method: 'DELETE' }).then(function () {
+      $('detail').close();
+      current = null;
+      return load();
+    }).catch(function (error) {
+      $('note-status').textContent = error.message || '삭제하지 못했습니다.';
+    }).then(function () { busy = false; });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
