@@ -21,7 +21,7 @@
 - 대표 수신번호: `PHONE_CONSULT_NOTIFY_PHONE` → 기본값 `01042668224`(대표 휴대폰).
 - 신청자 안내 문자: `PHONE_CONSULT_ACK=off`로 끌 수 있다. 기본값은 켜짐이며, 신청자 번호가 대표 수신번호와 같으면 중복 발송하지 않는다.
 - 필요한 Worker 환경: `SOLAPI_API_KEY`, `SOLAPI_API_SECRET`(기존 `SOLAPI SMS console` 워크플로가 설치한 시크릿). 둘이 없으면 접수만 저장하고 `notifyStatus=not_configured`로 남긴다.
-- **주의**: 솔라피 API 키에 IP 허용목록이 걸려 있으면 Cloudflare Worker의 아웃바운드 IP가 거부되어(`허용되지 않은 IP로 접근하고 있습니다`) `notifyStatus=failed`가 된다. 실제 발송이 되려면 솔라피 콘솔에서 해당 API 키의 IP 허용목록에 Cloudflare Worker IP를 추가하거나 IP 제한을 해제해야 한다. 해외·원격 브라우저 로그인은 솔라피가 차단하므로 국내 회선에서 console.solapi.com에 로그인해 설정한다.
+- **주의**: 솔라피는 2026-11 문자 전송자격인증제에 따라 문자 발송 권한이 있는 API Key에 직접 지정한 고정 공인 IP를 1개 이상 요구한다(모든 IP 허용 `0.0.0.0/0`과 클라우드 공급사 대역은 발송용 고정 IP로 인정하지 않는다). Cloudflare Worker는 공유·가변 아웃바운드 IP(예: `172.68.175.85`)를 쓰기 때문에 현재 API Key의 허용 IP에 걸리지 않으면 `허용되지 않은 IP로 접근하고 있습니다`로 거부되어 `notifyStatus=failed`가 된다. 실제 발송이 되려면 솔라피 콘솔(`API Key 관리`, 국내 회선 로그인·2차 인증 필요)에서 허용 IP를 관리하거나, 고정 공인 IP를 가진 중계 서버·함수를 통해 발송하도록 `notifyConsult()`의 호출 경로를 바꿔야 한다.
 
 ## 관리자 화면
 
