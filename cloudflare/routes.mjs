@@ -4,6 +4,7 @@ import { coarseRegion, MAX_IMPORT_BYTES, RequestError, isImportAuthorized, readP
 import { verifyAccessRequest } from './access.mjs';
 import { DASHBOARD_COLLECTOR_VERSION } from './dashboard-refresh.mjs';
 import { handleBoard } from './board.mjs';
+import { handleInquiry } from './inquiries.mjs';
 import { handleFirebaseAuth } from './firebase-auth.mjs';
 import { handleBlogVisitors } from './blog-visitors.mjs';
 
@@ -93,6 +94,7 @@ export async function handleRequest(request,env,options = {}) {
       return json(await object(env).siteAlertStatus());
     }
     if (path === '/api/admin/board' || path.startsWith('/api/admin/board/')) return handleBoard(request,env,{admin:true,...options.board});
+    if (path === '/api/admin/inquiries' || path.startsWith('/api/admin/inquiries/')) return handleInquiry(request,env,{admin:true,...options.inquiry});
     const method = guardedPath.startsWith('/api/admin/analytics/') ? guardedPath.slice('/api/admin/analytics/'.length) : '';
     if (!adminMethods.has(method)) return json({error:'Unknown analytics method'},404);
     if (request.method !== 'POST') return json({error:'Use POST for analytics'},405);
@@ -100,6 +102,7 @@ export async function handleRequest(request,env,options = {}) {
     catch(error) { return failure(error); }
   }
   if (path === '/api/board' || path.startsWith('/api/board/')) return handleBoard(request,env,options.board);
+  if (path === '/api/inquiries' || path.startsWith('/api/inquiries/')) return handleInquiry(request,env,options.inquiry);
   if (path.startsWith('/api/dashboards/')) {
     const origin = request.headers.get('origin'), name = path.slice('/api/dashboards/'.length);
     if (!allowedRequest(request)) return cors(json({error:'Cross-origin request rejected'},403),origin);

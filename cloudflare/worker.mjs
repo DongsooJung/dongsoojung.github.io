@@ -34,6 +34,27 @@ export class VisitorAnalytics extends DurableObject {
       return true;
     });
   }
+  // 1:1 문의 게시판: 글 번호는 하나의 Durable Object에서만 증가시켜 겹치지 않게 한다.
+  async inquirySequence() {
+    return this.ctx.storage.transaction(async storage => {
+      const next=(await storage.get('inquirySequence') || 0)+1;
+      await storage.put('inquirySequence',next);
+      return next;
+    });
+  }
+  // 1:1 문의 게시판: 버킷별(windowMs 안에 max회) 요청 제한. 글 작성과 비밀번호 시도에 쓴다.
+  async inquiryLimit(bucket,max,windowMs) {
+    const now=Date.now();
+    return this.ctx.storage.transaction(async storage => {
+      const key='inquiryLimit:'+String(bucket).slice(0,160);
+      const entry=await storage.get(key) || {count:0,reset:0};
+      if(!entry.reset || entry.reset<=now) { entry.count=0; entry.reset=now+Number(windowMs); }
+      if(entry.count>=Number(max)) return false;
+      entry.count+=1;
+      await storage.put(key,entry);
+      return true;
+    });
+  }
   async importHistory(payload) {
     try { return { status: 200, result: this.store.importHistory(await prepareHistoryImport(payload)) }; }
     catch (error) {

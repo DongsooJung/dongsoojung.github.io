@@ -41,6 +41,8 @@
     .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
     .count{float:right;font-weight:400;color:var(--muted);font-size:12.5px}
     .note{margin:18px 0 0;color:var(--muted);font-size:12.5px}
+    .board-link{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;text-align:center;font-size:14px}
+    .board-link a{color:var(--gold2);text-decoration:none}
     footer{margin:30px 0 0;padding:22px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
     [hidden]{display:none!important}
   </style>
@@ -55,6 +57,7 @@
   <main>
     <h1><span>이메일 인증</span> 문의</h1>
     <p class="lead">이메일 주소를 먼저 확인한 뒤 문의를 받습니다. 답변은 인증한 주소로 보내 드립니다.</p>
+    <p class="board-link"><a href="/inquiry/">1:1 문의 게시판에서 이메일 인증 없이 바로 문의 남기기 →</a></p>
 
     <ol class="progress" aria-label="진행 단계">
       <li id="p1" aria-current="step">1. 이메일 입력</li>
@@ -115,7 +118,7 @@
 
     <section class="card" id="done" hidden>
       <h2>문의가 접수되었습니다</h2>
-      <p class="hint" style="margin:0">인증하신 <b id="doneEmail"></b> 주소로 답변드리겠습니다. 급한 문의는 <a href="/callback/?from=contact">전화 상담 예약</a>을 이용해 주세요.</p>
+      <p class="hint" style="margin:0">인증하신 <b id="doneEmail"></b> 주소로 답변드리겠습니다. 급한 문의는 <a href="/callback/?from=contact">전화 상담 예약</a>을, 다른 문의는 <a href="/inquiry/">1:1 문의 게시판</a>을 이용해 주세요.</p>
     </section>
 
     <p class="note">인증 메일의 유효 시간이 지나면 처음부터 다시 진행해 주세요. 인증 정보는 문의를 보낸 뒤 바로 폐기되며, 이 브라우저에 저장하지 않습니다.</p>

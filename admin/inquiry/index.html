@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>1:1 문의 관리 · STARGATE EDU</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="스타게이트에듀 1:1 문의 게시판 관리 화면입니다.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+  <link rel="stylesheet" href="/inquiry/inquiry.css?v=20261219">
+</head>
+<body class="is-admin">
+<header class="site-head">
+  <a class="brand" href="/">✦ STARGATE EDU</a>
+  <nav aria-label="주 메뉴">
+    <a href="/inquiry/">1:1 문의</a>
+    <a href="/admin/inquiry/" aria-current="page">문의 관리</a>
+    <a href="/admin/board/">방문자 게시판 관리</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">ADMIN · 1:1 INQUIRY</p>
+    <h1>1:1 문의 관리</h1>
+    <p class="lead">접수된 문의를 확인하고 답변을 저장합니다. 답변을 저장하면 게시판 상태가 답변완료로 바뀝니다. 이 화면은 Cloudflare Access 관리자 인증 뒤에서만 열립니다.</p>
+  </section>
+
+  <section class="board" aria-labelledby="board-title">
+    <div class="board-head">
+      <h2 id="board-title">접수된 문의</h2>
+    </div>
+    <form id="filters" class="filters" role="search">
+      <label class="grow"><span class="sr-only">검색</span><input id="q" type="search" name="q" maxlength="50" placeholder="제목, 작성자, 연락처, 문의 번호 검색"></label>
+      <label><span class="sr-only">문의 유형</span><select id="type" name="type"><option value="">전체 유형</option><option value="수업/과외">수업/과외</option><option value="기업/B2B">기업/B2B</option><option value="결제/환불">결제/환불</option><option value="기술/기타">기술/기타</option></select></label>
+      <label><span class="sr-only">답변 상태</span><select id="status-filter" name="status"><option value="">전체 상태</option><option value="pending">답변대기</option><option value="answered">답변완료</option></select></label>
+      <button type="submit">검색</button>
+    </form>
+    <p id="list-summary" class="summary" role="status" aria-live="polite">문의 목록을 불러오고 있습니다.</p>
+    <div class="list-head" aria-hidden="true">
+      <span>번호</span><span>상태</span><span>유형</span><span>제목</span><span>작성자</span><span>연락처</span><span>작성일</span>
+    </div>
+    <div id="list" class="list"></div>
+    <p id="empty" class="empty" hidden>접수된 문의가 없습니다.</p>
+    <button id="more" type="button" class="more" hidden>더 보기</button>
+  </section>
+</main>
+<footer class="site-foot">
+  <span>© 2026 Stargate Corporation</span>
+  <span class="foot-links">
+    <a href="/inquiry/">1:1 문의 게시판</a> ·
+    <a href="/admin/board/">방문자 게시판 관리</a>
+  </span>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-head">
+    <div class="badges"><span id="detail-number" class="number-tag"></span><span id="detail-status-badge"></span><span id="detail-type" class="badge type"></span></div>
+    <button type="button" class="quiet" data-close="detail">닫기</button>
+  </div>
+  <h2 id="detail-title"></h2>
+  <p id="detail-meta" class="meta"></p>
+  <p id="admin-contact" class="admin-contact" hidden></p>
+  <p id="detail-body" class="body-text"></p>
+  <section id="answer-box" class="answer-box" hidden>
+    <h3>게시 중인 답변</h3>
+    <p id="detail-answer" class="body-text"></p>
+    <p id="detail-answered" class="meta"></p>
+  </section>
+  <form id="answer-form" hidden>
+    <label>관리자 답변
+      <textarea id="answer-text" name="answer" maxlength="5000" rows="7" placeholder="답변 내용을 입력해 주세요. 저장하면 문의자에게 게시판에 표시됩니다."></textarea>
+    </label>
+    <p id="answer-status" class="form-status" role="status" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button type="submit" class="primary">답변 저장</button>
+      <button type="button" id="delete" class="danger">문의 삭제</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/inquiry/inquiry.js?v=20261219"></script>
+</body>
+</html>

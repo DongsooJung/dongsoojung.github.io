@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>1:1 문의 게시판 · STARGATE EDU</title>
+  <meta name="description" content="스타게이트에듀 1:1 문의 게시판. 수업·과외, 기업·B2B, 결제·환불, 기술 문의를 홈페이지에서 비밀글로 남기고 답변 상태를 확인하세요.">
+  <link rel="canonical" href="https://stargateedu.co.kr/inquiry/">
+  <meta name="theme-color" content="#1B2A6B">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+  <link rel="stylesheet" href="/inquiry/inquiry.css?v=20261219">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/">✦ STARGATE EDU</a>
+  <nav aria-label="주 메뉴">
+    <a href="/">홈</a>
+    <a href="/inquiry/" aria-current="page">1:1 문의</a>
+    <a href="/board/">방문자 게시판</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">1:1 INQUIRY</p>
+    <h1>1:1 문의 게시판</h1>
+    <p class="lead">수업·과외, 기업·B2B, 결제·환불, 기술 문의를 홈페이지에서 바로 남기고 답변을 확인하세요.</p>
+    <ul class="points">
+      <li>비밀글로 작성하면 작성자와 스타게이트만 열람</li>
+      <li>게시판에서 답변 상태와 답변 내용 확인</li>
+      <li>카카오톡 없이 홈페이지에서 접수</li>
+    </ul>
+  </section>
+
+  <section class="board" aria-labelledby="board-title">
+    <div class="board-head">
+      <h2 id="board-title">문의 목록</h2>
+      <button id="write" type="button" class="primary" disabled>＋ 문의 작성</button>
+    </div>
+    <form id="filters" class="filters" role="search">
+      <label class="grow"><span class="sr-only">검색</span><input id="q" type="search" name="q" maxlength="50" placeholder="제목, 작성자, 문의 번호 검색"></label>
+      <label><span class="sr-only">문의 유형</span><select id="type" name="type"><option value="">전체 유형</option><option value="수업/과외">수업/과외</option><option value="기업/B2B">기업/B2B</option><option value="결제/환불">결제/환불</option><option value="기술/기타">기술/기타</option></select></label>
+      <label><span class="sr-only">답변 상태</span><select id="status-filter" name="status"><option value="">전체 상태</option><option value="pending">답변대기</option><option value="answered">답변완료</option></select></label>
+      <button type="submit">검색</button>
+    </form>
+    <p id="list-summary" class="summary" role="status" aria-live="polite">문의 목록을 불러오고 있습니다.</p>
+    <div class="list-head" aria-hidden="true">
+      <span>번호</span><span>상태</span><span>유형</span><span>제목</span><span>작성자</span><span>작성일</span>
+    </div>
+    <div id="list" class="list"></div>
+    <p id="empty" class="empty" hidden>등록된 문의가 없습니다. 첫 문의를 남겨 주세요.</p>
+    <button id="more" type="button" class="more" hidden>더 보기</button>
+    <p class="board-note">비밀글은 목록에 제목이 보이지 않습니다. 문의 번호와 작성할 때 설정한 비밀번호로 확인해 주세요. 사이트에 로그인한 상태에서 작성하면 내 문의는 비밀번호 없이 다시 볼 수 있습니다.</p>
+  </section>
+</main>
+<footer class="site-foot">
+  <span>© 2026 Stargate Corporation</span>
+  <span class="foot-links">
+    <a href="/">홈</a> ·
+    <a href="/contact/">이메일 인증 문의</a> ·
+    <a href="/consult/">상담 신청</a> ·
+    <a href="/callback/">전화 상담 예약</a> ·
+    <a href="/privacy.html">개인정보처리방침</a> ·
+    <a href="/admin/inquiry/" rel="nofollow">관리자</a>
+  </span>
+</footer>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="inquiry-form" novalidate>
+    <div class="dialog-head">
+      <h2 id="editor-title">문의 작성</h2>
+      <button type="button" class="quiet" data-close="editor">닫기</button>
+    </div>
+    <p id="member-note" class="member-note" hidden></p>
+    <label>문의 유형
+      <select id="f-type" name="type" required>
+        <option value="">선택해 주세요</option>
+        <option value="수업/과외">수업/과외</option>
+        <option value="기업/B2B">기업/B2B</option>
+        <option value="결제/환불">결제/환불</option>
+        <option value="기술/기타">기술/기타</option>
+      </select>
+    </label>
+    <label>제목
+      <input id="f-title" name="title" minlength="2" maxlength="100" required placeholder="문의 제목을 입력해 주세요">
+    </label>
+    <label>작성자
+      <input id="f-author" name="authorName" minlength="2" maxlength="30" required autocomplete="name" placeholder="이름 또는 닉네임">
+    </label>
+    <label>연락처 <span class="optional">(선택)</span>
+      <input id="f-contact" name="contact" maxlength="100" inputmode="email" autocomplete="email" placeholder="답변받을 이메일 또는 전화번호">
+    </label>
+    <label>문의 내용
+      <textarea id="f-body" name="body" minlength="5" maxlength="5000" rows="8" required placeholder="문의 내용을 적어 주세요. 학생 학년, 과목, 상황 등을 함께 적어 주시면 빠르게 답변드릴 수 있습니다."></textarea>
+    </label>
+    <div class="secret-box">
+      <label class="check"><input type="checkbox" id="f-secret" name="secret" checked> <span>비밀글로 작성 (작성자와 스타게이트만 열람)</span></label>
+      <label id="password-row">열람 비밀번호
+        <input type="password" id="f-password" name="password" minlength="4" maxlength="64" inputmode="numeric" autocomplete="new-password" placeholder="숫자 4자리 이상">
+        <span class="hint">문의 번호와 이 비밀번호로 본문과 답변을 확인합니다. 비밀번호를 잊으면 다시 볼 수 없으니 기억해 주세요.</span>
+      </label>
+    </div>
+    <label class="check consent"><input type="checkbox" id="f-consent" required> <span>문의 처리를 위해 작성자, 연락처, 문의 내용을 수집·이용하는 데 동의합니다. (<a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>)</span></label>
+    <div id="challenge" class="challenge"></div>
+    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    <button id="submit" type="submit" class="primary wide">문의 등록</button>
+  </form>
+</dialog>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-head">
+    <div class="badges"><span id="detail-number" class="number-tag"></span><span id="detail-status-badge"></span><span id="detail-type" class="badge type"></span></div>
+    <button type="button" class="quiet" data-close="detail">닫기</button>
+  </div>
+  <h2 id="detail-title"></h2>
+  <p id="detail-meta" class="meta"></p>
+  <p id="detail-body" class="body-text"></p>
+  <section id="answer-box" class="answer-box" hidden>
+    <h3>스타게이트 답변</h3>
+    <p id="detail-answer" class="body-text"></p>
+    <p id="detail-answered" class="meta"></p>
+  </section>
+  <form id="unlock-form" hidden>
+    <p class="lock-note">비밀글입니다. 작성할 때 설정한 비밀번호를 입력하면 본문과 답변을 볼 수 있습니다.</p>
+    <label>열람 비밀번호
+      <input type="password" id="unlock-password" maxlength="64" inputmode="numeric" autocomplete="off" required>
+    </label>
+    <p id="unlock-status" class="form-status" role="status" aria-live="polite"></p>
+    <button type="submit" class="primary wide">확인</button>
+  </form>
+</dialog>
+
+<script src="/assets/kakao-config.js"></script>
+<script src="/assets/kakao-auth.js"></script>
+<script src="/inquiry/inquiry.js?v=20261219"></script>
+</body>
+</html>
