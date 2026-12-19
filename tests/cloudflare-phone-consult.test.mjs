@@ -93,8 +93,8 @@ function envFor({ docs, options, limit = true, sequence = 0, noSolapi = false } 
   return { env, ...m };
 }
 
-function request(path = '', { method = 'GET', body, origin: reqOrigin = origin, admin = false } = {}) {
-  const headers = {};
+function request(path = '', { method = 'GET', body, origin: reqOrigin = origin, admin = false, headers: extraHeaders = {} } = {}) {
+  const headers = { ...extraHeaders };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (reqOrigin) headers.Origin = reqOrigin;
   return new Request(`${origin}${admin ? '/api/admin/phone-consult' : '/api/phone-consult'}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -209,7 +209,8 @@ test('creating a phone consult saves to Firestore and sends the Solapi notificat
 
 test('phone consult accepts the stargateedu.co.kr origin with CORS and Turnstile hostname', async () => {
   const m = envFor({ options: { challengeHostname: 'stargateedu.co.kr' } });
-  const response = await handlePhoneConsult(request('', { method: 'POST', body: validInput(), origin: siteOrigin }), m.env, { fetchFn: m.fetchFn });
+  // 정적 페이지(stargateedu.co.kr)에서 Worker로 가는 실제 브라우저 요청은 Sec-Fetch-Site: cross-site를 보낸다.
+  const response = await handlePhoneConsult(request('', { method: 'POST', body: validInput(), origin: siteOrigin, headers: { 'Sec-Fetch-Site': 'cross-site' } }), m.env, { fetchFn: m.fetchFn });
   assert.equal(response.status, 201);
   assert.equal(response.headers.get('access-control-allow-origin'), siteOrigin);
   assert.equal(response.headers.get('vary'), 'Origin');

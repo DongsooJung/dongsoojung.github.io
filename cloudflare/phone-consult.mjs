@@ -262,9 +262,10 @@ async function notifyConsult(env, data, number, fetchFn) {
 /* ---------------------------------------------------------------- 핸들러 */
 
 async function create(request, env, fetchFn, url) {
+  // 공개 화면은 stargateedu.co.kr(정적 페이지)에서 Worker API를 CORS로 호출하므로
+  // Origin 허용목록으로 막고, sec-fetch-site의 cross-site 값은 거부하지 않는다.
   const origin = request.headers.get('origin') || '';
   if (!ALLOWED_ORIGINS.has(origin)) fail(403, '홈페이지에서 다시 시도해 주세요.');
-  if (request.headers.get('sec-fetch-site') === 'cross-site') fail(403, '홈페이지에서 다시 시도해 주세요.');
   const value = await payload(request);
   const data = validatePhoneConsult(value);
   await verifyTurnstile(value, request, env, fetchFn, new URL(origin).hostname);
