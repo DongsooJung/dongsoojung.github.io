@@ -365,7 +365,6 @@
   }
 
   function initPublic() {
-    fillTypes('f-type');
     bindPublic();
     resolveMember().then(function (found) {
       if (!found) return;
