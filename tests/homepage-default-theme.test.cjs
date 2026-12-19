@@ -5,12 +5,19 @@ const test = require('node:test');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 
-test('homepage defaults to the white theme without overriding saved choices', () => {
-  // 다른 속성(예: data-font)이 추가되어도 기본 테마가 light 인지만 확인합니다.
-  assert.match(html, /<html lang="ko" data-theme="light"(?:\s[^>]*)?>/);
+test('homepage uses the fixed editorial monochrome theme without a theme toggle', () => {
+  // Editorial Mono: white paper (#FFFFFF) on ink (#111111) is fixed; there is no dark mode switch.
+  assert.match(html, /<html lang="ko"(?:\s[^>]*)?>/);
   assert.match(html, /<meta name="theme-color" content="#ffffff">/);
-  assert.match(html, /themes\.includes\(saved\) \? saved : 'light'/);
-  assert.match(html, /document\.documentElement\.dataset\.theme = 'light'/);
-  assert.match(html, /themes\.includes\(theme\) \? theme : 'light'/);
-  assert.doesNotMatch(html, /prefers-color-scheme: light/);
+  assert.match(html, /--paper:#FFFFFF;/);
+  assert.match(html, /--ink:#111111;/);
+  assert.match(html, /background:var\(--paper\)/);
+  assert.match(html, /color:var\(--ink\)/);
+
+  // The legacy light/dark theme toggle and saved-theme logic must stay removed.
+  assert.doesNotMatch(html, /data-theme\s*=/);
+  assert.doesNotMatch(html, /prefers-color-scheme/);
+  assert.doesNotMatch(html, /themes\.includes\(/);
+  assert.doesNotMatch(html, /dataset\.theme/);
+  assert.doesNotMatch(html, /theme-boot\.js|data-theme-toggle|localStorage/);
 });
