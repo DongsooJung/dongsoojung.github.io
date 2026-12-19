@@ -58,7 +58,6 @@ h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.25;letter-spacing:-.03e
 .row .date,.row .num{color:var(--sub);font-variant-numeric:tabular-nums;font-size:13px}
 .row .author{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .contact{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
-.row .num{grid-area:num}.row .status{grid-area:status}.row .type{grid-area:type}.row .title{grid-area:title}.row .author{grid-area:author}.row .date{grid-area:date}.row .contact{grid-area:contact}
 .lock{display:inline-flex;align-items:center;vertical-align:-2px;color:var(--sub)}
 .is-admin .list-head,.is-admin .row{grid-template-columns:52px 86px 86px minmax(0,1fr) 90px 150px 100px}
 
@@ -115,6 +114,7 @@ label.check input{flex:none;width:19px;height:19px;margin:2px 0 0;padding:0}
   .list-head{display:none}
   .list{border-top:1px solid var(--line)}
   .row{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"num status type" "title title title" "author date date";row-gap:5px;padding:13px 2px}
+  .row .num{grid-area:num}.row .status{grid-area:status}.row .type{grid-area:type}.row .title{grid-area:title}.row .author{grid-area:author}.row .date{grid-area:date}.row .contact{grid-area:contact}
   .row .type{justify-self:start}
   .row .title{white-space:normal;font-size:15px;margin-top:2px}
   .row .date{justify-self:end}
