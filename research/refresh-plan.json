@@ -1043,26 +1043,43 @@
         },
         "/trade/": {
           "status": "needs_review",
-          "checkedAt": "2026-12-17T23:40:57.593751+00:00",
-          "audit": "/research/source-reviews/2026-12-18-trade-september.json",
-          "nextAction": "완료한9월·11월 범위는 정정·값지문 변경 전 반복하지 않습니다. 다음10월 미완료 국가별 범위는 기존GitHub audit_month 읽기전용모드로 대조합니다. 북한통계는12월22일이후 실제 공표본 확인.",
+          "checkedAt": "2026-12-19T01:00:46.644600+00:00",
+          "audit": "/research/source-reviews/2026-12-19-trade-october.json",
+          "nextAction": "목표9·10·11월 국가별 완료범위는 정정·값지문 변경 전 반복하지 않습니다. 다른 과거 전체시계열은 미검증으로 구분하고 임의로verified 승격하지 않습니다. 북한통계는12월22일이후 실제공표본 확인. 그전에는 새 원문·판본·접근변화가 확인된 독립미완료 범위만 진행합니다.",
           "previousResult": {
             "status": "needs_review",
-            "checkedAt": "2026-12-17T00:55:00.550Z",
-            "audit": "/research/source-reviews/2026-12-17-trade-country.json",
-            "nextAction": "완료한 11월 원응답235행은 정정·값 지문 변경 전 반복하지 않습니다. 목표기간 중 9·10월의 변경 게시값은 기존 GitHub 읽기 전용 audit_month 실행으로 한 달씩 대조할 수 있습니다. 북한통계는12월22일 이후 실제 공표본 확인.",
+            "checkedAt": "2026-12-17T23:40:57.593751+00:00",
+            "audit": "/research/source-reviews/2026-12-18-trade-september.json",
+            "nextAction": "완료한9월·11월 범위는 정정·값지문 변경 전 반복하지 않습니다. 다음10월 미완료 국가별 범위는 기존GitHub audit_month 읽기전용모드로 대조합니다. 북한통계는12월22일이후 실제 공표본 확인.",
             "previousResult": {
               "status": "needs_review",
-              "checkedAt": "2026-12-15T02:47:38.612511+00:00",
-              "audit": "/research/source-reviews/2026-12-15-trade.json",
-              "nextAction": "이번 확정 공표 총괄 15값은 정정·새 판본 전 반복하지 않습니다. 기존 승인 원API 실행 경로가 확보되면 11월 국가별 전수 응답·달러 원값 총계·페이지 범위를 대조하고 국가별 최신월을 갱신합니다.",
+              "checkedAt": "2026-12-17T00:55:00.550Z",
+              "audit": "/research/source-reviews/2026-12-17-trade-country.json",
+              "nextAction": "완료한 11월 원응답235행은 정정·값 지문 변경 전 반복하지 않습니다. 목표기간 중 9·10월의 변경 게시값은 기존 GitHub 읽기 전용 audit_month 실행으로 한 달씩 대조할 수 있습니다. 북한통계는12월22일 이후 실제 공표본 확인.",
               "previousResult": {
-                "status": "verified",
-                "checkedAt": "2026-10-16T10:33:48.637Z",
-                "audit": "/research/source-reviews/2026-10-21-acceptance.json",
-                "nextAction": "현재 게시본의 해당 공식 원문을 다시 대조한 때만 verified로 승격. 확인일·수집일로 자료 기준을 대체하지 않음."
+                "status": "needs_review",
+                "checkedAt": "2026-12-15T02:47:38.612511+00:00",
+                "audit": "/research/source-reviews/2026-12-15-trade.json",
+                "nextAction": "이번 확정 공표 총괄 15값은 정정·새 판본 전 반복하지 않습니다. 기존 승인 원API 실행 경로가 확보되면 11월 국가별 전수 응답·달러 원값 총계·페이지 범위를 대조하고 국가별 최신월을 갱신합니다.",
+                "previousResult": {
+                  "status": "verified",
+                  "checkedAt": "2026-10-16T10:33:48.637Z",
+                  "audit": "/research/source-reviews/2026-10-21-acceptance.json",
+                  "nextAction": "현재 게시본의 해당 공식 원문을 다시 대조한 때만 verified로 승격. 확인일·수집일로 자료 기준을 대체하지 않음."
+                },
+                "scope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존.",
+                "modules": {
+                  "novemberAggregateRelease": {
+                    "status": "verified",
+                    "values": 15,
+                    "audit": "/research/source-reviews/2026-12-15-trade.json"
+                  },
+                  "novemberCountryDetails": {
+                    "status": "pending"
+                  }
+                }
               },
-              "scope": "2026-12-15 확정 공표의 총괄 원표 5기간×3지표 15값을 PDF 1쪽·HWPX 독립 셀과 대조. 10월 총계 정정·11월 총계·공식 누계 반영, 국가별 상세는 기존 10월 보존.",
+              "scope": "국가코드 필터 없는 2026-11 원응답 235행·235고유코드·705개 원달러 금액을 독립 파서로 대조하고, 원달러 전체 합산 후 반올림한 총계와 게시 상위40행·120금액 일치를 확인. 공식 명세는 비페이지형이며 totalCount는 미제공.",
               "modules": {
                 "novemberAggregateRelease": {
                   "status": "verified",
@@ -1070,11 +1087,20 @@
                   "audit": "/research/source-reviews/2026-12-15-trade.json"
                 },
                 "novemberCountryDetails": {
+                  "status": "verified",
+                  "sourceRows": 235,
+                  "rawAmounts": 705,
+                  "publishedRows": 40,
+                  "publishedAmounts": 120,
+                  "scope": "비페이지형 API의 반환 전행과 게시 상위40행 대조",
+                  "audit": "/research/source-reviews/2026-12-17-trade-country.json"
+                },
+                "otherPeriods": {
                   "status": "pending"
                 }
               }
             },
-            "scope": "국가코드 필터 없는 2026-11 원응답 235행·235고유코드·705개 원달러 금액을 독립 파서로 대조하고, 원달러 전체 합산 후 반올림한 총계와 게시 상위40행·120금액 일치를 확인. 공식 명세는 비페이지형이며 totalCount는 미제공.",
+            "scope": "2026-09 비페이지형 API의 반환237행·237고유 국가/지역코드·711개 원달러 금액과 전체합, 게시상위40행·120금액을 독립 XML/Decimal로 대조. 변경0개. 완료한11월 범위는 반복하지 않음. 기존11월235행 대조는12월17일 기록을 보존.",
             "modules": {
               "novemberAggregateRelease": {
                 "status": "verified",
@@ -1092,10 +1118,21 @@
               },
               "otherPeriods": {
                 "status": "pending"
+              },
+              "septemberCountryDetails": {
+                "status": "verified",
+                "sourceRows": 237,
+                "rawAmounts": 711,
+                "publishedRows": 40,
+                "publishedAmounts": 120,
+                "audit": "/research/source-reviews/2026-12-18-trade-september.json"
+              },
+              "octoberCountryDetails": {
+                "status": "pending"
               }
             }
           },
-          "scope": "2026-09 비페이지형 API의 반환237행·237고유 국가/지역코드·711개 원달러 금액과 전체합, 게시상위40행·120금액을 독립 XML/Decimal로 대조. 변경0개. 완료한11월 범위는 반복하지 않음. 기존11월235행 대조는12월17일 기록을 보존.",
+          "scope": "2026-10 비페이지형 API의 반환235행·235고유 국가/지역코드·705개 원달러 금액과 전체합, 게시상위40행·120금액을 독립 XML/Decimal로 대조. 변경0개. 기존9·11월 및12월15일 공표 원표는 반복하지 않음. 기존9월237행·11월235행은 각 이전 감사기록을 보존.",
           "modules": {
             "novemberAggregateRelease": {
               "status": "verified",
@@ -1112,7 +1149,8 @@
               "audit": "/research/source-reviews/2026-12-17-trade-country.json"
             },
             "otherPeriods": {
-              "status": "pending"
+              "status": "pending",
+              "scope": "목표9·10·11월 이외의 과거전체기간"
             },
             "septemberCountryDetails": {
               "status": "verified",
@@ -1123,7 +1161,21 @@
               "audit": "/research/source-reviews/2026-12-18-trade-september.json"
             },
             "octoberCountryDetails": {
-              "status": "pending"
+              "status": "verified",
+              "sourceRows": 235,
+              "rawAmounts": 705,
+              "publishedRows": 40,
+              "publishedAmounts": 120,
+              "audit": "/research/source-reviews/2026-12-19-trade-october.json"
+            },
+            "targetCountryPeriods": {
+              "status": "verified",
+              "periods": [
+                "2026-09",
+                "2026-10",
+                "2026-11"
+              ],
+              "scope": "각 월의 반환전행·게시상위40행, 각 원응답 수집시점의 범위"
             }
           }
         },
@@ -1697,7 +1749,7 @@
           "Tourism not re-fetched before October26; original checkedAt retained"
         ]
       },
-      "nextAction": "완료한9월·11월 범위는 정정·값지문 변경 전 반복하지 않습니다. 다음10월 미완료 국가별 범위는 기존GitHub audit_month 읽기전용모드로 대조합니다. 북한통계는12월22일이후 실제 공표본 확인.",
+      "nextAction": "목표9·10·11월 국가별 완료범위는 정정·값지문 변경 전 반복하지 않습니다. 다른 과거 전체시계열은 미검증으로 구분하고 임의로verified 승격하지 않습니다. 북한통계는12월22일이후 실제공표본 확인. 그전에는 새 원문·판본·접근변화가 확인된 독립미완료 범위만 진행합니다.",
       "sourceFollowups": [
         {
           "id": "source-followup-1-20261021",
@@ -3609,6 +3661,22 @@
               "Eleven collector/source tests and fifteen catalog/hub tests passed; successful read-only run updated no published data files",
               "One-page review PDF passed text, links and visual review"
             ]
+          }
+        },
+        {
+          "id": "trade-october-20261219",
+          "status": "partial",
+          "keys": [
+            "/trade/"
+          ],
+          "checkedAt": "2026-12-19T01:00:46.644600+00:00",
+          "audit": "/research/source-reviews/2026-12-19-trade-october.json",
+          "outcome": "october_235_raw_country_rows_and_40_published_rows_matched_target_periods_complete_history_pending",
+          "release": {
+            "branch": "codex/trade-october-20261219",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/trade/",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-12-19-trade-october.json"
           }
         }
       ],
