@@ -309,6 +309,9 @@ test('secret view checks the password hash, is throttled and rejects cross-origi
   assert.equal(correct.status, 200);
   const value = await correct.json();
   assert.equal(value.locked, false);
+  assert.equal(value.inquiry.title, '비밀 제목');
+  assert.equal(value.inquiry.authorName, '홍길동');
+  assert.equal(value.inquiry.mine, false);
   assert.equal(value.inquiry.body, '비밀 본문');
   assert.equal(value.inquiry.answer, '답변');
   assert.equal((await handleInquiry(request('/secA/view', { method: 'POST', body: { password: '1234' }, origin: 'https://evil.invalid' }), m.env, { fetchFn: m.fetchFn })).status, 403);

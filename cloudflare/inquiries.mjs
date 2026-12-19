@@ -111,7 +111,7 @@ const authorKeyOf = doc => text(doc, 'authorKey');
 const statusOf = doc => text(doc, 'answer').trim() ? 'answered' : 'pending';
 const sortKey = doc => `${text(doc, 'createdAt')}|${idOf(doc)}`;
 
-function publicMeta(doc, mine = false) {
+function publicMeta(doc, mine = false, reveal = mine) {
   const secret = flag(doc, 'secret');
   return {
     id: idOf(doc),
@@ -120,15 +120,15 @@ function publicMeta(doc, mine = false) {
     status: statusOf(doc),
     secret,
     mine,
-    title: secret && !mine ? '' : text(doc, 'title'),
-    authorName: mine ? text(doc, 'authorName') : maskName(text(doc, 'authorName')),
+    title: secret && !reveal ? '' : text(doc, 'title'),
+    authorName: reveal ? text(doc, 'authorName') : maskName(text(doc, 'authorName')),
     createdAt: text(doc, 'createdAt'),
     updatedAt: text(doc, 'updatedAt'),
     answeredAt: text(doc, 'answeredAt')
   };
 }
-function publicDetail(doc, mine = false) {
-  return { ...publicMeta(doc, mine), body: text(doc, 'body'), answer: text(doc, 'answer') };
+function publicDetail(doc, mine = false, reveal = mine) {
+  return { ...publicMeta(doc, mine, reveal), body: text(doc, 'body'), answer: text(doc, 'answer') };
 }
 function adminMeta(doc) {
   return {
@@ -361,7 +361,8 @@ async function viewInquiry(request, env, fetchFn, url, id) {
   const password = typeof value.password === 'string' ? value.password : '';
   if (!password || password.length > 64) fail(400, '비밀번호를 입력해 주세요.');
   if (!await matchPassword(password, text(doc, 'passwordSalt'), text(doc, 'passwordHash'))) fail(403, '비밀번호가 맞지 않습니다.');
-  return json({ inquiry: publicDetail(doc, mine), locked: false });
+  // 비밀번호를 통과한 열람자에게는 원래 제목·작성자 이름까지 보여 준다(내 문의 표시는 하지 않는다).
+  return json({ inquiry: publicDetail(doc, mine, true), locked: false });
 }
 
 async function adminItem(request, env, fetchFn, url, id) {
