@@ -243,6 +243,63 @@ h1,h2,h3{margin:0}
 .contact-actions li:first-child a{font-size:15px}
 .contact-actions .arr{font-family:var(--mono);font-weight:500;color:var(--sub)}
 
+/* ── 07 Quick inquiry (인라인 문의 양식) ───────────────────── */
+.quick-inquiry{margin-top:40px;padding-top:28px;border-top:1px solid var(--rule)}
+.quick-inquiry [hidden]{display:none!important}
+.qi-head{max-width:52em;margin-bottom:24px}
+.qi-kicker{margin-bottom:8px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+.quick-inquiry h3{margin-bottom:10px;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.qi-lead{font-size:13.5px;line-height:1.7;color:var(--sub)}
+.qi-form{display:grid;gap:18px}
+.qi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.qi-field{display:block;min-width:0;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.qi-optional{font-weight:500;color:var(--muted)}
+.qi-field input,.qi-field select,.qi-field textarea{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid var(--hair);border-radius:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans);letter-spacing:-.01em;appearance:none;-webkit-appearance:none}
+.qi-field select{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.qi-field textarea{min-height:132px;resize:vertical}
+.qi-field input::placeholder,.qi-field textarea::placeholder{color:#8b8b8b}
+.qi-field input:focus,.qi-field select:focus,.qi-field textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.qi-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:end}
+.qi-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.6;color:var(--sub);cursor:pointer}
+.qi-check input{flex:none;width:16px;height:16px;margin:3px 0 0;accent-color:var(--ink)}
+.qi-consent{padding-top:14px;border-top:1px solid var(--hair)}
+.qi-consent a{font-weight:600;border-bottom:1px solid var(--ink)}
+.qi-challenge{min-height:0}
+.qi-status{font-size:13px;font-weight:600;line-height:1.6;color:var(--ink)}
+.qi-status.error{color:#9c3344}
+.qi-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.qi-submit{cursor:pointer;font-family:var(--sans)}
+.qi-submit[disabled]{opacity:.5;cursor:not-allowed}
+.qi-success{padding:22px 24px;border:1px solid var(--rule);background:var(--wash)}
+.qi-success-kicker{margin-bottom:6px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+.qi-success-title{margin-bottom:8px;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.35;letter-spacing:-.015em}
+.qi-success-note{margin-bottom:18px;font-size:13.5px;line-height:1.7;color:var(--sub)}
+.qi-again{cursor:pointer;background:none;border:0;border-bottom:1px solid var(--ink);padding:3px 0;font-family:var(--sans)}
+
+/* ── Floating quick inquiry ───────────────────────────────── */
+.quick-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.quick-fab [hidden]{display:none!important}
+.quick-fab-button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:700 13.5px/1 var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.16);transition:background .15s ease,color .15s ease}
+.quick-fab-button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--paper);transition:background .15s ease}
+.quick-fab-button:hover,.quick-fab-button[aria-expanded="true"]{background:var(--paper);color:var(--ink)}
+.quick-fab-button:hover::before,.quick-fab-button[aria-expanded="true"]::before{background:var(--ink)}
+.quick-fab-menu{width:236px;border:1px solid var(--rule);background:var(--paper);box-shadow:0 12px 36px rgba(0,0,0,.14)}
+.quick-fab-menu a{display:block;padding:11px 14px;border-bottom:1px solid var(--hair);font-size:13.5px;font-weight:700;line-height:1.4}
+.quick-fab-menu a:last-child{border-bottom:0}
+.quick-fab-menu a:hover{background:var(--wash)}
+.qfm-kicker{display:block;margin-bottom:2px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;color:var(--muted)}
+@media (max-width:760px){
+  .quick-inquiry{margin-top:32px;padding-top:22px}
+  .quick-inquiry h3{font-size:22px}
+  .qi-row,.qi-options{grid-template-columns:minmax(0,1fr);gap:16px}
+  .qi-actions .qi-submit{width:100%}
+  .quick-inquiry .link-more{width:auto;margin:0;border-bottom:1px solid var(--ink)}
+  .quick-fab{right:14px;bottom:14px}
+  .quick-fab-button{min-height:44px;padding:0 16px;font-size:13px}
+}
+.site-footer{padding-bottom:86px}
+@media print{.quick-fab{display:none}}
+
 /* ── Footer ───────────────────────────────────────────────── */
 .site-footer{margin-top:76px;border-top:1px solid var(--rule);padding:34px 0 30px;color:var(--sub);font-size:12px;line-height:1.8}
 .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--hair)}
@@ -394,6 +451,7 @@ h1,h2,h3{margin:0}
       <div class="hero-actions">
         <a href="https://stargateedu.co.kr/research/" class="btn">연구 대시보드 →</a>
         <a href="https://stargateedu.co.kr/strategy/" class="btn">전략 인사이트 →</a>
+        <a href="https://stargateedu.co.kr/inquiry/" class="btn">1:1 문의하기 →</a>
         <a href="https://stargateedu.co.kr/assets/video/stargate_intro_10s.mp4" class="link-more">인트로 영상 보기 ↗</a>
       </div>
     </div>
@@ -816,6 +874,63 @@ h1,h2,h3{margin:0}
         <li><a href="https://stargateedu.co.kr/callback/?from=home"><span>대표와의 전화상담</span><span class="arr" aria-hidden="true">→</span></a></li>        <li><a href="https://stargateedu.co.kr/consult/"><span>카카오 로그인으로 상담 신청</span><span class="arr" aria-hidden="true">→</span></a></li>        <li><a href="https://open.kakao.com/o/suuKwjTi" target="_blank" rel="noopener noreferrer"><span>대표와 1:1 오픈카톡</span><span class="arr" aria-hidden="true">↗</span></a></li>        <li><a href="https://open.kakao.com/o/gp59rISi" target="_blank" rel="noopener noreferrer"><span>그룹 오픈채팅 참여</span><span class="arr" aria-hidden="true">↗</span></a></li>        <li><a href="https://pf.kakao.com/_wJpen" target="_blank" rel="noopener noreferrer"><span>카카오톡 채널</span><span class="arr" aria-hidden="true">↗</span></a></li>        <li><a href="https://cafe.naver.com/stargateedu" target="_blank" rel="noopener noreferrer"><span>네이버 카페</span><span class="arr" aria-hidden="true">↗</span></a></li>        <li><a href="https://stargateedu.co.kr/board/"><span>방문자 게시판</span><span class="arr" aria-hidden="true">→</span></a></li>
       </ol>
     </div>
+
+    <div class="quick-inquiry" id="quick-inquiry" aria-labelledby="quick-inquiry-title">
+      <div class="qi-head">
+        <p class="qi-kicker">QUICK INQUIRY</p>
+        <h3 id="quick-inquiry-title">빠른 문의 남기기</h3>
+        <p class="qi-lead">다른 페이지로 이동하지 않고 이 화면에서 바로 문의를 접수합니다. 접수한 문의는 1:1 문의 게시판에서 문의 번호와 비밀번호로 확인할 수 있습니다.</p>
+      </div>
+      <form id="quick-inquiry-form" class="qi-form" novalidate>
+        <div class="qi-row">
+          <label class="qi-field">문의 유형
+            <select id="qi-type" name="type" required>
+              <option value="">선택해 주세요</option>
+              <option value="수업/과외">수업/과외</option>
+              <option value="기업/B2B">기업/B2B</option>
+              <option value="결제/환불">결제/환불</option>
+              <option value="기술/기타">기술/기타</option>
+            </select>
+          </label>
+          <label class="qi-field">작성자
+            <input id="qi-author" name="authorName" minlength="2" maxlength="30" required autocomplete="name" placeholder="이름 또는 닉네임">
+          </label>
+        </div>
+        <div class="qi-row">
+          <label class="qi-field">제목
+            <input id="qi-title" name="title" minlength="2" maxlength="100" required placeholder="문의 제목">
+          </label>
+          <label class="qi-field">연락처 <span class="qi-optional">(선택)</span>
+            <input id="qi-contact" name="contact" maxlength="100" autocomplete="email" placeholder="답변받을 이메일 또는 전화번호">
+          </label>
+        </div>
+        <label class="qi-field">문의 내용
+          <textarea id="qi-body" name="body" minlength="5" maxlength="5000" rows="5" required placeholder="문의 내용을 적어 주세요. 학생 학년, 과목, 상황을 함께 적어 주시면 빠르게 답변드립니다."></textarea>
+        </label>
+        <div class="qi-options">
+          <label class="qi-check"><input type="checkbox" id="qi-secret" name="secret" checked> <span>비밀글로 작성 (작성자와 스타게이트만 열람)</span></label>
+          <label class="qi-field" id="qi-password-row">열람 비밀번호
+            <input type="password" id="qi-password" name="password" minlength="4" maxlength="64" inputmode="numeric" autocomplete="new-password" placeholder="숫자·문자 4자 이상">
+          </label>
+        </div>
+        <label class="qi-check qi-consent"><input type="checkbox" id="qi-consent" required> <span>문의 처리를 위해 작성자, 연락처, 문의 내용을 수집·이용하는 데 동의합니다. (<a href="https://stargateedu.co.kr/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>)</span></label>
+        <div id="qi-challenge" class="qi-challenge"></div>
+        <p id="qi-status" class="qi-status" role="status" aria-live="polite"></p>
+        <div class="qi-actions">
+          <button type="submit" id="qi-submit" class="btn qi-submit">문의 접수하기 →</button>
+          <a href="https://stargateedu.co.kr/inquiry/" class="link-more">1:1 문의 게시판에서 보기 ↗</a>
+        </div>
+      </form>
+      <div id="qi-success" class="qi-success" hidden>
+        <p class="qi-success-kicker">RECEIVED</p>
+        <p class="qi-success-title" id="qi-success-title"></p>
+        <p class="qi-success-note" id="qi-success-note"></p>
+        <div class="qi-actions">
+          <a href="https://stargateedu.co.kr/inquiry/" class="btn">1:1 문의 게시판에서 확인 →</a>
+          <button type="button" class="link-more qi-again" id="qi-again">새 문의 작성</button>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -834,6 +949,16 @@ h1,h2,h3{margin:0}
     </div>
   </footer>
 <script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
+<div class="quick-fab" id="quick-fab">
+  <div class="quick-fab-menu" id="quick-fab-menu" hidden>
+    <a href="#customer-care" data-fab-action="form"><span class="qfm-kicker">THIS PAGE</span>빠른 문의 남기기</a>
+    <a href="https://stargateedu.co.kr/inquiry/"><span class="qfm-kicker">BOARD</span>1:1 문의 게시판</a>
+    <a href="https://stargateedu.co.kr/callback/?from=home"><span class="qfm-kicker">CALLBACK</span>대표와의 전화상담</a>
+    <a href="https://stargateedu.co.kr/consult/"><span class="qfm-kicker">KAKAO</span>카카오톡 상담 신청</a>
+  </div>
+  <button type="button" class="quick-fab-button" id="quick-fab-button" aria-expanded="false" aria-controls="quick-fab-menu">문의 · 상담</button>
+</div>
+<script src="/assets/quick-inquiry.js?v=20261220-quick-1" defer></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));

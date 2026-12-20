@@ -118,6 +118,9 @@ a{color:var(--acc); text-decoration:none} a:hover{text-decoration:underline}
 .instructor .kv dt{color:var(--muted)} .instructor .kv dd{margin:0;color:var(--ink)}
 
 /* Footer */
+.inquiry-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cta-box .inquiry-actions{justify-content:center}
+.inquiry-actions .btn{font-size:14px}
 footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 @media(max-width:700px){
@@ -296,6 +299,16 @@ footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:v
       <a class="btn primary" href="mailto:support@stargateedu.co.kr?subject=KOI Coach 사전신청&body=안녕하세요, KOI Coach 오픈 알림 신청합니다.">이메일로 문의하기</a>
     </div>
   </div>
+
+  <section class="cta-box" id="inquiry" aria-labelledby="inquiry-title">
+    <h2 id="inquiry-title">고객 문의</h2>
+    <p>수업·코칭 문의는 1:1 문의 게시판에 남기거나, 대표와의 전화상담·카카오톡 상담으로도 신청할 수 있습니다.</p>
+    <div class="inquiry-actions">
+      <a class="btn primary" href="https://stargateedu.co.kr/inquiry/">1:1 문의 게시판</a>
+      <a class="btn ghost" href="https://stargateedu.co.kr/callback/?from=koi-coach">대표와의 전화상담</a>
+      <a class="btn ghost" href="https://stargateedu.co.kr/consult/">카카오톡 상담 신청</a>
+    </div>
+  </section>
 
   <footer>
     <span>© 2026 Dongsoo Jung · Stargate Corporation</span>

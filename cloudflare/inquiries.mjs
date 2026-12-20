@@ -15,6 +15,14 @@ const MAX_PAYLOAD = 32768;
 const PBKDF2_ITERATIONS = 100000;
 const CURSOR = /^\d{4}-\d{2}-\d{2}T[0-9:.+\-Z]{1,40}\|[A-Za-z0-9_-]{1,128}$/;
 const PROVIDERS = new Set(['kakao', 'naver', 'google']);
+// 공개 글쓰기·설정 조회는 stargateedu.co.kr(정적 페이지)에서 Worker API를 CORS로 호출하므로
+// Origin 허용목록으로 막는다. 관리자 경로(/api/admin/inquiries)는 기존처럼 Worker 호스트와 같은 출처만 허용한다.
+const ALLOWED_ORIGINS = new Set([
+  'https://stargateedu.co.kr',
+  'https://www.stargateedu.co.kr',
+  'https://stargate.stargate8225.workers.dev'
+]);
+const PREFLIGHT_HEADERS = 'Content-Type';
 const enc = new TextEncoder();
 
 class InquiryError extends Error {
@@ -22,6 +30,15 @@ class InquiryError extends Error {
 }
 const fail = (status, message) => { throw new InquiryError(status, message); };
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+
+function corsResponse(request, response) {
+  const origin = request.headers.get('origin');
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Access-Control-Allow-Origin', origin);
+  headers.set('Vary', 'Origin');
+  return new Response(response.body, { status: response.status, headers });
+}
 
 export function inquiryReady(env) {
   return Boolean(env.FIREBASE_PROJECT_ID && env.FIREBASE_SERVICE_ACCOUNT && env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY);
@@ -199,7 +216,7 @@ function assertSameOrigin(request, url) {
   if (request.headers.get('sec-fetch-site') === 'cross-site') fail(403, '홈페이지에서 다시 시도해 주세요.');
 }
 
-async function verifyTurnstile(value, request, env, fetchFn) {
+async function verifyTurnstile(value, request, env, fetchFn, expectedHost) {
   if (typeof value.turnstileToken !== 'string' || !value.turnstileToken || value.turnstileToken.length > 2048) fail(400, '스팸 방지 확인을 완료해 주세요.');
   const response = await fetchFn('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
@@ -207,7 +224,8 @@ async function verifyTurnstile(value, request, env, fetchFn) {
     signal: AbortSignal.timeout(10000)
   });
   const data = await response.json();
-  if (!response.ok || !data.success || data.hostname !== new URL(request.url).hostname || data.action !== 'inquiry_write') fail(403, '스팸 방지 확인을 다시 진행해 주세요.');
+  const hosts = new Set([new URL(request.url).hostname, expectedHost].filter(Boolean));
+  if (!response.ok || !data.success || !hosts.has(data.hostname) || data.action !== 'inquiry_write') fail(403, '스팸 방지 확인을 다시 진행해 주세요.');
 }
 
 /* ---------------------------------------------------------- Firestore REST */
@@ -295,10 +313,13 @@ async function list(request, env, fetchFn, url, admin) {
 }
 
 async function create(request, env, fetchFn, url) {
-  assertSameOrigin(request, url);
+  // 공개 화면은 stargateedu.co.kr(정적 페이지)에서 Worker API를 CORS로 호출하므로
+  // Origin 허용목록으로 막고, sec-fetch-site의 cross-site 값은 거부하지 않는다.
+  const origin = request.headers.get('origin') || '';
+  if (!ALLOWED_ORIGINS.has(origin)) fail(403, '홈페이지에서 다시 시도해 주세요.');
   const value = await payload(request);
   const data = validateInquiry(value);
-  await verifyTurnstile(value, request, env, fetchFn);
+  await verifyTurnstile(value, request, env, fetchFn, new URL(origin).hostname);
 
   const ipHash = await sha256Hex(`inquiry-create:${request.headers.get('cf-connecting-ip') || 'unknown'}`);
   if (env.VISITOR_ANALYTICS) {
@@ -396,33 +417,57 @@ async function adminItem(request, env, fetchFn, url, id) {
 }
 
 export async function handleInquiry(request, env, { admin = false, fetchFn = fetch } = {}) {
+  const respond = (data, status = 200) => {
+    const response = json(data, status);
+    return admin ? response : corsResponse(request, response);
+  };
+  const finalize = response => admin ? response : corsResponse(request, response);
+
+  if (!admin && request.method === 'OPTIONS') {
+    const origin = request.headers.get('origin');
+    const requested = (request.headers.get('access-control-request-headers') || '').split(',').map(value => value.trim().toLowerCase()).filter(Boolean);
+    if (!origin || !ALLOWED_ORIGINS.has(origin) || request.headers.get('access-control-request-method') !== 'POST' || requested.some(header => header !== 'content-type')) {
+      return json({ error: 'Cross-origin request rejected' }, 403);
+    }
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': origin,
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': PREFLIGHT_HEADERS,
+        'Access-Control-Max-Age': '600',
+        'Vary': 'Origin'
+      }
+    });
+  }
+
   try {
     const url = new URL(request.url);
     const base = admin ? '/api/admin/inquiries' : '/api/inquiries';
     const route = url.pathname.startsWith(base) ? url.pathname.slice(base.length) : '';
-    if (!admin && route === '/config' && request.method === 'GET') return json({ ready: inquiryReady(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || '' });
+    if (!admin && route === '/config' && request.method === 'GET') return respond({ ready: inquiryReady(env), turnstileSiteKey: env.TURNSTILE_SITE_KEY || '' });
     if (!inquiryReady(env)) fail(503, '문의 게시판 연결을 준비하고 있습니다. 잠시 후 다시 방문해 주세요.');
 
     if (!route) {
-      if (request.method === 'GET') return json(await list(request, env, fetchFn, url, admin));
-      if (!admin && request.method === 'POST') return await create(request, env, fetchFn, url);
+      if (request.method === 'GET') return respond(await list(request, env, fetchFn, url, admin));
+      if (!admin && request.method === 'POST') return finalize(await create(request, env, fetchFn, url));
       fail(405, '지원하지 않는 요청입니다.');
     }
     if (!admin) {
       const view = /^\/([A-Za-z0-9_-]{1,128})\/view$/.exec(route);
       if (view) {
         if (request.method !== 'POST') fail(405, '지원하지 않는 요청입니다.');
-        return await viewInquiry(request, env, fetchFn, url, view[1]);
+        return finalize(await viewInquiry(request, env, fetchFn, url, view[1]));
       }
     }
     if (!/^\/[A-Za-z0-9_-]{1,128}$/.test(route)) fail(404, '문의를 찾을 수 없습니다.');
     const id = route.slice(1);
     if (admin) return await adminItem(request, env, fetchFn, url, id);
     if (request.method !== 'GET') fail(405, '지원하지 않는 요청입니다.');
-    return await getPublic(request, env, fetchFn, id);
+    return finalize(await getPublic(request, env, fetchFn, id));
   } catch (error) {
-    if (error instanceof InquiryError) return json({ error: error.message }, error.status);
+    if (error instanceof InquiryError) return respond({ error: error.message }, error.status);
     console.error('Inquiry request failed', error?.message || error);
-    return json({ error: '문의 게시판 연결을 확인한 후 다시 시도해 주세요.' }, 503);
+    return respond({ error: '문의 게시판 연결을 확인한 후 다시 시도해 주세요.' }, 503);
   }
 }

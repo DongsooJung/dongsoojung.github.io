@@ -26,7 +26,7 @@ function mock(docs = [], options = {}) {
     calls.push({ url, method, init });
     if (url.includes('oauth2.googleapis.com/token')) return Response.json({ access_token: 'server-token', expires_in: 3600 });
     if (url.includes('challenges.cloudflare.com')) {
-      return Response.json({ success: options.challenge !== false, hostname: new URL(origin).hostname, action: options.action || 'inquiry_write' });
+      return Response.json({ success: options.challenge !== false, hostname: options.hostname || new URL(origin).hostname, action: options.action || 'inquiry_write' });
     }
     if (!url.includes('firestore.googleapis.com')) throw new Error('unexpected fetch ' + method + ' ' + url);
     const clean = url.split('?')[0];
@@ -189,6 +189,69 @@ test('create rejects bad input, cross-origin, failed challenges and rate limits 
   assert.equal((await handleInquiry(request('', { method: 'POST', body: { ...valid, turnstileToken: '' } }), missing.env, { fetchFn: missing.fetchFn })).status, 400);
   assert.equal((await handleInquiry(request('', { method: 'POST', body: { ...valid, body: 'a'.repeat(40000) } }), missing.env, { fetchFn: missing.fetchFn })).status, 413);
   assert.equal((await handleInquiry(new Request(origin + '/api/inquiries', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'text/plain' }, body: JSON.stringify(valid) }), missing.env, { fetchFn: missing.fetchFn })).status, 415);
+});
+
+test('create accepts public static pages over CORS from the allowlisted origins only', async () => {
+  const siteOrigin = 'https://stargateedu.co.kr';
+  const m = envFor({ options: { hostname: 'stargateedu.co.kr' } });
+  const response = await handleInquiry(request('', { method: 'POST', body: valid, origin: siteOrigin }), m.env, { fetchFn: m.fetchFn });
+  assert.equal(response.status, 201);
+  assert.equal(response.headers.get('access-control-allow-origin'), siteOrigin);
+  assert.match(String(response.headers.get('vary')), /Origin/i);
+  const { inquiry } = await response.json();
+  assert.equal(inquiry.title, valid.title);
+  assert.ok(m.calls.some(call => call.method === 'POST' && call.url.includes('firestore')));
+
+  for (const allowed of ['https://www.stargateedu.co.kr', origin]) {
+    const ok = envFor({ options: { hostname: new URL(allowed).hostname } });
+    const created = await handleInquiry(request('', { method: 'POST', body: valid, origin: allowed }), ok.env, { fetchFn: ok.fetchFn });
+    assert.equal(created.status, 201);
+    assert.equal(created.headers.get('access-control-allow-origin'), allowed);
+  }
+
+  for (const blocked of ['https://evil.invalid', 'http://stargateedu.co.kr', 'null']) {
+    const bad = envFor();
+    const denied = await handleInquiry(request('', { method: 'POST', body: valid, origin: blocked }), bad.env, { fetchFn: bad.fetchFn });
+    assert.equal(denied.status, 403, `origin ${blocked}`);
+    assert.equal(denied.headers.get('access-control-allow-origin'), null);
+    assert.ok(!bad.calls.some(call => call.url.includes('firestore')));
+  }
+  const missingOrigin = envFor();
+  const noOrigin = await handleInquiry(new Request(origin + '/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(valid) }), missingOrigin.env, { fetchFn: missingOrigin.fetchFn });
+  assert.equal(noOrigin.status, 403);
+  assert.ok(!missingOrigin.calls.some(call => call.url.includes('firestore')));
+
+  const foreignChallenge = envFor({ options: { hostname: 'evil.invalid' } });
+  assert.equal((await handleInquiry(request('', { method: 'POST', body: valid, origin: siteOrigin }), foreignChallenge.env, { fetchFn: foreignChallenge.fetchFn })).status, 403);
+  assert.ok(!foreignChallenge.calls.some(call => call.url.includes('firestore')));
+});
+
+test('public config and preflight answer CORS for the static site origins', async () => {
+  const siteOrigin = 'https://stargateedu.co.kr';
+  const m = envFor();
+  const config = await handleInquiry(new Request(origin + '/api/inquiries/config', { headers: { Origin: siteOrigin } }), m.env, { fetchFn: m.fetchFn });
+  assert.equal(config.status, 200);
+  assert.equal(config.headers.get('access-control-allow-origin'), siteOrigin);
+  assert.equal((await config.json()).turnstileSiteKey, 'site');
+
+  const preflight = await handleInquiry(new Request(origin + '/api/inquiries', {
+    method: 'OPTIONS',
+    headers: { Origin: siteOrigin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' }
+  }), m.env, { fetchFn: m.fetchFn });
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'), siteOrigin);
+  assert.equal(preflight.headers.get('access-control-allow-methods'), 'POST, OPTIONS');
+  assert.equal(preflight.headers.get('access-control-allow-headers'), 'Content-Type');
+
+  for (const headers of [
+    { Origin: 'https://evil.invalid', 'Access-Control-Request-Method': 'POST' },
+    { Origin: siteOrigin, 'Access-Control-Request-Method': 'DELETE' },
+    { Origin: siteOrigin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'authorization' }
+  ]) {
+    const rejected = await handleInquiry(new Request(origin + '/api/inquiries', { method: 'OPTIONS', headers }), m.env, { fetchFn: m.fetchFn });
+    assert.equal(rejected.status, 403);
+    assert.equal(rejected.headers.get('access-control-allow-origin'), null);
+  }
 });
 
 function fixtureDocs() {
