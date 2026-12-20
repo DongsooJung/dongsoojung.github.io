@@ -1257,10 +1257,31 @@
         },
         "/research/new-car-sales/": {
           "status": "needs_review",
-          "checkedAt": "2026-10-28T00:40:16.076Z",
-          "audit": "/research/source-reviews/2026-10-28-car-overview.json",
-          "scope": "9월종합내수/생산/수출·국산/수입·친환경4종내수/수출·7업체내수·원표1~9월누계및KAIDA수입승용개인/법인/연료를대조. KAMA확정공개본문과산업부잠정원표를다른판본으로유지. 전체시장개인/법인/연령/렌터카원수치검증아님.",
-          "nextAction": "완료한9월원표범위는반복대조하지않음. KAMA상세확정원표와과거월원표,9월전체시장구매주체·연령/렌터카원자료가실제확보될때범위를맞춰추가. 연간·운용대수/수입승용비율로9월전체시장을추정하지않음."
+          "checkedAt": "2026-12-20T07:04:06.869076+00:00",
+          "audit": "/research/source-reviews/2026-12-20-car-november.json",
+          "scope": "산업부2026-12-17 게시11월 잠정PDF 실제3·5·6쪽/HWPX 23행184값·증감률69개·5기간구성합계 및KAMA12월18일 잠정공개본문3개대수 대조. 기존9월확정판과분리.",
+          "previousResult": {
+            "status": "needs_review",
+            "checkedAt": "2026-10-28T00:40:16.076Z",
+            "audit": "/research/source-reviews/2026-10-28-car-overview.json",
+            "scope": "9월종합내수/생산/수출·국산/수입·친환경4종내수/수출·7업체내수·원표1~9월누계및KAIDA수입승용개인/법인/연료를대조. KAMA확정공개본문과산업부잠정원표를다른판본으로유지. 전체시장개인/법인/연령/렌터카원수치검증아님.",
+            "nextAction": "완료한9월원표범위는반복대조하지않음. KAMA상세확정원표와과거월원표,9월전체시장구매주체·연령/렌터카원자료가실제확보될때범위를맞춰추가. 연간·운용대수/수입승용비율로9월전체시장을추정하지않음."
+          },
+          "nextAction": "이번11월잠정23행184값은정정·새판본전반복하지않습니다. KAMA11월확정실제원문이나11월KAIDA구매주체·연령/렌터카원표확보시그범위만추가대조합니다. 확정판미확보를미공표로단정하지않습니다.",
+          "modules": {
+            "novemberProvisional": {
+              "status": "verified",
+              "rows": 23,
+              "numericValues": 184,
+              "audit": "/research/source-reviews/2026-12-20-car-november.json"
+            },
+            "novemberConfirmed": {
+              "status": "pending"
+            },
+            "novemberBuyerDetail": {
+              "status": "pending"
+            }
+          }
         },
         "/election/": {
           "status": "not_applicable",
@@ -1749,7 +1770,7 @@
           "Tourism not re-fetched before October26; original checkedAt retained"
         ]
       },
-      "nextAction": "목표9·10·11월 국가별 완료범위는 정정·값지문 변경 전 반복하지 않습니다. 다른 과거 전체시계열은 미검증으로 구분하고 임의로verified 승격하지 않습니다. 북한통계는12월22일이후 실제공표본 확인. 그전에는 새 원문·판본·접근변화가 확인된 독립미완료 범위만 진행합니다.",
+      "nextAction": "북한주요통계12월22일이후실제공표본확인. 자동차11월잠정완료범위는반복하지않고확정판/구매주체원표등새근거있는미완료범위만재개.",
       "sourceFollowups": [
         {
           "id": "source-followup-1-20261021",
@@ -3691,6 +3712,22 @@
               "Eleven collector/source tests and fifteen catalog/hub tests passed; successful read-only run updated no published data files",
               "One-page review PDF passed text, links and visual review"
             ]
+          }
+        },
+        {
+          "id": "car-november-20261220",
+          "status": "partial",
+          "keys": [
+            "/research/new-car-sales/"
+          ],
+          "checkedAt": "2026-12-20T07:04:06.869076+00:00",
+          "audit": "/research/source-reviews/2026-12-20-car-november.json",
+          "outcome": "november_provisional_23_rows_184_values_matched_september_preserved_confirmation_buyer_detail_pending",
+          "release": {
+            "branch": "codex/car-november-20261220",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/research/new-car-sales/#november-provisional",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-12-20-car-november.json"
           }
         }
       ],
