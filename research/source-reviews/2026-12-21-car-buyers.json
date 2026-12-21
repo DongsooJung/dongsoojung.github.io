@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "step": "car-buyers-20261221",
+  "key": "/research/new-car-sales/",
+  "checkedAt": "2026-12-21T00:49:22.998541+00:00",
+  "sourceBaseCommit": "e30e80def8beca66d1789aab34742d4180ddb531",
+  "referencePeriod": "2026-11",
+  "reviewStatus": "needs_review",
+  "verifiedScope": "KAIDA12월3일 공개본문의11월회원사수입승용차49행65보고수치(개인/법인·연료·국가·상위지역·25브랜드)·4합계16비중3증감률 대조. 보존산업부표와25브랜드 비교24일치/GMC21대차이 및누계210대차이 확인;원인미확인.",
+  "sourceMetadata": {
+    "kaida.html": {
+      "url": "https://www.kaida.co.kr/ko/kaida/bbsView.do?type=kaida&articleSeq=59759&boardSeq=15&bbsType=kaida&pageIndex=1&articleNo=342",
+      "finalUrl": "https://www.kaida.co.kr/ko/kaida/bbsView.do?type=kaida&articleSeq=59759&boardSeq=15&bbsType=kaida&pageIndex=1&articleNo=342",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "collectedAt": "2026-12-21T00:44:56.275146+00:00",
+      "bytes": 61010,
+      "sha256": "da5e73b085239932510a9bb7eacb0f7c9a7a737fffd594d38ff91005b6506640"
+    },
+    "definitions.html": {
+      "url": "https://www.kaida.co.kr/ko/statistics/custom2.do",
+      "finalUrl": "https://www.kaida.co.kr/ko/statistics/custom2.do",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "collectedAt": "2026-12-21T00:44:56.330912+00:00",
+      "bytes": 88271,
+      "sha256": "54361f9d049914ce237b880ac04da8b06c13cb3bd7fc67506f26a94570b051ea"
+    }
+  },
+  "retainedMinistrySource": {
+    "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/b150057fb71279fefee9b07759c3d71b/778bdbf5db9ced7c8fd52756c00bf0cd",
+    "finalUrl": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/b150057fb71279fefee9b07759c3d71b/778bdbf5db9ced7c8fd52756c00bf0cd",
+    "collectedAt": "2026-12-20T07:00:08.605807+00:00",
+    "bytes": 609836,
+    "sha256": "3e6854da3d9adfe6f1fd28d53d2ecc0803f666c81c7bb7ca013b24d0401c946e",
+    "status": 200,
+    "contentType": "application/octet-stream;charset=UTF-8",
+    "currentComparisonCheckedAt": "2026-12-21T00:49:22.998541+00:00",
+    "priorAudit": "/research/source-reviews/2026-12-20-car-november.json",
+    "refetched": false
+  },
+  "validation": {
+    "rows": 49,
+    "reportedNumericValues": 65,
+    "componentSumChecks": 4,
+    "shareChecks": 16,
+    "growthChecks": 3,
+    "brandsComparedToRetainedMinistryTable": 25,
+    "matchingBrands": 24,
+    "GmcMonthlyDifference": 21,
+    "monthlyTotalDifference": 21,
+    "ytdTotalDifference": 210,
+    "causeNotInferred": true,
+    "paidTablesQueried": false,
+    "regressionTests": 15,
+    "legacyDataAndPdfFilesPreserved": 8,
+    "unrelatedProjectsPreserved": 69
+  },
+  "crossSourceComparison": {
+    "ministryAudit": "/research/source-reviews/2026-12-20-car-november.json",
+    "ministryOtherImports": 33004,
+    "kaidaTotal": 33025,
+    "monthlyDifference": 21,
+    "ministryYtd": 343661,
+    "kaidaYtd": 343871,
+    "ytdDifference": 210,
+    "brandRowsCompared": 25,
+    "matchingBrandRows": 24,
+    "differentBrandRows": [
+      {
+        "brand": "GMC",
+        "ministryProvisional": 20,
+        "kaidaRegistration": 41,
+        "difference": 21
+      }
+    ],
+    "cause": "미확인. GMC 월간 행의21대차이는확인했으나범위·잠정개정등의원인은단정하지않음."
+  },
+  "sources": [
+    {
+      "kind": "official-source",
+      "url": "https://www.kaida.co.kr/ko/kaida/bbsView.do?type=kaida&articleSeq=59759&boardSeq=15&bbsType=kaida&pageIndex=1&articleNo=342",
+      "finalUrl": "https://www.kaida.co.kr/ko/kaida/bbsView.do?type=kaida&articleSeq=59759&boardSeq=15&bbsType=kaida&pageIndex=1&articleNo=342",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "collectedAt": "2026-12-21T00:44:56.275146+00:00",
+      "bytes": 61010,
+      "sha256": "da5e73b085239932510a9bb7eacb0f7c9a7a737fffd594d38ff91005b6506640",
+      "checkedAt": "2026-12-21T00:49:22.998541+00:00",
+      "scope": "11월회원사수입승용공개본문. 유료표조회없음."
+    },
+    {
+      "kind": "official-source",
+      "url": "https://www.kaida.co.kr/ko/statistics/custom2.do",
+      "finalUrl": "https://www.kaida.co.kr/ko/statistics/custom2.do",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "collectedAt": "2026-12-21T00:44:56.330912+00:00",
+      "bytes": 88271,
+      "sha256": "54361f9d049914ce237b880ac04da8b06c13cb3bd7fc67506f26a94570b051ea",
+      "checkedAt": "2026-12-21T00:49:22.998541+00:00",
+      "scope": "공개구매유형정의조회. 시행/개정일미표시."
+    }
+  ],
+  "limitations": [
+    "개인·법인비율을전체시장에대입하지않음. 개인은소득계층을입증하지않음.",
+    "법인명의를렌터카전용비율로해석하지않음. 금융회사리스·렌트등포함.",
+    "지역은유형별상위3개만공개되어전수합계로더하지않음.",
+    "연료비중99.9%·국가비중100.1%는공표소수1자리합계를보존하며100%로강제조정하지않음.",
+    "산업부잠정그외수입차와KAIDA회원사수입승용은범위/판본을구분하고21대·누계210대차이를임의조정하지않음.",
+    "KAMA확정판·전체시장구매주체·연령·렌터카단독과과거전체기간은미대조."
+  ],
+  "browser": {
+    "base": "http://127.0.0.1:8801",
+    "checkedAt": "2026-12-21T00:51:27.346Z",
+    "unique": 70,
+    "filters": {
+      "all": 70,
+      "urban": 21,
+      "society": 15,
+      "research": 11,
+      "essays": 9,
+      "education": 8,
+      "operations": 6
+    },
+    "reportDownloads": 3,
+    "csvRows": 49,
+    "csvNumericValues": 65,
+    "newPeriod": "2026-11",
+    "legacyPeriod": "2026-09",
+    "mobileOverflow": false,
+    "pageErrors": []
+  },
+  "pdf": {
+    "pages": 3,
+    "textChecked": true,
+    "linksChecked": true,
+    "allPagesVisuallyChecked": true
+  }
+}
