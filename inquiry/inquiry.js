@@ -86,7 +86,10 @@
 
     var title = document.createElement('span');
     title.className = 'col title';
-    if (item.secret && !item.mine) {
+    if (item.secret && admin) {
+      title.appendChild(lockIcon());
+      title.appendChild(document.createTextNode(' ' + item.title));
+    } else if (item.secret && !item.mine) {
       title.appendChild(lockIcon());
       title.appendChild(document.createTextNode(' 비밀글입니다.'));
     } else {
@@ -176,7 +179,7 @@
       $('answer-box').hidden = !answered;
       setText('detail-answer', inquiry.answer || '');
       setText('detail-answered', answered && inquiry.answeredAt ? '답변일 ' + formatDate(inquiry.answeredAt, true) : '');
-      $('unlock-form').hidden = true;
+      if (!admin) $('unlock-form').hidden = true;
     }
     if (admin) {
       $('answer-form').hidden = false;
