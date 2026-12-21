@@ -106,10 +106,6 @@
     author.className = 'col author';
     author.textContent = item.authorName;
 
-    var date = document.createElement('span');
-    date.className = 'col date';
-    date.textContent = formatDate(item.createdAt);
-
     row.appendChild(num);
     row.appendChild(status);
     row.appendChild(type);
@@ -121,7 +117,6 @@
       contact.textContent = item.contact || '-';
       row.appendChild(contact);
     }
-    row.appendChild(date);
     row.addEventListener('click', function () { openDetail(item.id); });
     return row;
   }
@@ -162,7 +157,7 @@
     setText('detail-type', inquiry.type);
     if (locked) {
       $('detail-title').replaceChildren(lockIcon(), document.createTextNode(' 비밀글입니다.'));
-      setText('detail-meta', inquiry.authorName + ' · ' + formatDate(inquiry.createdAt));
+      setText('detail-meta', inquiry.authorName);
       $('detail-body').hidden = true;
       $('answer-box').hidden = true;
       $('unlock-form').hidden = false;
@@ -170,7 +165,7 @@
       setUnlockStatus('');
     } else {
       setText('detail-title', inquiry.title);
-      var meta = inquiry.authorName + ' · ' + formatDate(inquiry.createdAt, true);
+      var meta = inquiry.authorName;
       if (inquiry.mine && !admin) meta += ' · 내 문의';
       setText('detail-meta', meta);
       $('detail-body').hidden = false;
