@@ -1,3 +1,27 @@
+## 2026-12-21
+
+**Repository status summary**
+
+- Last push: 2026-12-21 00:25 UTC (2026-12-21 09:25 KST) — `data: refresh PPS procurement snapshots`
+- Open issues: 6 (including collector-failure ticket #375 for K-Startup data collection, collector-failure ticket #369 for 월부 강의 데이터 수집, collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update PPS procurement data | success | 2026-12-21 00:24 |
+| Update reading dashboard from Notion | success | 2026-12-21 00:22 |
+| Update airport congestion data | success | 2026-12-21 00:12 |
+| Remote Service Health Check | success | 2026-12-20 22:28 |
+| Update Gimpo airport congestion data | success | 2026-12-20 22:25 |
+| Update Naver Cafe popular articles | success | 2026-12-20 21:53 |
+| Update airport congestion data | success | 2026-12-20 20:28 |
+| Remote Service Health Check | success | 2026-12-20 18:30 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. Related older collector-failure issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-20
 
 **Repository status summary**
