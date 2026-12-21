@@ -49,17 +49,17 @@ h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.25;letter-spacing:-.03e
 .filters button:hover{background:var(--soft)}
 .summary{margin:16px 0 6px;font-size:13px;color:var(--sub)}
 
-.list-head,.row{display:grid;grid-template-columns:52px 86px 86px minmax(0,1fr) 86px 100px;gap:12px;align-items:center}
+.list-head,.row{display:grid;grid-template-columns:52px 86px 86px minmax(0,1fr) 86px;gap:12px;align-items:center}
 .list-head{padding:10px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-weight:600}
 .list{display:block}
 .row{width:100%;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;padding:15px 4px;font-size:14px;line-height:1.45}
 .row:hover{background:var(--soft)}
 .row .title{min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .date,.row .num{color:var(--sub);font-variant-numeric:tabular-nums;font-size:13px}
+.row .num{color:var(--sub);font-variant-numeric:tabular-nums;font-size:13px}
 .row .author{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .contact{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .lock{display:inline-flex;align-items:center;vertical-align:-2px;color:var(--sub)}
-.is-admin .list-head,.is-admin .row{grid-template-columns:52px 86px 86px minmax(0,1fr) 90px 150px 100px}
+.is-admin .list-head,.is-admin .row{grid-template-columns:52px 86px 86px minmax(0,1fr) 90px 150px}
 
 .badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;border:1px solid transparent;white-space:nowrap}
 .badge.pending{color:var(--warn);background:#FFF7E6;border-color:#FFE2A8}
@@ -113,13 +113,11 @@ label.check input{flex:none;width:19px;height:19px;margin:2px 0 0;padding:0}
   .board{padding:20px 0 48px}
   .list-head{display:none}
   .list{border-top:1px solid var(--line)}
-  .row{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"num status type" "title title title" "author date date";row-gap:5px;padding:13px 2px}
-  .row .num{grid-area:num}.row .status{grid-area:status}.row .type{grid-area:type}.row .title{grid-area:title}.row .author{grid-area:author}.row .date{grid-area:date}.row .contact{grid-area:contact}
+  .row{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"num status type" "title title title" "author author author";row-gap:5px;padding:13px 2px}
+  .row .num{grid-area:num}.row .status{grid-area:status}.row .type{grid-area:type}.row .title{grid-area:title}.row .author{grid-area:author}.row .contact{grid-area:contact}
   .row .type{justify-self:start}
   .row .title{white-space:normal;font-size:15px;margin-top:2px}
-  .row .date{justify-self:end}
-  .is-admin .row{grid-template-areas:"num status type" "title title title" "author author date" "contact contact contact"}
-  .is-admin .row .date{justify-self:end}
+  .is-admin .row{grid-template-areas:"num status type" "title title title" "author author author" "contact contact contact"}
   .site-foot{padding:0 16px 28px;flex-direction:column}
   dialog{padding:18px 16px 20px;border-radius:14px}
   .dialog-actions{flex-wrap:wrap}
