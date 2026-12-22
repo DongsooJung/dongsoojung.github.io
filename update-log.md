@@ -1,3 +1,27 @@
+## 2026-12-22
+
+**Repository status summary**
+
+- Last push: 2026-12-21 23:28 UTC (2026-12-22 08:28 KST) — `data: update airport congestion snapshot`
+- Open issues: 6 (including collector-failure ticket #375 for K-Startup data collection, collector-failure ticket #369 for 월부 강의 데이터 수집, collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update airport congestion data | success | 2026-12-21 23:27 |
+| Verify published data freshness | success | 2026-12-21 21:51 |
+| Remote Service Health Check | success | 2026-12-21 19:05 |
+| Update Gimpo airport congestion data | success | 2026-12-21 18:59 |
+| Update airport congestion data | success | 2026-12-21 16:39 |
+| Update Naver Cafe popular articles | success | 2026-12-21 16:08 |
+| Update expressway rest-area bid radar | success | 2026-12-21 15:06 |
+| Remote Service Health Check | success | 2026-12-21 09:08 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. Related older collector-failure issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-21
 
 **Repository status summary**
