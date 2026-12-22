@@ -1548,17 +1548,30 @@
         },
         "/research/korean-unification-challenges/": {
           "status": "needs_review",
-          "checkedAt": "2026-11-11T01:50:24.845Z",
-          "audit": "/research/source-reviews/2026-11-11-korean-unification.json",
-          "scope": "2024년 남북 인구·출산율과 2025년 실질 GDP 증가율·1인당 GNI 원표를 대조했습니다. 출산율 차이란과 판본별 인구·GNI 차이를 기록하고 IAEA 및 유엔 인권 원문 4건의 범위를 확인했습니다.",
-          "pendingPublication": {
-            "status": "awaiting_publication",
-            "title": "2026 북한의 주요통계지표",
-            "expectedPublication": "2026-12-22T12:00:00+09:00",
-            "calendarUrl": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=12",
-            "nextAction": "예정일 이후 실제 공표본과 기준연도, 부록 차이란의 정정 여부를 대조합니다."
+          "checkedAt": "2026-12-22T06:51:20.122937+00:00",
+          "audit": "/research/source-reviews/2026-12-22-north-statistics.json",
+          "previousResult": {
+            "status": "needs_review",
+            "checkedAt": "2026-11-11T01:50:24.845Z",
+            "audit": "/research/source-reviews/2026-11-11-korean-unification.json",
+            "scope": "2024년 남북 인구·출산율과 2025년 실질 GDP 증가율·1인당 GNI 원표를 대조했습니다. 출산율 차이란과 판본별 인구·GNI 차이를 기록하고 IAEA 및 유엔 인권 원문 4건의 범위를 확인했습니다.",
+            "pendingPublication": {
+              "status": "awaiting_publication",
+              "title": "2026 북한의 주요통계지표",
+              "expectedPublication": "2026-12-22T12:00:00+09:00",
+              "calendarUrl": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=12",
+              "nextAction": "예정일 이후 실제 공표본과 기준연도, 부록 차이란의 정정 여부를 대조합니다."
+            },
+            "nextAction": "국가데이터처 정정본 및 후속 연간 원표를 확인하고, 전환 모형은 필요한 관측자료와 검증 설계 확보 후 검토합니다."
           },
-          "nextAction": "국가데이터처 정정본 및 후속 연간 원표를 확인하고, 전환 모형은 필요한 관측자료와 검증 설계 확보 후 검토합니다."
+          "scope": "2026년판 남북 비교8행22값·부록18행54값, 고유70수치",
+          "nextAction": "실제 정정본/원시 인구값 또는 모형 검증 자료 확보 시 해당 범위만 재개. 완료한 연간 표와 인용 반복 금지.",
+          "pendingPublication": {
+            "status": "published_scoped_review_complete",
+            "actualPostedOn": "2026-12-22",
+            "audit": "/research/source-reviews/2026-12-22-north-statistics.json",
+            "scope": "4개 지표2024·2025년 및 출산율부록18행; 전체127표 아님"
+          }
         },
         "/research/quantum-physics-challenges/": {
           "status": "not_applicable",
@@ -1801,7 +1814,7 @@
           "Tourism not re-fetched before October26; original checkedAt retained"
         ]
       },
-      "nextAction": "북한주요통계12월22일이후실제공표본확인. 완료한자동차11월잠정/KAIDA공개범위는반복하지않고새원문·정정·접근변화가확인된독립미완료범위만진행.",
+      "nextAction": "북한2026년판 연간 비교와 자동차11월·무역9~11월 완료범위는 반복하지 않습니다. 새 공식원문·정정·접근환경 변화가 확인된 독립 미완료 범위만 처리하며 전체needs_review를 유지합니다.",
       "sourceFollowups": [
         {
           "id": "source-followup-1-20261021",
@@ -3805,6 +3818,23 @@
               "Fifteen hub/catalog tests, two charts/table values and cross-source25brand comparison passed;21/month and210/YTD differences retained",
               "Three-page PDF text/links and each page visual review passed"
             ]
+          }
+        },
+        {
+          "id": "north-20261222",
+          "status": "partial",
+          "checkedAt": "2026-12-22T06:51:20.122937+00:00",
+          "keys": [
+            "/research/korean-unification-challenges/"
+          ],
+          "audit": "/research/source-reviews/2026-12-22-north-statistics.json",
+          "outcome": "2026_edition_annual_tables_checked_old_tfr_difference_resolved_in_new_edition_population_rounding_gap_preserved",
+          "release": {
+            "branch": "codex/north-20261222",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/research/korean-unification-challenges/#annual-2026",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-12-22-north-statistics.json",
+            "pullRequest": "https://github.com/DongsooJung/dongsoojung.github.io/pull/386"
           }
         }
       ],

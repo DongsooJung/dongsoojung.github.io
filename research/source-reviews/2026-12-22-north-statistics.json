@@ -1,0 +1,100 @@
+{
+  "key": "/research/korean-unification-challenges/",
+  "status": "partial",
+  "checkedAt": "2026-12-22T06:51:20.122937+00:00",
+  "publication": {
+    "status": "published",
+    "actualPostedOn": "2026-12-22",
+    "announcedReleaseTime": "2026-12-22T12:00:00+09:00",
+    "distributionTime": "2026-12-22T08:30:00+09:00",
+    "pdfInternalCreatedModified": "2026-12-21T10:32:44+09:00",
+    "scope": "본문 게시일 확인; 공표시점/배포시각은 원문 표지의 표기"
+  },
+  "sources": [
+    {
+      "name": "announcement.html",
+      "url": "https://mods.go.kr/board.es?mid=a10301010000&bid=11825&act=view&list_no=448430",
+      "collectedAt": "2026-12-22T06:48:29.123101+00:00",
+      "bytes": 101312,
+      "sha256": "3cd65ad048954bb63a2714109adfd80d76f1b04f4f70ac525fd02a256f15e6a7",
+      "contentType": "text/html;charset=UTF-8"
+    },
+    {
+      "name": "original.hwpx",
+      "url": "https://mods.go.kr/boardDownload.es?bid=11825&list_no=448430&seq=1",
+      "collectedAt": "2026-12-22T06:48:29.505140+00:00",
+      "bytes": 5283985,
+      "sha256": "31dcd1654d484ec89e3d9a65247c6a2143836755ea55b4ff749fa9288ae5d7f6",
+      "contentType": "application/x-hwp; charset=UTF-8"
+    },
+    {
+      "name": "original.pdf",
+      "url": "https://mods.go.kr/boardDownload.es?bid=11825&list_no=448430&seq=2",
+      "collectedAt": "2026-12-22T06:48:30.347071+00:00",
+      "bytes": 4630462,
+      "sha256": "a4324a0fdb9493e15ab61ff752af48b7e94f7aa6bcb8967e04efd0c975b8d17b",
+      "contentType": "application/pdf; charset=UTF-8"
+    }
+  ],
+  "verified": {
+    "comparisonRows": 8,
+    "comparisonNumericValues": 22,
+    "fertilityAppendixRows": 18,
+    "fertilityAppendixValues": 54,
+    "overlapValues": 6,
+    "distinctNumericValues": 70,
+    "pdfActualPages": [
+      8,
+      14,
+      16,
+      24,
+      25
+    ],
+    "printedPages": [
+      3,
+      9,
+      11,
+      19,
+      20
+    ],
+    "independent": "PDF row regex vs HWPX XML cells; original four pages visually inspected",
+    "fertilityDifferences": 18,
+    "gniRatios": 2
+  },
+  "discrepancies": [
+    {
+      "year": 2024,
+      "unit": "천 명",
+      "publishedTotal": "77675",
+      "sumOfDisplayed": "77676",
+      "difference": "-1",
+      "reason": "원시 소수값과 개별 원인은 미확인; 공표값 유지"
+    },
+    {
+      "year": 2025,
+      "unit": "천 명",
+      "publishedTotal": "77763",
+      "sumOfDisplayed": "77764",
+      "difference": "-1",
+      "reason": "원시 소수값과 개별 원인은 미확인; 공표값 유지"
+    }
+  ],
+  "priorEditionDifference": {
+    "previousReported": "-0.92",
+    "previousComputed": "-0.85",
+    "new2024Body": "-0.85",
+    "new2024Appendix": "-0.85",
+    "oldFileCorrectionStatus": "not_rechecked"
+  },
+  "limits": [
+    "Annual2024–2025; monthly target not applicable",
+    "2025 economy P provisional; indirect estimates and domestic price methodology",
+    "127 detailed tables/full47pages/model and international reports not newly verified",
+    "Population raw decimals and individual discrepancy cause unconfirmed"
+  ],
+  "downloads": {
+    "csv": "/research/korean-unification-challenges/data/annual-comparison.csv",
+    "json": "/research/korean-unification-challenges/data/annual-comparison.json",
+    "pdf": "/research/korean-unification-challenges/남북 비교 원표 검토_20261222.pdf"
+  }
+}

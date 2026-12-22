@@ -5517,17 +5517,17 @@
     },
     {
       "source": {
-        "label": "국가데이터처·한국은행 원표, IAEA·유엔 인권 판본",
-        "url": "https://www.stargateedu.co.kr/research/source-reviews/2026-11-11-korean-unification.json",
+        "label": "국가데이터처 2026년판 남북 비교 원표 · 기존 국제보고서",
+        "url": "https://mods.go.kr/board.es?mid=a10301010000&bid=11825&act=view&list_no=448430",
         "verification": "partially_verified"
       },
       "dataAsOf": "2025",
-      "dataPeriod": "2024년 인구·합계출산율, 2025년 실질 GDP 증가율·1인당 GNI, IAEA 2026-08-28 및 유엔 인권보고서 2025–2026",
-      "snapshotUpdatedAt": "2026-11-11",
-      "collectedAt": "2026-11-11T01:45:22.603Z",
-      "checkedAt": "2026-11-11T01:50:24.845Z",
+      "dataPeriod": "2026년판 2024·2025년 연간; 기존 국제보고서 2025–2026 별도",
+      "snapshotUpdatedAt": "2026-12-22T06:51:20.122937+00:00",
+      "collectedAt": "2026-12-22T06:48:30.347071+00:00",
+      "checkedAt": "2026-12-22T06:51:20.122937+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "verified_scoped_mixed_periods",
+      "freshness": "annual_2026_edition_scoped_verified",
       "evidence": [
         {
           "kind": "audit-record",
@@ -5608,11 +5608,34 @@
           "url": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=12",
           "checkedAt": "2026-11-11T01:50:24.845Z",
           "scope": "2026 북한의 주요통계지표 2026-12-22 12:00 KST 공표 예정."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-22-north-statistics.json",
+          "checkedAt": "2026-12-22T06:51:20.122937+00:00",
+          "scope": "2026년판 비교8행22값·출산율 부록18행54값 및 18차이/2비율 대조. 고유70수치; 연간 자료."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://mods.go.kr/boardDownload.es?bid=11825&list_no=448430&seq=1",
+          "sha256": "31dcd1654d484ec89e3d9a65247c6a2143836755ea55b4ff749fa9288ae5d7f6",
+          "collectedAt": "2026-12-22T06:48:29.505140+00:00",
+          "checkedAt": "2026-12-22T06:51:20.122937+00:00",
+          "scope": "2026년판 연간 비교8행22값 및 출산율부록18행54값; 중복6 제외 고유70값. 전체127표 검증 아님."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://mods.go.kr/boardDownload.es?bid=11825&list_no=448430&seq=2",
+          "sha256": "a4324a0fdb9493e15ab61ff752af48b7e94f7aa6bcb8967e04efd0c975b8d17b",
+          "collectedAt": "2026-12-22T06:48:30.347071+00:00",
+          "checkedAt": "2026-12-22T06:51:20.122937+00:00",
+          "scope": "2026년판 연간 비교8행22값 및 출산율부록18행54값; 중복6 제외 고유70값. 전체127표 검증 아님."
         }
       ],
       "issues": [
-        "2025년판 통계 부록의 2024년 남한−북한 합계출산율 차이란은 −0.92, 본문과 공통 원표의 산술값은 −0.85입니다. 실제 정정본 및 12월 22일 이후 2026년판을 확인합니다.",
-        "안보전환 경로, 정책효과, 권리배분 모형은 검증 과제입니다."
+        "2026년판 2024년 출산율 차이 본문·부록 −0.85 일치. 2025년판 −0.92 이력 및 과거 파일 정정 여부 미재조회.",
+        "2024·2025년 인구 합계가 표시값 합보다 각1천 명 적음; 원시값·원인 미확인.",
+        "전체127표·안보전환/정책효과/권리배분 모형 미검증."
       ],
       "key": "/research/korean-unification-challenges/",
       "url": "/research/korean-unification-challenges/",
