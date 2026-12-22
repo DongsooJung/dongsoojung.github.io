@@ -117,6 +117,24 @@ a{color:var(--acc); text-decoration:none} a:hover{text-decoration:underline}
 .instructor .kv{display:grid;grid-template-columns:80px 1fr;row-gap:6px;column-gap:10px;font-size:13px}
 .instructor .kv dt{color:var(--muted)} .instructor .kv dd{margin:0;color:var(--ink)}
 
+/* Contest guide */
+.guide-lead{color:var(--sub);font-size:14px;line-height:1.7;margin:0 0 18px;max-width:78ch}
+.guide-note{font-size:12.5px;color:var(--warm);background:rgba(255,184,107,.10);border:1px solid rgba(255,184,107,.25);border-radius:12px;padding:10px 14px;margin:0 0 18px}
+.guide-sub{margin:30px 0 12px;font-size:16px;font-weight:700}
+.guide-list{margin:0;padding-left:20px;color:var(--sub);font-size:13.5px;line-height:1.8}
+.guide-list li::marker{color:var(--acc)}
+.guide-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.guide-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65}
+.guide-table th,.guide-table td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.guide-table tr:last-child>th,.guide-table tr:last-child>td{border-bottom:0}
+.guide-table thead th{color:var(--muted);font-size:12px;font-weight:600;background:var(--panel2)}
+.guide-table tbody th{color:var(--ink);font-weight:700;white-space:nowrap;background:var(--panel2)}
+.guide-table td{color:var(--sub)}
+.guide-table td.sub-h{color:var(--ink);font-weight:600;white-space:nowrap}
+.guide-table ol,.guide-table ul{margin:0;padding-left:18px}
+.guide-table .new{display:inline-block;margin-left:4px;font-size:11px;color:var(--good);border:1px solid rgba(99,214,160,.30);border-radius:999px;padding:1px 7px}
+.guide-foot{color:var(--muted);font-size:12px;margin:8px 2px 0}
+
 /* Footer */
 .inquiry-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .cta-box .inquiry-actions{justify-content:center}
@@ -129,6 +147,12 @@ footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:v
   .rm-item::before{left:39px}
   .instructor{grid-template-columns:1fr}
   .cta-box{padding:28px 20px}
+  .guide-table thead{display:none}
+  .guide-table,.guide-table tbody,.guide-table tr,.guide-table th,.guide-table td{display:block}
+  .guide-table tbody th,.guide-table td.sub-h{white-space:normal}
+  .guide-table tbody th br,.guide-table td.sub-h br{display:none}
+  .guide-table td.sub-h{border-bottom:0;padding-bottom:0}
+  .guide-table td.sub-h+td{padding-top:4px}
 }
 </style>
   <link rel="stylesheet" href="/assets/site-theme.css">
@@ -170,6 +194,7 @@ footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:v
     <div class="cta">
       <a class="btn ghost" href="/">← 포털 홈으로</a>
       <a class="btn primary" href="/koi-placement/">KOI 입반테스트 응시 →</a>
+      <a class="btn ghost" href="#contest-guide">대회 안내사항 →</a>
       <a class="btn ghost" href="#notify">사전 신청 →</a>
     </div>
   </section>
@@ -182,6 +207,152 @@ footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);color:v
       <div class="feat"><h3>학습 경로</h3><p>기초 문법·자료구조 → 탐색·동적계획법 → 실전 문제 풀이의 순서로 수준에 맞춰 조정합니다. 아래 로드맵은 안내용입니다.</p></div>
       <div class="feat"><h3>문의 방법</h3><p>학년, 사용 언어, 최근 풀어 본 문제, 목표 대회와 희망 수업 방식을 이메일에 적어 주세요. 가격과 정원은 현재 공개 확정 정보가 없어 상담 후 안내합니다.</p></div>
     </div>
+  </section>
+
+  <!-- Contest guide -->
+  <section class="sec" id="contest-guide" aria-labelledby="contest-guide-title">
+    <div class="sec-head">
+      <h2 id="contest-guide-title">한국정보올림피아드 안내사항</h2>
+      <p>대회 구성, 일정, 참가 자격, 1차 대회 문제 유형과 시상</p>
+    </div>
+    <p class="guide-note">아래 내용은 2019년도 대회 공지 기준입니다. 일정과 세부 사항은 해마다 달라질 수 있으니 응시 전에 공식 홈페이지 공지를 확인하세요.</p>
+    <p class="guide-lead">
+      수십 년 동안 한국정보올림피아드(KOI)는 국제정보올림피아드(IOI) 교육생 선발의 한 축을 담당하며 성장해 왔습니다.
+      최근에는 정보교육의 저변이 급속히 확대되어 엘리트뿐만 아니라 보편적인 학생을 대상으로 한 폭넓은 정보교육이 요구되고 있습니다.
+      이러한 시대적 요구를 수용하기 위해 한국정보올림피아드는 다음과 같은 변화를 통해 대한민국 정보인재 육성의 산실로 거듭나고자 합니다.
+    </p>
+
+    <h3 class="guide-sub">주요 변동사항</h3>
+    <ul class="guide-list">
+      <li>1차 대회에 비버 챌린지(Bebras Challenge) 스타일의 문제 및 실기 시험 문제 도입</li>
+      <li>Python/Java 사용 가능</li>
+      <li>일반고 부문(영재학교, 과학고 이외의 고등부 응시자) 별도 시상</li>
+      <li>NHN 최우수 초청대회 신설 (아이엠스쿨 장학금 수여)</li>
+    </ul>
+
+    <h3 class="guide-sub">일정</h3>
+    <div class="guide-scroll">
+      <table class="guide-table">
+        <thead><tr><th scope="col">대회</th><th scope="col">구분</th><th scope="col">일정</th></tr></thead>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="3">1차 대회 <br>(구 지역대회)</th><td class="sub-h">접수</td><td>3.20(수) - 4.5(금)</td></tr>
+          <tr><td class="sub-h">대회 개최</td><td>5.4(토) 14:00-17:00</td></tr>
+          <tr><td class="sub-h">결과 발표</td><td>5.10(금)</td></tr>
+          <tr><th scope="rowgroup" rowspan="3">2차 대회 <br>(구 전국대회)</th><td class="sub-h">접수</td><td>6.1(토) - 6.15(토)</td></tr>
+          <tr><td class="sub-h">대회 개최</td><td>7.20(토)</td></tr>
+          <tr><td class="sub-h">결과 발표</td><td>7.25(목)</td></tr>
+          <tr><th scope="rowgroup" rowspan="2">NHN 최우수 초청대회<span class="new">신설</span></th><td class="sub-h">접수</td><td>9.1(일) - 9.15(일)</td></tr>
+          <tr><td class="sub-h">대회 개최</td><td>9월 말~11월 초</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="guide-foot">상기 일정은 상황에 따라 변동될 수 있습니다.</p>
+
+    <h3 class="guide-sub">세부 내용</h3>
+    <div class="guide-scroll">
+      <table class="guide-table">
+        <tbody>
+          <tr>
+            <th scope="row">참가 대상</th>
+            <td><ol>
+              <li>초·중·고등학교 재학생 또는 이에 준하는 자</li>
+              <li>비재학생의 경우 초·중·고등학생의 나이이면 응시 가능</li>
+              <li>기존 수상자(이전 경시 부문 대상 수상자) 및 국제정보올림피아드 국가대표도 참가 가능</li>
+            </ol></td>
+          </tr>
+          <tr>
+            <th scope="row">참가 제한</th>
+            <td><ol>
+              <li>고등학교 졸업학력 검정고시에 합격한 자</li>
+              <li>중학교 졸업학력 검정고시에 합격한 자는 고등부에 참여</li>
+              <li>부정행위가 적발되어 출전금지 기간 중에 해당하는 자</li>
+              <li>대한민국 국적을 미보유한 청소년</li>
+            </ol></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="guide-sub">1차 대회</h3>
+    <div class="guide-scroll">
+      <table class="guide-table">
+        <tbody>
+          <tr>
+            <th scope="row">일정 및 장소</th>
+            <td colspan="2"><ol>
+              <li>접수 일정: 2019. 3. 20(수) – 4. 5(금)</li>
+              <li>접수 방법: 온라인 접수</li>
+              <li>개최 일시: 2019. 5. 4(토) 14:00 – 17:00</li>
+              <li>개최 장소: 전국 분산 개최 (지정된 여러 고사장에서 온라인 방식으로 개최)</li>
+            </ol></td>
+          </tr>
+          <tr>
+            <th scope="rowgroup" rowspan="3">문제</th>
+            <td class="sub-h">유형 1 <br>(기존 사고력 문제 스타일)</td>
+            <td><ol>
+              <li>문항 수: 10-15문항 내외</li>
+              <li>배점: 25-30%</li>
+              <li>예시:
+                <ul>
+                  <li><a href="https://koi.or.kr/wp-content/uploads/2019/03/2017mathprob.png" target="_blank" rel="noopener">2017년도 지역대회 초등부/중등부 6번 ↗</a></li>
+                  <li><a href="https://koi.or.kr/wp-content/uploads/2019/03/2017high6-2.png" target="_blank" rel="noopener">2017년도 지역대회 고등부 6번 ↗</a></li>
+                </ul>
+              </li>
+            </ol></td>
+          </tr>
+          <tr>
+            <td class="sub-h">유형 2 <br>(비버 챌린지 스타일)</td>
+            <td><ol>
+              <li>문항 수: 8-10문항 내외</li>
+              <li>전체 배점: 15-20%</li>
+              <li>예시:
+                <ul>
+                  <li><a href="https://trial.bebras.kr/" target="_blank" rel="noopener">한국비버챌린지 예시 문항 풀어보기 ↗</a></li>
+                </ul>
+              </li>
+            </ol></td>
+          </tr>
+          <tr>
+            <td class="sub-h">유형 3 <br>(실기 문제)</td>
+            <td><ol>
+              <li>문항 수: 2문항</li>
+              <li>난이도: 기존 전국 대회 1-2번 난이도</li>
+              <li>전체 배점: 50-60%</li>
+              <li>사용 가능 언어: C/C++, Python, Java</li>
+              <li>실시간 자동 채점 실시</li>
+              <li>예시:
+                <ul>
+                  <li><a href="https://koi.or.kr/wp-content/uploads/2019/03/18ele_happy.pdf" target="_blank" rel="noopener">2018년도 전국 본선 대회 초등부 1번 ↗</a></li>
+                  <li><a href="https://koi.or.kr/wp-content/uploads/2019/03/2018m1_box.pdf" target="_blank" rel="noopener">2018년도 전국 본선 대회 중등부 1번 ↗</a></li>
+                  <li><a href="https://koi.or.kr/wp-content/uploads/2019/03/18high_arrow.pdf" target="_blank" rel="noopener">2018년도 전국 본선 대회 고등부 1번 ↗</a></li>
+                </ul>
+              </li>
+            </ol></td>
+          </tr>
+          <tr>
+            <th scope="rowgroup" rowspan="2">결과 및 시상</th>
+            <td class="sub-h">결과 발표</td>
+            <td>2019. 5. 10(금)</td>
+          </tr>
+          <tr>
+            <td class="sub-h">시상 <br>(금상, 은상, 동상, 장려상)</td>
+            <td><ol>
+              <li>초등부 및 중등부: 전국부문(금, 은, 동, 장려) 및 지역부문(금, 은, 동, 장려) 시상<br>- 전국부문과 지역부문은 중복수상 가능</li>
+              <li>고등부: 전체응시자부문(금, 은, 동, 장려) 및 일반고부문(금, 은, 동, 장려) 시상<br>- 고등부 일반고부문 시상은 영재학교와 과학고등학교를 제외한 응시자 대상이며, 전체응시자부문과 일반고부문은 중복수상 가능</li>
+            </ol></td>
+          </tr>
+          <tr>
+            <th scope="row">전형료</th>
+            <td colspan="2">
+              - 금액: 70,000원<br>
+              - 사회통합 대상자(국민기초생활수급대상자, 차상위계층)는 면제<br>
+              * 선결제 후 추후 환불 (자세한 절차는 접수 홈페이지 참조)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="guide-foot">기존의 C언어 문법 지식을 물어보거나 코드를 보여주고 결과를 묻는 형태의 문제는 더 이상 출제되지 않습니다.</p>
   </section>
 
   <!-- Features -->
