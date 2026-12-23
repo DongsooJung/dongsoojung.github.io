@@ -1,3 +1,27 @@
+## 2026-12-23
+
+**Repository status summary**
+
+- Last push: 2026-12-22 23:30 UTC (2026-12-23 08:30 KST) — `data: update Naver Cafe popular articles`
+- Open issues: 6 (including collector-failure ticket #375 for K-Startup data collection, collector-failure ticket #369 for 월부 강의 데이터 수집, collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update Naver Cafe popular articles | success | 2026-12-22 23:30 |
+| Update exchange rate data | success | 2026-12-22 23:11 |
+| Remote Service Health Check | success | 2026-12-22 22:04 |
+| Update Gimpo airport congestion data | success | 2026-12-22 21:59 |
+| Update airport congestion data | success | 2026-12-22 20:13 |
+| Verify published data freshness | success | 2026-12-22 20:01 |
+| Update expressway rest-area bid radar | success | 2026-12-22 19:15 |
+| Remote Service Health Check | success | 2026-12-22 16:52 |
+
+**Health of update loops**: Mostly healthy. The large majority of scheduled data-refresh and health-check workflows completed successfully. Related older collector-failure issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-22
 
 **Repository status summary**
