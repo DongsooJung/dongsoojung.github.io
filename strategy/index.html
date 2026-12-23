@@ -33,6 +33,22 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
     .homepage-music-hint[hidden]{display:none!important}
     .homepage-music-hint{position:fixed;z-index:9999;right:16px;bottom:16px;margin:0;padding:9px 13px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:12px;line-height:1.4;pointer-events:none}
   </style>
+  <style id="hub-update-style">
+    .hub-update{display:block;border:1px solid var(--line2);border-radius:18px;background:var(--panel);padding:22px 24px;margin:0 0 20px}
+    .hub-update-eyebrow{margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+    .hub-update h3{margin:0;font-size:20px;letter-spacing:-.02em}
+    .hub-update-lead{margin:4px 0 0;font-size:12.5px;color:var(--sub)}
+    .hub-update-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
+    .hub-update-list li{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:16px 18px}
+    .hub-update-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+    .hub-update-tag{font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);background:var(--accent-soft)}
+    .hub-update-date{font-size:11px;font-weight:600;color:var(--muted)}
+    .hub-update-list h4{margin:9px 0 6px;font-size:15px;line-height:1.4;letter-spacing:-.01em}
+    .hub-update-list p{margin:0;font-size:12.5px;line-height:1.65;color:var(--sub)}
+    .hub-update-list p + p{margin-top:6px}
+    .hub-update-list a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+    @media(max-width:760px){.hub-update{padding:18px 16px}.hub-update-list{grid-template-columns:minmax(0,1fr)}}
+  </style>
 
 <meta property="og:title" content="전략 인사이트 | STARGATE Intelligence">
 <meta property="og:description" content="기업 재무, 산업 신호, 실행 계획, 관측 트래커를 구분한 STARGATE 전략 인사이트 허브.">
@@ -116,6 +132,58 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
           <div><h2 id="reports-title">전략 보고서</h2><p>기업 재무, 산업 신호, 실행, 관측으로 나눕니다.</p></div>
           <a class="switch-link" href="/research/">연구 대시보드 보기 →</a>
         </div>
+        <section class="hub-update" aria-labelledby="strategy-update-title">
+          <p class="hub-update-eyebrow">UPDATE · 기준일 2026-12-23</p>
+          <h3 id="strategy-update-title">2026-12-23 전략 업데이트</h3>
+          <p class="hub-update-lead">확인한 진행 사항만 정리했습니다.</p>
+          <ul class="hub-update-list">
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">iOS 앱</span><span class="hub-update-date">2026-12-14</span></div>
+              <h4>스타게이트 iOS 앱 v1.0 배포 승인</h4>
+              <p>Apple App Store에서 2026-12-14 Ready for Distribution 승인을 받았습니다(App ID 6846329888).</p>
+              <p>다음 1.0.1 업데이트 부제는 '정보올림피아드·수학·AI·도시데이터 학습'으로 확정했습니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">웹·문의·SEO</span><span class="hub-update-date">2026-12-19 ~ 12-22</span></div>
+              <h4>문의 게시판, 전화상담, 블로그 SEO 개편</h4>
+              <p>2026-12-19~20 동적 1:1 문의 게시판(/inquiry/), 전화상담 접수(/callback/), 빠른 문의 폼을 차례로 배포했습니다.</p>
+              <p>Search Console 소유권 인증을 마쳤고, 최근 3개월 노출은 22,288회, 클릭은 180회입니다. 2026-12-22 blog.stargateedu.co.kr을 개편해 가이드 4편과 sitemap.xml 28개 URL을 올렸습니다.</p>
+              <p>2026-12-22 확정 방문은 105명으로 직전 7일 평균 27.1명보다 286.8% 늘었고, 누적 방문은 1,327명입니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">글로벌 결제</span><span class="hub-update-date">2026-12-22</span></div>
+              <h4>Payoneer, Gumroad, PayPal 결제 경로</h4>
+              <p>Paddle 법인 심사가 거절된 뒤 2026-12-22 Payoneer USD 계좌가 승인되고 Gumroad에 KB국민은행 정산이 연결됐습니다.</p>
+              <p>digital.stargateedu.co.kr에 PayPal 3종($39, $189, $229)을 배포했습니다. PayPal 원화 출금 은행 연결은 2027년 초에 예정되어 있습니다.</p>
+              <p>Amazon KDP는 비밀번호 재설정을 마치고 2단계 인증을 기다리고 있습니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">출판·POD</span><span class="hub-update-date">2026-12-19 첫 매출</span></div>
+              <h4>교보문고 POD 첫 매출</h4>
+              <p>교보문고 바로출판(POD)에서 첫 매출 49,000원이 발생했습니다. 판매수익은 9,800원으로 정가의 20%입니다.</p>
+              <p>피그마 책 표지 템플릿 10종도 제작했습니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">외주·지원</span><span class="hub-update-date">2026-12-22</span></div>
+              <h4>위시켓, 크몽, 강사 지원 현황</h4>
+              <p>위시켓 160006(월 750만 원, 60일)은 12/28 결과를 기다리고 있습니다. 위시켓 160242(월 750만 원, 180일)는 12/22 클라이언트가 열람했고 1/14에 결과가 나옵니다.</p>
+              <p>크몽 서비스는 7건(판매 중 5건, 승인 대기 2건)입니다. 고려사이버대 외래교수 1·2지망을 12/22 최종 제출했고 면접은 1/4~6입니다.</p>
+              <p>SparkClaw 2기 지원을 준비하고 있습니다. 마감은 12/31입니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">커머스</span><span class="hub-update-date">2026-12-23 09:00 기준</span></div>
+              <h4>법인 쿠팡 윙과 토스쇼핑 운영</h4>
+              <p>법인 쿠팡 윙 12월 누계 매출은 4,213,440원이고 12/09~22 14일 매출은 1,517,250원입니다.</p>
+              <p>토스쇼핑 판매 중 상품은 646건입니다. 토스쇼핑은 2027-01-13부터 장기 미관리 반려 상품을 매월 20일 자동 삭제한다고 공지했습니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">법인·입찰</span><span class="hub-update-date">2026-12-17 접수</span></div>
+              <h4>목적변경 등기와 나라장터 자격 준비</h4>
+              <p>법인 목적변경 등기를 2026-12-17 접수(접수번호 848314)했고 현재 조사대기 상태입니다.</p>
+              <p>나라장터 용역 입찰참가자격(1169, 1468) 등록과 신용평가를 준비하고 있습니다. 이미 완료했거나 참가할 수 없는 공고는 목록에서 정리했습니다.</p>
+            </li>
+          </ul>
+        </section>
         <div class="toolbar">
           <div class="filters" role="group" aria-label="전략 보고서 필터">
             <button class="filter active" type="button" data-filter="all" aria-pressed="true" data-analytics-count-ignore>전체 <span data-filter-count>44</span></button>

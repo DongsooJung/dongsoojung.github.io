@@ -29,6 +29,22 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
     .homepage-music-hint[hidden]{display:none!important}
     .homepage-music-hint{position:fixed;z-index:9999;right:16px;bottom:16px;margin:0;padding:9px 13px;border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:12px;line-height:1.4;pointer-events:none}
   </style>
+  <style id="hub-update-style">
+    .hub-update{display:block;border:1px solid var(--line2);border-radius:18px;background:var(--panel);padding:22px 24px;margin:0 0 20px}
+    .hub-update-eyebrow{margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+    .hub-update h3{margin:0;font-size:20px;letter-spacing:-.02em}
+    .hub-update-lead{margin:4px 0 0;font-size:12.5px;color:var(--sub)}
+    .hub-update-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
+    .hub-update-list li{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:16px 18px}
+    .hub-update-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+    .hub-update-tag{font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);background:var(--accent-soft)}
+    .hub-update-date{font-size:11px;font-weight:600;color:var(--muted)}
+    .hub-update-list h4{margin:9px 0 6px;font-size:15px;line-height:1.4;letter-spacing:-.01em}
+    .hub-update-list p{margin:0;font-size:12.5px;line-height:1.65;color:var(--sub)}
+    .hub-update-list p + p{margin-top:6px}
+    .hub-update-list a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+    @media(max-width:760px){.hub-update{padding:18px 16px}.hub-update-list{grid-template-columns:minmax(0,1fr)}}
+  </style>
 
 <meta property="og:title" content="연구 대시보드 | STARGATE Intelligence">
 <meta property="og:description" content="도시·경제 관측, 연구·AI, 난제·에세이, 교육·수학, 운영·제품을 7개 필터로 탐색하는 STARGATE 연구 허브.">
@@ -112,6 +128,43 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
           <div><h2 id="dashboards-title">연구 대시보드</h2><p>도시·공간, 경제·사회, 연구·AI, 난제·에세이, 교육·수학, 운영·제품 중에서 고르고 키워드로 검색하세요. 각 프로젝트는 한 분류에만 표시됩니다.</p></div>
           <a class="switch-link" href="/strategy/">전략 보고서 보기 →</a>
         </div>
+        <section class="hub-update" aria-labelledby="research-update-title">
+          <p class="hub-update-eyebrow">UPDATE · 기준일 2026-12-23</p>
+          <h3 id="research-update-title">2026-12-23 연구 업데이트</h3>
+          <p class="hub-update-lead">확인한 진행 사항만 정리했습니다.</p>
+          <ul class="hub-update-list">
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">P1 논문</span><span class="hub-update-date">2026-12-13 접수 · 2026-12-15 데스크 리젝트</span></div>
+              <h4>용인 반도체 국가산단과 아파트 가격, 공간 헤도닉 DID</h4>
+              <p>European Planning Studies에 2026-12-13 접수(Submission ID 263534122)했고, 2026-12-15 데스크 리젝트(CEPS-2026-0873)를 받았습니다.</p>
+              <p>Taylor &amp; Francis가 같은 원고로 Cogent Social Sciences, Journal of Housing Research 등 5개 저널 전환을 제안했습니다. ERES 영문판과 함께 다음 투고처를 검토하고 있습니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">P3 논문</span><span class="hub-update-date">2026-12-13 반영 · 투고 마감 2026-12-31</span></div>
+              <h4>인구이동 OD 분석, LH 토지주택연구 투고</h4>
+              <p>2023년 행정동 GIS 거리(ln dist) 통제 회귀와 통계청 인구이동 통계 교차검증을 반영했습니다. 거리 통제 뒤 추정치는 시군구 경계 3.1배(PPML 1.4배), 시도 경계 2.0배(PPML 1.5~1.6배)입니다.</p>
+              <p>10쪽 v3 압축본과 v4 hwpx를 준비하고 있습니다. LH 토지주택연구 무료 투고 마감은 2026-12-31입니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">박사학위논문</span><span class="hub-update-date">2026-12-11 확인 · 2027년 8월 졸업 목표</span></div>
+              <h4>KED 기업 신용위험 연구</h4>
+              <p>2026-12-11 구글드라이브 보관함(22GB)에서 KED 원자료 28개 파일(10.67GB)의 실재를 확인하고, 소형 표 11개의 행 수를 실측했습니다.</p>
+              <p>대용량 표의 분포를 확인한 뒤 식별전략을 갱신할 예정입니다. 2027년 8월 졸업을 목표로 합니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">데이터·출판</span><span class="hub-update-date">2026-12-22</span></div>
+              <h4>전세대란 200쪽 확장과 연말 10권</h4>
+              <p>국토교통부, 한국부동산원 R-ONE, HUG 공공데이터 1,410행 CSV와 표 22개, Pretendard 차트 4종으로 『전세대란』 200쪽 확장을 기획했습니다.</p>
+              <p>『2027 서울 부동산·전세 전망』 기획과 연말 10권 기획서(27쪽), 8권 영문 KDP 준비를 마쳤습니다.</p>
+            </li>
+            <li>
+              <div class="hub-update-meta"><span class="hub-update-tag">CI·자동화</span><span class="hub-update-date">2026-12-22</span></div>
+              <h4>김치프리미엄 레이더와 서울 중개사 지도 갱신 복구</h4>
+              <p>김치프리미엄 레이더는 금·은 시세를 Yahoo Finance 폴백으로 받도록 바꿔 자동 갱신을 복구했습니다. 서울 중개사 지도는 OpenStreetMap 조회 API(overpass) 미러 폴백을 넣어 3,000건 게시를 확인했습니다.</p>
+              <p><a href="/stargateedu/research/kimchi-premium/">김프 레이더 열기 →</a> · <a href="/stargateedu/research/seoul-realtors/">서울 강남권 공인중개사 지도 열기 →</a></p>
+            </li>
+          </ul>
+        </section>
         <div class="toolbar">
           <div class="filters" role="group" aria-label="연구 대시보드 필터">
             <button class="filter active" type="button" data-filter="all" data-analytics-ignore aria-pressed="true">전체 <span data-filter-count="">70</span></button>
