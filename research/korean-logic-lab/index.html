@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스타게이트 독해논증 랩 | 2028 국어 독서와 작문 대비 논증 진단 MVP</title>
+<meta name="description" content="2028 수능 국어 독서와 작문 통합형을 겨냥한 자체 지문 논증 글 진단기 MVP 초안. 지문 5세트, 네 축 규칙 기반 즉시 채점, 문장별 진단, 로컬 LLM 채점 연결 스펙을 담았다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#111;--ink2:#333;--muted:#5f5f5f;--line:#dcdcdc;--line2:#ececec;--soft:#f6f6f5;--err:#8a1c1c;--ok:#1c5134}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.6;word-break:keep-all;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.topbar .wrap{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.ver{font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.topnav{display:flex;gap:18px;font-size:13.5px;color:var(--ink2)}
+.topnav a{text-decoration:none}
+.topnav a:hover{text-decoration:underline}
+.hero{padding:60px 0 18px}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin:0 0 14px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.22;letter-spacing:-.02em;margin:0 0 16px;font-weight:800;max-width:860px}
+.lead{font-size:17px;line-height:1.72;color:var(--ink2);margin:0;max-width:780px}
+.hero-facts{margin:20px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+section.block{padding:32px 0 8px;scroll-margin-top:72px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.sec-num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+h2.sec-title{font-size:22px;margin:0;letter-spacing:-.01em}
+.sec-desc{font-size:14.5px;color:var(--muted);margin:0 0 16px;max-width:780px;line-height:1.7}
+.setgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.setgrid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+.setcard{appearance:none;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;min-height:152px;transition:border-color .15s, box-shadow .15s}
+.setcard:hover{border-color:#8a8a8a}
+.setcard[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.setcard .sc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+.setcard .badge{font-size:11px;border:1px solid var(--ink);border-radius:999px;padding:1px 7px;color:var(--ink);font-weight:600}
+.setcard .sc-title{display:block;font-size:17px;line-height:1.4;letter-spacing:-.012em;font-weight:700}
+.setcard .sc-sum{display:block;font-size:13px;color:var(--muted);line-height:1.55}
+.setcard .sc-meta{display:flex;justify-content:space-between;gap:8px;margin-top:auto;font-size:12px;color:var(--muted)}
+.ws-empty{border:1px dashed #c4c4c4;border-radius:14px;padding:34px 20px;text-align:center;color:var(--muted);font-size:14.5px}
+.workspace{border:1px solid var(--line);border-radius:14px;padding:28px 30px 30px;background:#fff;scroll-margin-top:72px}
+.ws-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ws-kicker{font-size:12.5px;color:var(--muted);font-weight:600;margin:0 0 6px}
+.ws-title{font-size:24px;margin:0;letter-spacing:-.015em;line-height:1.35}
+.ws-info{font-size:12.5px;color:var(--muted);margin:0}
+.passage{margin:22px 0 6px}
+.passage p{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16.5px;line-height:1.9;margin:0 0 14px;letter-spacing:-.002em;color:#161616}
+.p-num{font-size:11.5px;color:#9a9a9a;font-weight:600;padding-top:7px;line-height:1;font-variant-numeric:tabular-nums}
+.qblock{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.q-kicker{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin:0 0 6px}
+.q-stem{font-size:16px;font-weight:600;margin:0 0 12px;line-height:1.6}
+.choices{display:grid;gap:8px;margin:0;padding:0;border:0}
+.choice{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14.5px;line-height:1.6;cursor:pointer}
+.choice:hover{border-color:#8a8a8a}
+.choice input{margin:3px 0 0;accent-color:#111;flex:0 0 auto}
+.choice:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.choice .c-no{font-weight:700;min-width:14px}
+.shortinput{width:100%;padding:11px 12px;font:inherit;font-size:15px;border:1px solid #bdbdbd;border-radius:9px;background:#fff;color:var(--ink)}
+.shortinput:focus,textarea:focus,input:focus,summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:1px}
+.field-note{font-size:12.5px;color:var(--muted);margin:7px 0 0;line-height:1.6}
+.infobox{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.infobox h3{font-size:15.5px;margin:0 0 3px}
+.infobox .cap{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;max-width:100%}
+table.data{border-collapse:collapse;width:100%;min-width:540px;font-size:13.5px}
+table.data th,table.data td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+table.data tr:last-child td{border-bottom:0}
+table.data th{background:#fafafa;font-weight:600;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+table.data td:first-child{font-weight:600;color:var(--ink2);white-space:nowrap}
+.essay{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.essay h3{font-size:18px;margin:0 0 8px}
+.essay .prompt{font-size:15.5px;line-height:1.7;margin:0 0 12px}
+.conds{margin:0 0 14px;padding:0;list-style:none;font-size:13.5px;color:var(--ink2)}
+.conds li{padding:2px 0 2px 15px;position:relative;line-height:1.6}
+.conds li:before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;background:#111;border-radius:50%}
+textarea.essay-input{width:100%;min-height:250px;padding:14px 15px;font:inherit;font-size:15.5px;line-height:1.8;border:1px solid #bdbdbd;border-radius:9px;resize:vertical;color:var(--ink);background:#fff}
+.count-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-top:8px;font-size:13px}
+.count-main{font-weight:600;font-variant-numeric:tabular-nums}
+.count-state{color:var(--muted)}
+.count-state.in-range{color:var(--ok)}
+.count-state.over{color:var(--err)}
+.privacy-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.65}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.btn{appearance:none;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:14.5px;font-weight:600;padding:11px 18px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.3}
+.btn:hover{opacity:.88}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#b5b5b5}
+.btn.ghost:hover{border-color:var(--ink);opacity:1}
+.btn.small{padding:8px 12px;font-size:13px}
+.btn[disabled],.btn[aria-disabled="true"]{background:#f1f1ef;color:#9a9a9a;border-color:#e0e0de;cursor:not-allowed}
+.btn[disabled]:hover{opacity:1}
+.form-error{color:var(--err);font-size:13.5px;margin:10px 0 0;font-weight:600}
+.form-error[hidden]{display:none}
+#results{margin-top:22px;scroll-margin-top:72px}
+#results[hidden]{display:none}
+.res-card{border:1px solid var(--line);border-radius:14px;padding:28px 30px 30px;background:#fff}
+.res-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:16px}
+.res-kicker{font-size:12.5px;color:var(--muted);font-weight:600;margin:0 0 5px}
+.res-title{font-size:21px;margin:0;line-height:1.4;letter-spacing:-.01em}
+.res-total{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.res-total .num{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.res-total .of{font-size:15px;color:var(--muted);font-weight:600}
+.band{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--ink);border-radius:999px;padding:2px 10px;vertical-align:5px}
+.res-note{font-size:13px;color:var(--muted);margin:12px 0 0;line-height:1.65}
+.axes{display:grid;gap:16px;margin-top:20px}
+.axis{display:grid;grid-template-columns:150px 1fr 64px;grid-template-areas:"name bar pts" "desc desc desc";gap:5px 14px;align-items:center}
+.axis .a-name{grid-area:name;font-size:14.5px;font-weight:700}
+.axis .a-track{grid-area:bar;height:8px;background:#e9e9e7;border-radius:99px;overflow:hidden}
+.axis .a-fill{height:100%;background:#111;border-radius:99px}
+.axis .a-pts{grid-area:pts;text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.axis .a-desc{grid-area:desc;font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.part{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.part h3{font-size:16px;margin:0 0 8px}
+.qa-row{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.qa-row:last-child{border-bottom:0}
+.qa-tag{font-weight:700;font-size:13px;color:var(--muted)}
+.qa-body p{margin:0 0 4px;line-height:1.65}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)}
+.verdict.no{color:var(--err)}
+.sent-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sent-item{display:grid;grid-template-columns:26px 54px 1fr;gap:8px;align-items:start;font-size:14px;line-height:1.65;padding:8px 10px;border:1px solid var(--line2);border-radius:9px}
+.sent-item .s-no{color:#9a9a9a;font-size:12px;font-weight:600;padding-top:3px;font-variant-numeric:tabular-nums}
+.sent-item .s-tag{font-size:11.5px;font-weight:700;border:1px solid var(--ink);border-radius:5px;padding:1px 0;text-align:center;margin-top:1px}
+.sent-item.other .s-tag{border-color:#c4c4c4;color:var(--muted)}
+.sent-item .s-note{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.55}
+.chiplist{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.chiplist li{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink2);background:#fafafa}
+.plain{font-size:14px;color:var(--ink2);margin:0;line-height:1.7}
+.rewrite{margin:0;padding:10px 14px;border-left:2px solid var(--ink);background:#fafafa;font-size:14.5px;line-height:1.75}
+details.sample{margin-top:2px;border:1px solid var(--line);border-radius:9px;padding:0 14px}
+details.sample summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:11px 0;list-style:none}
+details.sample summary::-webkit-details-marker{display:none}
+details.sample summary:before{content:"+ ";font-weight:700}
+details.sample[open] summary:before{content:"- "}
+details.sample .sample-body{padding:2px 0 14px;font-size:14px;line-height:1.8;color:var(--ink2);border-top:1px solid var(--line2)}
+details.sample .sample-body p{margin:10px 0 0}
+details.dev{margin-top:14px;border:1px solid var(--line);border-radius:9px;padding:0 14px;background:#fcfcfc}
+details.dev summary{cursor:pointer;font-size:13px;color:var(--ink2);padding:10px 0;font-weight:600;list-style:none}
+details.dev summary::-webkit-details-marker{display:none}
+details.dev summary:before{content:"+ ";font-weight:700}
+details.dev[open] summary:before{content:"- "}
+pre.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.55;background:#f7f7f6;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-height:300px;white-space:pre;margin:0 0 12px;word-break:normal}
+#llm-block{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fcfcfc}
+#llm-block h3{font-size:16px;margin:0 0 6px}
+#llm-block p{font-size:13.5px;margin:0 0 8px;color:var(--ink2);line-height:1.65}
+#llm-block ul{margin:4px 0 10px;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+#llm-block .res-note{margin-top:10px}
+.pricegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pricecard{border:1px solid var(--line);border-radius:12px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.pricecard h3{font-size:14.5px;margin:0;font-weight:700;color:var(--ink2)}
+.pricecard .price{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:2px 0;line-height:1.3}
+.pricecard .price small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:3px}
+.pricecard p.desc{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6;flex:1}
+.price-note{font-size:13px;color:var(--muted);margin:12px 0 0;line-height:1.7}
+.cfg-grid{display:grid;gap:10px;padding-bottom:14px}
+.cfg-grid label{display:block;font-size:12.5px;color:var(--ink2);font-weight:600}
+.cfg-grid .cfg-check{display:flex;align-items:center;gap:8px;font-weight:600}
+.cfg-grid input[type="checkbox"]{accent-color:#111}
+.cfg-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cfg-note{font-size:12.5px;color:var(--muted);margin:0;line-height:1.65}
+.rules-prose{font-size:13.5px;color:var(--ink2);line-height:1.8;margin:0 0 10px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;margin-top:40px;font-size:12.5px;color:var(--muted);line-height:1.75}
+footer p{margin:0 0 4px}
+@media(max-width:900px){.pricegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 32px)}
+ .hero{padding:34px 0 10px}
+ .topnav{display:none}
+ .workspace,.res-card{padding:20px 16px 22px}
+ .passage p{font-size:15.5px;line-height:1.85;grid-template-columns:18px 1fr;gap:7px}
+ .axis{grid-template-columns:1fr auto;grid-template-areas:"name pts" "bar bar" "desc desc";gap:6px 10px}
+ .sent-item{grid-template-columns:22px 48px 1fr;gap:7px}
+ .res-total .num{font-size:46px}
+ .ws-title{font-size:20px}
+ .res-title{font-size:18px}
+ .setgrid{grid-template-columns:1fr}
+ h2.sec-title{font-size:20px}
+ .qa-row{grid-template-columns:48px 1fr}
+}
+@media(max-width:560px){.pricegrid{grid-template-columns:1fr}}
+@media print{
+ body{background:#fff}
+ .topbar,.hero,#sets,#workspace,#pricing,#criteria,footer,.actions,.no-print,button{display:none!important}
+ #results:not([hidden]){display:block!important}
+ #results[hidden]{display:none!important}
+ .res-card{border:0;padding:0}
+ .part,details.sample,.axis{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap">
+    <div><a class="brand" href="#top">스타게이트 독해논증 랩</a><span class="ver">MVP 초안 v0.1</span></div>
+    <nav class="topnav" aria-label="쪽 안내">
+      <a href="#sets">세트 선택</a>
+      <a href="#criteria">채점 기준</a>
+      <a href="#pricing">예시 요금</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">2028 수능 국어 독서와 작문 겨냥 자체 지문 진단기</p>
+      <h1>읽은 글의 주장을, 내 글로 논증한다</h1>
+      <p class="lead">자체 제작 지문 5세트를 읽고 객관식 1문항, 단답 1문항, 300~500자 논증 글 1편을 쓰면 이 브라우저 안에서 바로 네 축으로 채점합니다. 회원 가입도 결제도 없는 초안입니다.</p>
+      <p class="hero-facts">자체 제작 지문 5세트, 규칙 기반 즉시 채점, 답안 외부 전송 없음</p>
+    </div>
+  </section>
+
+  <section class="block" id="sets">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">세트 선택</h2></div>
+      <p class="sec-desc">한 세트에 비문학 지문 1편, 객관식 1문항, 단답 1문항, 논증 글 1문항이 들어 있습니다. 지문과 문항은 모두 이 프로토타입을 위해 새로 쓴 글이며, 평가원 기출과 EBS 교재, 기존 문학 작품을 쓰지 않았습니다.</p>
+      <div class="setgrid" id="setgrid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="workspace-section">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">지문과 문항 풀기</h2></div>
+      <div class="ws-empty" id="ws-empty">위에서 세트를 고르면 지문과 문항이 열립니다. 세트 1은 무료로 열어 둡니다.</div>
+      <article class="workspace" id="workspace" hidden>
+        <div class="ws-top">
+          <div>
+            <p class="ws-kicker" id="ws-kicker"></p>
+            <h2 class="ws-title" id="ws-title"></h2>
+          </div>
+          <p class="ws-info">지문 읽기, 객관식 1문항, 단답 1문항, 논증 글 1편</p>
+        </div>
+        <div class="passage" id="passage" aria-label="지문"></div>
+        <div class="qblock" id="q1-block"></div>
+        <div class="qblock" id="q2-block"></div>
+        <div class="infobox" id="data-block"></div>
+        <div class="essay" id="essay-block"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="results-section" aria-live="polite">
+    <div class="wrap">
+      <div id="results" hidden></div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">예시 요금 안내</h2></div>
+      <p class="sec-desc">초안 단계의 예시 요금이며 확정된 가격이 아닙니다. 지금은 결제 기능을 연결하지 않았고 무료 세트 1만 열어 두었습니다.</p>
+      <div class="pricegrid" id="pricegrid">
+        <div class="pricecard">
+          <h3>무료 1세트</h3>
+          <div class="price">0원</div>
+          <p class="desc">세트 1을 가입 없이 열어 둡니다. 논증 글 1편과 문장별 진단을 체험합니다.</p>
+          <a class="btn ghost" href="#sets">세트 고르기</a>
+        </div>
+        <div class="pricecard">
+          <h3>단건 진단</h3>
+          <div class="price">2,900원<small>1회</small></div>
+          <p class="desc">1회 채점과 결과 저장, 문장별 진단, 고치기 과제를 제공합니다.</p>
+          <button class="btn" type="button" disabled aria-disabled="true">결제 준비 중</button>
+        </div>
+        <div class="pricecard">
+          <h3>월 정기</h3>
+          <div class="price">9,900원<small>월</small></div>
+          <p class="desc">진단 8회와 리포트 보관을 묶은 개인 정기 상품입니다.</p>
+          <button class="btn" type="button" disabled aria-disabled="true">결제 준비 중</button>
+        </div>
+        <div class="pricecard">
+          <h3>학원 B2B</h3>
+          <div class="price">190,000원<small>월</small></div>
+          <p class="desc">학원당 최대 100명. 학생별 취약 제재와 학부모용 PDF 리포트를 위한 학원 판입니다.</p>
+          <button class="btn" type="button" disabled aria-disabled="true">결제 준비 중</button>
+        </div>
+      </div>
+      <p class="price-note">요금은 시장 분석을 바탕으로 잡은 가설입니다. 버튼은 모두 비활성 상태로 두었고, 결제 대행사나 계좌이체 연결을 붙인 뒤에 열 예정입니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="criteria">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">채점 기준</h2></div>
+      <p class="sec-desc">논증 글은 네 축으로 채점하며 축마다 25점, 총점 100점입니다. 객관식과 단답 문항은 맞음 여부만 따로 표시하고 논증 글 점수에 더하지 않습니다.</p>
+      <div class="tablewrap">
+        <table class="data" id="rubric-table">
+          <thead><tr><th>축</th><th>배점</th><th>무엇을 보는가</th></tr></thead>
+          <tbody id="rubric-tbody"></tbody>
+        </table>
+      </div>
+
+      <details class="dev" id="rules-detail">
+        <summary>규칙 기반 채점은 어떻게 계산하나</summary>
+        <p class="rules-prose">채점은 서버 없이 브라우저에서 문장을 나눠 계산합니다. 주장 축은 입장 표지의 수, 첫 문단의 주장 제시 여부, 입장 단어의 분명함으로 25점을 나눕니다. 근거 축은 지문 핵심 개념 6개와 보기 자료 항목, 추론 연결어, 수치나 인용의 구체성을 봅니다. 반론 축은 반론 표지, 그 뒤를 잇는 재반박 연결어, 한계와 조건의 제시를 봅니다. 응집성 축은 공백 포함 300~500자 분량, 2~4개 문단, 문장 길이, 접속어의 가짓수를 봅니다. 같은 답안이면 같은 점수가 나오고, 점수에 쓴 근거 문장을 함께 보여 줍니다.</p>
+        <p class="rules-prose">이 점수는 문장 표지와 길이를 세는 규칙에 기반한 참고값입니다. 내용의 참과 거짓, 논증의 깊이까지 판단하지는 못하므로 사람 첨삭이나 로컬 LLM 보조 채점을 얹어 쓰도록 설계했습니다.</p>
+      </details>
+
+      <details class="dev" id="llm-config">
+        <summary>로컬 LLM 채점 연결 설정 (선택, 맥북 Ollama용)</summary>
+        <p class="cfg-note">주소와 모델을 비우면 규칙 기반 채점만 동작합니다. 아래에 주소를 넣고 저장한 뒤 답안을 제출하면 같은 채점 요청을 Ollama 형식으로 보내고, 결과를 보조 점수로 함께 보여 줍니다. 응답이 없거나 형식이 어긋나면 규칙 기반 결과만 표시합니다.</p>
+        <div class="cfg-grid" style="margin-top:10px">
+          <label>Ollama 주소
+            <input class="shortinput" id="cfg-endpoint" type="text" inputmode="url" placeholder="http://localhost:11434/api/chat" autocomplete="off">
+          </label>
+          <label>모델 이름
+            <input class="shortinput" id="cfg-model" type="text" placeholder="qwen2.5:14b-instruct" autocomplete="off">
+          </label>
+          <label class="cfg-check"><input type="checkbox" id="cfg-enable"> 제출할 때 로컬 LLM 보조 채점 호출</label>
+          <div class="cfg-row">
+            <button class="btn small" type="button" id="cfg-save">설정 저장</button>
+            <span class="field-note" id="cfg-status"></span>
+          </div>
+        </div>
+        <p class="cfg-note" style="margin-bottom:14px">브라우저에서 파일을 직접 열어 localhost Ollama를 부를 때는 Ollama를 실행할 때 OLLAMA_ORIGINS=* 설정이 필요할 수 있습니다. 외부 API를 붙일 때는 학생 답안의 국외 이전 고지와 동의 절차를 먼저 두십시오.</p>
+      </details>
+
+      <details class="dev" id="llm-spec">
+        <summary>로컬 LLM 채점 스펙 JSON 보기 (요청 본문, 프롬프트, 루브릭, 응답 계약)</summary>
+        <pre class="code" id="llm-spec-json" style="margin-top:10px;max-height:420px"></pre>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>스타게이트 독해논증 랩 MVP 초안 v0.1. 만든 날 2026년 12월 24일.</p>
+    <p>지문과 문항은 이 프로토타입을 위해 새로 쓴 자체 창작물입니다. 한국교육과정평가원 기출 문항과 EBS 교재 지문, 기존 문학 작품과 사설 모의고사를 쓰지 않았습니다.</p>
+    <p>채점 결과는 학습 보조 자료이며 공식 성적이 아닙니다. 운영 사이트 반영 전 초안이며 결제 기능은 연결되어 있지 않습니다.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="logic-lab-llm-spec">
+{
+  "version": "logic-lab-grader-spec-v1",
+  "created": "2026-12-24",
+  "status": "mvp-draft",
+  "transport": {
+    "type": "ollama-chat",
+    "endpoint_default": "http://localhost:11434/api/chat",
+    "model_default": "qwen2.5:14b-instruct",
+    "method": "POST",
+    "stream": false,
+    "format": "json",
+    "options": {"temperature": 0.2, "num_ctx": 8192},
+    "note": "Ollama 호출 시 브라우저에서 파일을 직접 열었을 수 있으므로 OLLAMA_ORIGINS 설정이 필요할 수 있다. 서버 프록시를 쓸 경우 같은 요청 본문을 그대로 전달한다."
+  },
+  "system_prompt": "너는 고등학교 국어 논증 글쓰기 채점자다. 2028학년도 수능 국어 독서와 작문 통합형을 겨냥한 자체 지문 논증 과제를 채점한다. 사용자 메시지로 받은 JSON의 student.essay를 읽고 rubric의 네 축 claim, evidence, counter, coherence를 각각 0~25 정수로 채점하라. 규칙 기반 1차 결과인 rule_result는 기준선으로 삼되, 타당한 근거 없이 5점 넘게 다르게 매기지 말라. 각 축의 reason에 채점 근거를 두세 문장으로 쓰고, evidence_sentences에 근거가 된 문장의 인덱스를 넣어라. 칭찬은 구체적인 문장을 인용할 때만 하라. 학생 답안에 이름, 학교, 연락처가 있어도 결과에 옮겨 적지 말라. 출력은 output_contract의 JSON 객체 하나만 쓰고 코드 펜스나 설명 문장을 붙이지 말라.",
+  "rubric": {
+    "total": 100,
+    "scale": "축별 0~25 정수, 총점은 네 축의 합",
+    "axes": [
+      {
+        "key": "claim",
+        "name": "주장 명확성",
+        "max": 25,
+        "definition": "문제가 요구한 선택에 대해 지지하는 입장이 첫 문단에서 분명하게 드러나는가",
+        "look_for": [
+          "첫 문단 첫 문장에 지지한다, 반대한다, 바람직하다 같은 입장 표지",
+          "문제가 요구한 안 가운데 하나를 명시적으로 고름",
+          "마지막 문장에서 주장을 다시 밝혀 일관성을 보여 줌"
+        ],
+        "weak_example": "글의 요지만 소개하고 어느 쪽을 지지하는지 밝히지 않음"
+      },
+      {
+        "key": "evidence",
+        "name": "근거 타당성",
+        "max": 25,
+        "definition": "지문의 개념과 보기 자료를 정확히 인용하고 주장과 인과적으로 연결했는가",
+        "look_for": [
+          "지문 핵심 개념의 정확한 인용",
+          "보기 자료의 항목이나 수치를 근거로 사용",
+          "때문, 따라서 같은 추론 연결어로 주장과 근거를 연결",
+          "수치, 사례, 인용을 들어 구체적으로 서술"
+        ],
+        "weak_example": "근거 없이 주장만 반복하거나 지문과 무관한 일반론을 씀"
+      },
+      {
+        "key": "counter",
+        "name": "반론과 한계 고려",
+        "max": 25,
+        "definition": "예상 반론을 정당하게 제시하고 재반박했는가, 우려나 적용 조건을 밝혔는가",
+        "look_for": [
+          "예상 반론을 한 문장 이상으로 소개",
+          "바로 이어지는 재반박 문장(그러나, 그럼에도 등)",
+          "자신의 주장이 성립하는 한계나 조건 명시"
+        ],
+        "weak_example": "반론 없이 자기 주장만 서술하거나 반론을 소개하고 끝냄"
+      },
+      {
+        "key": "coherence",
+        "name": "문장과 구조 응집성",
+        "max": 25,
+        "definition": "분량, 문단 구성, 문장 길이, 접속어 사용이 논증을 매끄럽게 이어 주는가",
+        "look_for": [
+          "공백 포함 300~500자 분량",
+          "입장, 근거, 반론과 재반박에 맞는 문단 나눔",
+          "문장 평균 20~55자와 지나치게 긴 문장의 부재",
+          "접속어를 여러 종류로 사용"
+        ],
+        "weak_example": "한 문단에 모든 내용을 몰아넣거나 문장이 반복됨"
+      }
+    ]
+  },
+  "output_contract": {
+    "schema_version": "logic-lab-grade-v1",
+    "required": ["schema_version", "set_id", "axes", "total", "band", "strengths", "improvements", "sentence_notes", "rewrite_task", "confidence", "disclaimer"],
+    "axes_required": ["claim", "evidence", "counter", "coherence"],
+    "axis_required": ["score", "max", "reason", "evidence_sentences"],
+    "rules": [
+      "각 축 score는 0~25 정수",
+      "total은 네 축 score의 합",
+      "evidence_sentences는 student.essay의 문장 인덱스(0부터 시작) 배열",
+      "band는 매우 좋음, 좋음, 보완 필요, 다시 쓰기 권장 가운데 하나",
+      "confidence는 0~1 실수",
+      "응답은 JSON 객체 하나만 쓰고 코드 펜스를 붙이지 않는다"
+    ],
+    "example": {
+      "schema_version": "logic-lab-grade-v1",
+      "set_id": "set1",
+      "axes": {
+        "claim": {"score": 22, "max": 25, "reason": "첫 문단 첫 문장에서 B안 지지를 밝히고 마지막 문장에서 다시 정리했다.", "evidence_sentences": [0, 5]},
+        "evidence": {"score": 20, "max": 25, "reason": "지문의 측정 곤란과 행정 비용을 인용했고 보기 자료의 권리 추적 항목을 연결했다.", "evidence_sentences": [1]},
+        "counter": {"score": 19, "max": 25, "reason": "피해 입증이라는 우려를 소개하고 그러나로 재반박했다. 한계 조건의 표현이 약하다.", "evidence_sentences": [2, 3]},
+        "coherence": {"score": 21, "max": 25, "reason": "네 문단으로 나뉘고 접속어가 적절하며 분량은 공백 포함 380자다.", "evidence_sentences": [0, 1, 2, 3, 4, 5]}
+      },
+      "total": 82,
+      "band": "좋음",
+      "strengths": ["첫 문장에서 입장이 분명하다.", "반론 뒤에 재반박이 이어진다."],
+      "improvements": ["한계 조건을 더 분명히 밝히면 좋다."],
+      "sentence_notes": [{"index": 2, "label": "반론", "note": "우려를 피해 입증으로 구체화했다."}],
+      "rewrite_task": "둘째 문단에 보기 자료의 측정 난이도 항목을 추가해 근거를 보강해 보세요.",
+      "confidence": 0.78,
+      "disclaimer": "이 결과는 학습 보조 자료이며 공식 성적이 아니다."
+    }
+  },
+  "guardrails": [
+    "학생 이름, 학교, 연락처가 답안에 있어도 결과 JSON에 옮겨 적지 않는다.",
+    "점수만 주지 말고 reason과 evidence_sentences로 근거를 함께 적는다.",
+    "규칙 기반 1차 점수와 5점 넘게 다르게 매기려면 reason에 그 까닭을 밝힌다.",
+    "칭찬은 구체적인 문장을 인용할 때만 한다.",
+    "결과에 공식 성적이 아니라는 disclaimer를 넣는다.",
+    "응답을 받지 못하거나 스키마가 어긋나면 규칙 기반 결과만 사용한다."
+  ],
+  "privacy": {
+    "rule_based": "브라우저 안에서만 채점하고 답안을 외부로 보내지 않는다.",
+    "llm_local": "맥북의 Ollama처럼 이용자 기기에서 돌면 답안이 외부로 나가지 않는다.",
+    "llm_remote": "외부 API를 붙일 때는 국외 이전 고지와 학생, 법정대리인 동의를 받고 수집 항목과 보관 기간을 정한다."
+  }
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  var LLM_SPEC = JSON.parse(document.getElementById('logic-lab-llm-spec').textContent);
+  var RUBRIC = LLM_SPEC.rubric;
+
+  var ESSAY_GUIDANCE = [
+    '첫 문단 첫 문장에 지지하는 쪽을 밝힌다.',
+    '지문의 개념과 보기 자료의 항목을 근거로 인용한다.',
+    '예상 반론 하나를 소개하고 바로 이어서 재반박한다.'
+  ];
+
+  var SETS = [
+    {
+      id: 'set1', no: 1, free: true,
+      field: '인문과 법',
+      title: '창작의 이름으로 쓴 글은 누구의 것인가',
+      summary: 'AI 저작권과 창작물 보상',
+      minutes: 15,
+      passage: [
+        '최근 생성형 인공지능이 그린 그림과 쓴 글이 저작권의 대상이 될 수 있는지 다툼이 생기고 있다. 미국 저작권청은 2023년에 사람의 개입 없이 인공지능이 만든 이미지에는 저작권을 인정하지 않는다고 밝혔다. 인간의 창작적 기여가 있어야 보호한다는 기존 원칙을 확인한 것이다. 그러나 이 결정은 학습 단계에서 인공지능 모델이 기존 저작물을 대량으로 읽고 이용한 문제까지 해결하지는 못한다.',
+        '전제를 분명히 해 둘 필요가 있다. 저작권은 아이디어가 아니라 표현을 보호한다. 인공지능이 기존 작가의 문체나 구도를 학습했더라도 결과물이 원작과 실질적으로 비슷하지 않다면 침해로 보기 어렵다. 반대로 학습 자료로 쓴 복제가 사적 이용이나 공정 이용의 범위를 넘었다면 그 위법성은 결과물의 저작권과 별개로 따져야 한다. 그래서 결과물에 저작권이 있는가라는 질문과 학습에 어떻게 보상할 것인가라는 질문은 서로 다르다.',
+        '보상의 관점에서는 두 가지 제안이 맞서고 있다. 하나는 학습에 이용된 저작물의 양과 비중에 따라 사용료를 매기는 방식이고, 다른 하나는 특정 저작물을 대가 없이 학습에 쓰는 것을 원칙적으로 허용하되 시장이 위축된 분야에만 지원금을 주는 방식이다. 첫 번째 방식은 권리자에게 분배를 돌려 줄 수 있지만, 수억 건 단위로 이뤄지는 학습에서 어느 작가의 글이 얼마큼 기여했는지 측정하기 어렵다. 두 번째 방식은 이 비용을 줄이는 대신 권리자의 동의 없이 이용을 넓히는 것이므로, 시장의 피해가 실제로 나타났다는 입증이 필요하다.',
+        '절충안으로 인공지능 결과물에는 저작권을 주지 않되 학습 자료의 출처를 표시하고 분야별로 사용료를 다르게 매기는 방안을 생각할 수 있다. 다만 출처 표시는 침해를 막는 수단이 아니라 투명성을 높이는 장치일 뿐이다. 보상 제도는 창작의 유인을 유지하는 것이 목표여야 하며, 이용자와 권리자 가운데 어느 한쪽의 비용만 키우는 설계는 오래가기 어렵다.',
+        '인공지능이 만든 것이라도 사람이 선택과 배열에 상당한 기여를 했다면 보호해야 한다는 반론도 제기된다. 사람이 프롬프트를 반복해서 수정하고 편집했다면 그 부분은 보호할 만하다는 것이다. 이 반론은 타당하지만 적용 범위가 좁다. 보호 여부는 사람의 창작적 통제가 실질적으로 있었는지로 판단해야지, 결과물이 그럴듯하게 보인다는 이유만으로 판단해서는 안 된다.'
+      ],
+      concepts: [
+        {label: '결과물 저작권과 학습 보상의 분리', terms: ['별개', '다른 질문', '분리', '따로']},
+        {label: '표현 보호 원칙', terms: ['실질적', '표현']},
+        {label: '사용료 방식의 측정 한계', terms: ['측정']},
+        {label: '지원금 방식의 입증 책임', terms: ['입증', '위축']},
+        {label: '창작 유인', terms: ['유인']},
+        {label: '출처 표시의 한계', terms: ['출처']}
+      ],
+      dataKeywords: ['비례', '행정 비용', '권리 추적', '배분', '측정', '단가', '생태계', '피해 입증', '이용량'],
+      dataTable: {
+        caption: '보기 자료. 연습용 예시로 평가 항목은 가정한 값이다.',
+        head: ['구분', 'A안: 사용료 부과', 'B안: 시장 위축 분야 지원금'],
+        rows: [
+          ['권리자 보상', '이용량에 비례해 분배', '피해가 입증된 분야에 한정'],
+          ['행정 비용', '학습 자료마다 권리 추적 필요', '기금 배분 기준 마련 필요'],
+          ['측정 난이도', '높음', '중간'],
+          ['시장 효과', '이용 단가 상승 우려', '창작 생태계 지원 가능']
+        ]
+      },
+      q1: {
+        stem: '윗글의 중심 주장으로 가장 적절한 것은?',
+        choices: [
+          '인공지능이 만든 이미지에도 사람의 창작적 기여가 있으면 저작권을 인정해야 한다.',
+          '학습 단계의 복제가 위법하면 결과물의 저작권도 자동으로 인정된다.',
+          '생성형 인공지능의 학습 보상은 결과물의 저작권과 분리해 절충 설계로 논의해야 한다.',
+          '학습 자료에 사용료를 매기는 방식은 측정이 쉬우므로 가장 공정하다.',
+          '시장이 위축된 분야에 지원금을 주는 방식은 권리자의 동의 없이도 항상 정당하다.'
+        ],
+        answer: 2,
+        explain: '글쓴이는 결과물의 저작권과 학습 보상이 서로 다른 질문이라고 보고, 측정 비용과 입증 책임을 함께 고려하는 절충 설계를 제안한다. ①은 마지막 문단의 반론이고, ④와 ⑤는 지문과 반대되는 내용이다.'
+      },
+      q2: {
+        stem: '글쓴이가 결과물의 저작권과 학습에 대한 보상을 서로 다른 질문으로 보아야 한다고 한 까닭을 30자 내외로 쓰시오.',
+        keywords: ['실질적', '비슷하지', '표현', '별개', '따로', '다른 질문', '공정 이용', '침해'],
+        sample: '저작권은 결과물이 원작과 실질적으로 비슷한지 표현을 기준으로 보고, 학습 복제의 위법성은 별개로 따져야 하기 때문이다.',
+        explain: '지문 2문단에서 저작권은 표현을 보호하므로 결과물의 실질적 유사성으로 침해를 판단하고, 학습 자료 복제의 위법성은 공정 이용 여부를 따로 따져야 한다고 했다.'
+      },
+      essay: {
+        prompt: '윗글을 참고해 인공지능 학습 보상 방식으로 A안(사용료 부과)과 B안(시장 위축 분야 지원금) 가운데 더 바람직한 쪽을 고르고, 지지하는 입장과 근거, 예상 반론, 재반박을 함께 논증하시오.',
+        sample: '나는 학습 자료에 사용료를 매기는 방식보다 시장이 위축된 분야에 지원금을 주는 방식을 지지한다.\n지문에서 말하듯 학습 데이터는 수억 건 단위여서 어느 작가의 글이 얼마나 기여했는지 측정하기 어렵고, 보기 자료에서도 사용료 부과는 학습 데이터마다 권리 추적이 필요해 행정 비용이 크다고 했다. 출처 표시만으로는 침해를 막거나 창작 유인을 지키기 어렵다는 점도 지문이 짚은 한계다.\n반대로 지원금 방식은 권리자의 동의 없이 이용을 넓히므로 시장의 피해가 입증되어야 한다는 우려가 있다. 그러나 모든 분야가 아니라 실제로 시장이 위축된 분야에만 한정하면, 피해를 확인한 뒤 보상할 수 있고 창작 생태계도 지킬 수 있다.\n따라서 사용료 부과보다 시장 위축 분야에 한정한 지원금이 더 바람직하다.'
+      }
+    },
+    {
+      id: 'set2', no: 2, free: false,
+      field: '사회와 도시계획',
+      title: '대중교통은 빽빽한 도시를 좋아하는가',
+      summary: '도시 주거 밀도와 대중교통 효율',
+      minutes: 15,
+      passage: [
+        '대중교통은 하나의 노선이 일정한 수요를 꾸준히 확보할 때에만 운영될 수 있다. 버스 한 대나 지하철 한 편성이 움직이는 데 드는 비용은 승객 수와 거의 무관하다. 그래서 같은 노선을 더 많은 사람이 나눠 타면 승객 한 명당 비용이 내려간다. 도시계획 연구자들이 주거 밀도와 대중교통 수단 분담률이 함께 움직인다고 보는 이유가 여기에 있다.',
+        '밀도의 효과는 선형으로 나타나지 않는다. 인구 밀도가 낮은 지역에서는 노선을 늘려도 배차 간격이 길고 환승 대기가 길어져 사람들이 승용차로 돌아간다. 일정 수준을 넘어서면 반대로 노선을 촘촘히 엮을 수 있고, 서로 다른 노선을 갈아타는 수요가 생겨 이동 범위가 넓어진다. 여러 시설이 가까이 모이면 통학과 통근, 장보기 같은 이동을 한 번의 외출로 묶을 수 있는 것도 같은 원리다. 그래서 정책의 초점은 밀도를 높이는 일 자체가 아니라 노선이 유지될 만큼의 수요를 만들어 내는 밀도가 되어야 한다.',
+        '물론 밀도를 높이면 비용도 생긴다. 고밀도 단지에서는 교통 혼잡이 심해지고 녹지와 주차 공간이 줄어든다. 기존 주민의 생활 여건이 나빠지면 개발에 대한 반대가 커진다. 대중교통 수단 분담률을 높이려는 정책이 주거비 상승으로 이어질 수 있다는 우려도 있다. 대중교통의 효율만 보고 밀도를 결정하면, 효율을 얻는 대신 주거의 질을 잃을 수 있다는 것이다.',
+        '이 반론에 맞서는 방식은 밀도의 총량이 아니라 배치를 조정하는 것이다. 간선 철도역이나 버스 환승 거점에서 도보로 갈 수 있는 범위에 일자리와 상업 시설, 주거를 섞어 놓으면 주거지를 넓게 늘리지 않고도 대중교통 수요를 확보할 수 있다. 동시에 역 주변에만 과도한 개발이 몰리지 않도록 공원과 학교, 저렴한 주거를 함께 배치하는 기준이 필요하다. 즉, 대중교통과 도시 밀도의 관계는 더 빽빽하게가 아니라 도보와 환승이 가능한 범위를 기준으로 설계해야 한다.',
+        '한계도 분명히 해 둘 필요가 있다. 환승 거점 중심의 개발은 기존 노선이 이미 있는 지역에서 효과가 크고, 노선이 없는 곳에서는 별도의 최소 수요를 먼저 만들어야 한다. 역세권에 개발이 집중되면 주변 지역과의 격차가 커질 수 있으므로, 거점과 거점을 잇는 중간 지역의 연결을 함께 검토해야 한다.'
+      ],
+      concepts: [
+        {label: '운영 비용과 승객 수의 관계', terms: ['비용', '승객', '나눠']},
+        {label: '노선 유지에 필요한 최소 수요', terms: ['수요', '노선']},
+        {label: '밀도 효과의 비선형성', terms: ['일정 수준', '선형', '배차', '환승 대기']},
+        {label: '고밀도의 부작용', terms: ['혼잡', '녹지', '주차', '주거비']},
+        {label: '환승 거점 중심 복합 개발', terms: ['거점', '도보', '복합']},
+        {label: '거점 간 격차와 한계', terms: ['격차', '중간', '한계', '기존 노선']}
+      ],
+      dataKeywords: ['분산', '불확실', '집중', '혼잡', '녹지', '신설', '기존 노선', '거점', '격차'],
+      dataTable: {
+        caption: '보기 자료. 연습용 예시로 평가 항목은 가정한 값이다.',
+        head: ['구분', 'A안: 전 지역 밀도 상향', 'B안: 환승 거점 복합 개발'],
+        rows: [
+          ['대중교통 수요', '지역 전반에 분산되어 효과가 불확실함', '거점에 집중되어 기존 노선 유지에 유리함'],
+          ['기존 주민 부담', '혼잡 증가와 녹지 감소 우려', '개발이 일부 거점에 집중됨'],
+          ['추가 비용', '도로와 철도 신설 부담이 큼', '기존 노선과 역을 활용할 수 있음'],
+          ['형평성', '지역 간 차이가 작음', '거점과 주변 지역의 격차가 커질 수 있음']
+        ]
+      },
+      q1: {
+        stem: '윗글의 전제로 가장 적절한 것은?',
+        choices: [
+          '대중교통 운영 비용은 승객 수에 비례해 늘어난다.',
+          '대중교통은 일정한 수요가 꾸준히 있을 때 노선을 유지하기 쉽다.',
+          '주거 밀도가 높을수록 녹지와 주차 공간은 늘어난다.',
+          '대중교통 수단 분담률은 도시의 배치와 관계없이 정해진다.',
+          '환승 거점 주변에는 상업 시설을 두지 않는 편이 좋다.'
+        ],
+        answer: 1,
+        explain: '1문단에서 운영 비용은 승객 수와 거의 무관하다고 했으므로 ①은 전제와 반대다. 글쓴이는 일정한 수요가 노선 유지를 가능하게 한다는 점을 출발점으로 삼는다.'
+      },
+      q2: {
+        stem: '글쓴이가 밀도 정책의 초점을 밀도의 총량이 아니라 배치에 두어야 한다고 주장한 까닭을 40자 내외로 쓰시오.',
+        keywords: ['수요', '환승', '도보', '거점', '혼잡', '녹지', '주거', '노선'],
+        sample: '환승 거점에서 도보로 갈 수 있는 범위에 일자리와 주거를 섞으면 주거지를 넓히지 않고도 대중교통 수요를 확보하고 혼잡 같은 부작용을 줄일 수 있기 때문이다.',
+        explain: '4문단에서 밀도의 총량이 아니라 배치를 조정하면 주거지를 넓게 늘리지 않고도 대중교통 수요를 확보할 수 있고, 공원과 학교, 저렴한 주거를 함께 배치해 과도한 개발을 막을 수 있다고 했다.'
+      },
+      essay: {
+        prompt: '윗글을 참고해 대중교통 수요를 높이려는 정책으로 A안(전 지역 밀도 상향)과 B안(환승 거점 복합 개발) 가운데 더 적절한 쪽을 고르고, 지지하는 입장과 근거, 예상 반론, 재반박을 함께 논증하시오.',
+        sample: '나는 주거 밀도의 총량을 높이기보다 환승 거점을 중심으로 복합 개발을 하는 정책을 지지한다.\n지문은 대중교통 운영 비용이 승객 수와 거의 무관하므로 노선이 유지될 만큼의 수요를 만들어 내는 밀도가 중요하다고 본다. 보기 자료에서도 역세권 복합 개발은 거점에 수요를 집중시켜 기존 노선을 활용하기 쉽다고 했다.\n물론 일부 지역에 개발이 몰리고 혼잡이 커질 수 있으며, 거점과 주변 지역의 격차가 커진다는 우려도 있다. 그러나 역 주변에 공원과 학교, 저렴한 주거를 함께 배치하고 거점과 거점을 잇는 중간 지역을 함께 검토하면 주거의 질을 지키면서 대중교통 수요를 확보할 수 있다.\n따라서 밀도의 총량이 아니라 도보와 환승이 가능한 범위를 기준으로 설계해야 한다.'
+      }
+    },
+    {
+      id: 'set3', no: 3, free: false,
+      field: '과학과 수학',
+      title: '양성 판정은 얼마나 확실한가',
+      summary: '확률적 추론과 기저율 오류',
+      minutes: 15,
+      passage: [
+        '어떤 질병의 검사가 99%의 정확도를 가진다고 해 보자. 이 말은 병이 있는 사람의 99%를 양성으로 판정하고, 병이 없는 사람의 99%를 음성으로 판정한다는 뜻이다. 그런데 검사에서 양성이 나왔다고 해서 내가 이 병에 걸렸을 확률이 99%인 것은 아니다. 이 확률은 병이 전체 인구에서 얼마나 흔한지, 즉 기저율에 따라 크게 달라진다.',
+        '예를 들어 1만 명 가운데 이 병에 걸린 사람이 10명뿐이라고 하자. 남은 9,990명은 병이 없다. 검사 정확도가 99%라면 병이 있는 10명 가운데 약 9.9명이 양성 판정을 받는다. 병이 없는 9,990명 가운데서도 1%인 약 100명이 잘못 검사되어 양성 판정을 받는다. 그러면 양성 판정을 받은 사람은 모두 약 110명이고, 이 가운데 실제 환자는 약 10명에 그친다. 양성 판정을 받은 사람이 실제로 환자일 확률은 10%가 채 되지 않는다. 기저율이 낮으면 정확도가 높은 검사도 양성 결과의 의미를 크게 낮춘다.',
+        '이 계산은 조건부 확률에서 전체 확률을 거꾸로 헤아리는 추론으로, 베이즈 정리로 정리된다. 여기서 중요한 것은 검사 결과를 하나의 확정된 증거로 보지 않고, 이전에 알고 있던 가능성인 사전 확률에 증거의 힘을 반영해 갱신하는 것으로 본다는 점이다. 증거가 아무리 정확해도 사전 확률이 아주 낮으면 사후 확률은 기대만큼 올라가지 않는다. 반대로 증거가 여러 개라면 각 증거의 정확도뿐만 아니라 서로 얼마나 독립적인지도 함께 따져야 한다. 같은 원인에서 나온 증거를 여러 번 겹쳐 세면 확률을 과대평가하게 된다.',
+        '이 결과가 직관에 어긋난다고 느끼는 사람도 많다. 희귀한 병일수록 양성 결과가 더 놀랍고 더 확실한 증거라고 느끼기 때문이다. 그러나 희귀하다는 사실은 오히려 기저율이 낮다는 뜻이므로 양성 판정의 의미를 낮추는 쪽으로 작용한다. 이 직관적 반응을 바로잡는 방법은 공식을 외우게 하는 것이 아니라 실제 빈도로 바꾸어 세어 보게 하는 것이다. 1만 명 표를 그리는 순간 양성 110명 가운데 환자가 약 10명이라는 구조가 눈에 들어온다. 다만 빈도 표를 쓴다고 해서 모든 오류가 사라지는 것은 아니며, 검사 민감도와 특이도를 혼동하는 문제는 별도로 훈련이 필요하다.'
+      ],
+      concepts: [
+        {label: '기저율과 사전 확률', terms: ['기저율', '사전 확률']},
+        {label: '양성 판정 중 실제 환자 비율', terms: ['110', '10명', '9.9', '실제 환자']},
+        {label: '잘못된 양성 판정', terms: ['잘못 검사', '위양성', '거짓 양성', '오탐']},
+        {label: '베이즈 정리와 확률 갱신', terms: ['베이즈', '갱신', '사후 확률']},
+        {label: '증거의 독립성', terms: ['독립', '겹쳐', '과대평가']},
+        {label: '빈도 표와 직관 교정의 한계', terms: ['빈도', '직관', '민감도', '특이도']}
+      ],
+      dataKeywords: ['1만', '110', '10명', '90%', '추가 검사', '증상', '양성', '9%'],
+      dataTable: {
+        caption: '보기 자료. 지문의 가정을 그대로 적용한 연습용 예시다.',
+        head: ['구분', 'A안: 전체 1만 명 선별검사', 'B안: 증상이 있는 사람만 검사'],
+        rows: [
+          ['검사 대상', '전체 1만 명', '증상이 있는 100명(환자 10명 가정)'],
+          ['양성 판정', '약 110명', '약 11명'],
+          ['양성 중 실제 환자', '약 10명, 약 9%', '약 10명, 약 90%'],
+          ['추가 검사 필요', '많음', '적음']
+        ]
+      },
+      q1: {
+        stem: '윗글의 중심 주장으로 가장 적절한 것은?',
+        choices: [
+          '검사 정확도가 99%이면 양성 판정은 99% 확실한 증거이다.',
+          '확률적 추론에서는 증거의 정확도와 함께 기저율과 증거의 독립성을 고려해야 한다.',
+          '베이즈 정리는 희귀한 질병의 검사에만 적용되는 계산법이다.',
+          '같은 원인에서 나온 증거는 여러 번 쓸수록 확률을 정확하게 높여 준다.',
+          '빈도 표를 사용하면 확률 추론의 모든 오류가 사라진다.'
+        ],
+        answer: 1,
+        explain: '글쓴이는 기저율(사전 확률)과 증거의 독립성을 함께 보아야 한다고 주장한다. ⑤는 마지막 문단에서 빈도 표만으로 모든 오류가 사라지는 것은 아니라고 한 부분과 어긋난다.'
+      },
+      q2: {
+        stem: '기저율이 낮을 때 검사 정확도가 높아도 양성 결과의 의미가 약해지는 이유를 지문의 수치를 들어 40자 내외로 쓰시오.',
+        keywords: ['110', '10명', '9.9', '100', '잘못', '위양성', '거짓', '적다', '적은', '10%'],
+        sample: '양성 판정을 받은 약 110명 가운데 실제 환자는 약 10명에 그쳐 양성자 중 환자 비율이 10%가 채 되지 않기 때문이다.',
+        explain: '2문단에서 1만 명 가운데 환자 10명, 병이 없는 사람 중 잘못 검사되어 양성이 나오는 약 100명을 더해 양성 110명 중 환자가 약 10명이라고 계산했다.'
+      },
+      essay: {
+        prompt: '윗글의 확률 추론을 활용해 A안(전체 1만 명 선별검사)과 B안(증상이 있는 사람만 검사) 가운데 더 적절한 쪽을 고르고, 지지하는 입장과 근거, 예상 반론, 재반박을 함께 논증하시오.',
+        sample: '나는 기저율이 낮은 희귀 질병에 대규모 선별검사를 실시하는 데 반대한다.\n지문의 계산처럼 1만 명 중 환자가 10명이면 검사 정확도가 99%여도 양성 판정을 받은 약 110명 가운데 실제 환자는 약 10명에 불과하다. 보기 자료에서도 전체를 검사하면 추가 검사가 많아지지만, 증상이 있는 사람만 검사하면 양성 중 실제 환자 비율이 약 90%로 높았다.\n물론 조기에 병을 발견하면 치료에 유리하다는 반론이 있다. 그러나 기저율이 낮은 집단에서는 위양성이 많아 불안과 추가 검사 비용이 더 커지고, 검사 결과를 확정된 증거로 오해할 위험도 있다.\n따라서 증상이 있는 사람부터 검사하고 결과를 기저율과 함께 해석해야 한다.'
+      }
+    },
+    {
+      id: 'set4', no: 4, free: false,
+      field: '사회와 정보',
+      title: '추천은 우리를 갈라놓는가',
+      summary: '알고리즘 추천과 공론장 분극화',
+      minutes: 15,
+      passage: [
+        '온라인 플랫폼의 추천 알고리즘은 이용자가 관심을 보일 만한 글을 예측해 먼저 배치한다. 이 방식은 정보가 넘치는 환경에서 이용자의 탐색 비용을 줄여 준다. 그런데 추천이 개인의 반응을 이용하는 만큼 공론장에서는 의도치 않은 결과가 생길 수 있다. 비슷한 의견을 가진 사람들의 글이 계속 노출되면, 이용자는 그 의견이 세상에서 차지하는 비중을 실제보다 크게 느끼게 된다.',
+        '작동 경로를 따라가 보면 추천은 클릭과 체류 시간을 보상 신호로 쓴다. 그래서 분노나 확인 욕구를 자극하는 글이 더 많이 소비된다. 그런 글이 자주 보이면 이용자의 태도는 그 방향으로 기울고, 다시 다음 추천의 재료가 된다. 이 순환이 반복되면 서로 다른 의견을 검토하는 과정이 줄어든다. 여기서 주의할 점은 사람이 원래 편향되어 있어서 알고리즘이 그 편향을 거울처럼 비춘다는 설명과, 알고리즘이 편향을 새로 만들어 낸다는 설명이 서로 다른 처방을 요구한다는 것이다.',
+        '규제 방식은 대체로 두 갈래로 논의된다. 하나는 추천 방식을 공개하고 이용자가 원하는 기준으로 바꿀 수 있게 하는 투명성 규제이고, 다른 하나는 특정 유형의 추천을 제한하거나 다양한 글을 의무적으로 노출하게 하는 내용 규제이다. 투명성 규제는 표현의 자유를 덜 침해하지만, 이용자가 복잡한 추천 논리를 이해하고 설정을 바꿀 가능성이 낮다. 내용 규제는 효과가 바로 나타날 수 있으나, 무엇을 다양한 글로 볼 것인지 판단하는 기준이 권력이 될 수 있다.',
+        '그래서 추천 제한은 검열이라는 반론이 나온다. 이 반론은 규제의 대상이 알고리즘이 아니라 알고리즘을 설정하는 사람의 책임이라고 볼 때 설득력이 있다. 반대로 교육만으로 충분하다는 반론도 있다. 미디어 리터러시 교육은 오래 걸리지만 이용자를 수동적인 대상으로 보지 않는다는 장점이 있다. 다만 교육은 결과를 확인하기까지 시간이 걸리므로, 피해가 빠르게 쌓이는 영역에서는 최소한의 투명성 공개와 함께 병행되어야 한다.'
+      ],
+      concepts: [
+        {label: '탐색 비용 절감과 부작용', terms: ['탐색 비용', '탐색']},
+        {label: '보상 신호로서 클릭과 체류 시간', terms: ['클릭', '체류', '보상 신호']},
+        {label: '분노 자극 글의 순환', terms: ['분노', '확인 욕구', '순환', '반복']},
+        {label: '편향을 비추는가 새로 만드는가', terms: ['거울', '비춘다', '편향', '새로']},
+        {label: '투명성 규제와 내용 규제의 대비', terms: ['투명성', '내용 규제']},
+        {label: '검열 우려와 미디어 리터러시 교육', terms: ['검열', '리터러시', '교육', '권력']}
+      ],
+      dataKeywords: ['표현의 자유', '효과', '기준', '플랫폼', '규제 기관', '학교', '시민단체', '늦', '빠름'],
+      dataTable: {
+        caption: '보기 자료. 연습용 예시로 평가 항목은 가정한 값이다.',
+        head: ['대응 방식', '표현의 자유 제약', '효과 확인까지 걸리는 시간', '기준을 정하는 주체'],
+        rows: [
+          ['투명성 규제', '낮음', '늦음', '플랫폼이 공개'],
+          ['내용 규제', '높음', '빠름', '규제 기관'],
+          ['미디어 리터러시 교육', '없음', '매우 늦음', '학교와 시민단체']
+        ]
+      },
+      q1: {
+        stem: '윗글의 중심 주장으로 가장 적절한 것은?',
+        choices: [
+          '추천 알고리즘은 이용자의 기존 편향을 비추기만 하므로 규제가 필요 없다.',
+          '공론장 분극화에는 투명성 공개와 미디어 교육을 병행하고 내용 규제는 최소화해야 한다.',
+          '내용 규제는 판단 기준이 명확하므로 가장 바람직한 처방이다.',
+          '추천 알고리즘은 체류 시간 대신 클릭 수만 보상 신호로 쓴다.',
+          '미디어 리터러시 교육은 효과가 빨라 단독으로 충분하다.'
+        ],
+        answer: 1,
+        explain: '글쓴이는 편향의 원인을 사람과 알고리즘 가운데 어디에 두는지에 따라 처방이 달라진다고 보고, 투명성 공개와 교육을 병행하되 내용 규제는 최소한으로 두자고 한다.'
+      },
+      q2: {
+        stem: '글쓴이가 추천 알고리즘이 이용자의 태도를 바꾸는 과정을 어떻게 설명했는지 40자 내외로 쓰시오.',
+        keywords: ['클릭', '체류', '보상', '분노', '확인', '소비', '순환', '반복', '재료', '추천'],
+        sample: '클릭과 체류 시간을 보상 신호로 삼아 분노를 자극하는 글이 더 소비되고, 그 글이 다시 다음 추천의 재료가 되는 순환이 반복된다고 설명했다.',
+        explain: '2문단에서 추천이 클릭과 체류 시간을 보상 신호로 쓰기 때문에 분노나 확인 욕구를 자극하는 글이 더 소비되고, 그것이 다시 추천의 재료가 되는 순환을 설명했다.'
+      },
+      essay: {
+        prompt: '윗글을 참고해 추천 알고리즘의 분극화에 대응하는 방식으로 투명성 규제, 내용 규제, 미디어 리터러시 교육 가운데 무엇을 가장 우선해야 하는지 입장을 정하고, 근거와 예상 반론, 재반박을 함께 논증하시오.',
+        sample: '나는 추천 알고리즘의 분극화에는 내용 규제보다 투명성 규제를 더 높은 비중으로 적용해야 한다고 본다.\n지문에 따르면 추천은 클릭과 체류 시간을 보상 신호로 쓰기 때문에 분노를 자극하는 글이 반복해서 소비된다. 보기 자료에서도 투명성 규제는 표현의 자유 제약이 낮은 대신 효과가 늦게 나타나므로 미디어 리터러시 교육과 병행해야 한다는 한계가 있다.\n반대로 내용 규제가 효과가 빠르다는 주장도 있다. 그러나 무엇을 다양한 글로 볼지 정하는 기준이 권력이 될 수 있고, 추천 제한은 검열이라는 비판도 피하기 어려우므로 내용 규제는 최소한으로 두어야 한다.\n따라서 투명성 공개를 우선하고 교육을 함께 쓰는 방식이 바람직하다.'
+      }
+    },
+    {
+      id: 'set5', no: 5, free: false,
+      field: '경제와 환경',
+      title: '탄소세는 세율만의 문제가 아니다',
+      summary: '탄소세와 산업 전환 비용',
+      minutes: 15,
+      passage: [
+        '탄소세는 화석연료를 쓰는 양에 비례해 세금을 매겨 배출 비용을 상품 가격에 반영하는 정책이다. 가격이 오르면 기업은 연료를 아끼거나 공정을 바꾸고, 소비자는 배출이 적은 제품을 고르게 된다. 시장에 가격 신호를 만든다는 것이 이 정책의 핵심 논거다. 정부가 특정 기술을 직접 고르지 않아도 된다는 장점도 있다. 오염의 비용을 오염자에게 물린다는 오염자 부담 원칙에도 맞는다.',
+        '그러나 배출 감축의 속도를 결정하는 것은 세율만이 아니다. 기업이 설비를 바꾸려면 기술과 시간이 필요하고, 그 비용을 감당할 자본이 있어야 한다. 세율이 낮으면 기술 선택이 바뀌지 않고, 세율이 갑자기 높아지면 저소득 가구와 에너지 다소비 업종이 큰 타격을 받는다. 특히 철강이나 시멘트처럼 공정에서 화석연료가 나오는 업종은 대안 기술이 아직 비싸다. 세금만 올려서는 감축이 더디고, 그렇다고 미루면 전환 시점이 늦어진다.',
+        '이 때문에 최근의 논의는 세율의 높낮이보다 일정한 신호에 집중한다. 오늘 정한 세율이 앞으로 여러 해 동안 이어진다는 예측 가능성이 있어야 기업이 장기 설비 투자에 나선다는 것이다. 사전에 공표한 일정으로 세율을 단계적으로 올리고, 감축이 어려운 업종에는 탄소 누출을 막는 보조 제도를 두며, 세수가 늘어난 만큼 저소득 가구에 환급하는 방식을 함께 설계하자는 것이다. 이런 조합은 세율만 높일 때보다 감축 효과와 형평성을 동시에 기대할 수 있다.',
+        '여기서 국경 조정이 없으면 국내 산업만 위축된다는 반론이 제기된다. 탄소 비용이 낮은 나라에서 생산한 제품이 더 싸서 수입되고, 그 나라의 배출량은 오히려 늘어날 수 있다는 것이다. 이 반론은 타당하지만 완전하지 않다. 국경 조정은 탄소 누출을 줄이는 데 도움이 되지만 수출 상대국의 저항을 부르고 행정 비용을 높인다. 따라서 국경 조정은 탄소세의 대체물이 아니라 보완물로 두고, 처음에는 효과를 측정할 수 있는 범위에서 출발해야 한다.'
+      ],
+      concepts: [
+        {label: '가격 신호와 오염자 부담 원칙', terms: ['가격 신호', '오염자 부담', '가격에 반영']},
+        {label: '전환 비용과 시간', terms: ['설비', '기술', '시간', '자본']},
+        {label: '갑작스러운 인상의 타격', terms: ['저소득', '다소비', '타격', '철강', '시멘트']},
+        {label: '예측 가능한 세율 일정', terms: ['예측 가능', '일정', '장기']},
+        {label: '보조와 저소득 가구 환급', terms: ['보조', '환급', '누출']},
+        {label: '국경 조정의 보완적 역할', terms: ['국경 조정', '행정 비용', '보완']}
+      ],
+      dataKeywords: ['예측', '환급', '보조', '재정', '국경', '단가', '부담', '커질', '증가'],
+      dataTable: {
+        caption: '보기 자료. 연습용 예시로 평가 항목은 가정한 값이다.',
+        head: ['항목', 'A안: 세율 우선 인상', 'B안: 정책 조합'],
+        rows: [
+          ['기업의 투자 예측 가능성', '낮음', '높음'],
+          ['저소득 가구 부담', '큼', '환급으로 완화'],
+          ['재정 부담', '적음', '보조와 환급으로 증가'],
+          ['탄소 누출 대응', '없음', '국경 조정 병행']
+        ]
+      },
+      q1: {
+        stem: '윗글의 중심 주장으로 가장 적절한 것은?',
+        choices: [
+          '탄소세는 세율만 높이면 산업 전환과 형평성이 함께 달성된다.',
+          '탄소세는 예측 가능한 세율 일정과 보조, 환급, 국경 조정을 함께 설계한 정책 조합이어야 한다.',
+          '오염자 부담 원칙에 따르면 감축이 어려운 업종의 세금은 면제해야 한다.',
+          '국경 조정은 탄소세를 대신하는 더 강한 수단이다.',
+          '낮은 탄소세는 기술과 시간의 문제를 해결해 설비 투자를 늘린다.'
+        ],
+        answer: 1,
+        explain: '글쓴이는 세율만으로는 감축이 더디고 갑작스러운 인상은 타격이 크다고 보고, 예측 가능한 일정, 업종 보조, 저소득 가구 환급, 국경 조정을 묶은 조합을 주장한다.'
+      },
+      q2: {
+        stem: '탄소세를 갑자기 올릴 때 큰 타격을 받는 대상을 지문에서 두 가지 찾아 쓰시오.',
+        keywords: ['저소득', '다소비', '철강', '시멘트'],
+        sample: '저소득 가구와 에너지 다소비 업종, 특히 철강과 시멘트 같은 업종이 타격을 받는다.',
+        explain: '2문단에서 세율이 갑자기 높아지면 저소득 가구와 에너지 다소비 업종이 큰 타격을 받는다고 했고, 철강과 시멘트를 그 예로 들었다.'
+      },
+      essay: {
+        prompt: '윗글을 참고해 탄소세 운영 방식으로 A안(세율 우선 인상)과 B안(정책 조합) 가운데 더 바람직한 쪽을 고르고, 지지하는 입장과 근거, 예상 반론, 재반박을 함께 논증하시오.',
+        sample: '나는 탄소세를 세율만 올리는 안보다 보조와 환급, 국경 조정을 함께 묶은 정책 조합으로 운영해야 한다고 본다.\n지문에 따르면 철강과 시멘트처럼 대안 기술이 비싼 업종은 세율만 올려서는 감축이 더디고, 갑자기 올리면 저소득 가구와 에너지 다소비 업종이 큰 타격을 받는다. 보기 자료에서도 정책 조합은 투자 예측 가능성이 높고 환급으로 저소득 가구 부담을 완화한다고 했다.\n물론 보조와 환급으로 재정 부담이 커지고 수출 상대국의 저항을 부를 수 있다는 반론이 있다. 그러나 세수를 저소득 가구에 환급하고 탄소 누출을 막으면 전환 비용을 줄일 수 있으며, 국경 조정은 탄소세를 대신하는 수단이 아니라 보완물로 두면 된다.\n따라서 예측 가능한 일정과 함께 정책 조합을 설계해야 한다.'
+      }
+    }
+  ];
+
+  var MARK = {
+    claim: ['해야 한다고', '해야 한다', '옳다', '바람직', '지지한다', '지지해야', '찬성', '반대한다', '주장한다', '라고 본다', '고 본다', '필요하다', '우선해야', '우선한다', '더 적절', '낫다', '라고 생각한다', '입장이다'],
+    position: ['지지한다', '지지해야', '찬성', '반대한다', '바람직', '해야 한다', '옳다', '더 적절', '낫다', '우선'],
+    counter: ['반론', '반대 의견', '우려', '비판', '지적', '한계', '약점', '문제가 있다', '문제점', '회의적', '검열', '물론'],
+    counterClass: ['반론', '반대 의견', '우려', '비판', '지적', '약점', '문제가 있다', '문제점', '회의적', '검열', '물론'],
+    rebuttal: ['그러나', '그런데', '하지만', '그럼에도', '그렇지만', '오히려', '다만', '따라서', '그러므로', '그래서', '결국'],
+    limit: ['한계', '조건', '범위', '보완', '병행', '최소', '한정', '경우', '측정', '예측 가능'],
+    connInfer: ['때문', '왜냐하면', '따라서', '그러므로', '그래서', '즉', '예를 들어', '근거', '반면', '경우', '라면', '므로', '통해', '비해', '비하면', '결과', '이유', '하면'],
+    connDistinct: ['때문', '따라서', '그러므로', '그래서', '그러나', '하지만', '그런데', '다만', '또한', '그리고', '먼저', '다음', '마지막', '예를 들어', '즉', '반면', '오히려', '그럼에도', '결국', '한편', '또는']
+  };
+
+  var regexCache = {};
+  function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function termRegex(terms, key){
+    if (!regexCache[key]) {
+      var sorted = terms.slice().sort(function(a,b){ return b.length - a.length; });
+      regexCache[key] = new RegExp(sorted.map(escapeRe).join('|'), 'g');
+    }
+    return regexCache[key];
+  }
+  function countMatches(text, terms, key){
+    if (!text) return 0;
+    var re = termRegex(terms, key || terms.join('|'));
+    var m = text.match(re);
+    return m ? m.length : 0;
+  }
+  function firstOccurrence(text, terms){
+    var best = -1;
+    for (var i = 0; i < terms.length; i++) {
+      var idx = text.indexOf(terms[i]);
+      if (idx !== -1 && (best === -1 || idx < best)) best = idx;
+    }
+    return best;
+  }
+  function presentTerms(text, terms){
+    return terms.filter(function(t){ return text.indexOf(t) !== -1; });
+  }
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function countChars(raw){
+    var t = String(raw || '').replace(/\r/g, '');
+    var ws = t.replace(/\s+$/,'').replace(/^\s+/,'').length;
+    var ns = t.replace(/\s/g, '').length;
+    return {ws: ws, ns: ns};
+  }
+  function splitParagraphs(raw){
+    return String(raw || '').replace(/\r/g, '').split(/\n+/).map(function(p){ return p.trim(); }).filter(function(p){ return p.length > 0; });
+  }
+  function splitSentences(raw){
+    var cleaned = String(raw || '').replace(/\r/g, '').replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!cleaned) return [];
+    var parts = cleaned.match(/[^.!?。]+[.!?。]?["'”’)\]]*/g) || [cleaned];
+    return parts.map(function(p){ return p.trim(); }).filter(function(p){ return p.replace(/[\s"'”’)\]]/g, '').length > 1; });
+  }
+
+  function gradeShort(set, answer){
+    var norm = String(answer || '').replace(/\s+/g, '').toLowerCase();
+    var matched = [];
+    if (norm.length > 0) {
+      set.q2.keywords.forEach(function(k){
+        if (norm.indexOf(String(k).replace(/\s+/g, '').toLowerCase()) !== -1) matched.push(k);
+      });
+    }
+    return {answer: String(answer || '').trim(), matched: matched, pass: matched.length > 0};
+  }
+
+  function bandFor(total){
+    if (total >= 90) return '매우 좋음';
+    if (total >= 75) return '좋음';
+    if (total >= 60) return '보완 필요';
+    return '다시 쓰기 권장';
+  }
+
+  function gradeEssay(set, draft){
+    var raw = String((draft && draft.essay) || '').replace(/\r/g, '').trim();
+    var text = raw.replace(/\s+/g, ' ');
+    var counts = countChars(raw);
+    var ws = counts.ws, ns = counts.ns;
+    var sentences = splitSentences(raw);
+    var paras = splitParagraphs(raw);
+
+    var cMatch = countMatches(text, MARK.claim, 'claim');
+    var claimPos = firstOccurrence(text, MARK.claim);
+    var firstPara = paras[0] || '';
+    var firstParaClaim = (firstOccurrence(firstPara, MARK.claim) !== -1 || firstOccurrence(firstPara, MARK.position) !== -1);
+    var cA = cMatch >= 2 ? 10 : (cMatch === 1 ? 6 : 0);
+    var cB = firstParaClaim ? 7 : ((claimPos !== -1 && claimPos < text.length / 2) ? 4 : 0);
+    var pMatch = countMatches(text, MARK.position, 'position');
+    var cC = pMatch >= 2 ? 8 : (pMatch === 1 ? 5 : 0);
+    var claimScore = Math.min(25, cA + cB + cC);
+
+    var conceptHits = set.concepts.filter(function(g){
+      return g.terms.some(function(t){ return text.indexOf(t) !== -1; });
+    });
+    var missingConcepts = set.concepts.filter(function(g){ return conceptHits.indexOf(g) === -1; }).map(function(g){ return g.label; });
+    var k = conceptHits.length;
+    var eA = k >= 5 ? 10 : (k === 4 ? 8 : (k === 3 ? 6 : (k === 2 ? 4 : (k === 1 ? 2 : 0))));
+    var dataHits = presentTerms(text, set.dataKeywords);
+    var d = dataHits.length;
+    var eB = d >= 2 ? 5 : (d === 1 ? 3 : 0);
+    var eCount = countMatches(text, MARK.connInfer, 'connInfer');
+    var eC = eCount >= 4 ? 5 : (eCount >= 2 ? 3 : (eCount === 1 ? 1 : 0));
+    var concrete = 0;
+    if (/\d/.test(text)) concrete++;
+    if (/(명|%|원|년|배|개|시간|분|회)/.test(text)) concrete++;
+    if (/["“”']/.test(text)) concrete++;
+    if (d >= 1) concrete++;
+    if (text.indexOf('예를 들어') !== -1 || text.indexOf('가정') !== -1) concrete++;
+    var eD = concrete >= 2 ? 5 : (concrete === 1 ? 3 : 0);
+    var evidenceScore = Math.min(25, eA + eB + eC + eD);
+
+    var ctrCount = countMatches(text, MARK.counter, 'counter');
+    var tA = ctrCount >= 2 ? 10 : (ctrCount === 1 ? 6 : 0);
+    var ctrPos = firstOccurrence(text, MARK.counter);
+    var tB = 0;
+    if (ctrPos !== -1) {
+      var after = text.slice(ctrPos + 1);
+      tB = firstOccurrence(after, MARK.rebuttal) !== -1 ? 8 : 3;
+    }
+    var limCount = countMatches(text, MARK.limit, 'limit');
+    var tC = limCount >= 2 ? 7 : (limCount === 1 ? 4 : 0);
+    var counterScore = Math.min(25, tA + tB + tC);
+
+    var sLens = sentences.map(function(s){ return countChars(s).ns; }).filter(function(n){ return n > 0; });
+    var avg = sLens.length ? sLens.reduce(function(a,b){ return a + b; }, 0) / sLens.length : 0;
+    var fA = (ws >= 300 && ws <= 500) ? 6 : (((ws >= 220 && ws <= 299) || (ws >= 501 && ws <= 600)) ? 4 : (((ws >= 120 && ws <= 219) || (ws >= 601 && ws <= 700)) ? 2 : 0));
+    var np = paras.length;
+    var fB = (np >= 2 && np <= 4) ? 7 : ((np === 1 || np === 5) ? 4 : (np >= 6 ? 2 : 0));
+    var longSents = sLens.filter(function(n){ return n > 120; }).length;
+    var fC = (avg >= 20 && avg <= 55) ? 6 : (((avg >= 12 && avg < 20) || (avg > 55 && avg <= 75)) ? 3 : 0);
+    fC = Math.max(0, fC - 2 * longSents);
+    var connDistinct = presentTerms(text, MARK.connDistinct);
+    var fD = connDistinct.length >= 4 ? 6 : (connDistinct.length >= 2 ? 4 : (connDistinct.length === 1 ? 2 : 0));
+    var coherenceScore = Math.min(25, fA + fB + fC + fD);
+
+    var sentenceLabels = [];
+    var seenCounter = false;
+    for (var i = 0; i < sentences.length; i++) {
+      var s = sentences[i];
+      var isCounter = firstOccurrence(s, MARK.counterClass) !== -1;
+      var isClaim = firstOccurrence(s, MARK.claim) !== -1;
+      var isLimit = firstOccurrence(s, MARK.limit) !== -1;
+      var isRebuttal = seenCounter && !isCounter && firstOccurrence(s, MARK.rebuttal) !== -1;
+      var conceptHere = set.concepts.some(function(g){ return g.terms.some(function(t){ return s.indexOf(t) !== -1; }); });
+      var dataHere = set.dataKeywords.some(function(t){ return s.indexOf(t) !== -1; });
+      var inferHere = firstOccurrence(s, MARK.connInfer) !== -1;
+      var label, note = '';
+      if (isCounter) { label = '반론'; seenCounter = true; }
+      else if (isRebuttal) { label = '재반박'; seenCounter = false; }
+      else if (isClaim) { label = '주장'; }
+      else if (isLimit) { label = '한계'; }
+      else if (conceptHere || dataHere || inferHere || /\d/.test(s)) {
+        label = '근거';
+        if (!conceptHere && !dataHere) note = '근거 문장이지만 지문이나 보기 자료의 표현을 직접 인용하지 않았습니다.';
+      } else {
+        label = '기타';
+        note = '역할이 드러나지 않는 문장입니다. 주장, 근거, 반론 가운데 하나로 이어 보세요.';
+      }
+      sentenceLabels.push({index: i, text: s, label: label, note: note});
+    }
+
+    var claimAdvice = claimScore >= 22 ? '입장 표지가 분명하고 첫 문단에서 주장이 드러납니다.'
+      : (claimScore >= 15 ? '주장은 있으나 첫 문단의 입장 표지를 더 분명히 쓰면 좋습니다.'
+      : '첫 문단 첫 문장에 지지하는 쪽을 밝히는 문장이 필요합니다.');
+    var claimDesc = '입장 표지 ' + cMatch + '회, 첫 문단 주장 ' + (cB === 7 ? '명시' : (cB === 4 ? '후반부' : '없음')) + '. ' + claimAdvice;
+
+    var evAdvice;
+    if (k < 2) evAdvice = '지문의 핵심 개념을 직접 인용하는 문장을 넣으세요.';
+    else if (d === 0) evAdvice = '보기 자료의 항목을 하나 이상 근거로 인용하세요.';
+    else if (eC < 3) evAdvice = '근거와 주장을 잇는 연결어(때문, 따라서)를 더 분명히 쓰세요.';
+    else if (eD < 3) evAdvice = '수치나 인용을 들어 근거를 더 구체적으로 쓰면 좋습니다.';
+    else evAdvice = '개념과 자료를 고르게 활용했습니다.';
+    var evidenceDesc = '지문 핵심 개념 ' + k + '/' + set.concepts.length + ', 보기 자료 항목 ' + d + '개, 추론 연결어 ' + eCount + '회. ' + evAdvice;
+
+    var ctrAdvice;
+    if (tA === 0) ctrAdvice = '예상 반론을 “~라는 우려가 있다”처럼 한 문장으로 소개하세요.';
+    else if (tB < 8) ctrAdvice = '반론 뒤에 “그러나 ~”로 이어지는 재반박 문장을 붙이세요.';
+    else if (tC < 4) ctrAdvice = '한계나 적용 조건을 한 가지 밝히면 좋습니다.';
+    else ctrAdvice = '반론과 재반박, 한계가 모두 들어 있습니다.';
+    var counterDesc = '반론 표지 ' + ctrCount + '회, ' + (ctrPos === -1 ? '재반박 없음' : (tB === 8 ? '재반박 있음' : '재반박 약함')) + ', 한계와 조건 ' + limCount + '회. ' + ctrAdvice;
+
+    var cohAdvice;
+    if (ws < 300) cohAdvice = '권장 분량(300~500자)까지 ' + (300 - ws) + '자 남았습니다.';
+    else if (ws > 500) cohAdvice = '권장 분량을 ' + (ws - 500) + '자 넘었습니다. 꼭 필요한 문장만 남겨 보세요.';
+    else if (np < 2) cohAdvice = '문단을 입장, 근거, 반론과 재반박으로 나눠 보세요.';
+    else if (longSents > 0) cohAdvice = '120자가 넘는 긴 문장이 ' + longSents + '개 있습니다. 둘로 나눠 보세요.';
+    else if (connDistinct.length < 2) cohAdvice = '접속어를 더 다양하게 쓰세요.';
+    else cohAdvice = '호흡과 문단 구성이 안정적입니다.';
+    var coherenceDesc = '공백 포함 ' + ws + '자, 문단 ' + np + '개, 문장 평균 ' + Math.round(avg) + '자, 접속어 ' + connDistinct.length + '종. ' + cohAdvice;
+
+    var axes = [
+      {key: 'claim', name: '주장 명확성', score: claimScore, max: 25, desc: claimDesc},
+      {key: 'evidence', name: '근거 타당성', score: evidenceScore, max: 25, desc: evidenceDesc},
+      {key: 'counter', name: '반론과 한계 고려', score: counterScore, max: 25, desc: counterDesc},
+      {key: 'coherence', name: '문장과 구조 응집성', score: coherenceScore, max: 25, desc: coherenceDesc}
+    ];
+    var total = claimScore + evidenceScore + counterScore + coherenceScore;
+    var band = bandFor(total);
+
+    var weakest = axes[0];
+    axes.forEach(function(a){ if (a.score < weakest.score) weakest = a; });
+    var taskMap = {
+      claim: '첫 문단 첫 문장에 지지하는 쪽과 까닭을 한 문장으로 쓰고, 마지막 문장에서 결론을 같은 표현으로 다시 밝혀 보세요.',
+      evidence: '지문의 핵심 개념 가운데 아직 쓰지 않은 것 하나와 보기 자료의 항목 하나를 골라, “왜냐하면 ~ 때문이다” 문장으로 주장과 연결해 보세요.',
+      counter: '“~라는 우려가 있다”로 예상 반론을 한 문장 쓰고, 다음 문장을 “그러나 ~”로 시작해 재반박해 보세요. 한계나 적용 조건도 한 가지 덧붙이면 좋습니다.',
+      coherence: '문단을 입장, 근거, 반론과 재반박의 세 덩어리로 나누고, 60자를 넘는 문장은 둘로 나눠 보세요.'
+    };
+    var rewriteTask = '가장 점수가 낮은 축은 ' + weakest.name + '입니다. ' + taskMap[weakest.key];
+
+    return {
+      total: total, band: band, axes: axes,
+      sentences: sentenceLabels,
+      missingConcepts: missingConcepts,
+      conceptHits: conceptHits.map(function(g){ return g.label; }),
+      dataHits: dataHits,
+      counts: counts,
+      paragraphCount: np,
+      avgSentence: Math.round(avg),
+      rewriteTask: rewriteTask,
+      weakest: weakest.key
+    };
+  }
+
+  // ---------- LLM helpers ----------
+  function buildGradingPayload(set, draft, ruleResult){
+    var essay = String((draft && draft.essay) || '').replace(/\r/g, '').trim();
+    var c = countChars(essay);
+    var q1 = (draft && typeof draft.q1 === 'number') ? draft.q1 + 1 : null;
+    return {
+      schema_version: 'logic-lab-grade-v1',
+      task: 'essay_rubric_grade',
+      set_id: set.id,
+      passage: {field: set.field, title: set.title, summary: set.summary},
+      question: {essay_prompt: set.essay.prompt, guidance: ESSAY_GUIDANCE},
+      passage_concepts: set.concepts.map(function(g){ return g.label; }),
+      data_table: {caption: set.dataTable.caption, head: set.dataTable.head, rows: set.dataTable.rows},
+      student: {
+        q1_choice: q1,
+        q2_answer: String((draft && draft.q2) || ''),
+        essay: essay,
+        char_count_with_space: c.ws,
+        char_count_no_space: c.ns
+      },
+      rule_result: ruleResult ? {
+        axes: ruleResult.axes.reduce(function(o, a){ o[a.key] = a.score; return o; }, {}),
+        total: ruleResult.total,
+        band: ruleResult.band,
+        sentence_labels: ruleResult.sentences.map(function(s){ return {index: s.index, label: s.label, text: s.text}; }),
+        missing_concepts: ruleResult.missingConcepts
+      } : null,
+      rubric: RUBRIC,
+      output_contract: LLM_SPEC.output_contract
+    };
+  }
+  function buildOllamaRequest(model, payload){
+    var t = LLM_SPEC.transport;
+    return {
+      model: model || t.model_default || 'qwen2.5:14b-instruct',
+      stream: false,
+      format: 'json',
+      options: {temperature: t.options.temperature, num_ctx: t.options.num_ctx},
+      messages: [
+        {role: 'system', content: LLM_SPEC.system_prompt},
+        {role: 'user', content: JSON.stringify(payload)}
+      ]
+    };
+  }
+  function parseOllamaGrade(raw){
+    var content = raw;
+    if (raw && typeof raw === 'object' && raw.message && typeof raw.message.content === 'string') content = raw.message.content;
+    if (typeof content === 'string') {
+      var t = content.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+      content = JSON.parse(t);
+    }
+    if (!content || typeof content !== 'object' || !content.axes) throw new Error('LLM 응답에 axes가 없습니다.');
+    var keys = ['claim', 'evidence', 'counter', 'coherence'];
+    var axes = {};
+    var total = 0;
+    keys.forEach(function(k){
+      var a = content.axes[k] || {};
+      var s = Number(a.score);
+      if (!isFinite(s)) throw new Error('LLM 응답의 ' + k + ' 점수가 숫자가 아닙니다.');
+      s = Math.max(0, Math.min(25, Math.round(s)));
+      var ev = Array.isArray(a.evidence_sentences) ? a.evidence_sentences.filter(function(n){ return Number.isInteger(n) && n >= 0; }) : [];
+      axes[k] = {score: s, max: 25, reason: String(a.reason || '').slice(0, 600), evidence_sentences: ev};
+      total += s;
+    });
+    return {
+      schema_version: content.schema_version || 'logic-lab-grade-v1',
+      set_id: content.set_id || null,
+      axes: axes,
+      total: total,
+      band: bandFor(total),
+      strengths: Array.isArray(content.strengths) ? content.strengths.slice(0, 5).map(String) : [],
+      improvements: Array.isArray(content.improvements) ? content.improvements.slice(0, 5).map(String) : [],
+      sentence_notes: Array.isArray(content.sentence_notes) ? content.sentence_notes.slice(0, 30).map(function(x){ return {index: Number(x.index), label: String(x.label || ''), note: String(x.note || '')}; }) : [],
+      rewrite_task: String(content.rewrite_task || '').slice(0, 500),
+      confidence: Math.max(0, Math.min(1, Number(content.confidence) || 0)),
+      disclaimer: String(content.disclaimer || '이 결과는 학습 보조 자료이며 공식 성적이 아니다.')
+    };
+  }
+
+  // ---------- State ----------
+  var state = {
+    current: null,
+    drafts: {},
+    results: {}
+  };
+  SETS.forEach(function(s){ state.drafts[s.id] = {q1: null, q2: '', essay: ''}; });
+
+  var LS_KEY = 'logicLab.llm.v1';
+  function loadLlmConfig(){
+    var cfg = {endpoint: '', model: LLM_SPEC.transport.model_default, enabled: false};
+    try {
+      var saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        cfg.endpoint = typeof saved.endpoint === 'string' ? saved.endpoint : '';
+        cfg.model = typeof saved.model === 'string' && saved.model ? saved.model : cfg.model;
+        cfg.enabled = !!saved.enabled;
+      }
+    } catch (e) {}
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get('api')) cfg.endpoint = p.get('api');
+      if (p.get('model')) cfg.model = p.get('model');
+      if (p.get('llm') === '1') cfg.enabled = true;
+    } catch (e) {}
+    return cfg;
+  }
+  function saveLlmConfig(cfg){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  // ---------- DOM helpers ----------
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setText(sel, text){ var el = $(sel); if (el) el.textContent = text; }
+
+  function circleNo(i){ return String.fromCharCode(0x2460 + i); }
+
+  function renderSetGrid(){
+    var grid = $('#setgrid');
+    grid.innerHTML = '';
+    SETS.forEach(function(set){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'setcard';
+      btn.setAttribute('data-set', set.id);
+      btn.id = 'setcard-' + set.id;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML =
+        '<span class="sc-top"><span>세트 ' + set.no + ', ' + esc(set.field) + '</span>' + (set.free ? '<span class="badge">무료</span>' : '') + '</span>' +
+        '<span class="sc-title">' + esc(set.title) + '</span>' +
+        '<span class="sc-sum">' + esc(set.summary) + '</span>' +
+        '<span class="sc-meta"><span>문항 3개</span><span>' + set.minutes + '분</span></span>';
+      btn.addEventListener('click', function(){ selectSet(set.id, true); });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderRubric(){
+    var tbody = $('#rubric-tbody');
+    tbody.innerHTML = RUBRIC.axes.map(function(a){
+      return '<tr><td>' + esc(a.name) + '</td><td>' + a.max + '점</td><td>' + esc(a.definition) + '</td></tr>';
+    }).join('');
+    $('#llm-spec-json').textContent = JSON.stringify(LLM_SPEC, null, 2);
+  }
+
+  function renderPassage(set){
+    var box = $('#passage');
+    box.innerHTML = '';
+    set.passage.forEach(function(para, i){
+      var p = document.createElement('p');
+      var num = document.createElement('span'); num.className = 'p-num'; num.textContent = String(i + 1); num.setAttribute('aria-hidden', 'true');
+      var tx = document.createElement('span'); tx.textContent = para;
+      p.appendChild(num); p.appendChild(tx);
+      box.appendChild(p);
+    });
+  }
+
+  function renderQ1(set, draft){
+    var box = $('#q1-block');
+    box.innerHTML = '';
+    var kicker = document.createElement('p'); kicker.className = 'q-kicker'; kicker.textContent = '문항 1, 객관식'; box.appendChild(kicker);
+    var stem = document.createElement('p'); stem.className = 'q-stem'; stem.id = 'q1-stem'; stem.textContent = set.q1.stem; box.appendChild(stem);
+    var wrap = document.createElement('div'); wrap.className = 'choices'; wrap.id = 'q1-choices'; wrap.setAttribute('role', 'radiogroup'); wrap.setAttribute('aria-labelledby', 'q1-stem');
+    set.q1.choices.forEach(function(ch, i){
+      var label = document.createElement('label'); label.className = 'choice';
+      var input = document.createElement('input'); input.type = 'radio'; input.name = 'q1'; input.id = 'q1c' + i; input.value = String(i);
+      if (draft.q1 === i) input.checked = true;
+      var no = document.createElement('span'); no.className = 'c-no'; no.textContent = circleNo(i);
+      var tx = document.createElement('span'); tx.textContent = ch;
+      label.appendChild(input); label.appendChild(no); label.appendChild(tx);
+      wrap.appendChild(label);
+      input.addEventListener('change', function(){
+        if (state.current) state.drafts[state.current].q1 = i;
+      });
+    });
+    box.appendChild(wrap);
+  }
+
+  function renderQ2(set, draft){
+    var box = $('#q2-block');
+    box.innerHTML = '';
+    var kicker = document.createElement('p'); kicker.className = 'q-kicker'; kicker.textContent = '문항 2, 단답'; box.appendChild(kicker);
+    var stem = document.createElement('p'); stem.className = 'q-stem'; stem.textContent = set.q2.stem; box.appendChild(stem);
+    var input = document.createElement('input'); input.type = 'text'; input.className = 'shortinput'; input.id = 'q2-input'; input.maxLength = 160; input.value = draft.q2 || '';
+    input.setAttribute('aria-label', '문항 2 답안');
+    input.placeholder = '핵심 내용을 한 문장으로 쓰세요.';
+    box.appendChild(input);
+    var note = document.createElement('p'); note.className = 'field-note'; note.textContent = '단답은 핵심어 기준으로 자동 확인합니다. 문장이 달라도 같은 핵심어가 들어가면 맞음으로 처리하고, 모범 답안을 함께 보여 줍니다.';
+    box.appendChild(note);
+    input.addEventListener('input', function(){
+      if (state.current) state.drafts[state.current].q2 = input.value;
+    });
+  }
+
+  function renderDataTable(set){
+    var box = $('#data-block');
+    var t = set.dataTable;
+    var html = '<h3>보기 자료</h3><p class="cap">' + esc(t.caption) + '</p><div class="tablewrap"><table class="data"><thead><tr>' +
+      t.head.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      t.rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>';
+    box.innerHTML = html;
+  }
+
+  function renderEssay(set, draft){
+    var box = $('#essay-block');
+    box.innerHTML = '';
+    var h = document.createElement('h3'); h.textContent = '문항 3, 논증 글쓰기'; box.appendChild(h);
+    var pr = document.createElement('p'); pr.className = 'prompt'; pr.textContent = set.essay.prompt; box.appendChild(pr);
+    var ul = document.createElement('ul'); ul.className = 'conds';
+    ESSAY_GUIDANCE.forEach(function(g){ var li = document.createElement('li'); li.textContent = g; ul.appendChild(li); });
+    box.appendChild(ul);
+    var ta = document.createElement('textarea'); ta.id = 'essay-input'; ta.className = 'essay-input'; ta.maxLength = 1200;
+    ta.placeholder = '여기에 논증 글을 쓰세요.';
+    ta.setAttribute('aria-label', '논증 글 입력');
+    ta.setAttribute('aria-describedby', 'char-count char-state');
+    ta.value = draft.essay || '';
+    box.appendChild(ta);
+    var row = document.createElement('div'); row.className = 'count-row';
+    row.innerHTML = '<span class="count-main" id="char-count" aria-live="polite"></span><span class="count-state" id="char-state"></span>';
+    box.appendChild(row);
+    var pn = document.createElement('p'); pn.className = 'privacy-note';
+    pn.textContent = '권장 분량은 공백 포함 300~500자입니다. 채점은 이 브라우저 안에서 규칙 기반으로 이뤄지며, 설정을 바꾸지 않는 한 답안을 외부로 보내지 않습니다.';
+    box.appendChild(pn);
+    ta.addEventListener('input', function(){
+      if (state.current) state.drafts[state.current].essay = ta.value;
+      updateCounter();
+    });
+    var actions = document.createElement('div'); actions.className = 'actions';
+    var submit = document.createElement('button'); submit.type = 'button'; submit.className = 'btn'; submit.id = 'btn-submit'; submit.textContent = '채점 받기';
+    submit.addEventListener('click', handleSubmit);
+    var fill = document.createElement('button'); fill.type = 'button'; fill.className = 'btn ghost small'; fill.id = 'btn-fill-sample'; fill.textContent = '예시 답안으로 채워 보기 (데모)';
+    fill.addEventListener('click', function(){
+      ta.value = set.essay.sample;
+      if (state.current) state.drafts[state.current].essay = ta.value;
+      updateCounter();
+      ta.focus();
+    });
+    actions.appendChild(submit); actions.appendChild(fill);
+    box.appendChild(actions);
+    var err = document.createElement('p'); err.className = 'form-error'; err.id = 'form-error'; err.setAttribute('role', 'alert'); err.hidden = true;
+    box.appendChild(err);
+  }
+
+  function updateCounter(){
+    var set = currentSet();
+    if (!set) return;
+    var ta = $('#essay-input');
+    var c = countChars(ta ? ta.value : '');
+    var ws = c.ws, ns = c.ns;
+    setText('#char-count', '공백 포함 ' + ws + '자, 공백 제외 ' + ns + '자');
+    var st = $('#char-state');
+    if (!st) return;
+    st.classList.remove('in-range', 'over');
+    if (ws === 0) st.textContent = '권장 300~500자';
+    else if (ws < 300) st.textContent = '권장 분량까지 ' + (300 - ws) + '자 남았습니다.';
+    else if (ws <= 500) { st.textContent = '권장 분량 안에 있습니다.'; st.classList.add('in-range'); }
+    else { st.textContent = '권장 분량을 ' + (ws - 500) + '자 넘었습니다.'; st.classList.add('over'); }
+  }
+
+  function currentSet(){
+    for (var i = 0; i < SETS.length; i++) if (SETS[i].id === state.current) return SETS[i];
+    return null;
+  }
+
+  function selectSet(id, scroll){
+    var set = null;
+    for (var i = 0; i < SETS.length; i++) if (SETS[i].id === id) set = SETS[i];
+    if (!set) return;
+    state.current = id;
+    $all('.setcard').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set') === id ? 'true' : 'false'); });
+    $('#ws-empty').hidden = true;
+    var ws = $('#workspace'); ws.hidden = false;
+    $('#ws-kicker').textContent = '세트 ' + set.no + ', ' + set.field + (set.free ? ' (무료)' : '');
+    $('#ws-title').textContent = set.title;
+    var draft = state.drafts[id];
+    renderPassage(set);
+    renderQ1(set, draft);
+    renderQ2(set, draft);
+    renderDataTable(set);
+    renderEssay(set, draft);
+    updateCounter();
+    var err = $('#form-error'); if (err) err.hidden = true;
+    var res = state.results[id];
+    if (res) renderResult(set, res); else hideResults();
+    if (scroll) ws.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+  function hideResults(){
+    var box = $('#results');
+    box.hidden = true; box.innerHTML = '';
+  }
+
+  function showError(msg){
+    var err = $('#form-error');
+    if (!err) return;
+    err.textContent = msg; err.hidden = false;
+    err.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+
+  var submitting = false;
+  function handleSubmit(){
+    if (submitting) return;
+    var set = currentSet();
+    if (!set) return;
+    var d = state.drafts[set.id];
+    var essay = String(d.essay || '').trim();
+    var errs = [];
+    if (d.q1 === null || d.q1 === undefined) errs.push('문항 1의 답을 고르세요.');
+    if (essay.replace(/\s/g, '').length < 20) errs.push('논증 글을 20자 이상 써 주세요. 권장 분량은 공백 포함 300~500자입니다.');
+    if (errs.length) { showError(errs.join(' ')); return; }
+    var errEl = $('#form-error'); if (errEl) errEl.hidden = true;
+    submitting = true;
+    try {
+      var rule = gradeEssay(set, d);
+      var q1Correct = d.q1 === set.q1.answer;
+      var q2Res = gradeShort(set, d.q2 || '');
+      state.results[set.id] = {draft: {q1: d.q1, q2: d.q2, essay: d.essay}, rule: rule, q1Correct: q1Correct, q2Res: q2Res, gradedAt: Date.now(), llm: null, llmError: null};
+      renderResult(set, state.results[set.id]);
+      var box = $('#results'); box.hidden = false;
+      box.scrollIntoView({behavior: 'smooth', block: 'start'});
+      maybeRunLlm(set, state.results[set.id]);
+    } finally {
+      submitting = false;
+    }
+  }
+
+  function axisRowHtml(a){
+    var pct = Math.max(0, Math.min(100, Math.round(a.score / a.max * 100)));
+    return '<div class="axis" data-axis="' + a.key + '" data-score="' + a.score + '">' +
+      '<div class="a-name">' + esc(a.name) + '</div>' +
+      '<div class="a-track" role="presentation"><div class="a-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="a-pts">' + a.score + ' / ' + a.max + '</div>' +
+      '<p class="a-desc">' + esc(a.desc) + '</p>' +
+      '</div>';
+  }
+
+  function renderResult(set, res){
+    var rule = res.rule;
+    var draft = res.draft;
+    var box = $('#results');
+    var q1 = set.q1;
+    var q2 = set.q2;
+    var sampleCount = countChars(set.essay.sample).ws;
+
+    var html = '<div class="res-card">';
+    html += '<div class="res-head"><div><p class="res-kicker">세트 ' + set.no + ', ' + esc(set.field) + '</p><h2 class="res-title" id="res-title">' + esc(set.title) + '</h2></div>' +
+      '<div class="res-total"><span class="num" id="res-total">' + rule.total + '</span><span class="of">/ 100점</span><span class="band" id="res-band">' + esc(rule.band) + '</span></div></div>';
+    html += '<p class="res-note">논증 글 기준 100점입니다. 같은 답안에는 같은 점수가 나오고, 이 결과는 학습 보조 자료로 공식 성적이 아닙니다. 문항 1과 문항 2는 맞음 여부만 따로 표시합니다.</p>';
+
+    html += '<div class="axes" id="res-axes">' + rule.axes.map(axisRowHtml).join('') + '</div>';
+
+    html += '<section class="part"><h3>문항 채점</h3>';
+    html += '<div class="qa-row"><div class="qa-tag">문항 1</div><div class="qa-body">' +
+      '<p><span class="verdict ' + (res.q1Correct ? 'ok' : 'no') + '" id="q1-verdict">' + (res.q1Correct ? '맞음' : '틀림') + '</span>, 내 답 ' + circleNo(draft.q1) + ' ' + esc(q1.choices[draft.q1]) + '</p>' +
+      '<p>정답 ' + circleNo(q1.answer) + ' ' + esc(q1.choices[q1.answer]) + '</p>' +
+      '<p>해설. ' + esc(q1.explain) + '</p></div></div>';
+    html += '<div class="qa-row"><div class="qa-tag">문항 2</div><div class="qa-body">' +
+      '<p><span class="verdict ' + (res.q2Res.pass ? 'ok' : 'no') + '" id="q2-verdict">' + (res.q2Res.pass ? '핵심어 기준 통과' : '핵심어 미일치') + '</span>, 내 답. ' + (res.q2Res.answer ? esc(res.q2Res.answer) : '쓰지 않음') + '</p>' +
+      '<p>일치한 핵심어. ' + (res.q2Res.matched.length ? esc(res.q2Res.matched.join(', ')) : '없음') + '</p>' +
+      '<p>모범 답안. ' + esc(q2.sample) + '</p>' +
+      '<p>해설. ' + esc(q2.explain) + '</p>' +
+      '<p class="plain">단답은 핵심어 기준으로 확인하므로, 표현이 달라도 뜻이 같다면 모범 답안과 비교해 스스로 판단하십시오.</p></div></div>';
+    html += '</section>';
+
+    html += '<section class="part"><h3>문장별 진단</h3>';
+    html += '<ol class="sent-list" id="sent-list">';
+    rule.sentences.forEach(function(s){
+      html += '<li class="sent-item' + (s.label === '기타' ? ' other' : '') + '" data-label="' + esc(s.label) + '">' +
+        '<span class="s-no">' + (s.index + 1) + '</span><span class="s-tag">' + esc(s.label) + '</span>' +
+        '<span class="s-text">' + esc(s.text) + (s.note ? '<span class="s-note">' + esc(s.note) + '</span>' : '') + '</span></li>';
+    });
+    html += '</ol></section>';
+
+    html += '<section class="part"><h3>빠진 개념</h3>';
+    if (rule.missingConcepts.length === 0) {
+      html += '<p class="plain">지문의 핵심 개념을 모두 활용했습니다.</p>';
+    } else {
+      html += '<p class="plain">지문의 핵심 개념 가운데 아래 항목은 글에 직접 드러나지 않았습니다. 다음 고칠 때 근거로 한두 개만 골라 넣어 보세요.</p>';
+      html += '<ul class="chiplist" id="missing-list" style="margin-top:8px">' + rule.missingConcepts.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
+    }
+    html += '</section>';
+
+    html += '<section class="part"><h3>고치기 과제</h3><p class="rewrite" id="rewrite-task">' + esc(rule.rewriteTask) + '</p></section>';
+
+    html += '<section class="part"><h3>모범 답안 예시</h3>' +
+      '<details class="sample" id="sample-details"><summary>예시 답안 펼쳐 보기 (공백 포함 ' + sampleCount + '자)</summary>' +
+      '<div class="sample-body">' + set.essay.sample.split(/\n+/).map(function(pp){ return '<p>' + esc(pp) + '</p>'; }).join('') + '</div></details></section>';
+
+    html += '<div id="llm-block" hidden></div>';
+
+    html += '<div class="actions no-print">' +
+      '<button type="button" class="btn ghost" id="btn-retry">다시 쓰기</button>' +
+      '<button type="button" class="btn" id="btn-next">다음 세트</button>' +
+      '<button type="button" class="btn ghost" id="btn-copy">결과 복사</button>' +
+      '<button type="button" class="btn ghost" id="btn-print">인쇄하기</button>' +
+      '</div>';
+
+    html += '<details class="dev no-print" id="req-json"><summary>로컬 LLM 채점 요청 JSON 보기</summary>' +
+      '<pre class="code" id="req-json-pre"></pre>' +
+      '<button type="button" class="btn ghost small" id="btn-copy-json" style="margin-bottom:14px">요청 JSON 복사</button></details>';
+
+    html += '</div>';
+    box.innerHTML = html;
+    box.hidden = false;
+
+    $('#btn-retry').addEventListener('click', function(){
+      var ta = $('#essay-input');
+      if (ta) { ta.scrollIntoView({behavior: 'smooth', block: 'center'}); ta.focus(); }
+    });
+    $('#btn-next').addEventListener('click', function(){
+      var idx = 0;
+      for (var i = 0; i < SETS.length; i++) if (SETS[i].id === set.id) idx = i;
+      var next = SETS[(idx + 1) % SETS.length];
+      selectSet(next.id, true);
+    });
+    $('#btn-copy').addEventListener('click', function(){ copySummary(set, res); });
+    $('#btn-print').addEventListener('click', function(){ window.print(); });
+    $('#btn-copy-json').addEventListener('click', function(){
+      var payload = buildGradingPayload(set, draft, rule);
+      var req = buildOllamaRequest(getLlmConfig().model, payload);
+      copyText(JSON.stringify(req, null, 2), '#btn-copy-json');
+    });
+
+    var payload = buildGradingPayload(set, draft, rule);
+    var req = buildOllamaRequest(getLlmConfig().model, payload);
+    $('#req-json-pre').textContent = JSON.stringify(req, null, 2);
+
+    if (res.llm) renderLlmBlock(res.llm, rule);
+    else if (res.llmError) renderLlmError(res.llmError, rule);
+  }
+
+  function renderLlmBlock(llm, rule){
+    var block = $('#llm-block');
+    if (!block) return;
+    block.hidden = false;
+    var names = {claim: '주장 명확성', evidence: '근거 타당성', counter: '반론과 한계 고려', coherence: '문장과 구조 응집성'};
+    var keys = ['claim', 'evidence', 'counter', 'coherence'];
+    var html = '<h3>로컬 LLM 보조 채점</h3>' +
+      '<p>규칙 기반 총점 ' + rule.total + '점, LLM 보조 총점 ' + llm.total + '점(' + esc(llm.band) + ')입니다. 최종 점수는 규칙 기반을 기준으로 하고 LLM 결과는 참고용입니다. 신뢰도 ' + Math.round(llm.confidence * 100) + '%.</p>';
+    html += '<div class="axes">';
+    keys.forEach(function(k){
+      var a = llm.axes[k];
+      html += '<div class="axis" data-axis="llm-' + k + '" data-score="' + a.score + '">' +
+        '<div class="a-name">' + esc(names[k]) + '</div>' +
+        '<div class="a-track" role="presentation"><div class="a-fill" style="width:' + Math.round(a.score / 25 * 100) + '%"></div></div>' +
+        '<div class="a-pts">' + a.score + ' / 25</div>' +
+        '<p class="a-desc">' + esc(a.reason) + (a.evidence_sentences.length ? ' (근거 문장: ' + a.evidence_sentences.map(function(n){ return (n + 1) + '번'; }).join(', ') + ')' : '') + '</p>' +
+        '</div>';
+    });
+    html += '</div>';
+    if (llm.strengths.length) html += '<p style="margin-top:14px"><strong>잘한 점</strong></p><ul>' + llm.strengths.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+    if (llm.improvements.length) html += '<p><strong>보완할 점</strong></p><ul>' + llm.improvements.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+    if (llm.rewrite_task) html += '<p><strong>LLM 고치기 제안.</strong> ' + esc(llm.rewrite_task) + '</p>';
+    html += '<p class="res-note">' + esc(llm.disclaimer) + '</p>';
+    block.innerHTML = html;
+  }
+
+  function renderLlmError(msg, rule){
+    var block = $('#llm-block');
+    if (!block) return;
+    block.hidden = false;
+    block.innerHTML = '<h3>로컬 LLM 보조 채점</h3><p>로컬 LLM 응답을 받지 못했습니다. 규칙 기반 결과만 표시합니다. (오류: ' + esc(msg) + ')</p>';
+  }
+
+  function getLlmConfig(){
+    var ep = $('#cfg-endpoint') ? $('#cfg-endpoint').value.trim() : '';
+    var model = $('#cfg-model') ? $('#cfg-model').value.trim() : '';
+    var en = $('#cfg-enable') ? $('#cfg-enable').checked : false;
+    return {endpoint: ep, model: model || LLM_SPEC.transport.model_default, enabled: en};
+  }
+
+  function maybeRunLlm(set, res){
+    var cfg = getLlmConfig();
+    if (!cfg.endpoint || !cfg.enabled) {
+      var b = $('#llm-block'); if (b) b.hidden = true;
+      return;
+    }
+    var block = $('#llm-block');
+    if (block) { block.hidden = false; block.innerHTML = '<h3>로컬 LLM 보조 채점</h3><p>로컬 LLM에 연결하는 중입니다. 잠시 기다려 주세요.</p>'; }
+    var payload = buildGradingPayload(set, res.draft, res.rule);
+    var body = buildOllamaRequest(cfg.model, payload);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 25000);
+    fetch(cfg.endpoint, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: ctrl.signal})
+      .then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(raw){
+        clearTimeout(timer);
+        var llm = parseOllamaGrade(raw);
+        res.llm = llm; res.llmError = null;
+        if (state.current === set.id && state.results[set.id] === res) renderLlmBlock(llm, res.rule);
+      })
+      .catch(function(err){
+        clearTimeout(timer);
+        res.llm = null; res.llmError = (err && err.message) ? err.message : '연결 실패';
+        if (state.current === set.id && state.results[set.id] === res) renderLlmError(res.llmError, res.rule);
+      });
+  }
+
+  function copyText(text, btnSel){
+    var done = function(ok){
+      var btn = $(btnSel);
+      if (!btn) return;
+      var orig = btn.getAttribute('data-orig') || btn.textContent;
+      btn.setAttribute('data-orig', orig);
+      btn.textContent = ok ? '복사했습니다' : '복사하지 못했습니다';
+      setTimeout(function(){ btn.textContent = orig; }, 1600);
+    };
+    var fallback = function(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else fallback();
+  }
+
+  function copySummary(set, res){
+    var r = res.rule;
+    var lines = [];
+    lines.push('스타게이트 독해논증 랩 결과');
+    lines.push('세트 ' + set.no + ': ' + set.title + ' (' + set.field + ')');
+    lines.push('논증 글 점수 ' + r.total + ' / 100 (' + r.band + ')');
+    r.axes.forEach(function(a){ lines.push(a.name + ' ' + a.score + ' / ' + a.max); });
+    lines.push('문항 1: ' + (res.q1Correct ? '맞음' : '틀림'));
+    lines.push('문항 2: ' + (res.q2Res.pass ? '핵심어 기준 통과' : '핵심어 미일치'));
+    lines.push('고치기 과제: ' + r.rewriteTask);
+    lines.push('이 결과는 학습 보조 자료이며 공식 성적이 아니다.');
+    copyText(lines.join('\n'), '#btn-copy');
+  }
+
+  function initLlmConfigUI(){
+    var cfg = loadLlmConfig();
+    var ep = $('#cfg-endpoint'), model = $('#cfg-model'), en = $('#cfg-enable');
+    if (ep) ep.value = cfg.endpoint;
+    if (model) model.value = cfg.model;
+    if (en) en.checked = cfg.enabled;
+    var save = $('#cfg-save');
+    if (save) save.addEventListener('click', function(){
+      var cur = getLlmConfig();
+      saveLlmConfig(cur);
+      setText('#cfg-status', cur.endpoint ? (cur.enabled ? '저장했습니다. 제출할 때 보조 채점을 호출합니다.' : '저장했습니다. 호출 스위치가 꺼져 있어 규칙 기반만 동작합니다.') : '주소가 비어 있어 규칙 기반만 동작합니다.');
+    });
+  }
+
+  function init(){
+    renderSetGrid();
+    renderRubric();
+    initLlmConfigUI();
+  }
+
+  window.LogicLab = {
+    version: '0.1.0',
+    RUBRIC: RUBRIC,
+    LLM_SPEC: LLM_SPEC,
+    SETS: SETS,
+    state: state,
+    countChars: countChars,
+    splitSentences: splitSentences,
+    splitParagraphs: splitParagraphs,
+    gradeEssay: gradeEssay,
+    gradeShort: gradeShort,
+    buildGradingPayload: buildGradingPayload,
+    buildOllamaRequest: buildOllamaRequest,
+    parseOllamaGrade: parseOllamaGrade,
+    selectSet: selectSet
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
