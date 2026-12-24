@@ -174,9 +174,11 @@ tbody td{color:var(--ink)}
   .sec-kicker{font-size:9.5px;letter-spacing:.18em}
   .lead-p{font-size:16.2px}
   .fig{padding:16px 12px 12px;margin:24px 0}
-  .svg-label{font-size:15px}
-  .svg-note,.svg-wall,.svg-small{font-size:13px}
-  .svg-rule{font-size:14px}
+  .svg-label{font-size:26px}
+  .svg-sym{font-size:42px}
+  .svg-note,.svg-wall{font-size:26px}
+  .svg-small{font-size:22px}
+  .svg-rule{font-size:27px}
   .q h3{font-size:19px}
   .q p{font-size:15.4px}
   table{font-size:13.5px}
@@ -280,7 +282,7 @@ html body #main .hero h1,html body #main .sec-title h2,html body #main .q h3,htm
       </div>
 
       <figure class="fig" id="fig-machine">
-        <svg viewBox="0 0 800 330" role="img" aria-labelledby="fig-machine-title fig-machine-desc">
+        <svg viewBox="0 0 800 365" role="img" aria-labelledby="fig-machine-title fig-machine-desc">
           <title id="fig-machine-title">튜링 기계 개념도</title>
           <desc id="fig-machine-desc">테이프의 일곱 칸에 왼쪽부터 말줄임표, 1, 0, 1, 0, 빈칸, 말줄임표가 적혀 있다. 머리는 상태 q3에서 세 번째 칸의 1을 읽고 있으며, 머리 아래의 규칙은 상태 q3에서 1을 읽으면 0을 쓰고 오른쪽으로 이동해 상태 q5가 된다는 내용이다.</desc>
           <defs>
@@ -288,7 +290,7 @@ html body #main .hero h1,html body #main .sec-title h2,html body #main .q h3,htm
               <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
             </marker>
           </defs>
-          <rect width="800" height="330" fill="#ffffff"/>
+          <rect width="800" height="365" fill="#ffffff"/>
           <rect x="166" y="46" width="130" height="46" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
           <text x="231" y="76" text-anchor="middle" class="svg-label">상태 q₃</text>
           <rect x="350" y="46" width="100" height="46" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
@@ -314,8 +316,9 @@ html body #main .hero h1,html body #main .sec-title h2,html body #main .q h3,htm
             <text x="652" y="195" fill="#777">…</text>
           </g>
           <line x1="400" y1="218" x2="400" y2="230" stroke="#111111" stroke-width="1.5"/>
-          <text x="400" y="249" text-anchor="middle" class="svg-note">머리가 읽고 쓰는 칸</text>
-          <text x="400" y="298" text-anchor="middle" class="svg-rule">상태 q₃에서 1을 읽으면 0을 쓰고, 오른쪽 칸으로 이동한 뒤 상태 q₅가 된다.</text>
+          <text x="400" y="252" text-anchor="middle" class="svg-note">머리가 읽고 쓰는 칸</text>
+          <text x="400" y="304" text-anchor="middle" class="svg-rule">상태 q₃에서 1을 읽으면 0을 쓰고,</text>
+          <text x="400" y="334" text-anchor="middle" class="svg-rule">오른쪽 칸으로 이동한 뒤 상태 q₅가 된다.</text>
         </svg>
         <figcaption>그림 1. 튜링 기계는 테이프, 머리, 상태라는 세 가지 요소로 계산을 설명합니다. 규칙의 표기는 이해를 돕기 위한 예시입니다. 스타게이트에듀 자체 제작.</figcaption>
       </figure>
