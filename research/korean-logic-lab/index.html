@@ -5,7 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>스타게이트 독해논증 랩 | 2028 국어 독서와 작문 대비 논증 진단 MVP</title>
 <meta name="description" content="2028 수능 국어 독서와 작문 통합형을 겨냥한 자체 지문 논증 글 진단기 MVP 초안. 지문 5세트, 네 축 규칙 기반 즉시 채점, 문장별 진단, 로컬 LLM 채점 연결 스펙을 담았다.">
+<link rel="canonical" href="https://stargateedu.co.kr/research/korean-logic-lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STARGATE">
+<meta property="og:title" content="스타게이트 독해논증 랩 | 2028 국어 독서와 작문 논증 진단">
+<meta property="og:description" content="자체 제작 지문 5세트를 읽고 논증 글을 쓰면 브라우저 안에서 네 축 규칙 기반으로 바로 채점합니다. 로그인과 결제 없이 무료.">
+<meta property="og:url" content="https://stargateedu.co.kr/research/korean-logic-lab/">
+<meta property="og:image" content="https://stargateedu.co.kr/assets/og/korean-logic-lab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="스타게이트 독해논증 랩. 지문 5세트, 네 축 규칙 기반 즉시 채점, 로그인 없이 무료.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스타게이트 독해논증 랩 | 2028 국어 독서와 작문 논증 진단">
+<meta name="twitter:description" content="자체 제작 지문 5세트를 읽고 논증 글을 쓰면 브라우저 안에서 네 축 규칙 기반으로 바로 채점합니다. 로그인과 결제 없이 무료.">
+<meta name="twitter:image" content="https://stargateedu.co.kr/assets/og/korean-logic-lab.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="/assets/conversion-track.js" defer></script>
 <style>
 :root{--ink:#111;--ink2:#333;--muted:#5f5f5f;--line:#dcdcdc;--line2:#ececec;--soft:#f6f6f5;--err:#8a1c1c;--ok:#1c5134}
 *{box-sizing:border-box}
@@ -162,6 +177,30 @@ pre.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
 .cfg-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .cfg-note{font-size:12.5px;color:var(--muted);margin:0;line-height:1.65}
 .rules-prose{font-size:13.5px;color:var(--ink2);line-height:1.8;margin:0 0 10px}
+.shared-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:0 0 14px;background:#fff;font-size:13.5px;line-height:1.6}
+.shared-note[hidden]{display:none}
+.shared-note p{margin:0}
+.share-box{margin-top:20px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.share-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:12px}
+.share-head h3{font-size:16px;margin:0}
+.share-cap{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+.share-card{border:1px solid var(--line);border-radius:12px;padding:20px 22px 18px;background:#fff}
+.share-card .sc-top{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px}
+.share-card .sc-title{font-size:15px;font-weight:700;margin:0 0 10px;letter-spacing:-.01em;line-height:1.45}
+.share-card .sc-total{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0}
+.share-card .sc-num{font-size:48px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.share-card .sc-of{font-size:13.5px;color:var(--muted);font-weight:600}
+.share-card .sc-band{font-size:12px;font-weight:700;border:1px solid var(--ink);border-radius:999px;padding:1px 9px;align-self:center}
+.share-card .sc-line{font-size:13.5px;color:var(--ink2);margin:10px 0 0;line-height:1.6}
+.share-card .sc-axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.share-card .sc-axis{min-width:0}
+.share-card .sc-ax-name{font-size:12px;color:var(--muted);font-weight:600;display:block;line-height:1.4}
+.share-card .sc-ax-track{height:6px;background:#e9e9e7;border-radius:99px;overflow:hidden;margin:5px 0 4px}
+.share-card .sc-ax-fill{height:100%;background:#111;border-radius:99px}
+.share-card .sc-ax-pts{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.share-card .sc-foot{font-size:12.5px;color:var(--muted);margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line2);line-height:1.6}
+.share-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.share-status{font-size:12.5px;color:var(--muted);margin:8px 0 0;min-height:1.2em;line-height:1.6}
 footer{border-top:1px solid var(--line);padding:26px 0 44px;margin-top:40px;font-size:12.5px;color:var(--muted);line-height:1.75}
 footer p{margin:0 0 4px}
 @media(max-width:900px){.pricegrid{grid-template-columns:repeat(2,1fr)}}
@@ -179,11 +218,15 @@ footer p{margin:0 0 4px}
  .setgrid{grid-template-columns:1fr}
  h2.sec-title{font-size:20px}
  .qa-row{grid-template-columns:48px 1fr}
+ .share-box{padding:16px 14px 14px}
+ .share-card{padding:16px 14px 14px}
+ .share-card .sc-axes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+ .share-card .sc-num{font-size:42px}
 }
 @media(max-width:560px){.pricegrid{grid-template-columns:1fr}}
 @media print{
  body{background:#fff}
- .topbar,.hero,#sets,#workspace,#pricing,#criteria,footer,.actions,.no-print,button{display:none!important}
+ .topbar,.hero,#sets,#workspace,#pricing,#criteria,footer,.actions,.no-print,button,.share-box,.shared-note{display:none!important}
  #results:not([hidden]){display:block!important}
  #results[hidden]{display:none!important}
  .res-card{border:0;padding:0}
@@ -217,6 +260,10 @@ footer p{margin:0 0 4px}
     <div class="wrap">
       <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">세트 선택</h2></div>
       <p class="sec-desc">한 세트에 비문학 지문 1편, 객관식 1문항, 단답 1문항, 논증 글 1문항이 들어 있습니다. 지문과 문항은 모두 이 프로토타입을 위해 새로 쓴 글이며, 평가원 기출과 EBS 교재, 기존 문학 작품을 쓰지 않았습니다.</p>
+      <div class="shared-note" id="shared-note" hidden>
+        <p id="shared-note-text"></p>
+        <button type="button" class="btn small" id="shared-note-open">같은 세트 열기</button>
+      </div>
       <div class="setgrid" id="setgrid"></div>
     </div>
   </section>
@@ -1318,6 +1365,27 @@ footer p{margin:0 0 4px}
       '<div class="res-total"><span class="num" id="res-total">' + rule.total + '</span><span class="of">/ 100점</span><span class="band" id="res-band">' + esc(rule.band) + '</span></div></div>';
     html += '<p class="res-note">논증 글 기준 100점입니다. 같은 답안에는 같은 점수가 나오고, 이 결과는 학습 보조 자료로 공식 성적이 아닙니다. 문항 1과 문항 2는 맞음 여부만 따로 표시합니다.</p>';
 
+    html += '<section class="share-box" id="share-box" aria-labelledby="share-title">' +
+      '<div class="share-head"><h3 id="share-title">점수 카드로 공유하기</h3><p class="share-cap">점수 카드를 이미지로 저장하거나 결과 링크를 보낼 수 있습니다.</p></div>' +
+      '<div class="share-card" id="share-card">' +
+        '<p class="sc-top">스타게이트 독해논증 랩 · 세트 ' + set.no + ' · ' + esc(set.field) + '</p>' +
+        '<p class="sc-title">' + esc(set.title) + '</p>' +
+        '<p class="sc-total"><span class="sc-num" id="sc-total">' + rule.total + '</span><span class="sc-of">/ 100점</span><span class="sc-band" id="sc-band">' + esc(rule.band) + '</span></p>' +
+        '<p class="sc-line" id="sc-line">' + esc(shareSentence(res)) + '</p>' +
+        '<div class="sc-axes">' + rule.axes.map(function(a){
+          var pct = Math.max(0, Math.min(100, Math.round(a.score / a.max * 100)));
+          return '<div class="sc-axis"><span class="sc-ax-name">' + esc(a.name) + '</span><div class="sc-ax-track" role="presentation"><div class="sc-ax-fill" style="width:' + pct + '%"></div></div><span class="sc-ax-pts">' + a.score + ' / ' + a.max + '</span></div>';
+        }).join('') + '</div>' +
+        '<p class="sc-foot">내 논리력 채점 점수 ' + rule.total + '/100점 · 친구도 무료 15분 테스트 · 규칙 기반 학습 보조 점수(공식 성적 아님)</p>' +
+      '</div>' +
+      '<div class="share-actions">' +
+        '<button type="button" class="btn small" id="btn-share">공유하기</button>' +
+        '<button type="button" class="btn ghost small" id="btn-share-link">내 결과 링크 복사</button>' +
+        '<button type="button" class="btn ghost small" id="btn-share-png">카드 이미지 저장 (PNG)</button>' +
+      '</div>' +
+      '<p class="share-status" id="share-status" role="status" aria-live="polite"></p>' +
+      '</section>';
+
     html += '<div class="axes" id="res-axes">' + rule.axes.map(axisRowHtml).join('') + '</div>';
 
     html += '<section class="part"><h3>문항 채점</h3>';
@@ -1391,6 +1459,7 @@ footer p{margin:0 0 4px}
       var req = buildOllamaRequest(getLlmConfig().model, payload);
       copyText(JSON.stringify(req, null, 2), '#btn-copy-json');
     });
+    initShareBox(set, res);
 
     var payload = buildGradingPayload(set, draft, rule);
     var req = buildOllamaRequest(getLlmConfig().model, payload);
@@ -1470,6 +1539,65 @@ footer p{margin:0 0 4px}
       });
   }
 
+  // ---------- Share card ----------
+  var SHARE_FONT = '"Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+  var SHARE_SITE = 'https://stargateedu.co.kr/research/korean-logic-lab/';
+
+  function bestAxis(axes){
+    var best = axes[0];
+    axes.forEach(function(a){ if (a.score > best.score) best = a; });
+    return best;
+  }
+  function weakestAxis(axes, key){
+    var pick = axes[0];
+    axes.forEach(function(a){ if (a.key === key) pick = a; });
+    return pick;
+  }
+  function shareSentence(res){
+    var r = res.rule;
+    var best = bestAxis(r.axes);
+    var weak = weakestAxis(r.axes, r.weakest);
+    return '가장 높은 축은 ' + best.name + ' ' + best.score + '점, 가장 낮은 축은 ' + weak.name + ' ' + weak.score + '점입니다.';
+  }
+  function shareText(set, res){
+    var r = res.rule;
+    return '스타게이트 독해논증 랩 세트 ' + set.no + ' 논증 글 ' + r.total + '점(' + r.band + '). 내 논리력 채점 점수 ' + r.total + '/100점 · 친구도 무료 15분 테스트';
+  }
+  function shareUrl(set, res){
+    var base = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : SHARE_SITE;
+    return base + '?set=' + encodeURIComponent(set.id) + '&score=' + res.rule.total;
+  }
+  function setShareStatus(msg){
+    var el = $('#share-status');
+    if (el) el.textContent = msg || '';
+  }
+  function trackShare(method, set, res){
+    try {
+      var params = {method: method, set_id: set.id, score: res.rule.total};
+      if (typeof window.stgTrack === 'function') { window.stgTrack('share_click', params); return; }
+      window.dataLayer = window.dataLayer || [];
+      var ev = {event: 'share_click'};
+      for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) ev[k] = params[k]; }
+      window.dataLayer.push(ev);
+    } catch (e) {}
+  }
+
+  function writeClipboard(text, cb){
+    var fallback = function(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        cb(ok);
+      } catch (e) { cb(false); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, fallback);
+    } else fallback();
+  }
+
   function copyText(text, btnSel){
     var done = function(ok){
       var btn = $(btnSel);
@@ -1479,19 +1607,211 @@ footer p{margin:0 0 4px}
       btn.textContent = ok ? '복사했습니다' : '복사하지 못했습니다';
       setTimeout(function(){ btn.textContent = orig; }, 1600);
     };
-    var fallback = function(){
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        done(ok);
-      } catch (e) { done(false); }
+    writeClipboard(text, done);
+  }
+
+  function handleShare(set, res){
+    var url = shareUrl(set, res);
+    var text = shareText(set, res);
+    var title = '스타게이트 독해논증 랩';
+    trackShare('web_share', set, res);
+    if (typeof navigator.share === 'function') {
+      navigator.share({title: title, text: text, url: url}).then(function(){
+        setShareStatus('공유 창을 열었습니다.');
+      }).catch(function(err){
+        if (err && err.name === 'AbortError') { setShareStatus('공유를 취소했습니다.'); return; }
+        writeClipboard(text + '\n' + url, function(ok){
+          setShareStatus(ok ? '공유 창을 열 수 없어 링크와 문구를 복사했습니다.' : '공유 창을 열지 못했고 자동 복사도 되지 않았습니다. 주소를 길게 눌러 복사해 주세요.');
+        });
+      });
+    } else {
+      trackShare('copy_fallback', set, res);
+      writeClipboard(text + '\n' + url, function(ok){
+        setShareStatus(ok ? '이 브라우저는 공유 창을 지원하지 않아 링크와 문구를 복사했습니다.' : '공유 창도 자동 복사도 지원하지 않습니다. 주소를 길게 눌러 복사해 주세요.');
+      });
+    }
+  }
+
+  function canvasWrapLines(ctx, text, maxWidth){
+    var words = String(text || '').split(/\s+/).filter(Boolean);
+    var lines = [], line = '';
+    words.forEach(function(word){
+      var test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width <= maxWidth) { line = test; return; }
+      if (line) { lines.push(line); line = ''; }
+      if (ctx.measureText(word).width <= maxWidth) { line = word; return; }
+      var part = '';
+      for (var i = 0; i < word.length; i++) {
+        var t = part + word[i];
+        if (part && ctx.measureText(t).width > maxWidth) { lines.push(part); part = word[i]; }
+        else part = t;
+      }
+      line = part;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+  function buildShareCanvas(set, res){
+    var r = res.rule;
+    var W = 1080, H = 1080, pad = 84;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = 'top';
+
+    ctx.fillStyle = '#111111';
+    ctx.font = '700 28px ' + SHARE_FONT;
+    ctx.textAlign = 'left';
+    ctx.fillText('스타게이트 독해논증 랩', pad, 72);
+    ctx.fillStyle = '#5f5f5f';
+    ctx.font = '500 24px ' + SHARE_FONT;
+    ctx.textAlign = 'right';
+    ctx.fillText('세트 ' + set.no + ' · ' + set.field, W - pad, 76);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#111111';
+    ctx.font = '800 46px ' + SHARE_FONT;
+    var titleLines = canvasWrapLines(ctx, set.title, W - pad * 2);
+    var ty = 136;
+    titleLines.slice(0, 2).forEach(function(line){ ctx.fillText(line, pad, ty); ty += 60; });
+
+    var totalY = 300;
+    ctx.fillStyle = '#111111';
+    ctx.font = '800 190px ' + SHARE_FONT;
+    var numText = String(r.total);
+    ctx.fillText(numText, pad - 6, totalY);
+    var numW = ctx.measureText(numText).width;
+    ctx.fillStyle = '#5f5f5f';
+    ctx.font = '600 38px ' + SHARE_FONT;
+    ctx.fillText('/ 100점', pad + numW + 18, totalY + 140);
+
+    ctx.font = '700 34px ' + SHARE_FONT;
+    var bandW = ctx.measureText(r.band).width + 48;
+    var bandX = W - pad - bandW, bandY = totalY + 128, bandH = 58;
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = 2;
+    roundRect(ctx, bandX, bandY, bandW, bandH, 29);
+    ctx.stroke();
+    ctx.fillStyle = '#111111';
+    ctx.textAlign = 'center';
+    ctx.fillText(r.band, bandX + bandW / 2, bandY + 10);
+    ctx.textAlign = 'left';
+
+    var axTop = 560, rowH = 68;
+    r.axes.forEach(function(a, i){
+      var y = axTop + i * rowH;
+      ctx.fillStyle = '#111111';
+      ctx.font = '700 30px ' + SHARE_FONT;
+      ctx.textAlign = 'left';
+      ctx.fillText(a.name, pad, y);
+      var trackX = 470, trackW = 400, trackH = 12, trackY = y + 12;
+      ctx.fillStyle = '#e9e9e7';
+      roundRect(ctx, trackX, trackY, trackW, trackH, 6); ctx.fill();
+      var pct = Math.max(0, Math.min(100, a.score / a.max));
+      if (pct > 0) { ctx.fillStyle = '#111111'; roundRect(ctx, trackX, trackY, Math.max(trackH, trackW * pct), trackH, 6); ctx.fill(); }
+      ctx.fillStyle = '#111111';
+      ctx.font = '700 30px ' + SHARE_FONT;
+      ctx.textAlign = 'right';
+      ctx.fillText(a.score + ' / ' + a.max, W - pad, y);
+    });
+    ctx.textAlign = 'left';
+
+    var lineY = axTop + 4 * rowH + 26;
+    ctx.fillStyle = '#333333';
+    ctx.font = '500 28px ' + SHARE_FONT;
+    canvasWrapLines(ctx, shareSentence(res), W - pad * 2).slice(0, 2).forEach(function(line){ ctx.fillText(line, pad, lineY); lineY += 42; });
+
+    ctx.strokeStyle = '#dcdcdc';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad, 986); ctx.lineTo(W - pad, 986); ctx.stroke();
+    ctx.fillStyle = '#111111';
+    ctx.font = '600 24px ' + SHARE_FONT;
+    ctx.fillText('stargateedu.co.kr/research/korean-logic-lab', pad, 1006);
+    ctx.fillStyle = '#5f5f5f';
+    ctx.font = '500 22px ' + SHARE_FONT;
+    ctx.textAlign = 'right';
+    ctx.fillText('내 논리력 채점 점수 ' + r.total + '/100점', W - pad, 1008);
+    ctx.textAlign = 'left';
+    return canvas;
+  }
+  function downloadSharePng(set, res){
+    var name = 'stargate-logic-lab-' + set.id + '-' + res.rule.total + '.png';
+    var save = function(canvas){
+      var blobDone = function(blob){
+        if (!blob) { setShareStatus('이미지를 만들지 못했습니다.'); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+        setShareStatus('점수 카드 이미지를 저장했습니다. (' + name + ')');
+      };
+      if (canvas.toBlob) canvas.toBlob(blobDone, 'image/png');
+      else {
+        var a2 = document.createElement('a');
+        a2.href = canvas.toDataURL('image/png'); a2.download = name;
+        document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+        setShareStatus('점수 카드 이미지를 저장했습니다. (' + name + ')');
+      }
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
-    } else fallback();
+    var ready = document.fonts && document.fonts.ready ? document.fonts.ready : null;
+    if (ready && ready.then) ready.then(function(){ save(buildShareCanvas(set, res)); }, function(){ save(buildShareCanvas(set, res)); });
+    else save(buildShareCanvas(set, res));
+  }
+  function initShareBox(set, res){
+    var shareBtn = $('#btn-share');
+    var linkBtn = $('#btn-share-link');
+    var pngBtn = $('#btn-share-png');
+    setShareStatus('');
+    if (shareBtn) shareBtn.addEventListener('click', function(){ handleShare(set, res); });
+    if (linkBtn) linkBtn.addEventListener('click', function(){
+      trackShare('copy_link', set, res);
+      writeClipboard(shareText(set, res) + '\n' + shareUrl(set, res), function(ok){
+        var btn = $('#btn-share-link');
+        if (btn) {
+          var orig = btn.getAttribute('data-orig') || btn.textContent;
+          btn.setAttribute('data-orig', orig);
+          btn.textContent = ok ? '복사했습니다' : '복사하지 못했습니다';
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        }
+        setShareStatus(ok ? '결과 링크와 문구를 복사했습니다.' : '클립보드에 복사하지 못했습니다. 주소를 길게 눌러 복사해 주세요.');
+      });
+    });
+    if (pngBtn) pngBtn.addEventListener('click', function(){ trackShare('png_card', set, res); downloadSharePng(set, res); });
+  }
+
+  function applySharedResult(){
+    var params;
+    try { params = new URLSearchParams(location.search); } catch (e) { return; }
+    var scoreRaw = params.get('score');
+    var setId = params.get('set');
+    if (!scoreRaw || !setId) return;
+    var score = Number(scoreRaw);
+    if (!isFinite(score) || score < 0 || score > 100 || Math.floor(score) !== score) return;
+    var set = null;
+    for (var i = 0; i < SETS.length; i++) if (SETS[i].id === setId) set = SETS[i];
+    if (!set) return;
+    var note = $('#shared-note'); if (!note) return;
+    setText('#shared-note-text', '공유받은 기록: 세트 ' + set.no + ' 논증 글 ' + score + '점(' + bandFor(score) + '). 같은 세트를 무료로 풀어 내 점수와 비교해 보세요.');
+    note.hidden = false;
+    var open = $('#shared-note-open');
+    if (open) open.addEventListener('click', function(){ selectSet(set.id, true); });
+    try { if (typeof window.stgTrack === 'function') window.stgTrack('share_view', {set_id: set.id, score: score}); } catch (e) {}
   }
 
   function copySummary(set, res){
@@ -1526,10 +1846,11 @@ footer p{margin:0 0 4px}
     renderSetGrid();
     renderRubric();
     initLlmConfigUI();
+    applySharedResult();
   }
 
   window.LogicLab = {
-    version: '0.1.0',
+    version: '0.2.0',
     RUBRIC: RUBRIC,
     LLM_SPEC: LLM_SPEC,
     SETS: SETS,
@@ -1542,7 +1863,11 @@ footer p{margin:0 0 4px}
     buildGradingPayload: buildGradingPayload,
     buildOllamaRequest: buildOllamaRequest,
     parseOllamaGrade: parseOllamaGrade,
-    selectSet: selectSet
+    selectSet: selectSet,
+    shareText: shareText,
+    shareUrl: shareUrl,
+    shareSentence: shareSentence,
+    buildShareCanvas: buildShareCanvas
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
