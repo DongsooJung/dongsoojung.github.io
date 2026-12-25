@@ -39,7 +39,7 @@
       <form id="leadForm" novalidate>
         <div class="field"><label for="name">이름 <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required><p class="prefill" id="namePre">✓ 소셜 계정 정보로 입력되었습니다.</p></div>
         <div class="field"><label for="phone">휴대전화번호 <span class="req">*</span></label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required></div>
-        <div class="field"><label for="course">희망 과정 <span style="color:var(--muted);font-weight:400">(선택)</span></label><select id="course" name="course" style="width:100%;height:50px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:rgba(8,11,27,.58);color:var(--text);font:15px var(--font)"><option value="">아직 모름 · 상담에서 정하기</option><option value="winter-gifted">2027 겨울 영재반</option><option value="koi-mid">KOI 중등 실적반</option><option value="koi-high">KOI 고등부반</option><option value="spatial-report">입지·상권 리포트</option><option value="bidpilot">BidPilot·제안서·수주</option><option value="membership">멤버십·자료 구독</option><option value="other">기타</option></select></div>
+        <div class="field"><label for="course">희망 과정 또는 문의 주제 <span style="color:var(--muted);font-weight:400">(선택)</span></label><select id="course" name="course" style="width:100%;height:50px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:rgba(8,11,27,.58);color:var(--text);font:15px var(--font)"><option value="">아직 모름 · 상담에서 정하기</option><option value="winter-gifted">2027 겨울 영재반</option><option value="koi-mid">KOI 중등 실적반</option><option value="koi-high">KOI 고등부반</option><option value="spatial-report">입지·상권 리포트</option><option value="bidpilot">BidPilot·제안서·수주</option><option value="membership">멤버십·자료 구독</option><option value="jeonse-book">전세대란 종합 가이드 출간 알림</option><option value="research">데이터 리서치 상담</option><option value="other">기타</option></select></div>
         <div class="hp"><label for="website">웹사이트</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="consent"><input id="consent" type="checkbox" required><span>상담 접수 및 안내를 위한 이름·휴대전화번호 수집과 상담 종료 후 1년 보관에 동의합니다. <span class="req">(필수)</span></span></label>
         <p class="error" id="formError" role="alert" hidden></p>
@@ -153,22 +153,34 @@
       }catch(e){return base}
     })();
 
-    const TOPIC_FALLBACK={"spatial-report":"입지·상권 리포트","koi-camp":"겨울 집중반·KOI 코칭","bidpilot":"BidPilot·제안서·수주","membership":"멤버십 Pro","ebook":"전자책·교재"};
+    const TOPIC_FALLBACK={"spatial-report":"입지·상권 리포트","koi-camp":"겨울 집중반·KOI 코칭","bidpilot":"BidPilot·제안서·수주","membership":"멤버십 Pro","ebook":"전자책·교재","jeonse-book":"『전세대란 종합 가이드』 출간 알림","research":"데이터 리서치 상담"};
+    const TOPIC_NOTES={"jeonse-book":"출간 소식과 안내를 보내 드립니다.","research":"분석 범위와 일정을 먼저 안내해 드립니다."};
+    function topicFromUrl(){
+      try{
+        const direct=new URLSearchParams(location.search).get("topic");
+        if(direct)return direct;
+        const saved=sessionStorage.getItem("leadUtm")||"";
+        return new URLSearchParams(saved).get("topic")||"";
+      }catch(e){return ""}
+    }
     function applyTopicUi(){
-      const topicParam=(()=>{try{return new URLSearchParams(location.search).get("topic")||""}catch(e){return ""}})();
+      const topicParam=topicFromUrl();
       const topicLabel=(window.stgTopicLabel&&window.stgTopicLabel(topicParam))||TOPIC_FALLBACK[topicParam]||topicParam;
       if(topicLabel){
         const note=$("topicNote");
-        note.textContent=`문의 주제: ${topicLabel} · 상담에서 과정·수강료·일정을 함께 안내합니다.`;
+        note.textContent=`문의 주제: ${topicLabel} · ${TOPIC_NOTES[topicParam]||"상담에서 과정·수강료·일정을 함께 안내합니다."}`;
         note.hidden=false;
       }
       const courseParam=(()=>{try{return new URLSearchParams(location.search).get("course")||""}catch(e){return ""}})();
-      if(courseParam&&$("course")){const opt=[...$("course").options].find(o=>o.value===courseParam);if(opt)$("course").value=courseParam}
+      if($("course")){
+        const wanted=courseParam||((topicParam==="jeonse-book"||topicParam==="research")?topicParam:"");
+        if(wanted){const opt=[...$("course").options].find(o=>o.value===wanted);if(opt)$("course").value=wanted}
+      }
       if(window.stgTrack)window.stgTrack("consult_view",{topic:topicParam,course:courseParam,source:leadSource});
     }
     if(window.stgTrack)applyTopicUi();
     else document.addEventListener("DOMContentLoaded",applyTopicUi,{once:true});
-    const topicParam=(()=>{try{return new URLSearchParams(location.search).get("topic")||""}catch(e){return ""}})();
+    const topicParam=topicFromUrl();
 
     $("leadForm").addEventListener("submit",async event=>{
       event.preventDefault();

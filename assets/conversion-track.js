@@ -21,7 +21,9 @@
     'koi-camp': '겨울 집중반·KOI 코칭',
     'bidpilot': 'BidPilot·제안서·수주',
     'membership': '멤버십 Pro',
-    'ebook': '전자책·교재'
+    'ebook': '전자책·교재',
+    'jeonse-book': '『전세대란 종합 가이드』 출간 알림',
+    'research': '데이터 리서치 상담'
   };
   var SECTION_LABELS = {
     'airport-congestion': '인천공항 혼잡도',

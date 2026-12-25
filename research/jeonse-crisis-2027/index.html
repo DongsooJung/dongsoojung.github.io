@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="630">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"전세대란 2027: 전세시장 공공데이터 1,410행","description":"국토교통부 주택통계, 한국부동산원 R-ONE, HUG 주택도시보증공사 공개 자료 1,410행으로 전월세 거래, 월세 비중, 전세가율, 전월세전환율, 수급지수, 전세보증 사고를 정리한 리서치","inLanguage":"ko","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/research/jeonse-crisis-2027/"},"author":{"@type":"Person","name":"Dongsoo Jung"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
+  {"@context":"https://schema.org","@type":"Article","headline":"전세대란 2027: 전세시장 공공데이터 1,410행","description":"국토교통부 주택통계, 한국부동산원 R-ONE, HUG 주택도시보증공사 공개 자료 1,410행으로 전월세 거래, 월세 비중, 전세가율, 전월세전환율, 수급지수, 전세보증 사고를 정리한 리서치","inLanguage":"ko","datePublished":"2026-12-24","dateModified":"2026-12-25","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/research/jeonse-crisis-2027/"},"author":{"@type":"Person","name":"Dongsoo Jung"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
   </script>
   <style>
     :root{--ink:#111;--muted:#666;--line:#e2e2e2;--track:#f0f0f0}
@@ -91,11 +91,25 @@
     .source-list li{margin-bottom:4px;overflow-wrap:anywhere}
     .cta{margin:48px 0 8px;padding:26px 0 4px;border-top:1px solid var(--line)}
     .cta h2{margin-bottom:8px}
-    .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-    .cta-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #111;text-decoration:none;font-size:14px}
-    .cta-actions a:hover{background:#111;color:#fff}
-    .cta-actions a.primary{background:#111;color:#fff}
-    .cta-actions a.primary:hover{background:#000}
+    .mid-banner{margin:18px 0 0;border:1px solid #111}
+    .mid-banner a{display:block;padding:13px 16px;text-decoration:none;font-size:14px;font-weight:600}
+    .mid-banner a:hover{background:#111;color:#fff}
+    .cta-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0 8px}
+    .cta-card{background:#fff;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px}
+    .cta-card .tag{margin:0;font-size:12px;color:var(--muted)}
+    .cta-card h3{margin:0;font-size:17px;line-height:1.42}
+    .cta-card p{margin:0;font-size:14px;line-height:1.65;color:#333}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #111;text-decoration:none;font-size:14px;font-weight:600;margin-top:auto}
+    .cta-btn:hover{background:#111;color:#fff}
+    .cta-btn.primary{background:#111;color:#fff}
+    .cta-btn.primary:hover{background:#000}
+    .related{margin-top:24px}
+    .related h3{margin:0 0 6px;font-size:16px}
+    .related-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    .related-links li{border-bottom:1px solid var(--line)}
+    .related-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;text-decoration:none;font-size:14px}
+    .related-links a:hover{text-decoration:underline}
+    .related-links a span{color:var(--muted);font-size:13px}
     footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
     footer a{color:var(--ink)}
     @media (max-width:860px){
@@ -103,6 +117,8 @@
       .controls{grid-template-columns:1fr 1fr}
       .field-search{grid-column:1/-1}
       .controls button{grid-column:1/-1}
+      .cta-cards{grid-template-columns:1fr}
+      .related-links{grid-template-columns:1fr}
     }
     @media (max-width:760px){
       .topnav{display:none}
@@ -196,6 +212,7 @@
         </div>
       </div>
       <p class="note">값은 2026년 12월 22일 정리한 요약 CSV에서 다시 대조했다. 확정구분이 공표치인 값, 당시 잠정치, 공표 후 확정치, 원자료에서 계산한 값은 전체 데이터 표에 구분해 두었다.</p>
+      <p class="mid-banner"><a href="/consult/?topic=jeonse-book&amp;utm_source=jeonse-crisis-2027&amp;utm_medium=cta" data-conversion-step="research_to_consult" data-conversion-topic="jeonse-book">2027-01-15 출간 예정 『전세대란 종합 가이드』(12,000원) 출간 알림 받기 →</a></p>
     </section>
 
     <section id="monthly-rent">
@@ -552,15 +569,39 @@
       </ul>
     </section>
 
-    <section class="cta" id="inquiry" aria-label="상담 안내">
-      <h2>전세시장 데이터와 상담</h2>
-      <p>전세시장 공공데이터를 바탕으로 계약 전 확인 항목, 전세가율과 보증 사고 위험, 지역별 비교 자료를 문의할 수 있다.</p>
-      <div class="cta-actions">
-        <a class="primary" href="/inquiry/">1:1 문의하기</a>
-        <a href="/research/">연구 대시보드로 돌아가기</a>
-        <a href="/volume/">서울 부동산 월별 거래량</a>
-        <a href="/court-auction/">법원경매와 실거래 비교</a>
+    <section class="cta" id="inquiry" aria-label="출간 안내와 상담">
+      <h2>전세대란 2027 자료와 상담</h2>
+      <p>이 페이지의 공공데이터를 바탕으로 계약 전 확인 항목, 전세가율과 보증 사고 위험, 지역별 비교 자료를 이어서 볼 수 있다.</p>
+      <div class="cta-cards">
+        <article class="cta-card">
+          <p class="tag">출간 예정</p>
+          <h3>『전세대란 종합 가이드』 출간 알림과 사전 문의</h3>
+          <p>이 페이지의 공공데이터 1,410행을 2027 계약·대응 기준으로 정리한 『전세대란 종합 가이드』(A5 전자책, 정가 12,000원)가 2027년 1월 15일 출간 예정입니다.</p>
+          <a class="cta-btn primary" href="/consult/?topic=jeonse-book&amp;utm_source=jeonse-crisis-2027&amp;utm_medium=cta" data-conversion-step="research_to_consult" data-conversion-topic="jeonse-book">출간 알림 / 문의 남기기</a>
+        </article>
+        <article class="cta-card">
+          <p class="tag">1:1 상담</p>
+          <h3>데이터 리서치 상담</h3>
+          <p>특정 자치구·단지 전세가율이나 데이터 활용 분석이 필요하신가요? 분석 범위와 일정을 먼저 안내해 드립니다.</p>
+          <a class="cta-btn" href="/consult/?topic=research&amp;utm_source=jeonse-crisis-2027&amp;utm_medium=cta" data-conversion-step="research_to_consult" data-conversion-topic="research">상담 신청</a>
+        </article>
+        <article class="cta-card">
+          <p class="tag">보관·공유</p>
+          <h3>카카오톡에 메모해 두기</h3>
+          <p>카카오톡 ‘나에게 보내기’로 이 리포트 주소를 메모해 둘 수 있습니다. 계약·갱신 시점에 다시 열어 보기 좋습니다.</p>
+          <a class="cta-btn" href="/kakao-send/" data-conversion-step="jeonse_kakao_send" data-conversion-topic="jeonse">카카오톡 보내기</a>
+        </article>
       </div>
+      <div class="related">
+        <h3>이어서 볼 리서치</h3>
+        <ul class="related-links">
+          <li><a href="/research/">연구 대시보드 전체 보기 <span>→</span></a></li>
+          <li><a href="/stargateedu/research/seoul-realtors/">서울 강남권 공인중개사 지도 <span>→</span></a></li>
+          <li><a href="/court-auction/">법원경매 데이터 대시보드 <span>→</span></a></li>
+          <li><a href="/hwaseong-real-estate/">화성 부동산 데이터 분석 <span>→</span></a></li>
+        </ul>
+      </div>
+      <p class="note" style="margin-top:14px">로그인 없이 글로만 문의하려면 <a href="/inquiry/">1:1 문의 게시판</a>을 이용할 수 있다.</p>
     </section>
   </article>
 </main>
@@ -657,6 +698,7 @@
   apply();
 })();
 </script>
+<script src="/assets/conversion-track.js" defer></script>
 <script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
 <script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
 </body>
