@@ -108,6 +108,11 @@ h1,h2,h3{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.01em;white-space:nowrap;transition:background .15s ease,color .15s ease}
 .btn:hover{background:var(--ink);color:var(--paper)}
 .link-more{margin-left:8px;font-size:13.5px;font-weight:600;border-bottom:1px solid var(--ink);padding:3px 0;white-space:nowrap}
+.hero-invites{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);font-size:12.5px;line-height:1.6}
+.hero-invites-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-invites a{display:inline-block;font-weight:600;letter-spacing:.01em;padding:2px 0;border-bottom:1px solid var(--hair);white-space:nowrap}
+.hero-invites a:hover{border-bottom-color:var(--ink)}
+.hero-invites-code{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.04em;color:var(--muted)}
 
 /* Profile column (약력) */
 .profile{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;border-top:1px solid var(--rule);padding-top:22px}
@@ -350,6 +355,7 @@ h1,h2,h3{margin:0}
   .hero-actions{gap:8px 10px}
   .btn{min-height:42px;padding:0 16px;font-size:13px}
   .link-more{margin-left:2px;font-size:12.5px;width:100%;border-bottom:0;margin-top:6px}
+  .hero-invites{gap:2px 14px;margin-top:14px;padding-top:12px;font-size:12px}
   .profile{padding-top:18px}
   .profile-name{font-size:26px}
   .kv > div{grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:8px 0}
@@ -456,6 +462,12 @@ h1,h2,h3{margin:0}
         <a href="https://stargateedu.co.kr/inquiry/" class="btn">1:1 문의하기 →</a>
         <a href="https://stargateedu.co.kr/assets/video/stargate_intro_10s.mp4" class="link-more">인트로 영상 보기 ↗</a>
       </div>
+      <p class="hero-invites" aria-label="초대장 링크">
+        <span class="hero-invites-label">Invite</span>
+        <a href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer">피클 초대장 1 <span class="hero-invites-code">VTLHPHV3JT5S</span></a>
+        <a href="https://pickle.com/i/6B6KHXZWTCLY" target="_blank" rel="noopener noreferrer">피클 초대장 2 <span class="hero-invites-code">6B6KHXZWTCLY</span></a>
+        <a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer">Muse 초대장 <span class="hero-invites-code">UWE08I</span></a>
+      </p>
     </div>
 
     <aside class="profile" aria-label="대표 프로필">
