@@ -7874,29 +7874,43 @@
     },
     {
       "source": {
-        "label": "국토교통부 주택통계 · 한국부동산원 R-ONE · HUG 주택도시보증공사 공개 자료 (2026-12-22 정리)",
+        "label": "국토부 10월 공식 원표31행 대조·R-ONE/HUG/다른기간 미대조",
         "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791325",
-        "verification": "pending"
+        "verification": "partially_verified"
       },
-      "dataAsOf": "2026-12-22",
-      "dataPeriod": "국토교통부 주택통계 2026-10월분, 한국부동산원 R-ONE 2026-11월분(전월세전환율 2026-10월), HUG 연도별 현황",
-      "snapshotUpdatedAt": "2026-12-24",
-      "collectedAt": null,
-      "checkedAt": "2026-12-24T02:44:00Z",
+      "dataAsOf": null,
+      "dataPeriod": "기존 국토부2026-10·R-ONE2026-11·HUG연도별 혼합; 이번 국토부 단월/1~10월누계31행 대조",
+      "snapshotUpdatedAt": "2026-12-25T09:49:31.263373+00:00",
+      "collectedAt": "2026-12-25T09:44:39.317524+00:00",
+      "checkedAt": "2026-12-25T09:49:31.263373+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "source_report_2026_12_22_data_2026_11_live_recheck_pending",
+      "freshness": "molit_october31rows_verified_other_sources_pending",
       "evidence": [
         {
           "kind": "published-snapshot",
           "url": "https://www.stargateedu.co.kr/research/jeonse-crisis-2027/",
           "checkedAt": "2026-12-24T02:44:00Z",
           "scope": "2026-12-24 게시 HTML. 1,410행 요약 CSV와 표 10개, 핵심 수치를 1:1 대조함."
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-25-jeonse-molit.json",
+          "checkedAt": "2026-12-25T09:49:31.263373+00:00",
+          "scope": "국토부10월31행(30원표셀)·9합계·4건설증감률·월세기간/비중구분;전수검증아님"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791325",
+          "collectedAt": "2026-12-25T09:44:39.317524+00:00",
+          "checkedAt": "2026-12-25T09:49:31.263373+00:00",
+          "sha256": "e9c89a6270042788c9ba42f2734a4dd133b0af3e1d22d581579b5dcc47c1ae97",
+          "scope": "11월30일실제공표PDF/HWPX;10월단월/1~10월누계31행만대조"
         }
       ],
       "issues": [
-        "국토교통부·한국부동산원·HUG 원출처를 게시 시점에 다시 조회하지 않았습니다. 2026-12-22 정리 문서와 요약 CSV(1,410행)의 수치를 그대로 사용했습니다.",
-        "HUG 사고·대위변제 수치는 국회 제출자료와 언론 보도를 거쳐 확인한 값이고, 2025년 연간 사고율은 미확인입니다.",
-        "2026년 값은 전월세·매매 거래량 10월 누계, R-ONE 월간 11월까지의 진행 중 자료입니다."
+        "국토부10월 원표31행/30고유셀은 PDF·HWPX와 일치; 다른1,379행·R-ONE/HUG는 이번 원출처 대조 범위 밖입니다.",
+        "월세 비중68.6%는1~10월 신고누계이며10월 단월 계산68.3%와 다릅니다. 분양은 공동주택 승인 대상입니다.",
+        "HUG 국회제출/보도 인용의 원표·2025연간 사고율과 다른기간은 미검증이며 전체 needs_review를 유지합니다."
       ],
       "key": "/research/jeonse-crisis-2027/",
       "url": "/research/jeonse-crisis-2027/",
