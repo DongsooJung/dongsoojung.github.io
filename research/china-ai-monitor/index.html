@@ -374,7 +374,7 @@
       var parts = [];
       if (it.openSourceNote) parts.push(it.openSourceNote);
       if (it.hf) parts.push('Hugging Face 30일 다운로드 ' + fmt(it.hf.downloads30d) + '회, 좋아요 ' + fmt(it.hf.likes) + ' (' + esc(it.hf.checkedAt) + ' 조회)');
-      if (parts.length) ossLine = '<p class="ossnote">' + parts.map(esc).join('. ') + '</p>';
+      if (parts.length) ossLine = '<p class="ossnote">' + parts.map(esc).join(' ') + '</p>';
     }
     var verified = it.verified ? '확인 ' + esc(it.verified.checkedAt) + (it.verified.httpStatus ? ' · HTTP ' + esc(it.verified.httpStatus) : '') : '';
     return '<li class="item" id="' + esc(it.id) + '">' +
