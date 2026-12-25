@@ -7918,6 +7918,38 @@
       "primary": "urban",
       "classification": "도시·공간",
       "sourceHint": "1,410행, 2026-12-22 기준"
+    },
+    {
+      "source": {
+        "label": "원문 기사 16건 링크 목록 (research/china-ai-monitor/data.json)",
+        "url": "https://www.stargateedu.co.kr/research/china-ai-monitor/data.json",
+        "verification": "pending"
+      },
+      "dataAsOf": "2026-12-25",
+      "dataPeriod": "2026-11-09~2026-12-25 발행 기사 16건",
+      "snapshotUpdatedAt": "2026-12-25",
+      "collectedAt": null,
+      "checkedAt": "2026-12-25T10:00:00Z",
+      "reviewStatus": "needs_review",
+      "freshness": "news_monitor_2026_12_25_url_check_only",
+      "evidence": [
+        {
+          "kind": "published-snapshot",
+          "url": "https://www.stargateedu.co.kr/research/china-ai-monitor/",
+          "checkedAt": "2026-12-25T10:00:00Z",
+          "scope": "data.json 16건의 원문 URL HTTP 200 확인과 발행일·요약 대조(2026-12-25). 모델 성능 수치는 회사 자체 발표입니다."
+        }
+      ],
+      "issues": [
+        "모델 성능과 비용 절감 수치는 회사 자체 발표 벤치마크이며 독립 검증하지 않았습니다.",
+        "원문 URL 상태와 허깅페이스 수치는 2026-12-25 조회 기준입니다."
+      ],
+      "key": "/research/china-ai-monitor/",
+      "url": "/research/china-ai-monitor/",
+      "title": "중국 AI 기사 모니터링",
+      "primary": "research",
+      "classification": "연구·AI",
+      "sourceHint": "기사 16건, 2026-12-25 기준"
     }
   ]
 }

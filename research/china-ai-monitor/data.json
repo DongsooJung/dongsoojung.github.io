@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "title": "중국 AI 기사 모니터링",
+  "asOf": "2026-12-25",
+  "window": {
+    "from": "2026-11-09",
+    "to": "2026-12-25"
+  },
+  "method": "web_search로 후보 기사를 찾고, web_fetch로 원문 내용과 발행일을 확인한 뒤, 2026-12-25에 원문 URL을 HTTP 200으로 점검했습니다. 오픈소스 모델의 허깅페이스 수치는 같은 날 Hugging Face 공개 API에서 조회했습니다.",
+  "categories": [
+    {
+      "id": "all",
+      "label": "전체"
+    },
+    {
+      "id": "models",
+      "label": "모델·오픈소스"
+    },
+    {
+      "id": "chips",
+      "label": "반도체·인프라"
+    },
+    {
+      "id": "policy",
+      "label": "정책·규제"
+    },
+    {
+      "id": "industry",
+      "label": "산업·응용"
+    }
+  ],
+  "items": [
+    {
+      "id": "deepseek-v41-flash-1214",
+      "date": "2026-12-15",
+      "eventDate": "2026-12-14",
+      "category": "models",
+      "categoryLabel": "모델·오픈소스",
+      "company": "DeepSeek",
+      "companies": [
+        "DeepSeek",
+        "Huawei",
+        "NVIDIA"
+      ],
+      "tags": [
+        "DeepSeek",
+        "Huawei",
+        "Ascend 950DT",
+        "오픈웨이트",
+        "훈련"
+      ],
+      "openSource": true,
+      "openSourceNote": "MIT 라이선스. 허깅페이스에 12월 12일 올라온 가중치를 12월 14일 업데이트.",
+      "title": "딥시크 V4.1-플래시-1214, 엔비디아 GPU와 화웨이 어센드로 공동 훈련",
+      "summary": "딥시크가 12월 14일 공개한 V4.1-플래시-1214를 엔비디아 GPU와 화웨이 어센드 950DT로 함께 훈련했다고 밝혔다. 딥시크는 중국 칩이 훈련에 참여한 첫 사례라고 설명했다. 회사 자체 벤치마크에서는 오픈AI 'GPT 6.2 솔'과 앤트로픽 '클로드 오푸스 5.5'에 못 미쳤지만 미니맥스 M4는 앞섰다.",
+      "implication": "중국 모델이 추론뿐 아니라 훈련에서도 자국 칩을 섞어 쓰기 시작했다. 엔비디아 최첨단 칩을 들여오기 어려운 상황에서 나온 우회로다. 국내 1인 기업은 같은 작업에 해외 모델과 중국 오픈 모델을 견줘 비용을 다시 계산해 볼 만하고, 교육 현장에서는 이 벤치마크가 회사 자체 발표라는 점을 함께 짚어야 한다.",
+      "source": {
+        "name": "연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261215147800083",
+        "publishedAt": "2026-12-15"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      },
+      "hf": {
+        "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "downloads30d": 195267,
+        "likes": 5046,
+        "checkedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "date": "2026-12-07",
+      "eventDate": "2026-12-04",
+      "category": "models",
+      "categoryLabel": "모델·오픈소스",
+      "company": "Alibaba",
+      "companies": [
+        "Alibaba"
+      ],
+      "tags": [
+        "Qwen",
+        "Alibaba",
+        "오픈웨이트",
+        "Apache 2.0",
+        "MoE"
+      ],
+      "openSource": true,
+      "openSourceNote": "Apache 2.0. 허깅페이스 12월 3일 저장소 개설, 12월 4일 공개.",
+      "title": "알리바바, 큐원4 첫 오픈 모델 Qwen4-35B-A3B 공개",
+      "summary": "알리바바 큐원 팀이 12월 4일 Qwen4-35B-A3B 가중치를 아파치 2.0 라이선스로 허깅페이스와 모델스코프에 올렸다. 전체 350억 파라미터 중 토큰당 약 30억 개만 쓰는 MoE 모델로, 텍스트와 이미지, 영상을 입력받고 1,048,576 토큰 문맥을 지원한다. 4비트 양자화본은 24GB GPU 한 장에서 돌아간다.",
+      "implication": "노트북급 장비에서도 돌아가는 100만 토큰 문맥 모델이 상업 이용 가능한 라이선스로 풀렸다. 강의 자료 요약이나 사내 문서 검색처럼 외부 API에 넘기기 어려운 작업을 자체 서버에서 처리할 선택지가 늘었다. 다만 성능 근거는 회사 자체 차트뿐이므로 자기 업무 자료로 먼저 시험해야 한다.",
+      "source": {
+        "name": "DeepLearning.AI The Batch",
+        "url": "https://www.deeplearning.ai/the-batch/qwen4-available-as-35b-open-model",
+        "publishedAt": "2026-12-07"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      },
+      "hf": {
+        "repo": "Qwen/Qwen4-35B-A3B",
+        "downloads30d": 516189,
+        "likes": 11656,
+        "checkedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "minimax-m4",
+      "date": "2026-12-04",
+      "eventDate": "2026-12-04",
+      "category": "models",
+      "categoryLabel": "모델·오픈소스",
+      "company": "MiniMax",
+      "companies": [
+        "MiniMax",
+        "Huawei",
+        "Alibaba"
+      ],
+      "tags": [
+        "MiniMax",
+        "M4",
+        "Ascend 950DT",
+        "MoE",
+        "HBM"
+      ],
+      "openSource": false,
+      "title": "미니맥스 M4, 2.74조 파라미터로 화웨이 어센드 950DT 추론 최적화",
+      "summary": "미니맥스가 12월 4일 M4를 공개했다. 전체 2조 7,400억 파라미터, 토큰당 660억 개가 활성화되는 멀티모달 MoE 모델로 문맥은 100만 토큰이다. 새 희소 어텐션 MSA2와 SSD로 캐시를 옮기는 MFlashKV로 HBM 사용을 줄여, 화웨이 어센드 950DT와 알리바바 핑터우의 전우 M890에서 돌아간다고 밝혔다. 가중치는 안전 평가 뒤에 공개하겠다고 했다.",
+      "implication": "HBM 수출 통제를 소프트웨어 설계로 우회하는 전략이 중국 모델의 강점이 되고 있다. 어센드 950DT에서 칩당 초당 1,589 토큰을 냈다는 수치는 회사 자체 측정이고 비교 대상도 다른 회사 모델이어서 칩 성능만 따로 떼어 보기 어렵다. 국내 기업은 저가 API로 먼저 써 보고 자체 서버 전환 비용을 계산해 보면 된다.",
+      "source": {
+        "name": "MiniMax",
+        "url": "https://www.minimax.io/blog/m4",
+        "publishedAt": "2026-12-04"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "doubao-seed-22-turbo",
+      "date": "2026-12-16",
+      "eventDate": "2026-12-16",
+      "category": "models",
+      "categoryLabel": "모델·오픈소스",
+      "company": "ByteDance",
+      "companies": [
+        "ByteDance"
+      ],
+      "tags": [
+        "Doubao",
+        "Seed",
+        "ByteDance",
+        "1M 문맥",
+        "세계 모델"
+      ],
+      "openSource": false,
+      "title": "바이트댄스, 도우바오 Seed 2.2 터보 공개…문맥 4배로 늘리고 가격 동결",
+      "summary": "바이트댄스가 12월 16일 상하이 FORCE 행사에서 Doubao-Seed-2.2-turbo와 첫 Coze 계열 모델 Coze-2.2-turbo를 발표했다. 문맥을 256K에서 약 100만 토큰으로 네 배 늘리고도 100만 토큰당 입력 3위안, 출력 15위안 가격을 유지했다. 실시간 세계 모델 Doubao-Seed-World 1.0은 초대받은 사용자에게 먼저 열었고, 영상 모델 Seedance 2.6도 예고했다.",
+      "implication": "가격을 올리지 않고 문맥만 늘리는 경쟁이 중국 모델 사이에서 굳어지고 있다. 한국 개발자는 같은 예산으로 강의록이나 보고서를 더 길게 넣어 처리할 수 있지만, 바이트댄스는 벤치마크를 공개하지 않아 실제 품질은 따로 확인해야 한다.",
+      "source": {
+        "name": "Nuvora",
+        "url": "https://www.nuvora.studio/china-ai/news/doubao-seed-2-2-turbo-coze-seedance-2-6",
+        "publishedAt": "2026-12-16"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "tencent-hy41-flash",
+      "date": "2026-12-24",
+      "eventDate": "2026-12-24",
+      "category": "models",
+      "categoryLabel": "모델·오픈소스",
+      "company": "Tencent",
+      "companies": [
+        "Tencent"
+      ],
+      "tags": [
+        "Hunyuan",
+        "Tencent",
+        "오픈웨이트",
+        "MoE",
+        "컴퓨터 사용"
+      ],
+      "openSource": true,
+      "openSourceNote": "텐센트 Hy 라이선스(비표준). 허깅페이스에 12월 24일 공개.",
+      "title": "텐센트 혼원 Hy4.1 flash, 오픈웨이트로 공개…1M 문맥에 저가 API",
+      "summary": "텐센트가 12월 24일 Hy4.1 flash를 발표하고 허깅페이스와 모델스코프에 가중치를 올렸다. 전체 2,200억 파라미터 중 120억 개를 쓰는 MoE 모델로 100만 토큰 문맥을 지원한다. OSWorld 2.1 컴퓨터 사용 과제 성공률이 74.9%로 전작보다 6.8포인트 올랐고, API 가격은 100만 토큰당 입력 0.5위안, 출력 2위안으로 동결했다.",
+      "implication": "중국 대형 플랫폼까지 100만 토큰급 모델을 사실상 같은 값에 내놓으면서 저가 모델 경쟁이 본격화됐다. 문서 편집과 화면 조작 같은 사무 자동화 능력이 올라간 것은 1인 기업의 반복 작업에 바로 쓸 수 있는 대목이다. 오픈 가중치를 쓸 때는 텐센트 자체 라이선스 조건과 배포 하드웨어 요구량을 확인해야 한다.",
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/046/799.htm",
+        "publishedAt": "2026-12-24"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      },
+      "hf": {
+        "repo": "tencent/Hy4.1-flash",
+        "downloads30d": 167,
+        "likes": 324,
+        "checkedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "zhipu-glm-54",
+      "date": "2026-12-23",
+      "eventDate": "2026-11-23",
+      "category": "models",
+      "categoryLabel": "모델·오픈소스",
+      "company": "Zhipu",
+      "companies": [
+        "Zhipu"
+      ],
+      "tags": [
+        "GLM",
+        "Zhipu",
+        "Loop Transformer",
+        "오픈웨이트"
+      ],
+      "openSource": true,
+      "openSourceNote": "GLM-5.4 라이선스(비표준). 754B 가중치를 12월 23일 공개.",
+      "title": "즈푸 GLM-5.4, 루프 트랜스포머로 750B에 2~3조급 성능 주장…12월 23일 가중치 개방",
+      "summary": "즈푸(Z.ai)가 11월 23일 GLM-5.4를 발표하고 12월 2일 API를 열었다. 12월 23일에는 허깅페이스와 모델스코프에 총 754B 파라미터의 가중치를 공개했다. 28개 층을 두 번 반복해 계산하는 루프 트랜스포머 구조로 2~3조 파라미터급 지능을 낸다고 밝혔고, 100만 토큰 문맥과 이미지, 영상 입력을 지원한다.",
+      "implication": "파라미터를 늘리지 않고 계산을 반복해 성능을 올리는 설계가 실제 가중치로 풀렸다. 기본 가중치는 서버급 장비가 필요하고, 라이선스도 MIT가 아닌 자체 조건이라 상업 사용 전에 확인해야 한다. 회사는 긴 추론 루프에 빠지는 한계를 스스로 인정했으니 응답 시간을 직접 재 봐야 한다.",
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/046/592.htm",
+        "publishedAt": "2026-12-23"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      },
+      "hf": {
+        "repo": "zai-org/GLM-5.4",
+        "downloads30d": 4275,
+        "likes": 818,
+        "checkedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "huawei-2m-ai-chips-2027",
+      "date": "2026-12-18",
+      "eventDate": "2026-12-18",
+      "category": "chips",
+      "categoryLabel": "반도체·인프라",
+      "company": "Huawei",
+      "companies": [
+        "Huawei",
+        "SMIC",
+        "CXMT",
+        "NVIDIA"
+      ],
+      "tags": [
+        "Huawei",
+        "Ascend",
+        "HBM",
+        "SMIC",
+        "CXMT"
+      ],
+      "openSource": false,
+      "title": "화웨이, 2027년 AI 칩 출하 200만 장 이상 목표…HBM이 걸림돌",
+      "summary": "로이터가 12월 18일 소식통을 인용해 화웨이가 2027년 AI 칩 출하량을 200만 장 이상으로 두 배 늘리려 한다고 보도했다. 화웨이 회전 회장은 2026년 어센드 출하가 100만 장을 넘었다고 밝혔다. 모건스탠리는 SMIC의 AI 칩 수율을 40% 이상으로 보면서도, CXMT의 HBM3E 수율이 40% 안팎이어서 2027년 국산 HBM으로 감당할 수 있는 가속기가 약 80만 장이라고 추정했다.",
+      "implication": "중국 AI 칩의 병목이 설계에서 HBM과 제조 수율로 옮겨갔다. 2027년 목표를 못 채우면 중국 모델은 학습보다 추론 쪽에서 국산 칩 비중을 더 빠르게 키울 가능성이 크다. 국내 메모리 기업과 장비 업체에는 수출 통제와 중국 자체 증산이 동시에 변수다.",
+      "source": {
+        "name": "Reuters (live.euronext.com)",
+        "url": "https://live.euronext.com/en/financial-news/exclusive-huawei-targets-over-2-million-ai-chips-2027-memory-shortage-threatens-goal",
+        "publishedAt": "2026-12-18"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "caixin-chip-supply-chain-cover",
+      "date": "2026-12-21",
+      "eventDate": "2026-12-21",
+      "category": "chips",
+      "categoryLabel": "반도체·인프라",
+      "company": "Huawei",
+      "companies": [
+        "Huawei",
+        "DeepSeek",
+        "Kimi",
+        "MiniMax",
+        "SMIC",
+        "CXMT"
+      ],
+      "tags": [
+        "Huawei",
+        "Ascend",
+        "SMIC",
+        "CXMT",
+        "HBM",
+        "공급망"
+      ],
+      "openSource": false,
+      "title": "차이신 표지 기사, 중국 AI 산업의 칩 공급망 재건 진단",
+      "summary": "차이신이 12월 21일 표지 기사에서 딥시크, 키미, 미니맥스가 잇달아 화웨이 어센드 추론 지원을 발표했고, 딥시크 V4.1-플래시는 엔비디아 GPU와 어센드로 공동 훈련한 첫 모델이라고 전했다. 어센드 950DT의 처리량은 엔비디아 GB200의 입력 30%, 출력 40% 수준이다. 화웨이는 2026년 어센드를 100만 장 넘게 출하했고, UBS는 2027년 중국 AI 가속기 시장에서 국산 비중이 83%까지 오른다고 전망했다.",
+      "implication": "중국은 추론은 국산 칩, 학습은 엔비디아로 역할을 나누는 체제를 만들어 가고 있다. 논문이나 제품 설명에 쓰인 모델이 어떤 칩에서 돌았는지 확인하지 않으면 성능을 잘못 해석하기 쉽다. 2028년 자립 시나리오의 핵심인 SMIC 증산, CXMT의 HBM 양산, 국산 노광 장비는 모두 아직 확정되지 않았다.",
+      "source": {
+        "name": "Caixin Global",
+        "url": "https://www.caixinglobal.com/2026-12-21/cover-story-chinas-ai-industry-races-to-rebuild-its-chip-supply-chain-102517386.html",
+        "publishedAt": "2026-12-21"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "us-export-rules-nov-16",
+      "date": "2026-12-09",
+      "eventDate": "2026-11-16",
+      "category": "chips",
+      "categoryLabel": "반도체·인프라",
+      "company": "SMIC",
+      "companies": [
+        "SMIC",
+        "TSMC",
+        "Samsung"
+      ],
+      "tags": [
+        "수출통제",
+        "파운드리",
+        "SMIC",
+        "TSMC"
+      ],
+      "openSource": false,
+      "title": "미국, 11월 16일 수출 통제 개정…중국 설계사 16/14nm 이하 파운드리 주문 중단",
+      "summary": "트렌드포스는 미국이 11월 16일 수출 통제를 개정해 중국 칩 설계사의 16/14nm 이하 공정 주문을 원칙 거부로 바꿨다고 12월 9일 정리했다. TSMC와 삼성 파운드리는 중국 기업에 16/14nm 이하 웨이퍼 투입과 출하 중단을 통지했다. 트렌드포스는 이 주문이 SMIC와 화홍, 중국 패키징 업체로 옮겨갈 수 있다고 봤지만 노광 장비와 포토레지스트, HBM이 흡수 한도를 좌우한다고 짚었다.",
+      "implication": "수출 통제가 AI 칩을 넘어 스마트폰 AP와 자율주행 칩까지 번졌다. 중국 팹리스의 생산 일정이 밀리면 국내 세트 업체의 부품 조달에도 간접 영향이 갈 수 있다. 동시에 중국 내수 파운드리와 패키징 업체에 주문이 몰리는 구도라 한국 장비와 소재 기업의 대중 판매 전략도 함께 봐야 한다.",
+      "source": {
+        "name": "TrendForce Insights",
+        "url": "https://insights.trendforce.com/p/new-us-export-rules-push-chinas-advanced",
+        "publishedAt": "2026-12-09"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "draft-ai-law-npc-agenda",
+      "date": "2026-12-22",
+      "eventDate": "2026-12-21",
+      "category": "policy",
+      "categoryLabel": "정책·규제",
+      "company": null,
+      "companies": [],
+      "tags": [
+        "AI법",
+        "전인대",
+        "입법",
+        "규제"
+      ],
+      "openSource": false,
+      "title": "중국 인공지능법 초안, 12월 28~31일 전인대 상무위 심의 안건에 올라",
+      "summary": "차이신이 12월 22일 전인대 상무위원장회의가 12월 28~31일 회의 안건으로 국무원이 제출한 인공지능법 초안 심의를 제안했다고 전했다. 신화통신은 이를 AI 전문 입법의 중요한 진전이라고 설명했다. 초안 조문은 아직 공개되지 않았다.",
+      "implication": "중국은 알고리즘 추천, 딥페이크 합성, 생성형 AI 규정을 하나씩 쌓아 왔고 이제 이를 묶는 기본법을 첫 심의에 올린다. 중국에 서비스를 두었거나 중국 모델을 쓰는 한국 기업과 학교는 규제 변화를 계약과 데이터 위치 조항에 반영해야 한다. 중국 입법 과정은 한국 AI 기본법 논의의 비교 자료로도 쓸 수 있다.",
+      "source": {
+        "name": "Caixin Global",
+        "url": "https://www.caixinglobal.com/2026-12-22/china-plans-to-submit-draft-ai-law-for-legislative-review-102517691.html",
+        "publishedAt": "2026-12-22"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "ndrc-ai-plus-15th-five-year",
+      "date": "2026-11-13",
+      "eventDate": "2026-11-13",
+      "category": "policy",
+      "categoryLabel": "정책·규제",
+      "company": null,
+      "companies": [],
+      "tags": [
+        "AI+",
+        "국가발전개혁위",
+        "정책",
+        "중시험기지"
+      ],
+      "openSource": false,
+      "title": "중국 국가발전개혁위, 제15차 5개년 계획 기간 '인공지능+' 행동 확대",
+      "summary": "국가발전개혁위가 11월 13일 제15차 5개년 계획 기간에 '인공지능+' 행동을 더 넓히겠다고 밝혔다. 광산 채굴과 고소 작업, 응급 구조처럼 위험하고 힘든 현장을 우선 적용 분야로 잡고, 제조와 에너지, 교통, 의료 분야의 국가 AI 응용 중시험기지를 계속 세운다. 컴퓨팅과 모델, 데이터 공급과 표준 제정으로 업종 적용 문턱을 낮추겠다는 계획이다.",
+      "implication": "중국 정책의 무게중심이 모델 개발에서 현장 적용으로 완전히 넘어갔다. 정부가 시험기지와 표준을 깔아 주는 만큼 중국의 AI 도입 속도는 한국보다 빠를 수 있다. 국내 교육기관과 기업은 중국의 직업 훈련과 교재 사례를 참고하되, 중앙정부의 목표치를 곧 법적 의무로 읽지 않도록 구분해야 한다.",
+      "source": {
+        "name": "중국 중앙네트워크보안 및 정보화위원회(CAC)",
+        "url": "https://www.cac.gov.cn/2026-11/13/c_1796327469005843.htm",
+        "publishedAt": "2026-11-13"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "legged-robot-export-licence",
+      "date": "2026-12-01",
+      "eventDate": "2026-11-30",
+      "category": "policy",
+      "categoryLabel": "정책·규제",
+      "company": null,
+      "companies": [
+        "Unitree",
+        "UBTech"
+      ],
+      "tags": [
+        "로봇",
+        "수출통제",
+        "Unitree",
+        "UBTech"
+      ],
+      "openSource": false,
+      "title": "중국, 12월 29일부터 첨단 다리 로봇 수출 허가…관절과 소프트웨어도 통제",
+      "summary": "중국 상무부와 해관총서가 공고 2026년 제63호로 12월 29일부터 일부 첨단 다리 로봇의 수출에 허가를 받도록 했다. 배터리를 포함해 80kg 이상이거나 55도 이상, 영하 30도 이하에서 안정적으로 작동하는 로봇과 200Nm, 100Nm/kg를 넘는 관절, 로봇 운영체제와 학습 소프트웨어가 대상이다. 발표 당일 유니트리 주가는 장중 9.2%, 유비테크는 5.6% 내렸다.",
+      "implication": "휴머노이드 출하의 97%를 차지하는 중국이 첨단 다리 로봇에만 수출 통제를 걸었다. 군사 전용 가능성을 내세운 조치지만 교육용 키트와 부품 가격, 납기에도 영향이 갈 수 있다. 국내 로봇 수입 업체와 교육기관은 유니트리 등 중국 공급사의 수출 허가 일정을 미리 확인할 필요가 있다.",
+      "source": {
+        "name": "The Next Web",
+        "url": "https://thenextweb.com/news/china-robot-export-controls-legged-robots-joints-software",
+        "publishedAt": "2026-12-01"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "unitree-humanoid-auto-parts-factory",
+      "date": "2026-12-24",
+      "eventDate": "2026-12-23",
+      "category": "industry",
+      "categoryLabel": "산업·응용",
+      "company": "Unitree",
+      "companies": [
+        "Unitree",
+        "AgiBot",
+        "UBTech"
+      ],
+      "tags": [
+        "Unitree",
+        "휴머노이드",
+        "로봇",
+        "제조"
+      ],
+      "openSource": false,
+      "title": "유니트리, 자동차 내장 부품 공장 생산라인에 휴머노이드 투입",
+      "summary": "유니트리가 12월 23일 자동차 내장 부품 업체 생산라인에 양팔 휴머노이드 G1-D를 투입했다고 밝혔다. 즈위안은 12월 22일 G2 로봇을 전자부품 업체 링이즈 IT 검수 라인에 납품 일주일 만에 투입했다고 밝혔다. 스마트 애널리틱스 글로벌에 따르면 2026년 3분기 휴머노이드 출하량의 약 97%가 중국 기업 몫이다.",
+      "implication": "중국 로봇이 춤과 시범 영상에서 생산라인 투입 단계로 옮겨 가고 있다. 다만 골드만삭스는 반복 매출이 나는 표준화된 기업 배포는 아직 드물다고 짚었다. 제조 현장 인력난을 겪는 한국 기업에는 도입 사례와 비용 구조가 참고가 되고, 로봇 교육과정에는 실제 라인 데이터 수집 비용을 함께 다룰 필요가 있다.",
+      "source": {
+        "name": "South China Morning Post",
+        "url": "https://www.scmp.com/tech/tech-trends/article/3379254/unitree-deploys-humanoid-robots-car-parts-factory-amid-pivot-industrial-applications",
+        "publishedAt": "2026-12-24"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "pony-ai-berlin-robotaxi",
+      "date": "2026-12-23",
+      "eventDate": "2026-12-23",
+      "category": "industry",
+      "categoryLabel": "산업·응용",
+      "company": "Pony.ai",
+      "companies": [
+        "Pony.ai",
+        "Uber"
+      ],
+      "tags": [
+        "로봇택시",
+        "Pony.ai",
+        "자율주행",
+        "유럽"
+      ],
+      "openSource": false,
+      "title": "포니에이아이, 2027년 베를린 로봇택시 서비스 추진…유럽 5개 도시 확대",
+      "summary": "포니에이아이가 12월 23일 우버, 유럽 모빌리티 업체 베른과 함께 2027년 베를린에서 로봇택시 서비스를 시작할 계획이라고 밝혔다. 7세대 로봇택시가 독일 연방자동차운송청의 L4 테스트 허가를 받아 내년 초 베를린 도심에서 시험 주행에 들어간다. 베를린은 자그레브와 맨체스터에 이은 세 번째 유럽 시장이며, 세 회사는 5개 도시에 2,000대 이상을 배치할 계획이다.",
+      "implication": "중국 자율주행 기업이 유럽 도시를 하나씩 늘리며 해외 운행 데이터를 쌓고 있다. 국내에는 아직 상용 로봇택시가 없지만 중국 기업의 유럽 데이터가 국내 규제 논의의 참고 자료가 된다. 자율주행 관련 직업과 교육과정을 설계할 때 해외 운행 지역과 규제 차이를 함께 봐야 한다.",
+      "source": {
+        "name": "China Daily",
+        "url": "https://www.chinadaily.com.cn/a/202612/23/WS6b2baf39e4b03ebf851a40b9.html",
+        "publishedAt": "2026-12-23"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "qwen4-max-price-cut",
+      "date": "2026-11-23",
+      "eventDate": "2026-11-16",
+      "category": "industry",
+      "categoryLabel": "산업·응용",
+      "company": "Alibaba",
+      "companies": [
+        "Alibaba"
+      ],
+      "tags": [
+        "Qwen",
+        "Alibaba",
+        "가격 경쟁",
+        "API"
+      ],
+      "openSource": false,
+      "title": "알리바바 Qwen4-Max, API 단가 25% 인하…작업당 비용 62% 절감 주장",
+      "summary": "알리바바가 11월 16일 공개한 Qwen4-Max는 2.4조 파라미터 MoE 모델이다. 싱가포르 리전 API 가격은 100만 토큰당 입력 1.5달러, 출력 4.5달러로 이전 세대보다 25% 내렸고 캐시 적중 입력은 70% 내린 0.075달러다. 회사는 자체 Work360 평가에서 작업당 평균 비용이 4.43달러에서 1.67달러로 62% 줄었다고 밝혔다.",
+      "implication": "중국 클라우드가 플래그십 가격을 먼저 내려 해외 모델의 가격표를 다시 쓰게 하는 구도다. 1인 기업은 API 단가와 월 구독형 Token Plan을 함께 계산해 보면 비용이 크게 낮아진다. 작업당 비용 수치는 회사 자체 평가이므로 응답 품질과 재시도 비용까지 넣어 비교해야 한다.",
+      "source": {
+        "name": "Alibaba Cloud Blog",
+        "url": "https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-and-at-a-price-that-scales_603806",
+        "publishedAt": "2026-11-23"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    },
+    {
+      "id": "moe-ai-micro-majors-2027",
+      "date": "2026-12-07",
+      "eventDate": "2026-12-03",
+      "category": "industry",
+      "categoryLabel": "산업·응용",
+      "company": null,
+      "companies": [],
+      "tags": [
+        "교육",
+        "AI 마이크로 전공",
+        "교육부",
+        "취업"
+      ],
+      "openSource": false,
+      "title": "중국 교육부, 2027년 졸업생 취업 대책에 AI 마이크로 전공 확대 담아",
+      "summary": "중국 교육부가 12월 7일 공개한 2027년 보통고교 졸업생 취업 업무 공지에서 각지와 대학에 AI 마이크로 전공과 직업 능력 과정 개설을 늘리라고 했다. 실제 업무 환경을 바탕으로 교육과정을 개발해 AI와 협업하는 능력을 기르게 해야 한다고 적었다. 정규 취업률이 낮은 전공 학생은 정해진 과정을 수강하게 해 부족한 지식과 기술을 보완하도록 했다.",
+      "implication": "중국은 취업 대책의 일환으로 대학마다 AI 마이크로 전공을 깔고 있다. 한국 학원과 1인 기업에도 전공과 무관하게 AI 협업 능력을 인증서로 남기는 시장이 생겼다고 볼 수 있다. 동시에 교육부는 AI 취업 지도 도구를 골라 쓸 때 알고리즘 추천과 이력서 선별에만 의존하지 말라고 요구해, 교육 현장의 AI 사용 기준이 구체화되고 있다.",
+      "source": {
+        "name": "중국 정부망(교육부 고시)",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202612/content_7088103.htm",
+        "publishedAt": "2026-12-07"
+      },
+      "verified": {
+        "checkedAt": "2026-12-25",
+        "httpStatus": 200
+      }
+    }
+  ]
+}
