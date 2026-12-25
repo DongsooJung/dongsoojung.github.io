@@ -64,6 +64,35 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
 <link rel="stylesheet" href="/assets/app-subpage.css?v=20261021-sub">
 <script src="/assets/app-subpage.js?v=20261216-devonly" defer></script>
 <link rel="stylesheet" href="/assets/hub-book.css?v=20261123-strategy-p0">
+<style id="hero-art-style">
+    /* 히어로 일러스트: 제목·수치 옆 4:3 카드(모바일은 제목 아래, 수치 위) */
+    .hero.hero-art{grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);grid-template-areas:"copy figure" "stats figure";gap:26px 44px;align-items:center;padding:52px 0 46px}
+    .hero.hero-art .hero-copy{grid-area:copy;align-self:end}
+    .hero.hero-art h1{font-size:clamp(38px,4.5vw,58px);letter-spacing:-2.2px}
+    .hero.hero-art .hero-figure{grid-area:figure;align-self:center;margin:0;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+    .hero.hero-art .hero-figure img{display:block;width:100%;height:auto}
+    .hero.hero-art .stats{grid-area:stats;align-self:start;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .hero.hero-art .stat:first-child{grid-column:auto}
+    @media(max-width:860px){
+      .hero.hero-art{grid-template-columns:1fr;grid-template-areas:"copy" "figure" "stats";gap:24px}
+      .hero.hero-art .hero-copy{align-self:auto}
+      .hero.hero-art h1{font-size:clamp(40px,7.6vw,58px)}
+      .hero.hero-art .hero-figure{max-width:620px;margin:0 auto}
+    }
+    @media(max-width:560px){
+      .hero.hero-art .hero-figure{border-radius:18px}
+      .hero.hero-art .stats{grid-template-columns:1fr}
+    }
+    /* 책 모드(페이지 나눠보기): 히어로 본문 대신 맨 위 일러스트 배너만 남긴다 */
+    body.hub-book-mode .hero.hero-art{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"figure";justify-items:center;gap:0;padding:16px 0 14px}
+    body.hub-book-mode .hero.hero-art .hero-copy,body.hub-book-mode .hero.hero-art .stats{display:none}
+    body.hub-book-mode .hero.hero-art .hero-figure{align-self:auto;width:100%;background:linear-gradient(120deg,#eef5ff 0%,#ffffff 48%,#f5faff 100%)}
+    body.hub-book-mode .hero.hero-art .hero-figure img{height:clamp(200px,24vw,320px);object-fit:contain;object-position:center}
+    @media(max-width:560px){
+      body.hub-book-mode .hero.hero-art{padding:12px 0 10px}
+      body.hub-book-mode .hero.hero-art .hero-figure img{height:auto}
+    }
+  </style>
 </head>
 <body class="strategy" data-project-book-optional>
   <div class="wrap">
@@ -95,8 +124,8 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
       </div>
     </nav>
 
-    <header class="hero">
-      <div>
+    <header class="hero hero-art">
+      <div class="hero-copy">
         <div class="eyebrow">Strategy Intelligence</div>
         <h1>기업과 시장을<br>숫자로 읽습니다.</h1>
         <p>공식 공시와 IR로 기업의 성장·수익·사업모델을 읽습니다. 산업 신호, 실행 계획, 주기적 관측은 아래 선반에서 구분합니다.</p>
@@ -107,6 +136,12 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
           <a class="btn" href="/research/">연구 대시보드</a>
         </div>
       </div>
+      <figure class="hero-figure">
+        <picture>
+          <source srcset="/assets/images/strategy-hero.webp" type="image/webp">
+          <img src="/assets/images/strategy-hero.jpg" alt="나침반과 깃발 지도, 목표·체스·아이디어 아이콘과 상승 막대그래프를 짚어 보이는 파란 제복 캐릭터 일러스트" width="1600" height="1200" loading="eager" decoding="async" fetchpriority="high">
+        </picture>
+      </figure>
       <div class="stats" aria-label="전략 허브 현황">
         <div class="stat"><strong data-project-total>44</strong><span>전략 카드</span></div>
         <div class="stat"><strong>12</strong><span>핵심 플랫폼 리서치</span></div>
