@@ -45,7 +45,11 @@ export function relativePath(value, name = 'path', max = 512) {
 function target(value) {
   const result = text(value, 'p_target_url', 1024);
   if (!result) return null;
-  if (result.startsWith('/')) return relativePath(result, 'p_target_url', 1024);
+  if (result.startsWith('/')) {
+    // /consult/?topic=jeonse-book 처럼 쿼리·해시가 붙은 상대 경로도 경로만 남겨 집계한다.
+    const pathname = result.split(/[?#]/, 1)[0] || '/';
+    return relativePath(pathname, 'p_target_url', 1024);
+  }
   let url;
   try { url = new URL(result); } catch { throw new RequestError('Invalid p_target_url'); }
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw new RequestError('Invalid p_target_url');

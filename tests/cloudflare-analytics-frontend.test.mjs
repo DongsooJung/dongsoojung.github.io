@@ -514,3 +514,16 @@ test('other current hosts retain their original Supabase external-target semanti
   assert.equal(click.payload.p_target_url,'https://stargateedu.co.kr/admin/visitors/');
 });
 
+
+test('consult links with topic and utm query record the pathname for conversion counts',async()=>{
+  const env=browser('stargateedu.co.kr');
+  runInNewContext(read('assets/usage-analytics.js'),env.context);
+  await env.context.window.StargateUsage.whenReady();
+  const anchor=new env.Anchor('https://stargateedu.co.kr/consult/?topic=jeonse-book&utm_source=jeonse-crisis-2027&utm_medium=cta');
+  anchor.dataset.analyticsLabel='출간 알림 받기';
+  env.listeners.get('click')({isTrusted:true,target:anchor});
+  await settle();
+  const click=env.requests.findLast(row=>row.url.endsWith('record_site_usage_event')&&row.payload.p_event_type==='click');
+  assert.equal(click.payload.p_target_url,'/consult/');
+  assert.equal(click.payload.p_page_path,'/');
+});

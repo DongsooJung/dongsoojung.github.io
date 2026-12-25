@@ -93,8 +93,22 @@ test('bad identifiers, event types, dates, paths and oversized JSON are rejected
   assert.throws(() => validatePayload('get_site_visit_stats', []));
   assert.throws(() => validatePayload('unknown', {}), error => error.status === 404);
   assert.equal(validatePayload('record_site_usage_event', { ...event(1), p_target_url: 'https://example.com/path?email=private#hash' }).p_target_url, 'https://example.com/path');
+  assert.equal(validatePayload('record_site_usage_event', { ...event(1), p_target_url: '/consult/?topic=jeonse-book&utm_source=jeonse-crisis-2027#cta' }).p_target_url, '/consult/');
+  assert.equal(validatePayload('record_site_usage_event', { ...event(1), p_target_url: '/consult' }).p_target_url, '/consult');
+  assert.throws(() => validatePayload('record_site_usage_event', { ...event(1), p_target_url: '//evil/consult/?topic=x' }));
   await assert.rejects(readPayload(new Request('https://example.com', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ x: '가'.repeat(4000) }) })), error => error.status === 413);
   await assert.rejects(readPayload(new Request('https://example.com', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{' })), /Invalid JSON/);
+});
+
+test('consult clicks with topic and utm query count under the clean conversion path', () => {
+  const { db, store } = database();
+  try {
+    const payload = validatePayload('record_site_usage_event', { ...event(1, 1, 'click'), p_target_url: '/consult/?topic=jeonse-book&utm_source=jeonse-crisis-2027&utm_medium=cta' }, beforeMidnight);
+    store.call('record_site_usage_event', payload, beforeMidnight);
+    const usage = store.call('get_site_usage_summary', { p_days: 7 }, beforeMidnight);
+    assert.deepEqual(usage.buttons, [{ target_url: '/consult/', clicks: 1 }]);
+    assert.deepEqual(store.call('get_site_button_click_counts', { p_page_path: '/' }, beforeMidnight).map(row => row.target_url), ['/consult/']);
+  } finally { db.close(); }
 });
 
 test('public daily visit trend returns only aggregate day counts in 7/14/30-day windows', () => {
