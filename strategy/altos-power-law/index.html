@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>벤처캐피탈 거듭제곱 법칙의 역설: 상위 0.8%가 수익의 51.2%를 만든다 | STARGATE Strategy</title>
+  <meta name="description" content="알토스벤처스가 정리한 벤처캐피탈 거듭제곱 법칙 해설입니다. 20%가 80%를 만드는 80:20 법칙이 4%→64%, 0.8%→51.2%로 겹쳐지는 계산, 피터 틸과 프레드 윌슨(USV)의 상반된 시각, 창업자가 VC를 볼 때 확인할 기준 5가지와 1인 기업 적용 3줄을 정리했습니다.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stargateedu.co.kr/strategy/altos-power-law/">
+  <meta property="og:title" content="벤처캐피탈 거듭제곱 법칙의 역설: 상위 0.8%가 수익의 51.2%를 만든다 | STARGATE Strategy">
+  <meta property="og:description" content="80:20이 4%→64%, 0.8%→51.2%로 겹쳐지는 계산, VC의 역설, 창업자가 VC를 볼 때 확인할 기준 5가지와 1인 기업 적용 3줄을 정리했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stargateedu.co.kr/strategy/altos-power-law/">
+  <meta property="og:site_name" content="STARGATE Strategy">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="벤처캐피탈 거듭제곱 법칙의 역설: 상위 0.8%가 수익의 51.2%를 만든다">
+  <meta name="twitter:description" content="알토스벤처스의 거듭제곱 법칙 해설. VC의 역설과 창업자 실전 기준 5가지, 1인 기업 적용 3줄.">
+  <meta property="og:image" content="https://stargateedu.co.kr/assets/og/research.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"벤처캐피탈 거듭제곱 법칙의 역설: 상위 0.8%가 수익의 51.2%를 만든다","description":"알토스벤처스의 'Paradox of the Power Law in Venture Capital'을 바탕으로 벤처캐피탈 수익 분포와 창업자가 VC를 볼 때 확인할 기준을 정리한 전략 글","inLanguage":"ko","datePublished":"2026-12-25","dateModified":"2026-12-25","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/strategy/altos-power-law/"},"author":{"@type":"Person","name":"Dongsoo Jung"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
+  </script>
+  <style>
+    :root{--ink:#111;--muted:#666;--line:#e2e2e2;--track:#f0f0f0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.68;word-break:keep-all;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-underline-offset:3px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .site-head{border-bottom:1px solid var(--line)}
+    .site-head .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;text-decoration:none;letter-spacing:.02em;font-size:15px}
+    .brand span{font-weight:400;color:var(--muted);margin-left:6px}
+    .topnav{display:flex;gap:18px;font-size:14px}
+    .topnav a{color:var(--muted);text-decoration:none}
+    .topnav a:hover{color:var(--ink)}
+    .hero{padding:52px 0 20px}
+    .kicker{font-size:13px;color:var(--muted)}
+    h1{font-size:clamp(27px,4.4vw,42px);line-height:1.24;letter-spacing:-.02em;margin:12px 0 16px;font-weight:700}
+    .lede{font-size:17px;max-width:800px;margin:0 0 10px;color:#222}
+    .meta{font-size:13px;color:var(--muted);margin-top:16px}
+    .toc{margin:26px 0 4px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+    .toc a{color:#333;text-decoration:none}
+    .toc a:hover{text-decoration:underline}
+    section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+    h2{font-size:clamp(21px,2.8vw,27px);line-height:1.35;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+    h3{font-size:18px;line-height:1.45;margin:26px 0 8px;font-weight:700}
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 16px}
+    .stat{background:#fff;padding:18px 18px 16px}
+    .stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .stat .value{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+    .stat .sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+    .table-wrap{overflow-x:auto}
+    table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+    table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.55}
+    table.data thead th{border-top:1px solid #111;border-bottom:1px solid #999;font-size:13px;font-weight:600;white-space:nowrap}
+    table.data tbody th{font-weight:600;white-space:nowrap}
+    table.data tbody tr:hover{background:#fafafa}
+    table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .note{font-size:13px;color:var(--muted);line-height:1.65}
+    .quote{margin:16px 0;padding:16px 18px;border-left:3px solid #111;background:#fafafa;font-size:16px;line-height:1.7}
+    .quote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--muted)}
+    .source-list{font-size:14px;line-height:1.8;padding-left:18px}
+    .source-list li{margin-bottom:4px;overflow-wrap:anywhere}
+    .plain-list{font-size:15px;line-height:1.8;padding-left:18px}
+    .plain-list li{margin-bottom:6px}
+    .cta{margin:48px 0 8px;padding:26px 0 4px;border-top:1px solid var(--line)}
+    .cta h2{margin-bottom:8px}
+    .cta-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0 8px}
+    .cta-card{background:#fff;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px}
+    .cta-card .tag{margin:0;font-size:12px;color:var(--muted)}
+    .cta-card h3{margin:0;font-size:17px;line-height:1.42}
+    .cta-card p{margin:0;font-size:14px;line-height:1.65;color:#333}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #111;text-decoration:none;font-size:14px;font-weight:600;margin-top:auto}
+    .cta-btn:hover{background:#111;color:#fff}
+    .cta-btn.primary{background:#111;color:#fff}
+    .cta-btn.primary:hover{background:#000}
+    .related{margin-top:24px}
+    .related h3{margin:0 0 6px;font-size:16px}
+    .related-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    .related-links li{border-bottom:1px solid var(--line)}
+    .related-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;text-decoration:none;font-size:14px}
+    .related-links a:hover{text-decoration:underline}
+    .related-links a span{color:var(--muted);font-size:13px}
+    footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+    footer a{color:var(--ink)}
+    @media (max-width:860px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .cta-cards{grid-template-columns:1fr}
+      .related-links{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .topnav{display:none}
+      .hero{padding-top:36px}
+      section{padding-top:32px;margin-top:24px}
+      table.data{display:block;font-size:14px;min-width:0}
+      table.data thead{display:none}
+      table.data tbody,table.data tr,table.data td,table.data tbody th{display:block;width:100%}
+      table.data tbody tr{border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
+      table.data td,table.data tbody th{border:0;padding:3px 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;white-space:normal}
+      table.data td::before,table.data tbody th::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:400;line-height:1.7}
+      table.data td.num{text-align:left}
+    }
+    @media (max-width:480px){
+      .stats{grid-template-columns:1fr}
+      .wrap{padding:0 16px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">STARGATE EDU<span>STRATEGY</span></a>
+    <nav class="topnav" aria-label="상위 메뉴">
+      <a href="/strategy/">전략 인사이트</a>
+      <a href="/research/">연구 대시보드</a>
+      <a href="/consult/?topic=research&amp;utm_source=altos-power-law&amp;utm_medium=nav" data-conversion-step="altos_nav_consult" data-conversion-topic="research">상담</a>
+      <a href="/">홈</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <div class="kicker">전략 읽기 · 거듭제곱 법칙(Power Law)</div>
+      <h1>벤처캐피탈 거듭제곱 법칙의 역설: 상위 0.8%가 수익의 51.2%를 만든다</h1>
+      <p class="lede">벤처캐피탈 수익의 80%는 투자 20%에서 나온다. 같은 80:20 법칙을 두 번 더 겹치면 전체 투자의 0.8%가 수익의 51.2%를 가져간다. 알토스벤처스가 정리한 '거듭제곱 법칙의 역설'을 바탕으로, VC가 시간을 어디에 쓰고 창업자가 그들을 어떻게 봐야 하는지 풀었다.</p>
+      <p class="meta">자료: Altos Ventures, Paradox of the Power Law in Venture Capital. 인용: 피터 틸, 프레드 윌슨(Union Square Ventures), 로엘로프 보타(Sequoia Capital), 에일린 리. 정리 2026년 12월 25일.</p>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <a href="#numbers">핵심 숫자</a>
+      <a href="#power-law">거듭제곱 법칙</a>
+      <a href="#nested">80:20 겹치기</a>
+      <a href="#unicorns">유니콘의 희귀성</a>
+      <a href="#paradox">VC의 역설</a>
+      <a href="#long-tail">긴 꼬리 창업자</a>
+      <a href="#criteria">창업자 기준 5</a>
+      <a href="#apply">1인 기업 적용</a>
+      <a href="#myths">흔한 오해</a>
+      <a href="#sources">출처</a>
+      <a href="#inquiry">상담</a>
+    </nav>
+
+    <section id="numbers">
+      <h2>핵심 숫자</h2>
+      <p>알토스벤처스의 글 <em>Paradox of the Power Law in Venture Capital</em>에 실린 숫자만 추렸다.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="label">상위 20%가 만드는 수익</div>
+          <div class="value">20% → 80%</div>
+          <div class="sub">잘된 투자 20%가 전체 수익의 80%를 차지합니다</div>
+        </div>
+        <div class="stat">
+          <div class="label">같은 법칙을 두 번 겹치면</div>
+          <div class="value">4% → 64%</div>
+          <div class="sub">상위 20% 안의 상위 20%가 수익의 80%를 만듭니다</div>
+        </div>
+        <div class="stat">
+          <div class="label">세 번 겹치면</div>
+          <div class="value">0.8% → 51.2%</div>
+          <div class="sub">전체 투자 125건 중 1건이 수익의 절반을 만듭니다</div>
+        </div>
+        <div class="stat">
+          <div class="label">상위 14개 VC의 유니콘 비중</div>
+          <div class="value">2.6%</div>
+          <div class="sub">2015년 6월 기준 이들이 투자한 93개 유니콘의 전체 투자 대비 비중입니다</div>
+        </div>
+        <div class="stat">
+          <div class="label">일반 스타트업의 유니콘 확률</div>
+          <div class="value">1/1,538</div>
+          <div class="sub">에일린 리가 2013년 첫 유니콘 글에서 추정한 값입니다</div>
+        </div>
+        <div class="stat">
+          <div class="label">USV와 다른 상위 VC의 적중률</div>
+          <div class="value">8.1% vs 2.5%</div>
+          <div class="sub">유니온스퀘어벤처스(USV)의 유니콘 적중률과 다른 상위 VC 평균입니다</div>
+        </div>
+      </div>
+      <p class="note">숫자와 인용은 알토스벤처스 원문에 나온 값을 그대로 옮겼다. 유니콘 비중과 적중률은 원문 작성 시점인 2015년 6월 기준이다.</p>
+    </section>
+
+    <section id="power-law">
+      <h2>거듭제곱 법칙이란</h2>
+      <p>거듭제곱 법칙(Power Law)은 소수가 대부분을 차지하는 분포를 말한다. 알토스벤처스는 벤처캐피탈에서 가장 기본적인 설명으로 수익의 80%가 투자 20%에서 나온다는 80:20 법칙을 든다.</p>
+      <p>같은 모양의 분포는 자연과 시장 곳곳에 나타난다. 알토스벤처스는 지진의 규모, 태양 플레어의 크기, 부의 분포, 영화 티켓 판매를 예로 든다.</p>
+      <div class="quote">
+        우리는 정상 분포의 세상에 살지 않는다. 우리는 거듭제곱 법칙 아래 산다.
+        <cite>피터 틸, 알토스벤처스 글에서 인용</cite>
+      </div>
+      <p>피터 틸은 이 법칙을 중력에 비유했다. 피하려 해도 피할 수 없다는 뜻이다. 그는 성공한 펀드에서 가장 좋은 투자 하나가 나머지 투자 전체를 합친 것과 같거나 더 크다는 점을 벤처캐피탈의 가장 큰 비밀이라고 불렀다.</p>
+      <p>사람은 지수 곡선을 잘 체감하지 못한다. 알토스벤처스는 이 어려움을 80:20 법칙을 겹쳐 보여주는 방식으로 설명한다.</p>
+      <p>같은 전략 읽기 시리즈의 <a href="/strategy/innovation-stack/">『언카피어블』 혁신 쌓기 전략</a>은 경쟁사가 해법 하나를 베껴도 따라오지 못하는 구조를 다룬다. 이 글은 그 반대편에서, 소수 투자가 전체 수익을 쥐는 분포를 다룬다.</p>
+    </section>
+
+    <section id="nested">
+      <h2>80:20을 겹치면 0.8%가 절반을 만든다</h2>
+      <p>80:20 법칙은 한 번 적용하고 끝나지 않는다. 잘된 상위 20% 안에서 다시 상위 20%를 고르면 전체 투자의 4%가 수익의 64%를 만든다. 같은 계산을 한 번 더 하면 전체의 0.8%가 수익의 51.2%를 가져간다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th class="num">겹친 횟수</th><th>투자 비중</th><th>수익 비중</th><th>투자 건수로 보면</th></tr>
+          </thead>
+          <tbody>
+            <tr><th class="num" data-label="겹친 횟수">1번</th><td data-label="투자 비중">상위 20%</td><td data-label="수익 비중">80%</td><td data-label="투자 건수로 보면">투자 5건 중 1건</td></tr>
+            <tr><th class="num" data-label="겹친 횟수">2번</th><td data-label="투자 비중">상위 4%</td><td data-label="수익 비중">64%</td><td data-label="투자 건수로 보면">투자 25건 중 1건</td></tr>
+            <tr><th class="num" data-label="겹친 횟수">3번</th><td data-label="투자 비중">상위 0.8%</td><td data-label="수익 비중">51.2%</td><td data-label="투자 건수로 보면">투자 125건 중 1건</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>알토스벤처스는 이 분포가 뜻하는 바를 이렇게 적는다. 투자 20건 중 1건이 전체 수익의 3분의 2를 만들 수 있고, 100건 중 1건은 나머지 모든 투자를 합친 것보다 큰 수익을 낼 수 있다.</p>
+      <p>새 투자마다 홈런을 찾아야 하는 VC에게 이 정도로 쏠린 결과는 받아들이기 어렵다. 알토스벤처스는 이 문장으로 유니콘 이야기를 이어 간다.</p>
+    </section>
+
+    <section id="unicorns">
+      <h2>상위 VC의 투자에서도 유니콘은 드물다</h2>
+      <p>유니콘은 기업가치가 10억 달러 이상인 비상장 스타트업을 부르는 말이다. 에일린 리가 2013년에 붙인 이름이다. 알토스벤처스에 따르면 2015년 6월 기준 상위 14개 VC는 유니콘 93곳에 투자했고, 그 수는 이들 전체 투자의 2.6%였다.</p>
+      <p>에일린 리의 첫 유니콘 글은 기술 스타트업 1,538개 중 1개만 유니콘이 된다고 추정했다. 이 비율과 비교하면 상위 VC가 투자한 스타트업이 유니콘이 될 가능성은 일반 스타트업보다 40배 높다.</p>
+      <p>그런데 상위 VC의 포트폴리오 안에서도 유니콘은 흔하지 않다. 이 글에서 가장 많은 유니콘을 낸 세쿼이아캐피탈은 17개를 기록했고, 투자한 회사 중 유니콘은 20개 중 1개꼴이었다. 피터 틸의 파운더스펀드는 유니콘 5개로 30개 중 1개가 되지 않았다.</p>
+    </section>
+
+    <section id="paradox">
+      <h2>VC의 역설: 시간은 어디로 가는가</h2>
+      <p>피터 틸은 대부분의 VC가 '패자'에게 시간의 80%를 쓴다고 비판했다. 그가 권하는 방식은 소수의 큰 승자에게 훨씬 많은 시간을 쓰라는 것이다.</p>
+      <p>성공한 VC 투자사의 이사회를 보면 틸의 지적이 맞아 보인다. 라운드마다 기업가치가 오르고 새 투자자가 리드를 맡으면서 이사회가 점점 커진다. 이사 전원이 회의에 참석하고, 공식이든 비공식이든 '옵서버'도 나타나기 시작한다. 한 VC가 이사가 아닌 사람까지 여러 명 데려오는 경우도 있다.</p>
+      <p>반대로 잘되지 않는 회사에서는 이사회 참석률이 줄어든다. 어떤 VC는 전화로만 참석하거나 후배 파트너, 업계 경영자로 참석자를 바꾼다. 상황이 정말 나빠지면 이사회에서 사임하고 떠난다. '성공에는 아버지가 많고 실패는 고아'라는 말이 여기서 나온다.</p>
+    </section>
+
+    <section id="long-tail">
+      <h2>긴 꼬리 창업자를 대하는 두 가지 태도</h2>
+      <p>유니온스퀘어벤처스(USV)의 프레드 윌슨은 다른 방식을 택한다. 그는 '패자' 대신 'VC 펀드의 성과를 움직이지 못하는 투자의 긴 꼬리'라는 표현을 쓴다. 그리고 자신이 시간의 대부분을 그 긴 꼬리와 보낸다고 밝혔다.</p>
+      <div class="quote">
+        긴 꼬리는 창업자와 그 팀으로 이루어져 있다. 결국 이루지 못한 꿈에 인생의 여러 해를 바친 사람들이다.
+        <cite>프레드 윌슨, 유니온스퀘어벤처스</cite>
+      </div>
+      <p>펀드 수익만 보면 비합리적인 행동으로 보인다. 그러나 VC의 평판을 생각하면 이해가 된다. VC는 대부분 큰 성공을 거두지 못할 많은 창업자의 삶에 닿아 있다. 알토스벤처스는 긴 꼬리를 패자가 아니라 존중의 대상으로 대하는 것이 VC의 몫이라고 적는다.</p>
+      <p>아이러니하게도 USV의 유니콘 적중률은 이 글의 비교에서 업계 최상위다. USV는 8.1%로, 다른 상위 VC 평균 2.5%를 크게 앞섰다.</p>
+      <h3>시간이 긴 꼬리로 가는 이유</h3>
+      <p>알토스벤처스는 VC가 긴 꼬리에 시간을 쓰는 실용적인 이유도 두 가지 든다. 한 가지 이유는 어떤 회사가 큰 승자가 될지 미리 알 수 없다는 점이다. 홈런만 노리는 상위 VC도 30번 중 1번 이상 맞히지 못한다. 또 다른 이유는 대부분의 승자는 덜 도움이 필요하다는 점이다. 성장세를 타면 더 좋은 인재가 모이고, 일을 해낼 자금과 자원도 충분하다.</p>
+      <div class="quote">
+        문제가 있는 회사가 성공한 회사보다 시간을 더 많이 차지할 수 있다.
+        <cite>로엘로프 보타, 세쿼이아캐피탈 (알토스벤처스 글에서 인용)</cite>
+      </div>
+      <p>VC의 역설은 여기서 완성된다. 승자에게 시간을 쓰고 싶지만, 실제로는 긴 꼬리에 더 많은 시간을 쓰게 된다.</p>
+    </section>
+
+    <section id="criteria">
+      <h2>창업자가 VC를 볼 때 확인할 기준 5가지</h2>
+      <p>알토스벤처스는 글의 마지막에서 시선을 창업자 쪽으로 돌린다. VC의 실적은 소수의 승자가 좌우한다. 홈런만 보고 VC의 평판을 판단하면 기울어진 그림을 갖게 된다. 원문의 '창업자에게 주는 시사점'에서 다섯 가지 기준을 뽑았다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th class="num">번호</th><th>기준</th><th>왜 필요한가</th><th>확인 방법</th></tr>
+          </thead>
+          <tbody>
+            <tr><th class="num" data-label="번호">1</th><td data-label="기준">긴 꼬리 창업자에게 묻는다</td><td data-label="왜 필요한가">긴 꼬리에 속한 창업자와 이야기하면 VC의 실제 태도를 훨씬 잘 알 수 있습니다</td><td data-label="확인 방법">포트폴리오 중 잘되지 않은 회사의 창업자에게 연락해 경험을 묻습니다</td></tr>
+            <tr><th class="num" data-label="번호">2</th><td data-label="기준">안 풀릴 때의 태도를 본다</td><td data-label="왜 필요한가">좋을 때는 어느 투자자가 지지합니다. 문제는 나쁠 때입니다. 좋은 회사도 오르내림을 겪습니다</td><td data-label="확인 방법">자금이 막혔을 때 버리고 떠나는지, 부정적으로 돌아서는지, 적대적으로 변하는지 확인합니다</td></tr>
+            <tr><th class="num" data-label="번호">3</th><td data-label="기준">약속과 실제를 대조한다</td><td data-label="왜 필요한가">틸은 모두에게 도움을 약속하고 실제로는 가장 큰 수익을 줄 회사만 돕는 VC가 있다고 경고했습니다</td><td data-label="확인 방법">레퍼런스 체크를 하고 TheFunded.com 같은 평가 사이트를 함께 읽습니다</td></tr>
+            <tr><th class="num" data-label="번호">4</th><td data-label="기준">불만을 품은 창업자도 있다는 전제로 본다</td><td data-label="왜 필요한가">승자 하나마다 패자가 많고, VC마다 원한을 품은 창업자가 있습니다</td><td data-label="확인 방법">한쪽 이야기만 듣지 않고 여러 경험을 모아 현실적으로 판단합니다</td></tr>
+            <tr><th class="num" data-label="번호">5</th><td data-label="기준">회사를 만드는 것은 VC가 아님을 기억한다</td><td data-label="왜 필요한가">아무리 우호적인 VC도 실적이 나빠지면 밸류를 올려 추가 투자를 이어가지 않습니다. 추가 투자 없이도 끝까지 공정하고 존중하며 함께하는 VC도 있습니다</td><td data-label="확인 방법">추가 투자가 끊긴 뒤의 태도를 기준에 넣고, 긴 꼬리 창업자의 말로 확인합니다</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>알토스벤처스는 모든 VC가 도움을 더한다고 말하지만 창업자의 일을 대신하지는 않는다고 강조한다. 기준은 VC를 의심하라는 뜻이 아니라, 실적이 아니라 행동으로 판단하라는 뜻이다.</p>
+    </section>
+
+    <section id="apply">
+      <h2>1인 기업과 별의문에 적용하기</h2>
+      <p>별의문은 1인 기업이다. 사람, 자금, 시간, AI 토큰 모두 한정돼 있다. 거듭제곱 법칙은 이 한정된 자원을 어디에 둘지 알려준다. 모든 일을 고르게 하면 대부분의 성과가 나오지 않는다. 상위 20%가 80%를 만드는 곳에 자원을 몰아야 한다. 적용은 세 줄로 줄인다.</p>
+      <ul class="plain-list">
+        <li>자원: 매출과 문의의 80%를 만드는 상위 20%의 고객과 상품부터 본다. 새 상품과 새 채널은 그다음이다.</li>
+        <li>시간: 모든 문의와 모든 고객에 같은 시간을 쓰지 않는다. 상위 고객의 응답과 준비에 시간을 먼저 배분한다.</li>
+        <li>토큰: AI 작업도 상위 레버리지가 나는 작업 하나에 큰 모델과 긴 프롬프트를 쓴다. 반복 작업은 스크립트와 예약에 맡긴다.</li>
+      </ul>
+      <p>자원을 한곳에 모은 뒤 경쟁사가 따라오지 못하게 쌓는 방법은 같은 전략 읽기 시리즈의 <a href="/strategy/innovation-stack/">『언카피어블』 혁신 쌓기 전략</a>에서 이어서 다룬다.</p>
+    </section>
+
+    <section id="myths">
+      <h2>흔한 오해</h2>
+      <ul class="plain-list">
+        <li>거듭제곱 법칙은 VC 펀드의 수익 분포다. 모든 스타트업이 상위 0.8%에 든다는 뜻이 아니다.</li>
+        <li>80:20은 한 번 적용하는 비율이 아니다. 겹칠수록 소수 쪽으로 더 쏠린다.</li>
+        <li>상위 VC가 투자하면 유니콘 확률이 40배 높아지지만, 상위 VC의 포트폴리오에서도 유니콘은 20~30개 중 1개꼴이다.</li>
+        <li>VC가 시간을 덜 쓴다고 도움이 없다는 뜻은 아니다. 성공한 회사는 덜 도움이 필요하다.</li>
+        <li>유니콘 통계 2.6%, 1/1,538, 8.1% 대 2.5%는 2015년 기준 값이다. 지금 수치로 쓰지 않는다.</li>
+      </ul>
+    </section>
+
+    <section id="sources">
+      <h2>출처</h2>
+      <ul class="source-list">
+        <li>Altos Ventures, <a href="https://altos.vc/blog/paradox-of-the-power-law-in-venture-capital" target="_blank" rel="noopener noreferrer">Paradox of the Power Law in Venture Capital</a> (이 글의 원문)</li>
+        <li><a href="https://altos.vc/blog" target="_blank" rel="noopener noreferrer">Altos Ventures Blog</a></li>
+        <li>Fred Wilson, <a href="http://avc.com/2015/11/power-law-and-the-long-tail/" target="_blank" rel="noopener noreferrer">Power Law and the Long Tail (AVC, 2015-11)</a></li>
+        <li>Aileen Lee, <a href="http://techcrunch.com/2013/11/02/welcome-to-the-unicorn-club/" target="_blank" rel="noopener noreferrer">Welcome to the Unicorn Club (TechCrunch, 2013-11-02)</a></li>
+        <li>Ralph Benko, <a href="http://www.forbes.com/sites/ralphbenko/2014/10/13/peter-thiel-we-dont-live-in-a-normal-world-we-live-under-a-power-law/" target="_blank" rel="noopener noreferrer">Peter Thiel: We Don't Live In A Normal World, We Live Under A Power Law (Forbes, 2014-10-13)</a></li>
+      </ul>
+      <p class="note">이 글은 알토스벤처스 원문에 있는 숫자와 인용을 우리말로 정리한 해설이다. 원문에 없는 해석은 '1인 기업과 별의문에 적용하기' 절에만 담았다.</p>
+    </section>
+
+    <section class="cta" id="inquiry" aria-label="상담 안내">
+      <h2>거듭제곱 법칙을 우리 사업에 옮기기</h2>
+      <p>투자 유치를 준비하거나 1인 기업의 자원을 어디에 몰아야 할지 정리하려면 상담으로 문의할 수 있습니다. <a href="/strategy/innovation-stack/">『언카피어블』 혁신 쌓기 전략</a>과 함께 읽어 보세요. 데이터와 AI 사업화 자료는 연구·전략 대시보드에서 이어서 볼 수 있습니다.</p>
+      <div class="cta-cards">
+        <article class="cta-card">
+          <p class="tag">1:1 상담</p>
+          <h3>사업 전략 상담</h3>
+          <p>투자 유치 준비, 자원 배분, 사업 구조를 함께 정리합니다. 상담에서 일정과 범위를 먼저 안내합니다.</p>
+          <a class="cta-btn primary" href="/consult/?topic=research&amp;utm_source=altos-power-law&amp;utm_medium=cta" data-conversion-step="strategy_to_consult" data-conversion-topic="research">상담 신청</a>
+        </article>
+        <article class="cta-card">
+          <p class="tag">전략 자료</p>
+          <h3>전략 인사이트 전체 보기</h3>
+          <p>스타게이트가 정리한 기업 재무와 시장 전략 보고서를 한 화면에서 찾아볼 수 있습니다.</p>
+          <a class="cta-btn" href="/strategy/" data-conversion-step="altos_to_strategy">전략 인사이트</a>
+        </article>
+        <article class="cta-card">
+          <p class="tag">연구 자료</p>
+          <h3>연구 대시보드 전체 보기</h3>
+          <p>공공데이터와 자체 계산 도구로 만든 연구 페이지를 모아 두었습니다.</p>
+          <a class="cta-btn" href="/research/" data-conversion-step="altos_to_research">연구 대시보드</a>
+        </article>
+      </div>
+      <div class="related">
+        <h3>이어서 볼 글</h3>
+        <ul class="related-links">
+          <li><a href="/strategy/innovation-stack/">『언카피어블』 혁신 쌓기 전략 <span>→</span></a></li>
+          <li><a href="/strategy/">전략 인사이트 전체 보기 <span>→</span></a></li>
+          <li><a href="/strategy/global-vc-2026-h1/">2026 상반기 글로벌 VC 투자동향 <span>→</span></a></li>
+          <li><a href="/strategy/korea-ai-startups-10/">한국 AI 스타트업 10개사 경쟁지도 <span>→</span></a></li>
+          <li><a href="/research/">연구 대시보드 전체 보기 <span>→</span></a></li>
+          <li><a href="/">스타게이트에듀 홈 <span>→</span></a></li>
+          <li><a href="/inquiry/">1:1 문의 게시판 <span>→</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 주식회사 별의문, Stargate Corporation. 정리 2026년 12월 25일. <a href="/strategy/">전략 인사이트로 돌아가기</a> · <a href="/research/">연구 대시보드</a> · <a href="/">홈</a>
+  </div>
+</footer>
+
+<script src="/assets/conversion-track.js" defer></script>
+<script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
+<script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
+</body>
+</html>
