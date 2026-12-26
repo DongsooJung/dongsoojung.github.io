@@ -135,6 +135,15 @@ test('phone consult validation, date labels and message building', () => {
   assert.equal(cleaned.name, '홍길동');
   assert.equal(cleaned.phone, '01011112222');
   assert.equal(cleaned.consent, true);
+  assert.equal(cleaned.bookingMethod, 'phone');
+  assert.throws(() => validatePhoneConsult(validInput({ bookingMethod: 'other' })), /상담 방식/);
+  for (const bookingMethod of ['visit', 'zoom']) {
+    const booking = validatePhoneConsult(validInput({ bookingMethod, preferredDate: kstDate(13) }));
+    assert.equal(booking.bookingMethod, bookingMethod);
+    const notifications = buildConsultMessages(booking, 7, {});
+    assert.match(notifications[0].text, bookingMethod === 'visit' ? /대치동 방문/ : /ZOOM/);
+    assert.match(notifications[1].text, /확정/);
+  }
   assert.throws(() => validatePhoneConsult(validInput({ name: '홍' })), /이름/);
   assert.throws(() => validatePhoneConsult(validInput({ phone: '02-123-4567' })), /휴대전화번호/);
   assert.throws(() => validatePhoneConsult(validInput({ preferredDate: '2026-13-40' })), /통화 희망 날짜/);
@@ -205,6 +214,21 @@ test('creating a phone consult saves to Firestore and sends the Solapi notificat
   assert.equal(solapiBody.messages[0].country, '82');
   assert.match(solapiBody.messages[0].text, /홍길동/);
   assert.equal(solapiBody.messages[1].to, '01011112222');
+});
+
+test('visit and Zoom booking requests persist the selected method and acknowledge pending confirmation', async () => {
+  for (const bookingMethod of ['visit', 'zoom']) {
+    const m = envFor({ sequence: 0 });
+    const response = await handlePhoneConsult(request('', { method: 'POST', body: validInput({ bookingMethod }) }), m.env, { fetchFn: m.fetchFn });
+    assert.equal(response.status, 201);
+    const value = await response.json();
+    assert.equal(value.consultation.bookingMethod, bookingMethod);
+    const write = m.calls.find(call => call.method === 'POST' && call.url.includes('firestore'));
+    assert.equal(JSON.parse(write.init.body).fields.bookingMethod.stringValue, bookingMethod);
+    const solapiCall = m.calls.find(call => call.url.includes('api.solapi.com'));
+    const messages = JSON.parse(solapiCall.init.body).messages;
+    assert.match(messages[1].text, /일정은 그때 확정/);
+  }
 });
 
 test('phone consult accepts the stargateedu.co.kr origin with CORS and Turnstile hostname', async () => {
