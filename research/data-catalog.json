@@ -7874,17 +7874,17 @@
     },
     {
       "source": {
-        "label": "국토부 10월 공식 원표31행 대조·R-ONE/HUG/다른기간 미대조",
-        "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791325",
+        "label": "국토부31행·R-ONE아파트360값 원표대조;다른기간/지표/HUG미대조",
+        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/A_2024_00072.do",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "기존 국토부2026-10·R-ONE2026-11·HUG연도별 혼합; 이번 국토부 단월/1~10월누계31행 대조",
-      "snapshotUpdatedAt": "2026-12-25T09:49:31.263373+00:00",
-      "collectedAt": "2026-12-25T09:44:39.317524+00:00",
-      "checkedAt": "2026-12-25T09:49:31.263373+00:00",
+      "dataPeriod": "국토부2026-10 단월/누계31행·R-ONE아파트2026-02~11 360값 대조;다른기간/지표 혼합",
+      "snapshotUpdatedAt": "2026-12-26T00:52:55.113020+00:00",
+      "collectedAt": "2026-12-26T00:45:44.118Z",
+      "checkedAt": "2026-12-26T00:52:55.113020+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "molit_october31rows_verified_other_sources_pending",
+      "freshness": "molit31_rone_apartment360_verified_other1019rows_pending",
       "evidence": [
         {
           "kind": "published-snapshot",
@@ -7905,12 +7905,33 @@
           "checkedAt": "2026-12-25T09:49:31.263373+00:00",
           "sha256": "e9c89a6270042788c9ba42f2734a4dd133b0af3e1d22d581579b5dcc47c1ae97",
           "scope": "11월30일실제공표PDF/HWPX;10월단월/1~10월누계31행만대조"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-26-jeonse-rone.json",
+          "checkedAt": "2026-12-26T00:52:55.113020+00:00",
+          "scope": "A_2024_00072 공개원표245지역행중게시36지역×10개월360값·계층·산식대조;다른1019행미대조"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "captureCompletedAt": "2026-12-26T00:45:44.118Z",
+          "checkedAt": "2026-12-26T00:52:55.113020+00:00",
+          "sha256": "3807e06e0d6a1088fcdb76907289710a12d3c420660b6203ce529ac8053223e0",
+          "scope": "공개미리보기OD 응답;2026-02~11·게시36지역360값만대조"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/selectEasyStatDtl.do",
+          "collectedAt": "2026-12-26T00:49:17.027Z",
+          "sha256": "ff95aeb79bafc312a0069a8091c7042af5bf20d80cd40a37e1fcc7dfd90874dd",
+          "scope": "평균전세가율=표본별전세/매매비율의지역평균 안내;표개방일은관측월공표일아님"
         }
       ],
       "issues": [
-        "국토부10월 원표31행/30고유셀은 PDF·HWPX와 일치; 다른1,379행·R-ONE/HUG는 이번 원출처 대조 범위 밖입니다.",
-        "월세 비중68.6%는1~10월 신고누계이며10월 단월 계산68.3%와 다릅니다. 분양은 공동주택 승인 대상입니다.",
-        "HUG 국회제출/보도 인용의 원표·2025연간 사고율과 다른기간은 미검증이며 전체 needs_review를 유지합니다."
+        "누적391행(국토부31·R-ONE아파트360)은 범위별 원표대조 완료이며 다른1019행·과거연말52아파트값·다른지표/HUG는 미대조입니다.",
+        "전세가율은 표본별 비율의 지역평균이며 지역계층은 중첩합니다. 개별주택위험/전망이나 지역 단순합계가 아닙니다.",
+        "기존발표일열은 이번 원문공표일 검증이 아니며 표개방2024-01-17·관측월·원응답보존/대조일을 구분합니다."
       ],
       "key": "/research/jeonse-crisis-2027/",
       "url": "/research/jeonse-crisis-2027/",
