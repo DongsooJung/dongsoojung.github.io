@@ -12,6 +12,8 @@ export const DEFAULT_SENDER = '01095878225'; // 솔라피 활성 발신번호
 
 const TOPICS = new Set(CONSULT_TOPICS);
 const SLOTS = new Set(CONSULT_SLOTS);
+const BOOKING_METHODS = { phone: '전화', visit: '대치동 방문', zoom: 'ZOOM' };
+const bookingMethodLabel = method => Object.hasOwn(BOOKING_METHODS, method) ? BOOKING_METHODS[method] : BOOKING_METHODS.phone;
 const ALLOWED_ORIGINS = new Set([
   'https://stargateedu.co.kr',
   'https://www.stargateedu.co.kr',
@@ -68,6 +70,9 @@ export function validatePhoneConsult(value, now = Date.now()) {
   const phone = normalizePhone(value.phone);
   if (!PHONE_RE.test(phone)) fail(400, '휴대전화번호를 확인해 주세요.');
   result.phone = phone;
+  const bookingMethod = value.bookingMethod === undefined ? 'phone' : value.bookingMethod;
+  if (typeof bookingMethod !== 'string' || !Object.hasOwn(BOOKING_METHODS, bookingMethod)) fail(400, '상담 방식을 선택해 주세요.');
+  result.bookingMethod = bookingMethod;
   const date = typeof value.preferredDate === 'string' ? value.preferredDate.trim() : '';
   const parsedDate = new Date(`${date}T00:00:00Z`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
@@ -187,6 +192,7 @@ function publicReceipt(doc) {
     preferredDate: text(doc, 'preferredDate'),
     preferredSlot: text(doc, 'preferredSlot'),
     topic: text(doc, 'topic'),
+    bookingMethod: text(doc, 'bookingMethod') || 'phone',
     status: statusOf(doc),
     createdAt: text(doc, 'createdAt')
   };
@@ -213,11 +219,15 @@ export function buildConsultMessages(data, number, env) {
   const sender = normalizePhone(env.PHONE_CONSULT_SENDER || env.SOLAPI_SENDER_NUMBER || DEFAULT_SENDER);
   const notifyPhone = normalizePhone(env.PHONE_CONSULT_NOTIFY_PHONE || DEFAULT_NOTIFY_PHONE);
   const when = `${koreanDateLabel(data.preferredDate)} ${slotLabel(data.preferredSlot)}`;
+  const method = data.bookingMethod || 'phone';
+  const methodLabel = bookingMethodLabel(method);
+  const title = method === 'phone' ? '대표 전화상담 신청' : `${methodLabel} 상담 예약 신청`;
   const lines = [
-    '[스타게이트에듀] 대표 전화상담 신청',
+    `[스타게이트에듀] ${title}`,
     `접수번호 #${number}`,
     `${data.name} ${formatPhone(data.phone)}`,
     `희망 ${when}`,
+    `방식 ${methodLabel}`,
     `주제 ${data.topic}`
   ];
   if (data.message) lines.push(`내용 ${data.message.slice(0, 300)}`);
@@ -228,7 +238,7 @@ export function buildConsultMessages(data, number, env) {
     messages.push({
       to: data.phone,
       from: sender,
-      text: `[스타게이트에듀] ${data.name}님, 대표 전화상담 신청이 접수되었습니다. 접수번호 #${number}. 희망하신 ${when}에 대표가 직접 전화드립니다.`,
+      text: `[스타게이트에듀] ${data.name}님, ${title}이 접수되었습니다. 접수번호 #${number}. 희망 시간 ${when}. 담당자가 확인 후 연락드리며 일정은 그때 확정됩니다.`,
       country: '82',
       autoTypeDetect: true
     });
@@ -295,6 +305,7 @@ async function create(request, env, fetchFn, url) {
     preferredDate: { stringValue: data.preferredDate },
     preferredSlot: { stringValue: data.preferredSlot },
     topic: { stringValue: data.topic },
+    bookingMethod: { stringValue: data.bookingMethod },
     message: { stringValue: data.message },
     consent: { booleanValue: true },
     source: { stringValue: data.source },
@@ -339,7 +350,7 @@ async function listAdmin(request, env, fetchFn, url) {
     if (!q) return true;
     if (/^\d{1,12}$/.test(q) && integer(doc, 'number') === Number(q)) return true;
     const needle = q.toLowerCase();
-    return [text(doc, 'name'), text(doc, 'phone'), formatPhone(text(doc, 'phone')), text(doc, 'topic'), text(doc, 'preferredDate'), text(doc, 'message'), text(doc, 'adminNote')]
+    return [text(doc, 'name'), text(doc, 'phone'), formatPhone(text(doc, 'phone')), text(doc, 'topic'), text(doc, 'preferredDate'), bookingMethodLabel(text(doc, 'bookingMethod')), text(doc, 'message'), text(doc, 'adminNote')]
       .some(item => item.toLowerCase().includes(needle));
   }).sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
   return { consultations: docs.slice(0, ADMIN_LIMIT).map(adminConsult), total: docs.length };
@@ -400,6 +411,7 @@ export async function handlePhoneConsult(request, env, { admin = false, fetchFn 
     if (!admin && route === '/config' && request.method === 'GET') {
       return respond({
         ready: phoneConsultReady(env),
+        bookingMethods: Object.keys(BOOKING_METHODS),
         turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
         notificationConfigured: Boolean(env.SOLAPI_API_KEY && env.SOLAPI_API_SECRET)
       });
