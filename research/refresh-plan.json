@@ -1795,18 +1795,25 @@
         },
         "/research/jeonse-crisis-2027/": {
           "status": "needs_review",
-          "checkedAt": "2026-12-26T00:52:55.113020+00:00",
-          "audit": "/research/source-reviews/2026-12-26-jeonse-rone.json",
+          "checkedAt": "2026-12-26T15:54:00.422097+00:00",
+          "audit": "/research/source-reviews/2026-12-27-jeonse-housing.json",
           "previousResult": {
             "status": "needs_review",
-            "checkedAt": "2026-12-25T09:49:31.263373+00:00",
-            "audit": "/research/source-reviews/2026-12-25-jeonse-molit.json",
-            "scope": "국토부10월31행/30고유원표셀·범위/비고14행수정;R-ONE/HUG/다른1379행미대조",
-            "previousResult": null,
-            "nextAction": "완료한31행은새판본/정정전반복하지않음. R-ONE/HUG·다른기간의유효공식원문/승인경로확보시해당범위만재개."
+            "checkedAt": "2026-12-26T00:52:55.113020+00:00",
+            "audit": "/research/source-reviews/2026-12-26-jeonse-rone.json",
+            "previousResult": {
+              "status": "needs_review",
+              "checkedAt": "2026-12-25T09:49:31.263373+00:00",
+              "audit": "/research/source-reviews/2026-12-25-jeonse-molit.json",
+              "scope": "국토부10월31행/30고유원표셀·범위/비고14행수정;R-ONE/HUG/다른1379행미대조",
+              "previousResult": null,
+              "nextAction": "완료한31행은새판본/정정전반복하지않음. R-ONE/HUG·다른기간의유효공식원문/승인경로확보시해당범위만재개."
+            },
+            "scope": "국토부31행보존·R-ONE아파트360값대조/산식·계층비고추가;나머지1019행미대조",
+            "nextAction": "완료한31행/360값은원표정정·새판본전반복하지않음. 다른지표/HUG/과거연말원문·승인경로가확보될때그미완료범위만재개."
           },
-          "scope": "국토부31행보존·R-ONE아파트360값대조/산식·계층비고추가;나머지1019행미대조",
-          "nextAction": "완료한31행/360값은원표정정·새판본전반복하지않음. 다른지표/HUG/과거연말원문·승인경로가확보될때그미완료범위만재개."
+          "scope": "연립60/오피스텔110값대조·평균/중위/규모구분;이전391행보존·누적561/1410·나머지849행미대조",
+          "nextAction": "완료한561행은원표개정/정정전반복하지않음. 다른기간/전환율/수급/HUG 등 유효공식원문/승인경로확보시해당미완료묶음만재개."
         }
       },
       "checkpoints": {
@@ -4007,6 +4014,23 @@
               "PDF three pages text/links and visual review;mobile390;73unique cards/seven alphabeticalfilters/nineessays",
               "15hub/catalog regression tests;72other catalog records and1410individual values preserved"
             ]
+          }
+        },
+        {
+          "id": "jeonse-housing-20261227",
+          "status": "partial",
+          "checkedAt": "2026-12-26T15:54:00.422097+00:00",
+          "keys": [
+            "/research/jeonse-crisis-2027/"
+          ],
+          "audit": "/research/source-reviews/2026-12-27-jeonse-housing.json",
+          "outcome": "villa60_office110_monthly_mean_values_verified_no_numeric_changes_median_size_hierarchy_separated",
+          "release": {
+            "branch": "codex/jeonse-housing-20261227",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/research/jeonse-crisis-2027/#source-review-housing-20261227",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-12-27-jeonse-housing.json",
+            "pullRequest": "https://github.com/DongsooJung/dongsoojung.github.io/pull/398"
           }
         }
       ],
