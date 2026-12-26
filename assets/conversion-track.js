@@ -23,7 +23,8 @@
     'membership': '멤버십 Pro',
     'ebook': '전자책·교재',
     'jeonse-book': '『전세대란 종합 가이드』 출간 알림',
-    'research': '데이터 리서치 상담'
+    'research': '데이터 리서치 상담',
+    'admin-automation': '행정 자동화 진단'
   };
   var SECTION_LABELS = {
     'airport-congestion': '인천공항 혼잡도',
