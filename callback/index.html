@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>대표와의 전화상담 · STARGATE EDU</title>
-  <meta name="description" content="스타게이트에듀 대표와의 전화상담 신청. 이름, 연락처, 통화 희망 시간과 상담 내용을 남겨 주시면 대표가 직접 전화드립니다.">
+  <title>수업·상담 예약 · STARGATE EDU</title>
+  <meta name="description" content="스타게이트에듀 수업·상담 예약. 전화, 대치동 방문, ZOOM 일정의 희망 날짜와 시간대를 선택해 신청하세요.">
   <link rel="canonical" href="https://stargateedu.co.kr/callback/">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.ico">
@@ -51,23 +51,23 @@
     <a href="/">홈</a>
     <a href="/inquiry/">1:1 문의</a>
     <a href="/consult/">상담 신청</a>
-    <a href="/callback/" aria-current="page">대표와의 전화상담</a>
+    <a href="/callback/" aria-current="page">수업·상담 예약</a>
   </nav>
 </header>
 <main class="wrap">
   <section class="hero">
-    <p class="eyebrow">PHONE CONSULT</p>
-    <h1>대표와의 전화상담</h1>
-    <p class="lead">이름과 연락처, 통화 희망 시간, 간단한 상담 내용을 남겨 주시면 대표가 직접 전화드립니다.</p>
+    <p class="eyebrow">CONSULTATION BOOKING</p>
+    <h1>수업·상담 예약</h1>
+    <p class="lead">전화, 대치동 방문 또는 ZOOM 상담 중 원하는 방식과 희망 날짜·시간을 선택해 주세요. 접수 내용을 확인한 뒤 대표가 연락하여 일정을 확정합니다.</p>
     <ul class="points">
-      <li>카카오톡 없이 전화로 바로 상담</li>
-      <li>원하는 날짜와 시간대 선택</li>
-      <li>접수 내용은 대표에게 바로 전달</li>
+      <li>전화 · 대치동 방문 · ZOOM 선택</li>
+      <li>오늘부터 2주간 원하는 날짜와 시간대 선택</li>
+      <li>접수 후 대표 확인 및 일정 확정</li>
     </ul>
   </section>
 
   <section id="formView" class="consult-card" aria-labelledby="form-title">
-    <h2 id="form-title">전화상담 신청서</h2>
+    <h2 id="form-title">수업·상담 예약 신청서</h2>
     <p class="intro">별표(*) 항목은 필수입니다.</p>
     <form id="consult-form" novalidate>
       <label>이름 <span class="optional">*</span>
@@ -78,13 +78,23 @@
       </label>
 
       <fieldset class="picker">
-        <legend>통화 희망 날짜 <span class="optional">*</span></legend>
-        <div class="chips days" id="dayChips" role="radiogroup" aria-label="통화 희망 날짜"></div>
+        <legend>상담 방식 <span class="optional">*</span></legend>
+        <div class="chips" aria-label="상담 방식">
+          <label class="chip"><input type="radio" name="bookingMethod" value="phone" checked><span>전화 상담</span></label>
+          <label class="chip"><input type="radio" name="bookingMethod" value="visit" disabled><span>대치동 방문</span></label>
+          <label class="chip"><input type="radio" name="bookingMethod" value="zoom" disabled><span>ZOOM 상담</span></label>
+        </div>
+        <p class="hint">방문 장소와 ZOOM 접속 링크는 예약 확정 시 안내합니다.</p>
       </fieldset>
 
       <fieldset class="picker">
-        <legend>통화 희망 시간대 <span class="optional">*</span></legend>
-        <div class="chips" id="slotChips" role="radiogroup" aria-label="통화 희망 시간대"></div>
+        <legend>희망 날짜 <span class="optional">*</span></legend>
+        <div class="chips days" id="dayChips" role="radiogroup" aria-label="희망 날짜"></div>
+      </fieldset>
+
+      <fieldset class="picker">
+        <legend>희망 시간대 <span class="optional">*</span></legend>
+        <div class="chips" id="slotChips" role="radiogroup" aria-label="희망 시간대"></div>
         <p class="hint" id="slotHint">오늘 이미 지난 시간대는 선택할 수 없습니다.</p>
       </fieldset>
 
@@ -99,7 +109,7 @@
         </select>
       </label>
       <label>상담 내용 <span class="optional">(선택)</span>
-        <textarea id="message" name="message" maxlength="500" rows="4" placeholder="예: 중2, KOI 1차 준비 중 / 저녁 7시 이후만 통화 가능"></textarea>
+        <textarea id="message" name="message" maxlength="500" rows="4" placeholder="예: 중2, KOI 1차 준비 중 / 오후 4시 이후 희망"></textarea>
       </label>
 
       <div class="hp" aria-hidden="true">
@@ -108,26 +118,27 @@
       </div>
 
       <label class="check consent"><input id="consent" type="checkbox" required>
-        <span>전화상담 접수와 안내를 위해 이름, 휴대전화번호, 희망 시간, 상담 내용을 수집·이용하고 상담 종료 후 1년 동안 보관하는 데 동의합니다. (<a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>) <span class="optional">*</span></span>
+        <span>수업·상담 예약 접수와 안내를 위해 이름, 휴대전화번호, 상담 방식, 희망 시간, 상담 내용을 수집·이용하고 상담 종료 후 1년 동안 보관하는 데 동의합니다. (<a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>) <span class="optional">*</span></span>
       </label>
       <div id="challenge" class="challenge"></div>
       <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-      <button id="submit" type="submit" class="primary wide" disabled>대표와의 전화상담 신청하기</button>
+      <button id="submit" type="submit" class="primary wide" disabled>예약 신청하기</button>
     </form>
     <p class="consult-note">문자로 답변을 받고 싶으시면 <a href="/inquiry/">1:1 문의 게시판</a>을, 카카오·네이버 계정으로 간편하게 신청하려면 <a href="/consult/">상담 신청</a>을 이용해 주세요.</p>
   </section>
 
   <section id="success" class="success" aria-live="polite" hidden>
     <div class="mark" aria-hidden="true">✓</div>
-    <h2>전화상담 신청이 접수되었습니다</h2>
-    <p><strong id="sName"></strong>님, 대표가 남겨 주신 시간에 직접 전화드립니다.</p>
+    <h2>예약 신청이 접수되었습니다</h2>
+    <p><strong id="sName"></strong>님, 대표가 신청 내용을 확인한 후 연락드려 일정을 확정합니다.</p>
     <div class="receipt">
       <div><b>접수번호</b><span id="sNumber"></span></div>
-      <div><b>통화 희망 날짜</b><span id="sDate"></span></div>
-      <div><b>통화 희망 시간대</b><span id="sSlot"></span></div>
+      <div><b>상담 방식</b><span id="sMethod"></span></div>
+      <div><b>희망 날짜</b><span id="sDate"></span></div>
+      <div><b>희망 시간대</b><span id="sSlot"></span></div>
       <div><b>연락처</b><span id="sPhone"></span></div>
     </div>
-    <p class="hint" style="margin-top:12px">일정이 바뀌거나 추가로 전할 내용이 있으면 이 페이지에서 다시 신청해 주세요.</p>
+    <p class="hint" style="margin-top:12px">신청하신 날짜와 시간은 희망 일정입니다. 일정이 확정되면 연락드리며, 변경이 필요하면 <a href="/inquiry/">1:1 문의</a>로 접수번호와 변경 희망 시간을 알려 주세요.</p>
     <a class="back" href="/">홈으로 돌아가기</a>
   </section>
 </main>
@@ -155,7 +166,8 @@
     { v: '18:00-20:00', l: '저녁', s: '18~20시', end: 20 },
     { v: '아무 때나', l: '아무 때나', s: '10~20시', end: 20 }
   ];
-  var DAYS_AHEAD = 7;
+  var DAYS_AHEAD = 14;
+  var METHOD_LABELS = { phone: '전화 상담', visit: '대치동 방문', zoom: 'ZOOM 상담' };
   var WD = '일월화수목금토';
   var config = null;
   var turnstileWidget;
@@ -256,12 +268,18 @@
   }
 
   fetch(API_BASE + '/api/phone-consult/config', { cache: 'no-store' }).then(function (response) {
-    if (!response.ok) throw new Error('전화상담 설정을 불러오지 못했습니다.');
+    if (!response.ok) throw new Error('예약 설정을 불러오지 못했습니다.');
     return response.json();
   }).then(function (value) {
     config = value;
+    var methods = Array.isArray(config.bookingMethods) ? config.bookingMethods : ['phone'];
+    var requested = new URLSearchParams(location.search).get('method');
+    document.querySelectorAll('input[name=bookingMethod]').forEach(function (radio) {
+      radio.disabled = methods.indexOf(radio.value) === -1;
+      if (!radio.disabled && radio.value === requested) radio.checked = true;
+    });
     if (!config.ready) {
-      setStatus('전화상담 연결을 준비하고 있습니다. 잠시 후 다시 방문해 주세요.');
+      setStatus('예약 시스템을 준비하고 있습니다. 잠시 후 다시 방문해 주세요.');
       return;
     }
     window.phoneConsultTurnstileReady = function () {
@@ -275,7 +293,7 @@
     script.onerror = function () { setStatus('스팸 방지 기능을 불러오지 못했습니다. 새로고침해 주세요.'); };
     document.head.appendChild(script);
   }).catch(function (error) {
-    setStatus(error.message || '전화상담 설정을 불러오지 못했습니다.');
+    setStatus(error.message || '예약 설정을 불러오지 못했습니다.');
   });
 
   $('consult-form').addEventListener('submit', function (event) {
@@ -287,16 +305,18 @@
     var phone = $('phone').value.trim();
     var day = document.querySelector('input[name=day]:checked');
     var slot = document.querySelector('input[name=slot]:checked');
+    var method = document.querySelector('input[name=bookingMethod]:checked');
     var topic = $('topic').value;
     var message = $('message').value.trim();
     var problems = [];
     if (name.length < 2) problems.push('이름');
     if (!/^01[016789]-?\d{3,4}-?\d{4}$/.test(phone)) problems.push('휴대전화번호');
-    if (!day) problems.push('통화 희망 날짜');
-    if (!slot) problems.push('통화 희망 시간대');
+    if (!method || method.disabled) problems.push('상담 방식');
+    if (!day) problems.push('희망 날짜');
+    if (!slot) problems.push('희망 시간대');
     if (!$('consent').checked) problems.push('개인정보 동의');
     if (problems.length) { setStatus(problems.join(', ') + ' 항목을 확인해 주세요.'); return; }
-    if (!config || !config.ready) { setStatus('전화상담 연결을 준비하고 있습니다. 잠시 후 다시 시도해 주세요.'); return; }
+    if (!config || !config.ready) { setStatus('예약 시스템을 준비하고 있습니다. 잠시 후 다시 시도해 주세요.'); return; }
     if (turnstileWidget === undefined || !window.turnstile) { setStatus('스팸 방지 확인을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.'); return; }
     var token = window.turnstile.getResponse(turnstileWidget);
     if (!token) { setStatus('스팸 방지 확인을 완료해 주세요.'); return; }
@@ -314,6 +334,7 @@
       body: JSON.stringify({
         name: name,
         phone: phone,
+        bookingMethod: method.value,
         preferredDate: day.value,
         preferredSlot: slot.value,
         topic: topic,
@@ -324,13 +345,14 @@
       })
     }).then(function (response) {
       return response.json().catch(function () { return {}; }).then(function (data) {
-        if (!response.ok) throw new Error(data.error || '전화상담 신청을 접수하지 못했습니다.');
+        if (!response.ok) throw new Error(data.error || '예약 신청을 접수하지 못했습니다.');
         return data;
       });
     }).then(function (data) {
       var receipt = data.consultation || {};
       $('sNumber').textContent = receipt.number ? '#' + receipt.number : '-';
       $('sName').textContent = name;
+      $('sMethod').textContent = METHOD_LABELS[receipt.bookingMethod || method.value];
       $('sDate').textContent = dayLabels[day.value] || day.value;
       $('sSlot').textContent = slot.value === '아무 때나' ? '시간 무관 (10~20시)' : slot.value.replace('-', ' ~ ');
       $('sPhone').textContent = phone;
@@ -339,11 +361,11 @@
       try { if (window.gtag) window.gtag('event', 'generate_lead', { method: 'phone_consult', topic: topic }); } catch (e) {}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }).catch(function (error) {
-      setStatus(error.message || '전화상담 신청을 접수하지 못했습니다.');
+      setStatus(error.message || '예약 신청을 접수하지 못했습니다.');
       if (turnstileWidget !== undefined && window.turnstile) window.turnstile.reset(turnstileWidget);
     }).then(function () {
       busy = false;
-      button.textContent = '대표와의 전화상담 신청하기';
+      button.textContent = '예약 신청하기';
       updateSubmit();
     });
   });
