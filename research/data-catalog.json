@@ -7874,17 +7874,17 @@
     },
     {
       "source": {
-        "label": "국토부31행·R-ONE아파트360값 원표대조;다른기간/지표/HUG미대조",
-        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/A_2024_00072.do",
+        "label": "국토부31·RONE아파트360/연립60/오피스텔110 원표대조;다른849행미대조",
+        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/A_2024_00107.do",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "국토부2026-10 단월/누계31행·R-ONE아파트2026-02~11 360값 대조;다른기간/지표 혼합",
-      "snapshotUpdatedAt": "2026-12-26T00:52:55.113020+00:00",
-      "collectedAt": "2026-12-26T00:45:44.118Z",
-      "checkedAt": "2026-12-26T00:52:55.113020+00:00",
+      "dataPeriod": "국토부2026-10 31행·RONE2026-02~11 아파트360/연립60/오피스텔110값 범위별대조;다른기간혼합",
+      "snapshotUpdatedAt": "2026-12-26T15:54:00.422097+00:00",
+      "collectedAt": "2026-12-26T15:49:00.567Z",
+      "checkedAt": "2026-12-26T15:54:00.422097+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "molit31_rone_apartment360_verified_other1019rows_pending",
+      "freshness": "molit31_rone_apartment360_otherhousing170_verified_other849pending",
       "evidence": [
         {
           "kind": "published-snapshot",
@@ -7926,12 +7926,36 @@
           "collectedAt": "2026-12-26T00:49:17.027Z",
           "sha256": "ff95aeb79bafc312a0069a8091c7042af5bf20d80cd40a37e1fcc7dfd90874dd",
           "scope": "평균전세가율=표본별전세/매매비율의지역평균 안내;표개방일은관측월공표일아님"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-27-jeonse-housing.json",
+          "checkedAt": "2026-12-26T15:54:00.422097+00:00",
+          "scope": "2026-02~11 연립6지역60·오피스텔11지역110값과평균/중위/규모전체 구분;나머지849행미대조"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "statblId": "A_2024_00107",
+          "captureCompletedAt": "2026-12-26T15:49:00.567Z",
+          "sha256": "b9c92418b8b6904add05109980a18cccac0898ce15d420f11691454b592d2d35",
+          "checkedAt": "2026-12-26T15:54:00.422097+00:00",
+          "scope": "연립60값"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "statblId": "T247423133502115",
+          "captureCompletedAt": "2026-12-26T15:49:03.261Z",
+          "sha256": "1ce18b6141aada3fe439dacc83e13af9a93b59b5d0339578f270db710cc57b7b",
+          "checkedAt": "2026-12-26T15:54:00.422097+00:00",
+          "scope": "오피스텔규모전체/평균110값;중위별도대조1값"
         }
       ],
       "issues": [
-        "누적391행(국토부31·R-ONE아파트360)은 범위별 원표대조 완료이며 다른1019행·과거연말52아파트값·다른지표/HUG는 미대조입니다.",
-        "전세가율은 표본별 비율의 지역평균이며 지역계층은 중첩합니다. 개별주택위험/전망이나 지역 단순합계가 아닙니다.",
-        "기존발표일열은 이번 원문공표일 검증이 아니며 표개방2024-01-17·관측월·원응답보존/대조일을 구분합니다."
+        "누적561행(국토부31·아파트360·연립60·오피스텔110)은 범위별 원표대조 완료이며 다른849행·과거연말·전환율/수급/HUG는 미대조입니다.",
+        "연립은 표본별비율 산술평균,오피스텔은 전체규모 평균항목만 대조했습니다. 중위·세부면적·중첩계층을 합산하지 않습니다.",
+        "실제공표/최종수정일 및 오피스텔 세부가중 산식은 이번 범위에서 미확인입니다. 개방일·관측월·기존발표일·보존/대조일을 구분합니다."
       ],
       "key": "/research/jeonse-crisis-2027/",
       "url": "/research/jeonse-crisis-2027/",
