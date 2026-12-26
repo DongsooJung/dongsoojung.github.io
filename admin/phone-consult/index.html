@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-size=cover">
-  <title>대표 전화상담 관리 · STARGATE EDU</title>
+  <title>수업·상담 예약 관리 · STARGATE EDU</title>
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="스타게이트에듀 대표와의 전화상담 신청 접수 관리 화면입니다.">
+  <meta name="description" content="스타게이트에듀 수업·상담 예약 접수 관리 화면입니다.">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
   <link rel="stylesheet" href="/inquiry/inquiry.css?v=20261219c">
@@ -44,32 +44,32 @@
   <nav aria-label="주 메뉴">
     <a href="/inquiry/">1:1 문의</a>
     <a href="/admin/inquiry/">문의 관리</a>
-    <a href="/admin/phone-consult/" aria-current="page">전화상담 관리</a>
+    <a href="/admin/phone-consult/" aria-current="page">예약 관리</a>
     <a href="/admin/board/">방문자 게시판 관리</a>
   </nav>
 </header>
 <main class="wrap">
   <section class="hero">
     <p class="eyebrow">ADMIN · PHONE CONSULT</p>
-    <h1>대표 전화상담 관리</h1>
-    <p class="lead">홈페이지에서 접수된 대표 전화상담 신청을 확인하고 처리 상태를 바꿉니다. 이 화면은 Cloudflare Access 관리자 인증 뒤에서만 열립니다.</p>
+    <h1>수업·상담 예약 관리</h1>
+    <p class="lead">홈페이지에서 접수된 대표 상담 예약을 확인하고 처리 상태를 바꿉니다. 이 화면은 Cloudflare Access 관리자 인증 뒤에서만 열립니다.</p>
   </section>
 
   <section class="board" aria-labelledby="board-title">
     <div class="board-head">
-      <h2 id="board-title">접수된 전화상담 신청</h2>
+      <h2 id="board-title">접수된 상담 예약</h2>
     </div>
     <form id="filters" class="filters" role="search">
       <label class="grow"><span class="sr-only">검색</span><input id="q" type="search" name="q" maxlength="50" placeholder="이름, 연락처, 상담 내용, 접수 번호 검색"></label>
       <label><span class="sr-only">처리 상태</span><select id="status-filter" name="status"><option value="">전체 상태</option><option value="new">신규</option><option value="done">처리 완료</option></select></label>
       <button type="submit">검색</button>
     </form>
-    <p id="list-summary" class="summary" role="status" aria-live="polite">전화상담 신청 목록을 불러오고 있습니다.</p>
+    <p id="list-summary" class="summary" role="status" aria-live="polite">상담 예약 목록을 불러오고 있습니다.</p>
     <div class="pc-list-head" aria-hidden="true">
       <span>번호</span><span>상태</span><span>이름</span><span>연락처</span><span>희망 일시</span><span>주제</span><span>상담 내용</span><span>접수일</span>
     </div>
     <div id="list" class="list"></div>
-    <p id="empty" class="empty" hidden>접수된 전화상담 신청이 없습니다.</p>
+    <p id="empty" class="empty" hidden>접수된 상담 예약이 없습니다.</p>
   </section>
 </main>
 <footer class="site-foot">
@@ -89,7 +89,7 @@
   <h2 id="detail-title"></h2>
   <div class="detail-grid">
     <div><b>연락처</b><span id="detail-phone"></span></div>
-    <div><b>통화 희망</b><span id="detail-when"></span></div>
+    <div><b>희망 일정</b><span id="detail-when"></span></div>
     <div><b>상담 주제</b><span id="detail-topic"></span></div>
     <div><b>접수일</b><span id="detail-created"></span></div>
     <div><b>유입 경로</b><span id="detail-source"></span></div>
@@ -101,7 +101,7 @@
       <select id="admin-status"><option value="new">신규</option><option value="done">처리 완료</option></select>
     </label>
     <label>관리 메모
-      <textarea id="admin-note" rows="3" maxlength="1000" placeholder="통화 결과나 후속 안내를 기록해 주세요."></textarea>
+      <textarea id="admin-note" rows="3" maxlength="1000" placeholder="상담 결과나 후속 안내를 기록해 주세요."></textarea>
     </label>
     <p id="note-status" class="form-status" role="status" aria-live="polite"></p>
     <div class="dialog-actions">
@@ -165,6 +165,10 @@
     return el;
   }
 
+  function methodLabel(method) {
+    return { phone: '전화', visit: '대치동 방문', zoom: 'ZOOM' }[method] || '전화';
+  }
+
   function rowFor(item) {
     var row = document.createElement('button');
     row.type = 'button';
@@ -178,7 +182,7 @@
     row.appendChild(span('name', item.name));
     row.appendChild(span('phone', formatPhone(item.phone)));
     row.appendChild(span('when', (item.preferredDate || '') + ' ' + slotLabel(item.preferredSlot)));
-    row.appendChild(span('topic', item.topic));
+    row.appendChild(span('topic', methodLabel(item.bookingMethod) + ' · ' + item.topic));
     row.appendChild(span('msg', item.message || ''));
     row.appendChild(span('date', formatDate(item.createdAt)));
     row.addEventListener('click', function () { openDetail(item.id); });
@@ -191,15 +195,15 @@
     var status = $('status-filter').value;
     if (q) params.set('q', q);
     if (status) params.set('status', status);
-    $('list-summary').textContent = '전화상담 신청 목록을 불러오고 있습니다.';
+    $('list-summary').textContent = '상담 예약 목록을 불러오고 있습니다.';
     return request(params.toString() ? '?' + params.toString() : '').then(function (data) {
       var items = data.consultations || [];
       $('list').replaceChildren();
       for (var i = 0; i < items.length; i += 1) $('list').appendChild(rowFor(items[i]));
       $('empty').hidden = items.length > 0;
-      $('list-summary').textContent = data.total ? '전체 ' + data.total + '건' : '접수된 전화상담 신청이 없습니다.';
+      $('list-summary').textContent = data.total ? '전체 ' + data.total + '건' : '접수된 상담 예약이 없습니다.';
     }).catch(function (error) {
-      $('list-summary').textContent = error.message || '전화상담 신청 목록을 불러오지 못했습니다.';
+      $('list-summary').textContent = error.message || '상담 예약 목록을 불러오지 못했습니다.';
     });
   }
 
@@ -210,7 +214,7 @@
     $('detail-title').textContent = item.name + ' 님';
     $('detail-phone').textContent = formatPhone(item.phone);
     $('detail-when').textContent = (item.preferredDate || '') + ' ' + slotLabel(item.preferredSlot);
-    $('detail-topic').textContent = item.topic || '-';
+    $('detail-topic').textContent = methodLabel(item.bookingMethod) + ' · ' + (item.topic || '-');
     $('detail-created').textContent = formatDate(item.createdAt, true);
     $('detail-source').textContent = item.source || '-';
     $('detail-message').textContent = item.message || '상담 내용이 입력되지 않았습니다.';
@@ -266,7 +270,7 @@
 
   $('delete').addEventListener('click', function () {
     if (!current || busy) return;
-    if (!window.confirm('이 전화상담 신청을 삭제할까요? 삭제 후 복구할 수 없습니다.')) return;
+    if (!window.confirm('이 상담 예약을 삭제할까요? 삭제 후 복구할 수 없습니다.')) return;
     busy = true;
     request('/' + encodeURIComponent(current.id), { method: 'DELETE' }).then(function () {
       $('detail').close();
