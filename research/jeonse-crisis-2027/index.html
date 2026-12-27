@@ -95,6 +95,7 @@
     .mid-banner a{display:block;padding:13px 16px;text-decoration:none;font-size:14px;font-weight:600}
     .mid-banner a:hover{background:#111;color:#fff}
     .cta-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0 8px}
+    .cta-cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}
     .cta-card{background:#fff;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px}
     .cta-card .tag{margin:0;font-size:12px;color:var(--muted)}
     .cta-card h3{margin:0;font-size:17px;line-height:1.42}
@@ -117,7 +118,7 @@
       .controls{grid-template-columns:1fr 1fr}
       .field-search{grid-column:1/-1}
       .controls button{grid-column:1/-1}
-      .cta-cards{grid-template-columns:1fr}
+      .cta-cards,.cta-cards.four{grid-template-columns:1fr}
       .related-links{grid-template-columns:1fr}
     }
     @media (max-width:760px){
@@ -134,9 +135,22 @@
       table.data td::before,table.data tbody th::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:400;line-height:1.7}
       table.data td.num{text-align:left}
     }
+    .calc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;align-items:end;margin:18px 0 8px}
+    .calc-grid input[type="number"]{width:100%;height:42px;border:1px solid #c9c9c9;border-radius:0;background:#fff;padding:0 12px;font:inherit;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+    .calc-grid input[type="number"]:focus{outline:2px solid #111;outline-offset:-1px}
+    .calc-action{display:flex;align-items:flex-end}
+    .calc-action button{width:100%}
+    .calc-msg{margin:6px 0 0;font-size:13px;color:#8a1c1c;min-height:1.4em}
+    .calc-result{margin-top:14px}
+    .calc-band-note{margin:2px 0 12px}
+    .mid-banner.cross-banner{margin-top:28px}
+    @media (max-width:860px){
+      .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
     @media (max-width:480px){
       .stats{grid-template-columns:1fr}
       .wrap{padding:0 16px}
+      .calc-grid{grid-template-columns:1fr}
     }
 
   </style>
@@ -162,10 +176,11 @@
       <div class="kicker">전세시장 공공데이터 리서치</div>
       <h1>전세대란 2027: 전세시장 공공데이터 1,410행</h1>
       <p class="lede">국토교통부 주택통계, 한국부동산원 R-ONE, HUG 주택도시보증공사의 공개 자료 1,410행을 한 표에 모았다. 2026년 1~10월 전월세 거래의 68.6%가 월세였고, 서울 아파트 전세가율은 2026년 11월 52.6%였다. HUG 전세보증금반환보증 사고액은 2024년 4조 4,896억 원에서 2025년 1조 2,446억 원으로 줄었다. 전체 데이터를 검색하고 분야, 지표, 시점으로 추려 볼 수 있다.</p>
-      <p class="meta">자료 확인일 2026년 12월 22일. 국토교통부 주택통계 2026년 10월분, 한국부동산원 R-ONE 2026년 11월분, 전월세전환율 2026년 10월분, HUG 연도별 현황 기준. 정리 2026년 12월 24일.</p>
+      <p class="meta">자료 확인일 2026년 12월 22일. 국토교통부 주택통계 2026년 10월분, 한국부동산원 R-ONE 2026년 11월분, 전월세전환율 2026년 10월분, HUG 연도별 현황 기준. 정리 2026년 12월 24일. 30초 계산기와 상담 안내 추가 2026년 12월 27일.</p>
     </div>
 
     <nav class="toc" aria-label="목차">
+      <a href="#calc">30초 계산기</a>
       <a href="#key">핵심 지표</a>
       <a href="#monthly-rent">월세 전환</a>
       <a href="#jeonse-ratio">전세가율</a>
@@ -177,6 +192,75 @@
       <a href="#limits">자료 기준과 한계</a>
       <a href="#inquiry">상담 안내</a>
     </nav>
+
+    <section id="calc" aria-labelledby="calc-title">
+      <h2 id="calc-title">30초 계산기: 전세보증금 위험도와 월세 전환</h2>
+      <p>매매 시세와 전세보증금, 선순위 근저당·채권을 넣으면 전세가율과 깡통전세 위험 구간을 계산한다. 월세로 돌릴 금액과 전환율을 넣으면 예상 월세와 1년 부담액도 함께 보여 준다. 입력값은 브라우저 안에서만 계산되고 서버로 보내지 않는다.</p>
+      <form class="calc" id="calc-form" novalidate>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="calc-sale">매매 시세 (만 원)</label>
+            <input id="calc-sale" name="sale" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 60000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="calc-deposit">전세보증금 (만 원)</label>
+            <input id="calc-deposit" name="deposit" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 36000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="calc-priority">선순위 근저당·채권 (만 원)</label>
+            <input id="calc-priority" name="priority" type="number" inputmode="numeric" min="0" step="100" placeholder="없으면 비워 두기" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="calc-rate">전환율 (연 %, 기본 5.0)</label>
+            <input id="calc-rate" name="rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="5.0" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="calc-convert">반전세·월세로 돌릴 금액 (만 원)</label>
+            <input id="calc-convert" name="convert" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 10000" autocomplete="off">
+          </div>
+          <div class="field calc-action">
+            <button type="submit" id="calc-run">계산하기</button>
+          </div>
+        </div>
+      </form>
+      <p class="calc-msg" id="calc-msg" role="status" aria-live="polite"></p>
+      <p class="note calc-band-note">위험 구간은 (보증금 + 선순위 채권) ÷ 매매 시세로 나눈다. 70% 이하면 낮음, 70% 초과 80% 이하면 주의, 80% 초과 90% 이하면 위험, 90% 초과면 고위험으로 본다. 전환율 기본값 5.0%는 예시이며, 이 페이지의 2026년 10월 전국 전월세전환율은 6.8%, 서울은 5.6%다.</p>
+      <div class="calc-result" id="calc-result" hidden>
+        <div class="stats">
+          <div class="stat">
+            <div class="label">전세가율</div>
+            <div class="value" id="calc-ratio">-</div>
+            <div class="sub" id="calc-ratio-sub">전세보증금 ÷ 매매 시세</div>
+          </div>
+          <div class="stat">
+            <div class="label">(보증금 + 선순위) ÷ 매매가</div>
+            <div class="value" id="calc-total">-</div>
+            <div class="sub" id="calc-total-sub">선순위 채권까지 합친 비율</div>
+          </div>
+          <div class="stat">
+            <div class="label">위험 구간</div>
+            <div class="value" id="calc-band">-</div>
+            <div class="sub" id="calc-band-sub">합산 비율 기준</div>
+          </div>
+          <div class="stat">
+            <div class="label">예상 월세</div>
+            <div class="value" id="calc-monthly">-</div>
+            <div class="sub" id="calc-monthly-sub">월세로 돌린 금액 기준</div>
+          </div>
+          <div class="stat">
+            <div class="label">연 환산 부담액</div>
+            <div class="value" id="calc-annual">-</div>
+            <div class="sub">예상 월세 × 12</div>
+          </div>
+          <div class="stat">
+            <div class="label">매매가 대비 잔여 담보</div>
+            <div class="value" id="calc-cushion">-</div>
+            <div class="sub" id="calc-cushion-sub">매매 시세 - 보증금 - 선순위 채권</div>
+          </div>
+        </div>
+        <p class="note">이 계산기는 입력값으로 단순 산출한 참고 수치이며 법률 자문이 아니다. 실제 위험은 등기부등본, 선순위 채권, 감정가를 따로 확인해야 한다.</p>
+      </div>
+    </section>
 
     <section id="key">
       <h2>핵심 지표</h2>
@@ -572,10 +656,18 @@
       </ul>
     </section>
 
+    <p class="mid-banner cross-banner"><a href="/research/admin-automation-ai-2027/" data-conversion-step="jeonse_to_admin_automation" data-conversion-topic="admin-automation">이 페이지의 공공데이터 수집과 차트 4종도 AI로 자동 정리했습니다 → 행정·리서치 자동화 AI 컨설팅 보기</a></p>
+
     <section class="cta" id="inquiry" aria-label="출간 안내와 상담">
       <h2>전세대란 2027 자료와 상담</h2>
       <p>이 페이지의 공공데이터를 바탕으로 계약 전 확인 항목, 전세가율과 보증 사고 위험, 지역별 비교 자료를 이어서 볼 수 있다.</p>
-      <div class="cta-cards">
+      <div class="cta-cards four">
+        <article class="cta-card">
+          <p class="tag">200쪽 리포트</p>
+          <h3>전세대란 200쪽 공공데이터·리포트 문의</h3>
+          <p>공공데이터 1,410행과 차트 4종을 200쪽 분량으로 확장한 『전세대란』 확장판을 기획하고 있다. 구성과 활용 범위가 궁금하면 1:1 상담으로 문의할 수 있다.</p>
+          <a class="cta-btn primary" href="/consult/?topic=research&amp;utm_source=jeonse-crisis-2027&amp;utm_medium=cta&amp;utm_campaign=report200" data-conversion-step="research_to_consult" data-conversion-topic="research">1:1 상담 신청</a>
+        </article>
         <article class="cta-card">
           <p class="tag">출간 예정</p>
           <h3>『전세대란 종합 가이드』 출간 알림과 사전 문의</h3>
@@ -599,12 +691,13 @@
         <h3>이어서 볼 리서치</h3>
         <ul class="related-links">
           <li><a href="/research/">연구 대시보드 전체 보기 <span>→</span></a></li>
+          <li><a href="/research/admin-automation-ai-2027/">2027 공공·기업 행정 자동화 AI 시장 분석 <span>→</span></a></li>
           <li><a href="/stargateedu/research/seoul-realtors/">서울 강남권 공인중개사 지도 <span>→</span></a></li>
           <li><a href="/court-auction/">법원경매 데이터 대시보드 <span>→</span></a></li>
           <li><a href="/hwaseong-real-estate/">화성 부동산 데이터 분석 <span>→</span></a></li>
         </ul>
       </div>
-      <p class="note" style="margin-top:14px">로그인 없이 글로만 문의하려면 <a href="/inquiry/">1:1 문의 게시판</a>을 이용할 수 있다.</p>
+      <p class="note" style="margin-top:14px">로그인 없이 글로만 문의하려면 <a href="/inquiry/">1:1 문의 게시판</a>을 이용할 수 있다. 전화로 바로 상담하려면 <a href="/callback/">대표와의 전화상담</a>을 신청할 수 있다.</p>
     </section>
   </article>
 </main>
@@ -699,6 +792,114 @@
   prev.addEventListener('click', function () { if (page > 1) { page -= 1; render(); } });
   next.addEventListener('click', function () { page += 1; render(); });
   apply();
+})();
+</script>
+<script>
+(function () {
+  var form = document.getElementById('calc-form');
+  if (!form) return;
+  var saleEl = document.getElementById('calc-sale');
+  var depEl = document.getElementById('calc-deposit');
+  var priEl = document.getElementById('calc-priority');
+  var rateEl = document.getElementById('calc-rate');
+  var convEl = document.getElementById('calc-convert');
+  var msgEl = document.getElementById('calc-msg');
+  var resultEl = document.getElementById('calc-result');
+  var ratioEl = document.getElementById('calc-ratio');
+  var ratioSub = document.getElementById('calc-ratio-sub');
+  var totalEl = document.getElementById('calc-total');
+  var totalSub = document.getElementById('calc-total-sub');
+  var bandEl = document.getElementById('calc-band');
+  var bandSub = document.getElementById('calc-band-sub');
+  var monthEl = document.getElementById('calc-monthly');
+  var monthSub = document.getElementById('calc-monthly-sub');
+  var yearEl = document.getElementById('calc-annual');
+  var cushionEl = document.getElementById('calc-cushion');
+  var cushionSub = document.getElementById('calc-cushion-sub');
+  var shown = false;
+
+  function readNum(el) {
+    var raw = String(el.value == null ? '' : el.value).replace(/,/g, '').trim();
+    if (raw === '') return null;
+    var v = Number(raw);
+    return isFinite(v) ? v : NaN;
+  }
+  function fmt(n, minDigits, maxDigits) {
+    try {
+      return n.toLocaleString('ko-KR', { minimumFractionDigits: minDigits, maximumFractionDigits: maxDigits });
+    } catch (e) {
+      return String(Math.round(n * 10) / 10);
+    }
+  }
+  function bandOf(pct) {
+    if (pct <= 70) return ['낮음', '합산 비율 70% 이하', 'low'];
+    if (pct <= 80) return ['주의', '합산 비율 70% 초과 80% 이하', 'watch'];
+    if (pct <= 90) return ['위험', '합산 비율 80% 초과 90% 이하', 'risk'];
+    return ['고위험', '합산 비율 90% 초과', 'high'];
+  }
+  function calc(fromButton) {
+    var sale = readNum(saleEl);
+    var dep = readNum(depEl);
+    var pri = readNum(priEl);
+    var rate = readNum(rateEl);
+    var conv = readNum(convEl);
+    if (pri === null) pri = 0;
+    if (rate === null) rate = 5.0;
+    var msgs = [];
+    if (sale === null || isNaN(sale) || sale <= 0) msgs.push('매매 시세를 0보다 큰 숫자로 입력해 주세요.');
+    if (dep === null || isNaN(dep) || dep < 0) msgs.push('전세보증금을 0 이상의 숫자로 입력해 주세요.');
+    if (isNaN(pri) || pri < 0) msgs.push('선순위 근저당·채권은 0 이상의 숫자로 입력해 주세요. 없으면 비워 두거나 0을 넣어 주세요.');
+    if (isNaN(rate) || rate < 0) msgs.push('전환율은 0 이상의 숫자로 입력해 주세요.');
+    if (conv !== null && (isNaN(conv) || conv < 0)) msgs.push('월세로 돌릴 금액은 0 이상의 숫자로 입력해 주세요.');
+    if (msgs.length) {
+      msgEl.textContent = msgs.join(' ');
+      resultEl.hidden = true;
+      shown = false;
+      return;
+    }
+    var ratio = dep / sale * 100;
+    var total = (dep + pri) / sale * 100;
+    var band = bandOf(total);
+    ratioEl.textContent = fmt(ratio, 1, 1) + '%';
+    ratioSub.textContent = '보증금 ' + fmt(dep, 0, 0) + '만 원 ÷ 시세 ' + fmt(sale, 0, 0) + '만 원';
+    totalEl.textContent = fmt(total, 1, 1) + '%';
+    totalSub.textContent = '(보증금 ' + fmt(dep, 0, 0) + ' + 선순위 ' + fmt(pri, 0, 0) + ') ÷ 시세 ' + fmt(sale, 0, 0) + '만 원';
+    bandEl.textContent = band[0];
+    bandSub.textContent = band[1];
+    if (conv === null || conv === 0) {
+      monthEl.textContent = '-';
+      monthSub.textContent = '월세로 돌릴 금액을 입력하면 계산합니다';
+      yearEl.textContent = '-';
+    } else {
+      var monthly = conv * rate / 100 / 12;
+      monthEl.textContent = fmt(monthly, 1, 1) + '만 원';
+      monthSub.textContent = fmt(conv, 0, 0) + '만 원 × ' + fmt(rate, 1, 1) + '% ÷ 12';
+      yearEl.textContent = fmt(monthly * 12, 0, 1) + '만 원';
+    }
+    var cushion = sale - dep - pri;
+    cushionEl.textContent = (cushion < 0 ? '-' : '') + fmt(Math.abs(cushion), 0, 0) + '만 원';
+    cushionSub.textContent = cushion < 0 ? '매매 시세보다 보증금과 선순위 채권이 큽니다' : '매매 시세 - 보증금 - 선순위 채권';
+    if (conv !== null && conv > dep) {
+      msgEl.textContent = '월세로 돌릴 금액이 전세보증금보다 큽니다. 보증금 범위 안에서 입력해 주세요.';
+    } else {
+      msgEl.textContent = '';
+    }
+    resultEl.hidden = false;
+    shown = true;
+    if (fromButton) {
+      try {
+        if (typeof window.stgTrack === 'function') window.stgTrack('jeonse_calculator_run', { risk_band: band[2] });
+      } catch (e) {}
+    }
+  }
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    calc(true);
+  });
+  var inputs = form.querySelectorAll('input');
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('input', function () { if (shown) calc(false); });
+  }
 })();
 </script>
 <script src="/assets/conversion-track.js" defer></script>
