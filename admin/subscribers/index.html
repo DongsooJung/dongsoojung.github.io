@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뉴스레터 구독자 집계 · STARGATE EDU</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="스타게이트에듀 홈페이지 이메일 뉴스레터 구독자 수와 최신 구독자 목록을 확인하는 관리자 화면입니다.">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--paper:#FFFFFF;--ink:#111111;--sub:#444444;--muted:#555555;--rule:#111111;--hair:#D4D4D4;--wash:#F5F5F5;--sans:"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;--serif:"Noto Serif KR","AppleMyungjo",Georgia,serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+.site-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;max-width:1040px;margin:0 auto;padding:20px 24px;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.06em;text-decoration:none}
+.site-head nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.site-head nav a{text-decoration:none;border-bottom:1px solid transparent;padding:2px 0}
+.site-head nav a:hover,.site-head nav a[aria-current="page"]{border-bottom-color:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 24px 60px}
+.eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--muted);margin:0 0 8px}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.3;letter-spacing:-.02em;margin:0 0 10px}
+.lead{font-size:13.5px;color:var(--sub);margin:0 0 26px;max-width:52em}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);margin-bottom:30px}
+.card{padding:16px 18px;border-left:1px solid var(--hair)}
+.card:first-child{border-left:0}
+.card span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.card b{display:block;margin-top:6px;font-family:var(--serif);font-size:30px;font-weight:600;line-height:1;font-variant-numeric:lining-nums}
+.board-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.board-head h2{margin:0;font-family:var(--serif);font-size:21px;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.toolbar a,.toolbar button{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:600 12.5px/1 var(--sans);text-decoration:none;cursor:pointer}
+.toolbar a:hover,.toolbar button:hover{background:var(--ink);color:var(--paper)}
+.status{font-size:13px;font-weight:600;margin:0 0 12px}
+.status.error{color:#9c3344}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{border-top:1px solid var(--rule);border-bottom-color:var(--rule);font-size:11.5px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{padding:18px 0;color:var(--muted);font-size:13px}
+.section-title{margin:28px 0 0;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--sub)}
+.site-foot{border-top:1px solid var(--rule);margin-top:30px;padding-top:16px;font-size:12px;color:var(--muted)}
+@media (max-width:760px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card:nth-child(odd){border-left:0}
+  .card:nth-child(n+3){border-top:1px solid var(--hair)}
+  h1{font-size:24px}
+  th,td{padding:8px 5px}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/">✦ STARGATE EDU</a>
+  <nav aria-label="관리자 메뉴">
+    <a href="/admin/inquiry/">문의 관리</a>
+    <a href="/admin/phone-consult/">전화상담 관리</a>
+    <a href="/admin/board/">방문자 게시판 관리</a>
+    <a href="/admin/visitors/">방문자 통계</a>
+    <a href="/admin/subscribers/" aria-current="page">뉴스레터 구독자</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="eyebrow">ADMIN · NEWSLETTER</p>
+  <h1>이메일 뉴스레터 구독자 집계</h1>
+  <p class="lead">홈페이지 구독 양식(<code>/#subscribe</code>)으로 접수된 구독자 수를 확인합니다. 이 화면과 관리자 API는 Cloudflare Access 관리자 인증 뒤에서만 열립니다.</p>
+
+  <div class="cards" aria-label="구독자 요약">
+    <div class="card"><span>전체 구독자</span><b id="stat-total">—</b></div>
+    <div class="card"><span>오늘 (KST)</span><b id="stat-today">—</b></div>
+    <div class="card"><span>최근 7일</span><b id="stat-week">—</b></div>
+    <div class="card"><span>최근 30일</span><b id="stat-month">—</b></div>
+  </div>
+
+  <div class="board-head">
+    <h2>최신 구독자</h2>
+    <div class="toolbar">
+      <button type="button" id="reload">새로고침</button>
+      <a href="/api/admin/subscribe?format=csv" download>CSV 내려받기</a>
+    </div>
+  </div>
+  <p id="status" class="status" role="status" aria-live="polite">구독자 집계를 불러오고 있습니다.</p>
+  <table aria-labelledby="list-title">
+    <thead><tr><th>이메일</th><th>구독일(KST)</th><th>동의 시각(KST)</th><th>유입 경로</th></tr></thead>
+    <tbody id="subscriber-rows"></tbody>
+  </table>
+  <p id="empty" class="empty" hidden>아직 구독자가 없습니다. 홈페이지에서 첫 구독이 접수되면 여기에 표시됩니다.</p>
+
+  <h2 class="section-title">최근 14일 일별 신규 구독</h2>
+  <table>
+    <thead><tr><th>날짜(KST)</th><th class="num">신규 구독자</th></tr></thead>
+    <tbody id="daily-rows"></tbody>
+  </table>
+  <p id="daily-empty" class="empty" hidden>최근 14일 동안의 신규 구독이 없습니다.</p>
+
+  <footer class="site-foot">© 2026 Stargate Corporation · 관리자 API: <code>GET /api/admin/subscribe</code> · <code>GET /api/admin/subscribe?format=csv</code></footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  if (location.hostname === 'stargateedu.co.kr' || location.hostname === 'www.stargateedu.co.kr') {
+    location.replace('https://stargate.stargate8225.workers.dev/admin/subscribers/' + location.hash);
+    return;
+  }
+  var statusEl = document.getElementById('status');
+  var tbody = document.getElementById('subscriber-rows');
+  var dailyBody = document.getElementById('daily-rows');
+  var empty = document.getElementById('empty');
+  var dailyEmpty = document.getElementById('daily-empty');
+
+  function kst(value) {
+    var time = Date.parse(value);
+    if (!isFinite(time)) return '';
+    var d = new Date(time + 9 * 3600000);
+    function pad(n) { return String(n).padStart(2, '0'); }
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) + ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+  }
+  function setStat(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = typeof value === 'number' ? value.toLocaleString('ko-KR') : '—';
+  }
+  function cell(row, text, className) {
+    var td = document.createElement('td');
+    if (className) td.className = className;
+    td.textContent = text;
+    row.appendChild(td);
+    return td;
+  }
+  function render(report) {
+    setStat('stat-total', report.total);
+    setStat('stat-today', report.today);
+    setStat('stat-week', report.last7days);
+    setStat('stat-month', report.last30days);
+    tbody.textContent = '';
+    var rows = Array.isArray(report.subscribers) ? report.subscribers : [];
+    for (var i = 0; i < rows.length; i += 1) {
+      var tr = document.createElement('tr');
+      cell(tr, rows[i].email);
+      cell(tr, kst(rows[i].created_at));
+      cell(tr, kst(rows[i].consent_at));
+      cell(tr, rows[i].source || '—');
+      tbody.appendChild(tr);
+    }
+    empty.hidden = rows.length > 0;
+    dailyBody.textContent = '';
+    var daily = Array.isArray(report.daily) ? report.daily : [];
+    for (var j = 0; j < daily.length; j += 1) {
+      var drow = document.createElement('tr');
+      cell(drow, daily[j].date);
+      cell(drow, String(daily[j].count), 'num');
+      dailyBody.appendChild(drow);
+    }
+    dailyEmpty.hidden = daily.length > 0;
+    statusEl.className = 'status';
+    statusEl.textContent = report.updated_at
+      ? '마지막 구독 갱신: ' + kst(report.updated_at) + ' (KST) · 전체 ' + report.total.toLocaleString('ko-KR') + '명'
+      : '아직 구독자가 없습니다.';
+  }
+  function load() {
+    statusEl.className = 'status';
+    statusEl.textContent = '구독자 집계를 불러오고 있습니다.';
+    fetch('/api/admin/subscribe?limit=200', { cache: 'no-store' }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        if (!response.ok) throw new Error((data && data.error) || '구독자 집계를 불러오지 못했습니다.');
+        return data;
+      });
+    }).then(render).catch(function (error) {
+      statusEl.className = 'status error';
+      statusEl.textContent = (error && error.message) || '구독자 집계를 불러오지 못했습니다.';
+    });
+  }
+  document.getElementById('reload').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

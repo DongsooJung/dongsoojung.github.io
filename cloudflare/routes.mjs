@@ -8,6 +8,7 @@ import { handleInquiry } from './inquiries.mjs';
 import { handlePhoneConsult } from './phone-consult.mjs';
 import { handleFirebaseAuth } from './firebase-auth.mjs';
 import { handleBlogVisitors } from './blog-visitors.mjs';
+import { handleSubscribe } from './subscribe.mjs';
 
 export const PUBLIC_ORIGINS = new Set(['https://stargateedu.co.kr','https://www.stargateedu.co.kr','https://www.stargatekorea.net','https://stargatelearn.com','https://www.stargatelearn.com','https://stargate.stargate8225.workers.dev']);
 const ALERT_ORIGINS = new Set(['https://stargateedu.co.kr','https://www.stargateedu.co.kr','https://www.stargatekorea.net']);
@@ -97,6 +98,7 @@ export async function handleRequest(request,env,options = {}) {
     if (path === '/api/admin/board' || path.startsWith('/api/admin/board/')) return handleBoard(request,env,{admin:true,...options.board});
     if (path === '/api/admin/inquiries' || path.startsWith('/api/admin/inquiries/')) return handleInquiry(request,env,{admin:true,...options.inquiry});
     if (path === '/api/admin/phone-consult' || path.startsWith('/api/admin/phone-consult/')) return handlePhoneConsult(request,env,{admin:true,...options.phoneConsult});
+    if (path === '/api/admin/subscribe' || path.startsWith('/api/admin/subscribe/')) return handleSubscribe(request,env,{admin:true,...options.subscribe});
     const method = guardedPath.startsWith('/api/admin/analytics/') ? guardedPath.slice('/api/admin/analytics/'.length) : '';
     if (!adminMethods.has(method)) return json({error:'Unknown analytics method'},404);
     if (request.method !== 'POST') return json({error:'Use POST for analytics'},405);
@@ -106,6 +108,7 @@ export async function handleRequest(request,env,options = {}) {
   if (path === '/api/board' || path.startsWith('/api/board/')) return handleBoard(request,env,options.board);
   if (path === '/api/inquiries' || path.startsWith('/api/inquiries/')) return handleInquiry(request,env,options.inquiry);
   if (path === '/api/phone-consult' || path.startsWith('/api/phone-consult/')) return handlePhoneConsult(request,env,options.phoneConsult);
+  if (path === '/api/subscribe' || path.startsWith('/api/subscribe/')) return handleSubscribe(request,env,options.subscribe);
   if (path.startsWith('/api/dashboards/')) {
     const origin = request.headers.get('origin'), name = path.slice('/api/dashboards/'.length);
     if (!allowedRequest(request)) return cors(json({error:'Cross-origin request rejected'},403),origin);

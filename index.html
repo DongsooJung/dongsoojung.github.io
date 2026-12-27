@@ -352,6 +352,47 @@ h1,h2,h3{margin:0}
 .site-footer{padding-bottom:86px}
 @media print{.quick-fab{display:none}}
 
+/* ── Newsletter subscribe ─────────────────────────────────── */
+.subscribe-band{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:48px;row-gap:26px;align-items:start;margin-top:56px;padding:28px 30px 30px;border:1px solid var(--rule);background:var(--paper)}
+.subscribe-kicker{margin-bottom:10px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+.subscribe-band h2{margin-bottom:12px;font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.32;letter-spacing:-.02em}
+.subscribe-lead{max-width:36em;font-size:13.5px;line-height:1.75;color:var(--sub)}
+.subscribe-count{display:inline-block;margin-top:16px;padding:5px 11px;border:1px solid var(--hair);background:var(--wash);font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+.subscribe-count.is-live{border-color:var(--rule)}
+.subscribe-form{display:grid;gap:13px}
+.subscribe-form[hidden],.subscribe-success[hidden]{display:none!important}
+.subscribe-row{display:flex;gap:10px;align-items:flex-end}
+.subscribe-field{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.subscribe-field input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid var(--hair);border-radius:0;background:var(--paper);color:var(--ink);font:400 15px/1.4 var(--sans);letter-spacing:-.01em;appearance:none;-webkit-appearance:none}
+.subscribe-field input::placeholder{color:#8b8b8b}
+.subscribe-field input:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.subscribe-submit{flex:none;min-height:48px;padding:0 22px;cursor:pointer;background:var(--ink);color:var(--paper);font-family:var(--sans)}
+.subscribe-submit:hover{background:var(--paper);color:var(--ink)}
+.subscribe-submit[disabled]{opacity:.5;cursor:not-allowed}
+.subscribe-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.subscribe-check{display:flex;align-items:flex-start;gap:8px;padding-top:12px;border-top:1px solid var(--hair);font-size:13px;line-height:1.6;color:var(--sub);cursor:pointer}
+.subscribe-check input{flex:none;width:16px;height:16px;margin:3px 0 0;accent-color:var(--ink)}
+.subscribe-check a{font-weight:600;border-bottom:1px solid var(--ink)}
+.subscribe-privacy{font-size:12.5px;line-height:1.7;color:var(--muted)}
+.subscribe-privacy summary{width:max-content;cursor:pointer;font-weight:600;color:var(--ink)}
+.subscribe-privacy ul{display:grid;gap:2px;margin-top:8px;padding-left:16px;list-style:disc}
+.subscribe-status{font-size:13px;font-weight:600;line-height:1.6;color:var(--ink)}
+.subscribe-status.error{color:#9c3344}
+.subscribe-success{padding:20px 22px;border:1px solid var(--rule);background:var(--wash)}
+.subscribe-success-kicker{margin-bottom:6px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+.subscribe-success-title{margin-bottom:8px;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.015em}
+.subscribe-success-note{margin-bottom:16px;font-size:13.5px;line-height:1.7;color:var(--sub)}
+.subscribe-again{cursor:pointer;background:none;border:0;border-bottom:1px solid var(--ink);padding:3px 0;font-family:var(--sans);font-size:13.5px;font-weight:600}
+@media (max-width:920px){
+  .subscribe-band{grid-template-columns:minmax(0,1fr);row-gap:22px;padding:24px 24px 26px}
+}
+@media (max-width:760px){
+  .subscribe-band{margin-top:38px;padding:22px 18px 24px}
+  .subscribe-band h2{font-size:23px}
+  .subscribe-row{flex-direction:column;align-items:stretch;gap:12px}
+  .subscribe-submit{width:100%}
+}
+
 /* ── Footer ───────────────────────────────────────────────── */
 .site-footer{margin-top:76px;border-top:1px solid var(--rule);padding:34px 0 30px;color:var(--sub);font-size:12px;line-height:1.8}
 .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--hair)}
@@ -508,6 +549,7 @@ h1,h2,h3{margin:0}
       <a href="https://stargateedu.co.kr/strategy/">전략</a>
       <a href="#publications">출판</a>
       <a href="#pickle">피클</a>
+      <a href="#subscribe">구독</a>
       <a href="#customer-care">상담</a>
     </nav>
     <a class="lang" href="https://stargateedu.co.kr/en/" hreflang="en" lang="en">EN</a>
@@ -586,6 +628,42 @@ h1,h2,h3{margin:0}
       <li><a href="https://stargateedu.co.kr/quiz/"><span class="n-date">매일<small>자정 갱신</small></span><span class="n-kind">DAILY</span><span class="n-body"><b>오늘의 사고력 퀴즈 3문제</b><small>매일 자정에 바뀌는 규칙·논리·알고리즘 문제</small></span><span class="n-go">도전 →</span></a></li>
       <li><a href="https://play.google.com/store/apps/details?id=kr.co.stargateedu.twa&amp;referrer=utm_source%3Dwww%26utm_medium%3Dhero_banner" target="_blank" rel="noopener noreferrer"><span class="n-date">—</span><span class="n-kind">NEW</span><span class="n-body"><b>스타게이트 앱 출시</b><small>KOI 학습 안내·수학 데모·1:1 상담을 앱으로</small></span><span class="n-go">설치 →</span></a></li>
     </ul>
+  </section>
+
+  <section class="subscribe-band" id="subscribe" aria-labelledby="subscribe-title">
+    <div class="subscribe-copy">
+      <p class="subscribe-kicker">NEWSLETTER · EMAIL BRIEF</p>
+      <h2 id="subscribe-title">새 글과 데이터 소식을<br>이메일로 받아보세요</h2>
+      <p class="subscribe-lead">스타게이트에듀의 연구 대시보드 업데이트, KOI·알고리즘 수업 소식, 새로 올라온 글과 자료를 한 달에 한두 번 정리해 보내드립니다.</p>
+      <p class="subscribe-count" id="subscribe-count" role="status" aria-live="polite">함께 받아보세요</p>
+    </div>
+    <form id="subscribe-form" class="subscribe-form" novalidate aria-label="이메일 뉴스레터 구독 신청">
+      <div class="subscribe-row">
+        <label class="subscribe-field" for="subscribe-email">이메일 주소
+          <input id="subscribe-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="name@example.com">
+        </label>
+        <button type="submit" id="subscribe-submit" class="btn subscribe-submit">구독하기 →</button>
+      </div>
+      <input type="text" id="subscribe-website" name="website" class="subscribe-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="subscribe-check"><input type="checkbox" id="subscribe-consent" name="consent" required> <span>개인정보 수집·이용(이메일 주소, 구독 소식 발송)에 동의합니다. (<a href="https://stargateedu.co.kr/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>)</span></label>
+      <details class="subscribe-privacy">
+        <summary>개인정보 수집·이용 안내 보기</summary>
+        <ul>
+          <li>수집 항목: 이메일 주소, 구독 경로, 동의 시각</li>
+          <li>수집 목적: 스타게이트에듀 새 글·자료·수업 소식(뉴스레터) 발송</li>
+          <li>보관 기간: 구독 해지 요청 시까지 (요청 후 지체 없이 삭제)</li>
+          <li>동의를 거부할 수 있으며, 거부 시 구독 신청이 제한됩니다. 해지·삭제는 support@stargateedu.co.kr로 요청하실 수 있습니다.</li>
+          <li>이메일 주소는 제3자에게 판매하거나 제공하지 않습니다.</li>
+        </ul>
+      </details>
+      <p id="subscribe-status" class="subscribe-status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="subscribe-success" class="subscribe-success" hidden>
+      <p class="subscribe-success-kicker">SUBSCRIBED</p>
+      <p class="subscribe-success-title" id="subscribe-success-title"></p>
+      <p class="subscribe-success-note" id="subscribe-success-note"></p>
+      <button type="button" class="subscribe-again" id="subscribe-again">다른 이메일로 구독하기</button>
+    </div>
   </section>
 
   <section class="sec" id="programs" aria-labelledby="programs-title">
@@ -1129,7 +1207,7 @@ h1,h2,h3{margin:0}
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-brand">STARGATE EDU<span>주식회사 별의문 · 스타게이트에듀</span></div>
-        <nav class="footer-nav" aria-label="바닥글 링크"><a href="https://stargateedu.co.kr/">stargateedu.co.kr</a><a href="https://github.com/DongsooJung" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://play.google.com/store/apps/details?id=kr.co.stargateedu.twa" target="_blank" rel="noopener noreferrer">앱 설치(Google Play)</a><a href="https://apps.apple.com/kr/app/id6846329888" target="_blank" rel="noopener noreferrer">App Store(iOS)</a><a href="mailto:support@stargateedu.co.kr">support@stargateedu.co.kr</a><a href="https://stargateedu.co.kr/privacy.html">개인정보처리방침</a><a href="https://stargateedu.co.kr/terms/">이용약관</a><a href="https://stargateedu.co.kr/refund-policy/">환불정책</a><a href="https://stargateedu.co.kr/callback/">대표와의 전화상담</a><a href="https://stargateedu.co.kr/consult/">상담 문의</a><a href="https://stargateedu.co.kr/inquiry/">1:1 문의 게시판</a><a href="https://stargateedu.co.kr/visitors/">방문자 통계</a><a href="https://www.stargatekorea.net/" target="_blank" rel="noopener noreferrer">Stargate Korea</a><a href="https://stargatelearn.com/" target="_blank" rel="noopener noreferrer">Stargate Learn</a></nav>
+        <nav class="footer-nav" aria-label="바닥글 링크"><a href="https://stargateedu.co.kr/">stargateedu.co.kr</a><a href="https://github.com/DongsooJung" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://play.google.com/store/apps/details?id=kr.co.stargateedu.twa" target="_blank" rel="noopener noreferrer">앱 설치(Google Play)</a><a href="https://apps.apple.com/kr/app/id6846329888" target="_blank" rel="noopener noreferrer">App Store(iOS)</a><a href="mailto:support@stargateedu.co.kr">support@stargateedu.co.kr</a><a href="https://stargateedu.co.kr/#subscribe">뉴스레터 구독</a><a href="https://stargateedu.co.kr/privacy.html">개인정보처리방침</a><a href="https://stargateedu.co.kr/terms/">이용약관</a><a href="https://stargateedu.co.kr/refund-policy/">환불정책</a><a href="https://stargateedu.co.kr/callback/">대표와의 전화상담</a><a href="https://stargateedu.co.kr/consult/">상담 문의</a><a href="https://stargateedu.co.kr/inquiry/">1:1 문의 게시판</a><a href="https://stargateedu.co.kr/visitors/">방문자 통계</a><a href="https://www.stargatekorea.net/" target="_blank" rel="noopener noreferrer">Stargate Korea</a><a href="https://stargatelearn.com/" target="_blank" rel="noopener noreferrer">Stargate Learn</a></nav>
       </div>
       <div class="footer-index" aria-label="사이트 색인"><span class="dir-label">SITE INDEX</span><a href="https://stargateedu.co.kr/membership/">멤버십</a><a href="https://stargateedu.co.kr/unlisted-stocks/">비상장주식</a><a href="https://stargateedu.co.kr/board/">게시판</a><a href="https://stargateedu.co.kr/inquiry/">1:1 문의</a><a href="https://stargateedu.co.kr/global/">GLOBAL</a><a href="https://stargateedu.co.kr/aphorisms.html">오늘의 격언</a><a href="https://stargateedu.co.kr/en/">English</a><a href="https://stargateedu.co.kr/">한국어</a><a href="https://stargateedu.co.kr/work-log/">작업 로그 v0.0.3</a></div>
       <p class="business-info">상호 : 주식회사 별의문 · 대표자명 : 정동수 · 사업자등록번호 : 848-86-03835 · 통신판매업신고번호 : 2025-서울강남-05246호 · 주소 : 서울시 강남구 강남대로112길 47, 2층 · 전화 : 070-8027-8225 · 개인정보보호책임자 : 정동수(대표이사) · 이메일 : support@stargateedu.co.kr</p>
@@ -1150,6 +1228,7 @@ h1,h2,h3{margin:0}
   <button type="button" class="quick-fab-button" id="quick-fab-button" aria-expanded="false" aria-controls="quick-fab-menu">문의 · 상담</button>
 </div>
 <script src="/assets/quick-inquiry.js?v=20261220-quick-1" defer></script>
+<script src="/assets/subscribe.js?v=20261227-subscribe-1" defer></script>
 <script>
 (function(){
   var statusEl = document.getElementById('invite-status');
