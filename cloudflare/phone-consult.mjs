@@ -9,6 +9,10 @@ export const CONSULT_TOPICS = ['수업·수강 상담', 'KOI·정보올림피아
 export const CONSULT_SLOTS = ['10:00-12:00', '12:00-14:00', '14:00-16:00', '16:00-18:00', '18:00-20:00', '아무 때나'];
 export const DEFAULT_NOTIFY_PHONE = '01042668224'; // 대표 전화상담 접수 알림 수신 번호(대표 휴대폰)
 export const DEFAULT_SENDER = '01095878225'; // 솔라피 활성 발신번호
+// 2026-12-17에 만료된 번호. 대표 수신번호(to)로는 쓰지만 발신번호(from)로는 절대 쓰지 않는다.
+export const EXPIRED_SENDERS = Object.freeze(['01042668224']);
+const SOLAPI_SEND_PATH = '/messages/v4/send-many/detail';
+const RELAY_TIMEOUT_MS = 25000;
 
 const TOPICS = new Set(CONSULT_TOPICS);
 const SLOTS = new Set(CONSULT_SLOTS);
@@ -209,8 +213,44 @@ function adminConsult(doc) {
 
 /* ---------------------------------------------------------------- 솔라피 알림 */
 
+export function resolveConsultSender(env) {
+  let sender = normalizePhone(env.PHONE_CONSULT_SENDER || env.SOLAPI_SENDER_NUMBER || DEFAULT_SENDER);
+  if (EXPIRED_SENDERS.includes(sender)) {
+    console.warn('Phone consult sender is the expired number; using the active sender instead');
+    sender = DEFAULT_SENDER;
+  }
+  return sender;
+}
+
+// 솔라피 2026-11 문자 전송자격인증제로 API Key 호출은 고정 공인 IP에서만 허용된다.
+// SOLAPI_RELAY_URL·SOLAPI_RELAY_TOKEN이 설정되면 고정 IP 중계 서버(server/sms/relay-server.mjs)로
+// 발송을 넘기고, SOLAPI_RELAY_URL이 비어 있으면 기존처럼 api.solapi.com을 직접 호출한다.
+export function relayConfig(env) {
+  const url = String(env.SOLAPI_RELAY_URL || '').trim();
+  const token = String(env.SOLAPI_RELAY_TOKEN || '').trim();
+  if (!url) return { url: '', token: '', invalid: '' };
+  if (!token) return { url: '', token: '', invalid: 'missing_token' };
+  let parsed;
+  try { parsed = new URL(url); } catch { return { url: '', token: '', invalid: 'invalid_url' }; }
+  const local = parsed.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(parsed.hostname);
+  if (parsed.protocol !== 'https:' && !local) return { url: '', token: '', invalid: 'insecure_url' };
+  return { url: parsed.toString(), token, invalid: '' };
+}
+
+export function notificationMode(env) {
+  const relay = relayConfig(env);
+  if (relay.invalid) return 'invalid';
+  if (relay.url) return 'relay';
+  return env.SOLAPI_API_KEY && env.SOLAPI_API_SECRET ? 'direct' : 'none';
+}
+
+export function notificationReady(env) {
+  const mode = notificationMode(env);
+  return mode === 'relay' || mode === 'direct';
+}
+
 export function buildConsultMessages(data, number, env) {
-  const sender = normalizePhone(env.PHONE_CONSULT_SENDER || env.SOLAPI_SENDER_NUMBER || DEFAULT_SENDER);
+  const sender = resolveConsultSender(env);
   const notifyPhone = normalizePhone(env.PHONE_CONSULT_NOTIFY_PHONE || DEFAULT_NOTIFY_PHONE);
   const when = `${koreanDateLabel(data.preferredDate)} ${slotLabel(data.preferredSlot)}`;
   const lines = [
@@ -236,13 +276,41 @@ export function buildConsultMessages(data, number, env) {
   return messages;
 }
 
+async function sendViaRelay(relay, messages, fetchFn) {
+  const response = await fetchFn(relay.url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${relay.token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ timestamp: new Date().toISOString(), strict: true, allowDuplicates: false, showMessageList: true, messages }),
+    signal: AbortSignal.timeout(RELAY_TIMEOUT_MS)
+  });
+  let data = {};
+  try { data = await response.json(); } catch { data = {}; }
+  if (!response.ok) {
+    const reason = [data?.errorMessage, data?.error].find(value => typeof value === 'string' && value.trim());
+    throw new Error(String(reason || `고정 IP 중계 서버가 발송을 거절했습니다(HTTP ${response.status}).`).slice(0, 200));
+  }
+  return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+}
+
 async function notifyConsult(env, data, number, fetchFn) {
-  if (!env.SOLAPI_API_KEY || !env.SOLAPI_API_SECRET) {
+  const mode = notificationMode(env);
+  if (mode === 'none') {
     return { status: 'not_configured', sent: false, accepted: 0, failed: 0, groupId: '', error: '' };
   }
   const messages = buildConsultMessages(data, number, env);
   try {
-    const result = await solapi(env, '/messages/v4/send-many/detail', { messages, strict: true, allowDuplicates: false, showMessageList: true }, fetchFn);
+    let result;
+    if (mode === 'invalid') {
+      const invalid = relayConfig(env).invalid;
+      throw new Error(invalid === 'missing_token'
+        ? 'SOLAPI_RELAY_TOKEN이 없어 고정 IP 중계로 보낼 수 없습니다.'
+        : 'SOLAPI_RELAY_URL은 https 주소여야 합니다.');
+    }
+    if (mode === 'relay') {
+      result = await sendViaRelay(relayConfig(env), messages, fetchFn);
+    } else {
+      result = await solapi(env, SOLAPI_SEND_PATH, { messages, strict: true, allowDuplicates: false, showMessageList: true }, fetchFn);
+    }
     const failedList = Array.isArray(result.failedMessageList) ? result.failedMessageList : [];
     const failed = failedList.length;
     const accepted = messages.length - failed;
@@ -253,8 +321,9 @@ async function notifyConsult(env, data, number, fetchFn) {
     }
     return { status: 'failed', sent: false, accepted: 0, failed, groupId, error: String(failedList[0]?.statusMessage || '발송 거절').slice(0, 200) };
   } catch (error) {
-    let detail = String(error?.message || '솔라피 연결 실패').slice(0, 200);
-    for (const secret of [env.SOLAPI_API_KEY, env.SOLAPI_API_SECRET]) if (secret) detail = detail.replaceAll(secret, '[비공개]');
+    const fallback = mode === 'relay' ? '고정 IP 중계 서버 연결 실패' : '솔라피 연결 실패';
+    let detail = String(error?.message || fallback).slice(0, 200);
+    for (const secret of [env.SOLAPI_API_KEY, env.SOLAPI_API_SECRET, env.SOLAPI_RELAY_TOKEN]) if (secret) detail = detail.replaceAll(secret, '[비공개]');
     return { status: 'failed', sent: false, accepted: 0, failed: messages.length, groupId: '', error: detail };
   }
 }
@@ -401,7 +470,7 @@ export async function handlePhoneConsult(request, env, { admin = false, fetchFn 
       return respond({
         ready: phoneConsultReady(env),
         turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
-        notificationConfigured: Boolean(env.SOLAPI_API_KEY && env.SOLAPI_API_SECRET)
+        notificationConfigured: notificationReady(env)
       });
     }
     if (!phoneConsultReady(env)) fail(503, '전화상담 연결을 준비하고 있습니다. 잠시 후 다시 방문해 주세요.');
