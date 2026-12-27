@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>투자·IR | STARGATE EDU</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#162840;font:1rem/1.65 system-ui,sans-serif;word-break:keep-all}header,main,footer{max-width:840px;margin:auto;padding:1.25rem}header{border-bottom:1px solid #c8d2db}a{color:#174c83}header a{font-weight:750;text-decoration:none}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.18;max-width:18em}section{margin:2rem 0}fieldset{background:white;border:1px solid #becddb;border-radius:12px;padding:1.25rem}label{display:block;margin-top:1rem;font-weight:650}select,input,textarea,button{font:inherit;padding:.6rem;border:1px solid #748599;border-radius:6px;max-width:100%}select,input,textarea{display:block;width:100%;background:white}input[type=checkbox]{display:inline;width:auto}nav{display:flex;flex-wrap:wrap;gap:.75rem}nav a{background:#173955;color:white;border-radius:6px;text-decoration:none;padding:.6rem 1rem}button{margin-top:1rem}output{display:block;color:#8c2017}a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d09313}
+</style></head><body>
+<header><a href="/">STARGATE EDU</a>　/　투자·IR</header><main>
+<h1>스타게이트 에듀와 함께할 투자 파트너를 찾습니다</h1>
+<p>주식회사 별의문은 수학·정보 영재교육 콘텐츠를 교재와 디지털 서비스로 개발합니다.</p>
+<p><strong>접수 준비 중입니다.</strong> 아래에서 문의 양식을 미리 볼 수 있습니다. 입력 내용은 저장하거나 전송하지 않습니다.</p>
+<nav aria-label="투자 문의 선택"><a href="#meeting">IR 미팅 요청</a><a href="#materials">IR 자료 요청</a><a href="#proposal">투자제안서 제출</a></nav>
+<section><h2>교육 사업</h2><p><a href="/koi-coach/">KOI 코칭</a>은 정보올림피아드를 준비하는 학생에게 알고리즘 문제 풀이와 대회 준비를 지도합니다.</p></section>
+<section id="request"><h2>투자 문의 미리보기</h2><fieldset><legend>담당자 및 문의 정보</legend>
+<label for="kind">문의 유형</label><select id="kind"><option value="meeting">IR 미팅 요청</option><option value="materials">IR 자료 요청</option><option value="proposal">투자제안서 제출</option></select>
+<label>기관명 (필수)<input required autocomplete="off"></label><label>담당자명 (필수)<input required autocomplete="off"></label><label>회신 이메일 (필수)<input type="email" required autocomplete="off"></label>
+<label>연락처 (선택)<input type="tel"></label><label>추가 메시지 (선택)<textarea rows="3"></textarea></label>
+<div id="documents" hidden><p>PDF 파일과 비공개 HTTPS 문서 링크 중 하나를 선택해 주세요.</p><label>제출 방식<select id="method"><option value="file">PDF 파일</option><option value="link">문서 링크</option></select></label>
+<label id="file-field">PDF 파일 (최대 10MB)<input id="pdf" type="file" accept=".pdf,application/pdf"></label><label id="link-field" hidden>비공개 문서 링크<input id="url" type="url" pattern="https://.+" placeholder="https://"></label><output id="error" aria-live="polite"></output></div>
+<p>공식 접수 개시 시 투자 문의의 개인정보 수집 항목과 보유기간을 이곳에 안내합니다.</p><button disabled id="submit">미팅 요청하기</button></fieldset></section>
+</main><footer><a href="/">홈페이지</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+const actions = {meeting:'미팅 요청하기', materials:'IR 자료 요청하기', proposal:'제안서 제출하기'};
+const kind = byId('kind');
+function render() {
+  byId('documents').hidden = kind.value !== 'proposal';
+  const useFile = byId('method').value === 'file';
+  byId('file-field').hidden = !useFile;
+  byId('link-field').hidden = useFile;
+  byId('submit').textContent = actions[kind.value];
+}
+function selectFromHash() {
+  const value = location.hash.slice(1);
+  if (!Object.hasOwn(actions,value)) return;
+  kind.value = value;
+  render();
+  kind.focus();
+}
+kind.addEventListener('change',() => {history.replaceState(null,'','#'+kind.value);render()});
+byId('method').addEventListener('change',render);
+byId('pdf').addEventListener('change',event => {
+  const file = event.target.files[0];
+  byId('error').textContent = '';
+  if (file && (!/\.pdf$/i.test(file.name) || file.size > 10000000)) {
+    event.target.value = '';
+    byId('error').textContent = '10MB 이하의 PDF를 선택해 주세요.';
+  }
+});
+document.querySelector('nav').addEventListener('click',event => {if(event.target.hash===location.hash) selectFromHash()});
+window.addEventListener('hashchange',selectFromHash);
+render();selectFromHash();
+</script></body></html>
