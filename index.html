@@ -27,6 +27,7 @@
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/gyeonggi/gyeonggi-font.css?v=20261227">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -58,8 +59,9 @@
   --rule:#111111;
   --hair:#D4D4D4;
   --wash:#F5F5F5;
-  --sans:"Noto Sans KR","Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
-  --serif:"Noto Serif KR","Noto Serif CJK KR","AppleMyungjo","Nanum Myeongjo","Batang",Georgia,"Times New Roman",serif;
+  /* 서체: 경기천년체(경기도 서체, 공공누리 제1유형) — 제목·내비·버튼·본문 GyeonggiTitle, 모노 라벨은 기존 모노 스택 유지 */
+  --sans:"GyeonggiTitle","Pretendard",system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --serif:"GyeonggiTitle","Pretendard",system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --mono:"IBM Plex Mono","Noto Sans Mono CJK KR","SFMono-Regular",Menlo,Consolas,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -1136,6 +1138,7 @@ h1,h2,h3{margin:0}
       <div class="footer-bottom">
         <span>© 2026 Stargate Corporation</span>
         <span>STARGATE EDU · 2026</span>
+        <span>서체: <a href="https://www.gg.go.kr/contents/contents.do?ciIdx=679&menuId=2457" target="_blank" rel="noopener noreferrer">경기도 서체(경기천년체)</a> · 공공누리 제1유형</span>
       </div>
     </div>
   </footer>
