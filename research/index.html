@@ -1058,7 +1058,21 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
         var query=input?input.value.trim():'';
         block.hidden=!((filter==='all'||filter==='education')&&!query);
       };
-      document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-filter]'))setTimeout(sync,0);});
+      /* #academy-usaco 링크를 누르면 다른 필터·검색을 풀고 블록을 보여준 뒤 이동합니다. */
+      var reveal=function(){
+        var active=document.querySelector('[data-filter].active');
+        if(active&&active.getAttribute('data-filter')!=='all'){
+          var all=document.querySelector('[data-filter="all"]');if(all)all.click();
+        }
+        if(input&&input.value){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
+        block.hidden=false;
+        block.scrollIntoView({block:'start'});
+      };
+      document.addEventListener('click',function(e){
+        if(e.target.closest&&e.target.closest('a[href="#academy-usaco"]')){reveal();return;}
+        if(e.target.closest&&e.target.closest('[data-filter]'))setTimeout(sync,0);
+      });
+      window.addEventListener('hashchange',function(){if(location.hash==='#academy-usaco')reveal();});
       if(input)input.addEventListener('input',sync);
       sync();
     })();
