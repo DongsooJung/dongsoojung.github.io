@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));m
 .vision-banner .vision-label:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--gold);box-shadow:0 0 14px rgba(255,209,102,.55)}
 .vision-banner .vision-text{flex:1 1 auto;min-width:0;margin:0;font-size:clamp(19px,2.2vw,26px);line-height:1.3;font-weight:850;letter-spacing:-.035em;color:var(--text)}
 .vision-banner .vision-date{margin-left:auto;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;font-weight:800;white-space:nowrap}
+.vision-banner .vision-bottleneck{padding:5px 11px;border:1px solid rgba(255,107,107,.38);border-radius:999px;background:rgba(255,107,107,.08);color:#ffb3b3;font-size:12px;font-weight:800;white-space:nowrap}
 @media(max-width:720px){.vision-banner{gap:8px 12px;padding:14px 16px;margin-bottom:16px}.vision-banner .vision-text{order:3;flex-basis:100%;font-size:clamp(20px,5.2vw,25px)}}
 .quote{text-align:center;max-width:1000px;position:relative;z-index:1}.quote p{font-size:clamp(31px,5.4vw,70px);line-height:1.32;letter-spacing:-.045em;font-weight:850;margin:0;text-wrap:balance}.quote .original{margin:18px auto 0;max-width:760px;font-size:clamp(14px,1.8vw,19px);line-height:1.5;font-weight:400;letter-spacing:0;color:var(--muted)}.quote .original[hidden]{display:none}.quote .author{margin-top:34px;color:var(--gold);font-size:clamp(16px,2vw,21px);font-weight:800}.quote .context{margin-top:8px;color:var(--muted);font-size:13px}.quote .source{display:inline-block;margin-top:13px;color:var(--cyan);text-decoration:underline;text-underline-offset:4px;font-size:13px;font-weight:700}.quote .source:hover,.quote .source:focus-visible{color:#fff}.quote .source[hidden]{display:none}
 .controls{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}.buttons,.tools{display:flex;gap:8px}.btn{min-width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#0a1728;color:var(--text);font:inherit;font-weight:800;cursor:pointer}.btn:hover,.btn:focus-visible{border-color:var(--cyan);outline:none}.btn.primary{background:var(--cyan);color:#021018;border-color:var(--cyan)}.progress{height:5px;background:#13243a;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:99px}
@@ -50,6 +51,7 @@ footer{padding:18px 0 30px;display:flex;justify-content:space-between;color:var(
 <section class="vision-banner" aria-label="대표 비전">
 <span class="vision-label">대표 비전</span>
 <p class="vision-text">데이터센터를 짓겠다.</p>
+<span class="vision-bottleneck">핵심 병목 · 매너리즘</span>
 <span class="vision-date">2026-12-27 확정</span>
 </section>
 <div class="eyebrow"><i class="pulse"></i> LIVE MAXIM BOARD</div>
