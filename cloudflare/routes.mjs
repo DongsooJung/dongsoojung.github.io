@@ -14,8 +14,9 @@ const ALERT_ORIGINS = new Set(['https://stargateedu.co.kr','https://www.stargate
 // Sites that send only the daily visit record (no page_view usage events). Listing a site
 // that also sends page_view events would count one browser twice.
 export const VISIT_ALERT_ORIGINS = new Set(['https://www.stargatekorea.net','https://stargatelearn.com','https://www.stargatelearn.com']);
-const publicMethods = new Set(['get_site_region_summary','record_site_visit','record_site_usage_event','get_site_button_click_counts','get_site_visit_stats','get_site_visit_summary','get_site_visit_daily','get_site_usage_summary']);
-const adminMethods = new Set(['get_site_region_stats','get_site_visit_stats','get_site_usage_stats']);
+const surveyOrigins = new Set(['https://stargateedu.co.kr','https://www.stargateedu.co.kr','https://stargate.stargate8225.workers.dev']);
+const publicMethods = new Set(['get_site_region_summary','record_site_visit','record_site_usage_event','get_site_button_click_counts','get_site_visit_stats','get_site_visit_summary','get_site_visit_daily','get_site_usage_summary','record_visit_purpose']);
+const adminMethods = new Set(['get_site_region_stats','get_site_visit_stats','get_site_usage_stats','get_visit_purpose_counts']);
 const dashboardNames = new Set(['exchange-rate','trade','urban']);
 
 function json(value, status = 200) {
@@ -138,13 +139,20 @@ export async function handleRequest(request,env,options = {}) {
   }
   const origin = request.headers.get('origin');
   if (!publicMethods.has(method)) return cors(json({error:'Unknown analytics method'},404),origin);
-  if (!allowedRequest(request)) return cors(json({error:'Cross-origin request rejected'},403),origin);
+  const survey = method === 'record_visit_purpose';
+  const permitted = survey && origin ? origin === url.origin || surveyOrigins.has(origin) : allowedRequest(request);
+  if (!permitted) {
+    return cors(json({error:'Cross-origin request rejected'},403),origin);
+  }
   if (request.method === 'OPTIONS') return cors(preflight(request,'POST'),origin);
   if (request.method !== 'POST') return cors(json({error:'Use POST for analytics'},405),origin);
   try {
     // Legacy public visit requests intentionally receive only the summary.
     const internalMethod = method === 'get_site_visit_stats' ? 'get_site_visit_summary' : method;
     const payload = validatePayload(internalMethod,await readPayload(request));
+    if (survey) {
+      return cors(json(await object(env).analytics(internalMethod,payload)),origin);
+    }
     const notify=(internalMethod==='record_site_usage_event'&&ALERT_ORIGINS.has(origin))||(internalMethod==='record_site_visit'&&VISIT_ALERT_ORIGINS.has(origin));
     const geo=coarseRegion(request.cf);
     const result=await object(env,origin).analytics(internalMethod,payload,notify,geo,notify?origin:undefined);
