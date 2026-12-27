@@ -4,12 +4,22 @@
   "compatibility_date": "2026-10-15",
   "workers_dev": true,
   "preview_urls": false,
-  "ai": {"binding":"AI"},
+  "ai": {
+    "binding": "AI"
+  },
   "rules": [
-    {"type": "Data", "globs": ["**/*.xlsx"]}
+    {
+      "type": "Data",
+      "globs": [
+        "**/*.xlsx"
+      ]
+    }
   ],
   "kv_namespaces": [
-    {"binding": "PRO_USERS", "id": "6491843689d643aeb6adf7adf9e2f1a4"}
+    {
+      "binding": "PRO_USERS",
+      "id": "6491843689d643aeb6adf7adf9e2f1a4"
+    }
   ],
   "routes": [],
   "vars": {
@@ -38,6 +48,10 @@
       {
         "name": "SMS_REQUESTS",
         "class_name": "SmsRequest"
+      },
+      {
+        "name": "IR_RECORDS",
+        "class_name": "InvestorRecord"
       }
     ]
   },
@@ -53,6 +67,12 @@
       "new_sqlite_classes": [
         "SmsRequest"
       ]
+    },
+    {
+      "tag": "invest-v1",
+      "new_sqlite_classes": [
+        "InvestorRecord"
+      ]
     }
   ],
   "assets": {
@@ -63,4 +83,3 @@
     "not_found_handling": "404-page"
   }
 }
-

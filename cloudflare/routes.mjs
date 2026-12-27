@@ -1,3 +1,4 @@
+import {handleInvestor} from './invest.mjs';
 import smsWorker from '../server/sms/handler.mjs';
 import {createSession} from '../server/sms/session.mjs';
 import { coarseRegion, MAX_IMPORT_BYTES, RequestError, isImportAuthorized, readPayload, validatePayload } from './analytics.mjs';
@@ -73,7 +74,7 @@ export async function handleRequest(request,env,options = {}) {
   const adminPage = guardedPath === '/admin' || guardedPath.startsWith('/admin/');
   const adminApi = guardedPath.startsWith('/api/admin/');
   if (adminPage || adminApi) {
-    const ownerOnly = guardedPath === '/admin/visitors' || guardedPath.startsWith('/admin/visitors/') || guardedPath.startsWith('/api/admin/analytics/');
+    const ownerOnly = guardedPath.startsWith('/api/admin/invest/') || guardedPath === '/admin/visitors' || guardedPath.startsWith('/admin/visitors/') || guardedPath.startsWith('/api/admin/analytics/');
     const ownerEnv = ownerOnly ? {...env,ACCESS_ISSUER:env.ANALYTICS_ACCESS_ISSUER || env.ACCESS_ISSUER,ACCESS_AUD:env.ANALYTICS_ACCESS_AUD || env.ACCESS_AUD} : env;
     const accessOptions = {...options.access,...(ownerOnly ? {requiredEmail:env.ANALYTICS_OWNER_EMAIL} : {})};
     if ((ownerOnly && !env.ANALYTICS_OWNER_EMAIL) || !await verifyAccessRequest(request,ownerEnv,accessOptions)) {
@@ -91,6 +92,7 @@ export async function handleRequest(request,env,options = {}) {
       return new Response(asset.body,{status:asset.status,headers});
     }
     if (request.headers.has('origin') && request.headers.get('origin') !== url.origin) return json({error:'Cross-origin admin request rejected'},403);
+    if(path.startsWith('/api/admin/invest/')) return handleInvestor(request,env,true);
     if(path==='/api/admin/site-alerts') {
       if(request.method!=='GET')return json({error:'Use GET for alert status'},405);
       return json(await object(env).siteAlertStatus());
@@ -104,6 +106,7 @@ export async function handleRequest(request,env,options = {}) {
     try { return json(await object(env).analytics(method,validatePayload(method,await readPayload(request)))); }
     catch(error) { return failure(error); }
   }
+  if (path === '/api/invest') return handleInvestor(request,env);
   if (path === '/api/board' || path.startsWith('/api/board/')) return handleBoard(request,env,options.board);
   if (path === '/api/inquiries' || path.startsWith('/api/inquiries/')) return handleInquiry(request,env,options.inquiry);
   if (path === '/api/phone-consult' || path.startsWith('/api/phone-consult/')) return handlePhoneConsult(request,env,options.phoneConsult);
