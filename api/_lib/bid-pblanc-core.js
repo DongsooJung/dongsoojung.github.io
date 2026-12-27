@@ -162,7 +162,6 @@ export function normalizeItem(row, pageNo) {
     bid_ntce_dtl_url: pick(row, 'bidNtceDtlUrl', 'bid_ntce_dtl_url', 'BID_NTCE_DTL_URL'),
     bid_ntce_url: pick(row, 'bidNtceUrl', 'bid_ntce_url', 'BID_NTCE_URL'),
     page_no: pageNo,
-    raw: row,
     fetched_at: new Date().toISOString(),
   };
 }
