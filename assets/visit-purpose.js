@@ -20,12 +20,43 @@
   const choices = form.querySelector('fieldset');
   const submit = form.querySelector('button[type="submit"]');
   let submission;
+  const skipKey = 'stargate-visit-purpose-skip-v1';
+  const koreaDay = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  let skipInFlight = false;
+  function readSkip() {
+    for (const type of ['localStorage','sessionStorage']) {
+      const item = storage(type, data => JSON.parse(data.getItem(skipKey) || 'null'));
+      if (item?.date === koreaDay() && item.id) return item;
+    }
+    return null;
+  }
+  function writeSkip(item) {
+    for (const type of ['localStorage','sessionStorage']) storage(type, data => data.setItem(skipKey, JSON.stringify(item)));
+  }
+  async function recordSkip() {
+    if (skipInFlight || form.hidden) return;
+    const item = readSkip() || { date: koreaDay(), id: crypto.randomUUID(), saved: false };
+    if (item.saved) return;
+    writeSkip(item);
+    skipInFlight = true;
+    try {
+      const response = await fetch(base + '/api/analytics/record_visit_purpose_skip', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
+        referrerPolicy: 'no-referrer', keepalive: true, body: JSON.stringify({ submission_id: item.id })
+      });
+      if (response.ok && (await response.json()).saved === true) writeSkip({ ...item, saved: true });
+    } catch { /* Keep the ID for a same-day retry without double counting. */ }
+    finally { skipInFlight = false; }
+  }
 
   dialog.addEventListener('close', () => {
     storage('sessionStorage', data => data.setItem(storageKey, '1'));
   });
   dialog.querySelectorAll('[data-dismiss-survey]').forEach(button => {
-    button.addEventListener('click', () => dialog.close());
+    button.addEventListener('click', () => {
+      if (button.hasAttribute('data-skip-survey')) void recordSkip();
+      dialog.close();
+    });
   });
 
   form.addEventListener('submit', async event => {
@@ -65,5 +96,7 @@
     }
   });
 
+  // Retry an unacknowledged same-day skip on the next eligible popup.
+  if (readSkip()?.saved === false) void recordSkip();
   dialog.showModal();
 })();

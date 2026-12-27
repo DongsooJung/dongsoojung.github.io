@@ -145,3 +145,22 @@ test('public daily visit trend returns only aggregate day counts in 7/14/30-day 
     assert.throws(() => validatePayload('get_site_visit_daily', { p_days: 1 }));
   } finally { db.close(); }
 });
+
+
+test('anonymous skip is deduplicated, daily in KST, and retained across pruning', () => {
+  const {db, storage, store}=database();
+  try {
+    const a={submission_id:uid(200)};
+    assert.deepEqual(store.call('record_visit_purpose_skip',a,beforeMidnight),{saved:true});
+    store.call('record_visit_purpose_skip',a,afterMidnight);
+    store.call('record_visit_purpose_skip',{submission_id:uid(201)},afterMidnight);
+    assert.throws(()=>store.call('record_visit_purpose_skip',{submission_id:'invalid'},afterMidnight));
+    const result=new AnalyticsStore(storage,afterMidnight).call('get_visit_purpose_counts',{},afterMidnight).skip_summary;
+    assert.equal(result.today,1);assert.equal(result.total,2);
+    assert.deepEqual(result.daily,[{date:'2026-10-15',skips:1},{date:'2026-10-16',skips:1}]);
+    const future=afterMidnight+100*86400000;
+    store.prune(future);
+    assert.equal(store.call('get_visit_purpose_counts',{},future).skip_summary.total,2);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM events').get().n,0);
+  } finally {db.close()}
+});

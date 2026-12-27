@@ -41,6 +41,7 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;paddin
     <h2 id="visit-purpose-title">홈페이지 방문 목적 · 익명 응답</h2>
     <p id="visit-purpose-status" role="status"></p>
     <div class="table" id="visit-purpose-counts" hidden></div>
+    <div id="visit-purpose-skip" hidden></div>
   </section>
   <section class="section" aria-labelledby="usage-title">
     <h2 id="usage-title">버튼 사용 분석 · 최근 30일</h2>
@@ -173,6 +174,7 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;paddin
     section.hidden=false;
     counts.hidden=true;
     counts.replaceChildren();
+    const skipPanel=$('visit-purpose-skip');if(skipPanel){skipPanel.hidden=true;skipPanel.replaceChildren()}
     surveyStatus.textContent='설문 응답을 불러오는 중입니다.';
     try {
       const data=await fetchRpc('get_visit_purpose_counts',{});
@@ -184,6 +186,19 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;paddin
       }));
       surveyStatus.textContent='누적 '+fmt(data.purposes.reduce((total,row)=>total+row.responses,0))+'건';
       counts.hidden=false;
+      const skip=$('visit-purpose-skip');
+      if(skip && data.skip_summary){
+        const summary=data.skip_summary;
+        const heading=document.createElement('h3');heading.textContent='건너뛰기 · 일별 집계 (한국시간)';
+        const info=document.createElement('p');info.textContent='오늘 '+fmt(summary.today)+'건 · 누적 '+fmt(summary.total)+'건 · 동일 브라우저 하루 1회 기준 (최근 30일)';
+        const table=document.createElement('div');table.className='table';
+        for(const item of [...summary.daily].reverse()){
+          const row=document.createElement('div');row.className='row';
+          const date=document.createElement('span');date.textContent=item.date;
+          const count=document.createElement('span');count.textContent=fmt(item.skips)+'건';row.append(date,count);table.append(row);
+        }
+        skip.replaceChildren(heading,info,table);skip.hidden=false;
+      }
     } catch {
       surveyStatus.textContent='설문 응답을 불러오지 못했습니다.';
     }
