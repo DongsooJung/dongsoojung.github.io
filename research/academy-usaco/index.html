@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>국·수·정보·영재 아카데미 · USACO 로드맵과 기출 12선 | STARGATE RESEARCH</title>
+  <meta name="description" content="국어·수학·정보(USACO·KOI)·영재 4트랙 아카데미 구성과 USACO Bronze→Platinum 등급 로드맵, 2026-27 시즌 일정, 공식 기출 12선, KOI 알고리즘 입반테스트를 정리했습니다.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stargateedu.co.kr/research/academy-usaco/">
+  <meta property="og:title" content="국·수·정보·영재 아카데미 · USACO 로드맵과 기출 12선 | STARGATE RESEARCH">
+  <meta property="og:description" content="국어·수학·정보(USACO·KOI)·영재 4트랙 아카데미 구성과 USACO Bronze→Platinum 등급 로드맵, 2026-27 시즌 일정, 공식 기출 12선, KOI 알고리즘 입반테스트를 정리했습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stargateedu.co.kr/research/academy-usaco/">
+  <meta property="og:site_name" content="STARGATE EDU">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="국·수·정보·영재 아카데미 · USACO 로드맵과 기출 12선">
+  <meta name="twitter:description" content="4트랙 아카데미 구성과 USACO Bronze→Platinum 등급 로드맵, 2026-27 시즌 일정, 공식 기출 12선을 정리했습니다.">
+  <meta property="og:image" content="https://stargateedu.co.kr/assets/og/research.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"국·수·정보·영재 아카데미 · USACO 로드맵과 기출 12선","description":"국어·수학·정보(USACO·KOI)·영재 4트랙 아카데미 구성과 USACO Bronze→Platinum 등급 로드맵, 2026-27 시즌 일정, 공식 기출 12선, KOI 알고리즘 입반테스트를 정리했습니다.","inLanguage":"ko","datePublished":"2026-12-27","dateModified":"2026-12-27","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/research/academy-usaco/"},"author":{"@type":"Organization","name":"주식회사 별의문"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
+  </script>
+  <style>
+    :root{--ink:#111;--muted:#666;--line:#e2e2e2;--track:#f0f0f0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.68;word-break:keep-all;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-underline-offset:3px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .site-head{border-bottom:1px solid var(--line)}
+    .site-head .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;text-decoration:none;letter-spacing:.02em;font-size:15px}
+    .brand span{font-weight:400;color:var(--muted);margin-left:6px}
+    .topnav{display:flex;gap:18px;font-size:14px}
+    .topnav a{color:var(--muted);text-decoration:none}
+    .topnav a:hover{color:var(--ink)}
+    .hero{padding:52px 0 20px}
+    .kicker{font-size:13px;color:var(--muted)}
+    h1{font-size:clamp(27px,4.4vw,42px);line-height:1.24;letter-spacing:-.02em;margin:12px 0 16px;font-weight:700}
+    .lede{font-size:17px;max-width:800px;margin:0 0 10px;color:#222}
+    .meta{font-size:13px;color:var(--muted);margin-top:16px}
+    .toc{margin:26px 0 4px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+    .toc a{color:#333;text-decoration:none}
+    .toc a:hover{text-decoration:underline}
+    section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+    h2{font-size:clamp(21px,2.8vw,27px);line-height:1.35;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+    h3{font-size:18px;line-height:1.45;margin:26px 0 8px;font-weight:700}
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 16px}
+    .stat{background:#fff;padding:18px 18px 16px}
+    .stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .stat .value{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+    .stat .sub{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+    .table-wrap{overflow-x:auto;margin:14px 0 10px}
+    table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+    table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.55}
+    table.data thead th{border-top:1px solid #111;border-bottom:1px solid #999;font-size:13px;font-weight:600;white-space:nowrap}
+    table.data td.name{font-weight:600}
+    table.data td.nowrap{white-space:nowrap}
+    table.data tbody tr:hover{background:#fafafa}
+    .note{font-size:13px;color:var(--muted);line-height:1.65}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 10px;padding:0;list-style:none}
+    .cards li{border:1px solid var(--line);padding:16px 18px}
+    .cards h3{margin:0 0 6px;font-size:16px}
+    .cards p{margin:0;font-size:13px;color:#444}
+    .cards .tag{display:inline-block;font-size:11px;font-weight:700;border:1px solid #999;padding:1px 7px;margin-right:6px;vertical-align:1px}
+    .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 10px;padding:0;list-style:none}
+    .links a{display:block;height:100%;border:1px solid var(--line);padding:14px 16px;text-decoration:none}
+    .links a:hover{border-color:#111}
+    .links strong{display:block;font-size:15px}
+    .links span{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+    .steps{display:grid;gap:10px;margin:14px 0 10px;padding:0;list-style:none}
+    .steps li{border:1px solid var(--line);padding:14px 16px}
+    .steps h3{margin:0 0 4px;font-size:16px}
+    .steps p{margin:0;font-size:13.5px;color:#333}
+    .cta{margin:48px 0 8px;padding:26px 0 4px;border-top:1px solid var(--line)}
+    .cta h2{margin-bottom:8px}
+    .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .cta-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #111;text-decoration:none;font-size:14px}
+    .cta-actions a:hover{background:#111;color:#fff}
+    .cta-actions a.primary{background:#111;color:#fff}
+    .cta-actions a.primary:hover{background:#000}
+    footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+    footer a{color:var(--ink)}
+    @media (max-width:860px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:760px){
+      .topnav{display:none}
+      .hero{padding-top:36px}
+      section{padding-top:32px;margin-top:24px}
+      .cards,.links{grid-template-columns:1fr}
+    }
+    @media (max-width:480px){
+      .stats{grid-template-columns:1fr}
+      .wrap{padding:0 16px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">STARGATE EDU<span>RESEARCH</span></a>
+    <nav class="topnav" aria-label="상위 메뉴">
+      <a href="/research/">연구 대시보드</a>
+      <a href="/koi-coach/">KOI 코칭</a>
+      <a href="/inquiry/">1:1 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <div class="kicker">STARGATE ACADEMY · USACO · KOI</div>
+      <h1>국·수·정보·영재 아카데미와 USACO 로드맵</h1>
+      <p class="lede">국어·수학·정보(USACO·KOI)·영재 4트랙으로 설계한 국·수·정보·영재 아카데미의 구성과 USACO Bronze→Platinum 등급 로드맵, 2026-27 시즌 일정, 공식 기출 12선, KOI 알고리즘 입반테스트를 한곳에 정리했습니다.</p>
+      <p class="meta">근거: USACO 통합 로드맵·기출 해설집(2026-12-19) · 국·수·정보·영재 아카데미 4트랙 설계(2026-12-24) · usaco.org 공식 안내(2026-12-27 확인).</p>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <a href="#tracks">아카데미 4트랙</a>
+      <a href="#tiers">USACO 등급 로드맵</a>
+      <a href="#roadmap">학습 로드맵 12~24주</a>
+      <a href="#season">2026-27 시즌 일정</a>
+      <a href="#problems">공식 기출 12선</a>
+      <a href="#assets">자료·진단테스트</a>
+    </nav>
+
+    <section id="tracks">
+      <h2>국·수·정보·영재 아카데미 4트랙</h2>
+      <p>대치동 오프라인 수업의 한계를 넘어 국어(문해·논술)·수학(내신·경시)·정보(USACO·KOI)·영재(영재학교·과학고)를 한 플랫폼에서 함께 관리하는 4트랙 구조입니다.</p>
+      <div class="stats">
+        <div class="stat"><div class="label">트랙</div><div class="value">4개</div><div class="sub">국어 · 수학 · 정보 · 영재</div></div>
+        <div class="stat"><div class="label">정보 트랙 수록 기출</div><div class="value">12선</div><div class="sub">Bronze 4 · Silver 4 · Gold 4</div></div>
+        <div class="stat"><div class="label">풀이 코드</div><div class="value">Python 3 · C++17</div><div class="sub">문항마다 두 언어 병기</div></div>
+        <div class="stat"><div class="label">KOI 입반테스트</div><div class="value">15문항 · 40분</div><div class="sub">100점 · 즉시 채점 · 4단계 배정</div></div>
+      </div>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="국·수·정보·영재 아카데미 4트랙 구성">
+        <table class="data">
+          <thead><tr><th>트랙</th><th>과정</th><th>대상</th><th>방식</th><th>학습 목표</th></tr></thead>
+          <tbody>
+            <tr><td class="name nowrap">국어</td><td>문해력·비문학·서술형</td><td class="nowrap">초4~고2</td><td>독해·첨삭 · 정규/특강</td><td>지문 구조 분석·논리 요약·영재·내신 서술형 대비</td></tr>
+            <tr><td class="name nowrap">수학</td><td>내신·KMO·KJMO·성대경시</td><td class="nowrap">초3~고2</td><td>개념·경시 · 단계별</td><td>공통수학1·2, 확률과 통계, KMO(대수·기하·정수·조합), KJMO 연계</td></tr>
+            <tr><td class="name nowrap">정보</td><td>USACO·KOI·알고리즘</td><td class="nowrap">초4~고2</td><td>Python → C++ · Bronze~Gold</td><td>기출 12선·입반진단·자동채점으로 Bronze → Silver → Gold 승급</td></tr>
+            <tr><td class="name nowrap">영재</td><td>영재학교·과학고 기출·융합</td><td class="nowrap">중1~중3</td><td>수·과·정보 · 실전/모의</td><td>영재학교 기출 해설, 통합사회·과학, 면접 구술 대비</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">4트랙 구성은 2026-12-24 아카데미 설계 기준입니다. 겨울방학 집중반은 영재학교 지원반·KOI 중등부 대비반·KOI 고등부 대비반으로 사전 상담을 받습니다(운영 예정 2026-12-28~2027-02-27). <a href="/winter-class/">겨울방학 집중반 안내 →</a></p>
+    </section>
+
+    <section id="tiers">
+      <h2>USACO 등급 로드맵 — Bronze에서 Platinum까지</h2>
+      <p>USACO(USA Computing Olympiad)는 온라인 알고리즘 대회로, 참가비가 무료이고 국적 제한이 없습니다. 모든 참가자는 Bronze에서 시작해 대회 성적에 따라 다음 등급으로 승급합니다.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="USACO 등급별 핵심 알고리즘과 목표">
+        <table class="data">
+          <thead><tr><th>등급</th><th>공식 안내 요약</th><th>핵심 알고리즘</th><th>목표 수준</th><th>수록 기출</th></tr></thead>
+          <tbody>
+            <tr><td class="name nowrap">Bronze</td><td>기본적인 프로그래밍을 막 배웠고 정렬·이분탐색 정도의 개념만 아는 단계</td><td>입출력, 조건·반복, 배열, 시뮬레이션, 완전탐색, 정렬, 문자열</td><td class="nowrap">중학생 입문 ~ 고1</td><td class="nowrap">4선 (B1~B4)</td></tr>
+            <tr><td class="name nowrap">Silver</td><td>재귀적 탐색·그리디 같은 기본 문제해결 기법과 기본 자료구조를 배우기 시작하는 단계</td><td>누적합, 이분탐색, BFS·DFS, 그리디, 투 포인터, 스택·큐</td><td class="nowrap">중2 ~ 고2</td><td class="nowrap">4선 (S1~S4)</td></tr>
+            <tr><td class="name nowrap">Gold</td><td>최단경로·동적계획법 같은 표준 알고리즘과 고급 자료구조를 다루는 단계</td><td>DP, 다익스트라, DSU·MST, 트리, 위상정렬</td><td class="nowrap">상위권 고등학생</td><td class="nowrap">4선 (G1~G4)</td></tr>
+            <tr><td class="name nowrap">Platinum</td><td>알고리즘 문제해결에 탄탄한 기초가 있고 더 복잡하고 개방적인 문제에 도전하는 단계</td><td>고급 자료구조, 세그먼트 트리, 흐름, 고난도 조합</td><td class="nowrap">KOI 고등부 상위 · IOI 지향</td><td class="nowrap">해설집 범위 밖</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>시험 구조</h3>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="USACO 시험 구조">
+        <table class="data">
+          <thead><tr><th>항목</th><th>공식 안내 내용</th></tr></thead>
+          <tbody>
+            <tr><td class="name nowrap">문제 수</td><td>보통 한 등급당 3~4문제(최근 시즌은 3문제)</td></tr>
+            <tr><td class="name nowrap">제한 시간</td><td>일반 대회 4시간, US Open 5시간. 금요일~월요일 응시 창 안에서 원하는 때 시작하면 개인 타이머가 시작됩니다.</td></tr>
+            <tr><td class="name nowrap">언어</td><td>C, C++, Java, Python (C/C++ 2초, Java·Python 4초 제한이 보통)</td></tr>
+            <tr><td class="name nowrap">점수</td><td>1,000점 만점. 문제마다 같은 비중이며 통과한 테스트 케이스 수에 비례합니다.</td></tr>
+            <tr><td class="name nowrap">피드백</td><td>제출 즉시 케이스별 정답·오답(시간 초과, 런타임 오류 등)을 표시합니다.</td></tr>
+            <tr><td class="name nowrap">승급</td><td>대회별 컷오프 이상이면 대회 종료 후 승급. 만점이면 대회 중 즉시 승급하며 같은 주말에 다음 등급을 새 타이머로 시작할 수 있습니다.</td></tr>
+            <tr><td class="name nowrap">참가비</td><td>무료. 대회 중에는 본인 PC에서 독립적으로 응시합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">usaco.org 공식 안내(2026-12-27 확인) 요약. 2026-27 시즌부터 미국 응시자의 Platinum 등급은 온라인 감독 아래 토요일 12:00 ET 공통 시간에 치르며 1주 전 사전 등록과 웹캠이 필요합니다. 비미국 학생은 Platinum을 포함해 금~월 응시 창에서 감독 없이 응시할 수 있습니다.</p>
+    </section>
+
+    <section id="roadmap">
+      <h2>통합 학습 로드맵 — 표준 24주 · 압축 12주</h2>
+      <p>한 주에 한 가지 주제, 한 주에 대표 기출 2~3문제를 원칙으로 합니다. 표준 트랙은 24주(주 4~5시간, 학기 병행), 압축 트랙은 12주(주 8~10시간, 방학 집중)이며 배우는 순서는 같습니다.</p>
+      <ol class="steps">
+        <li>
+          <h3>Phase 1 · Bronze 입문 — 4주</h3>
+          <p>1주 입출력과 시뮬레이션(B1·B4) → 2주 완전탐색(B2) → 3주 정렬과 케이스워크(B3) → 4주 기초 그리디·문자열 + 4시간 실전 모의 1회.</p>
+        </li>
+        <li>
+          <h3>Phase 2 · Silver 핵심 — 6~8주</h3>
+          <p>누적합과 투 포인터(S1·S4) → 이분탐색과 매개변수 탐색(S2) → 그래프 탐색 DFS·BFS(S3) → 그리디·자료구조 → 종합과 4시간 실전 모의 2회.</p>
+        </li>
+        <li>
+          <h3>Phase 3 · Gold 심화 — 6~8주</h3>
+          <p>동적계획법(G1) → 최단경로 다익스트라(G2) → DSU·MST·오프라인 처리(G3) → 트리·위상정렬(G4) → 종합과 4시간 실전 모의 3회 + US Open 대비.</p>
+        </li>
+      </ol>
+      <p class="note">언어는 Bronze~Silver 초반까지 Python으로 개념을 익히고 같은 문제를 C++17로 다시 구현합니다. Gold 이상과 KOI 2차를 목표로 하면 늦어도 Silver 중반에 C++를 주력으로 삼습니다. KOI 2차는 C++20 이외의 언어로 모든 문제를 풀 수 있다는 보장이 없습니다.</p>
+    </section>
+
+    <section id="season">
+      <h2>2026-27 USACO 시즌 일정</h2>
+      <p>온라인 대회 3회와 초청제 US Open으로 치러집니다. 아래 시각은 미 동부 시각(ET) 기준입니다.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="USACO 2026-27 시즌 일정">
+        <table class="data">
+          <thead><tr><th>회차</th><th>응시 기간</th><th>Platinum 감독 응시</th><th>Platinum 사전 등록</th></tr></thead>
+          <tbody>
+            <tr><td class="name nowrap">1차</td><td class="nowrap">2027-01-08(금) ~ 01-11(월)</td><td class="nowrap">1월 9일(토) 12:00 ET</td><td class="nowrap">2027-01-02까지</td></tr>
+            <tr><td class="name nowrap">2차</td><td class="nowrap">2027-01-29(금) ~ 02-01(월)</td><td class="nowrap">1월 30일(토) 12:00 ET</td><td class="nowrap">2027-01-23까지</td></tr>
+            <tr><td class="name nowrap">3차</td><td class="nowrap">2027-02-19(금) ~ 02-22(월)</td><td class="nowrap">2월 20일(토) 12:00 ET</td><td class="nowrap">2027-02-13까지</td></tr>
+            <tr><td class="name nowrap">US Open</td><td class="nowrap">2027-03-13(토) · 5시간</td><td class="nowrap">—</td><td class="nowrap">— (초청제 · 시즌 최종전)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">출처: <a href="https://usaco.org/index.php?page=details" target="_blank" rel="noopener noreferrer">usaco.org 2026-2027 Schedule</a> (2026-12-27 확인). 응시 창이 미 동부 시각 기준이므로 한국은 보통 토요일 낮~화요일 오전 사이에 해당합니다.</p>
+    </section>
+
+    <section id="problems">
+      <h2>공식 기출 12선 — Bronze 4 · Silver 4 · Gold 4</h2>
+      <p>해설집에 수록한 12문제는 모두 usaco.org 공식 아카이브에서 문제·대회·등급을 대조한 실제 기출입니다. 문제명을 누르면 usaco.org 원문으로 이동합니다.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="USACO 공식 기출 12선 목록">
+        <table class="data">
+          <thead><tr><th>#</th><th>등급</th><th>대회</th><th>문제</th><th>핵심 알고리즘</th><th>cpid</th></tr></thead>
+          <tbody>
+            <tr><td class="nowrap">B1</td><td class="nowrap">Bronze</td><td class="nowrap">2018 December, P1</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=855" target="_blank" rel="noopener noreferrer">Mixing Milk</a></td><td>시뮬레이션</td><td class="nowrap">855</td></tr>
+            <tr><td class="nowrap">B2</td><td class="nowrap">Bronze</td><td class="nowrap">2019 December, P3</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=965" target="_blank" rel="noopener noreferrer">Livestock Lineup</a></td><td>완전탐색(순열)</td><td class="nowrap">965</td></tr>
+            <tr><td class="nowrap">B3</td><td class="nowrap">Bronze</td><td class="nowrap">2019 December, P1</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=963" target="_blank" rel="noopener noreferrer">Cow Gymnastics</a></td><td>정렬·케이스워크(쌍 세기)</td><td class="nowrap">963</td></tr>
+            <tr><td class="nowrap">B4</td><td class="nowrap">Bronze</td><td class="nowrap">2020 January, P1</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=987" target="_blank" rel="noopener noreferrer">Word Processor</a></td><td>기초 그리디·문자열</td><td class="nowrap">987</td></tr>
+            <tr><td class="nowrap">S1</td><td class="nowrap">Silver</td><td class="nowrap">2016 January, P2</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=595" target="_blank" rel="noopener noreferrer">Subsequences Summing to Sevens</a></td><td>누적합(Prefix Sum)</td><td class="nowrap">595</td></tr>
+            <tr><td class="nowrap">S2</td><td class="nowrap">Silver</td><td class="nowrap">2018 December, P1</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=858" target="_blank" rel="noopener noreferrer">Convention</a></td><td>이분탐색(매개변수 탐색)</td><td class="nowrap">858</td></tr>
+            <tr><td class="nowrap">S3</td><td class="nowrap">Silver</td><td class="nowrap">2019 January, P2</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=895" target="_blank" rel="noopener noreferrer">Icy Perimeter</a></td><td>BFS·플러드 필</td><td class="nowrap">895</td></tr>
+            <tr><td class="nowrap">S4</td><td class="nowrap">Silver</td><td class="nowrap">2016 US Open, P2</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=643" target="_blank" rel="noopener noreferrer">Diamond Collector</a></td><td>정렬·투 포인터</td><td class="nowrap">643</td></tr>
+            <tr><td class="nowrap">G1</td><td class="nowrap">Gold</td><td class="nowrap">2018 December, P3</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=863" target="_blank" rel="noopener noreferrer">Teamwork</a></td><td>동적계획법(DP)</td><td class="nowrap">863</td></tr>
+            <tr><td class="nowrap">G2</td><td class="nowrap">Gold</td><td class="nowrap">2019 December, P1</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=969" target="_blank" rel="noopener noreferrer">Milk Pumping</a></td><td>최단경로(다익스트라)</td><td class="nowrap">969</td></tr>
+            <tr><td class="nowrap">G3</td><td class="nowrap">Gold</td><td class="nowrap">2016 US Open, P2</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=646" target="_blank" rel="noopener noreferrer">Closing the Farm</a></td><td>유니온파인드(오프라인 역순)</td><td class="nowrap">646</td></tr>
+            <tr><td class="nowrap">G4</td><td class="nowrap">Gold</td><td class="nowrap">2018 January, P2</td><td class="name"><a href="https://www.usaco.org/index.php?page=viewproblem2&amp;cpid=790" target="_blank" rel="noopener noreferrer">Cow at Large</a></td><td>트리 BFS(멀티소스)</td><td class="nowrap">790</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">문항마다 한국어 요약·핵심 관찰·자주 하는 실수와 Python 3·C++17 풀이를 해설집에 실었습니다. Python 풀이 12개는 공식 예제와 추가 무작위 입력으로 실행 검증했고, C++17 풀이는 구문 검사까지 마쳤습니다(컴파일러 실행 검증은 아님). 해설집은 컬러 PDF 32쪽·인쇄용 흑백 PDF 33쪽·편집용 HWPX 31쪽으로 만든 수업·상담용 교재이며, 웹 공개 링크는 없습니다.</p>
+    </section>
+
+    <section id="assets">
+      <h2>보유 자료 · 진단테스트 · 바로가기</h2>
+      <p>모두 stargateedu.co.kr에 공개된 페이지입니다.</p>
+      <ul class="links">
+        <li><a href="/koi-placement/"><strong>KOI 알고리즘 입반테스트 →</strong><span>15문항·100점·40분. 제출 즉시 총점, 3개 영역별 성취도, 추천 반과 교재(입문·정규·KOI대비·심화)를 안내합니다.</span></a></li>
+        <li><a href="/winter-class/"><strong>2027 시즌 겨울방학 집중반 →</strong><span>영재학교 지원반(현재 중2), KOI 중등부 대비반(초6~중1), KOI 고등부 대비반(중3~고1). 운영 예정 2026-12-28~2027-02-27.</span></a></li>
+        <li><a href="/koi-coach/"><strong>KOI 코칭·정보올림피아드 학습 안내 →</strong><span>KOI 알고리즘 코칭과 학습 로드맵, 1:1 수업 문의 안내.</span></a></li>
+        <li><a href="/koi-ebooks-2026/"><strong>KOI 알고리즘 전자책 2종 →</strong><span>KOI 100개 핵심 알고리즘 가이드 · 2016–2025 KOI 본선 기출 풀이집 (교보문고).</span></a></li>
+        <li><a href="/kmo-mock/"><strong>KMO 1차 대비 모의고사 →</strong><span>단답형 자동 채점, 영역별 정답률 확인. 자체 제작 연습 문항입니다.</span></a></li>
+        <li><a href="/research/koi-awards/"><strong>한국정보올림피아드(KOI) 수상 통계 →</strong><span>2024~2026년 1차 대회 초·중·고등부 응시자 추정치와 공식 시상 기준 비교.</span></a></li>
+        <li><a href="/research/kmo-combinatorics/"><strong>KMO 조합 연계 훈련 10선 →</strong><span>나머지 분류, 부분집합, 색칠, 격자 도형, 경로 점화식 자체 연습.</span></a></li>
+        <li><a href="/research/daechi-coding-18/"><strong>대치동 코딩학원 18곳 원표 비교 →</strong><span>서울시교육청 공개 자료 기준 등록 정원·월 교습비·개원 시기 비교.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="cta" id="inquiry" aria-label="상담 안내">
+      <h2>국·수·정보·영재 아카데미 상담</h2>
+      <p>학생의 현재 학년과 목표에 맞춰 4트랙 중 시작할 과정을 안내합니다. 정보 트랙은 KOI 알고리즘 입반테스트 결과로 반을 배정합니다.</p>
+      <div class="cta-actions">
+        <a class="primary" href="/inquiry/">1:1 문의하기</a>
+        <a href="/koi-placement/">KOI 입반테스트 응시</a>
+        <a href="/research/">연구 대시보드로 돌아가기</a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 주식회사 별의문, Stargate Corporation. usaco.org 공식 안내 2026년 12월 27일 확인. <a href="/research/">연구 대시보드로 돌아가기</a>
+  </div>
+</footer>
+
+<script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
+<script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
+</body>
+</html>

@@ -45,6 +45,50 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
     .hub-update-list a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
     @media(max-width:760px){.hub-update{padding:18px 16px}.hub-update-list{grid-template-columns:minmax(0,1fr)}}
   </style>
+  <style id="academy-usaco-style">
+    /* 국·수·정보·영재 아카데미 · USACO (2026-12-27) */
+    .academy-usaco{display:block;scroll-margin-top:16px;border:1px solid var(--line2);border-radius:18px;background:var(--panel);padding:22px 24px;margin:0 0 20px}
+    .academy-usaco[hidden]{display:none!important}
+    .academy-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+    .academy-eyebrow{margin:0 0 4px;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+    .academy-usaco h3{margin:0;font-size:20px;letter-spacing:-.02em}
+    .academy-lead{margin:4px 0 0;max-width:84ch;font-size:12.5px;line-height:1.65;color:var(--sub)}
+    .academy-more{color:var(--accent);font-size:12px;font-weight:800;white-space:nowrap}
+    .academy-tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+    .academy-track{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:14px 15px}
+    .academy-track .meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+    .academy-track h4{margin:0 0 5px;font-size:14.5px;letter-spacing:-.01em}
+    .academy-track p{margin:0;font-size:11.5px;line-height:1.6;color:var(--sub)}
+    .academy-track small{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.5;color:var(--muted)}
+    .academy-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;margin-top:10px}
+    .academy-box{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:16px 18px}
+    .academy-box h4{margin:0 0 4px;font-size:14px;letter-spacing:-.01em}
+    .academy-box>p{margin:0 0 10px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+    .academy-tiers{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+    .academy-tier{display:grid;grid-template-columns:80px minmax(0,1fr);gap:0 12px;align-items:baseline;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+    .academy-tier .tier-name{font-size:12px;font-weight:850;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
+    .academy-tier b{display:block;font-size:12px;font-weight:750}
+    .academy-tier small{display:block;margin-top:2px;font-size:10.5px;line-height:1.5;color:var(--muted)}
+    .academy-facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+    .academy-facts li{border:1px solid var(--line);border-radius:999px;background:var(--chip-bg);padding:4px 10px;font-size:10.5px;color:var(--sub)}
+    .academy-facts b{color:var(--ink)}
+    .academy-season{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+    .academy-season li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:1px 10px;align-items:baseline;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:11.5px}
+    .academy-season .season-name{font-size:11px;font-weight:850;color:var(--accent);white-space:nowrap}
+    .academy-season .season-date{font-weight:750}
+    .academy-season .season-note{grid-column:2;font-size:10.5px;color:var(--muted)}
+    .academy-box .academy-foot-note{margin:10px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted)}
+    .academy-assets{margin-top:10px}
+    .academy-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:7px;margin:0;padding:0;list-style:none}
+    .academy-links a{display:block;height:100%;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:9px 12px;font-size:12px;font-weight:750;transition:border-color .18s ease}
+    .academy-links a:hover{border-color:var(--accent)}
+    .academy-links a b{color:var(--accent);font-weight:800}
+    .academy-links a span{display:block;margin-top:2px;font-size:10.5px;font-weight:500;line-height:1.5;color:var(--muted)}
+    .research .feature .topic-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:960px){.academy-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-cols{grid-template-columns:1fr}}
+    @media(max-width:760px){.academy-usaco{padding:18px 16px}}
+    @media(max-width:560px){.academy-tracks{grid-template-columns:1fr}.research .feature .topic-row{grid-template-columns:1fr}}
+  </style>
 
 <meta property="og:title" content="연구 대시보드 | STARGATE Intelligence">
 <meta property="og:description" content="도시·경제 관측, 연구·AI, 난제·에세이, 교육·수학, 운영·제품을 7개 필터로 탐색하는 STARGATE 연구 허브.">
@@ -120,9 +164,10 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
       <div class="hero-copy">
         <div class="eyebrow">Research Observatory</div>
         <h1>관측·연구·난제·교육·운영을<br>한곳에서 탐색합니다.</h1>
-        <p>도시·경제 관측부터 연구 방법과 AI, 난제 에세이, 수학 학습, 업무 도구까지 목적에 따라 탐색하는 연구 허브입니다.</p>
+        <p>도시·경제 관측부터 연구 방법과 AI, 난제 에세이, 수학 학습, 국·수·정보·영재 아카데미·USACO, 업무 도구까지 목적에 따라 탐색하는 연구 허브입니다.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#dashboards">대시보드 탐색 →</a>
+          <a class="btn" href="#academy-usaco">국·수·정보·영재 아카데미 · USACO →</a>
           <a class="btn" href="/strategy/">전략 인사이트로 이동</a>
           <a class="btn" href="/spatial-data-ai/">공간데이터 AI 분석 안내</a>
         </div>
@@ -134,7 +179,7 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
         </picture>
       </figure>
         <div class="stats" aria-label="연구 허브 현황">
-        <div class="stat"><strong data-project-total>74</strong><span>고유 프로젝트</span></div>
+        <div class="stat"><strong data-project-total>75</strong><span>고유 프로젝트</span></div>
         <div class="stat"><strong>5</strong><span>관측 · 연구 · 난제 · 교육 · 운영 레인</span></div>
         <div class="stat"><strong>LIVE</strong><span>실시간·월간 갱신</span></div>
       </div>
@@ -154,6 +199,7 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
             <a class="topic" href="/research/api/"><strong>📡 공공 API</strong><span>LH·조달·실거래·수집</span></a>
             <a class="topic" href="#dashboards"><strong>🏙️ 도시·공간</strong><span>혼잡·접근성·선거</span></a>
             <a class="topic" href="#dashboards"><strong>💱 경제·무역</strong><span>환율·수출입·관광</span></a>
+            <a class="topic" href="#academy-usaco"><strong>🎓 아카데미·USACO</strong><span>4트랙 · 기출 12선</span></a>
           </div>
         </div>
       </section>
@@ -163,6 +209,83 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
           <div><h2 id="dashboards-title">연구 대시보드</h2><p>도시·공간, 경제·사회, 연구·AI, 난제·에세이, 교육·수학, 운영·제품 중에서 고르고 키워드로 검색하세요. 각 프로젝트는 한 분류에만 표시됩니다.</p></div>
           <a class="switch-link" href="/strategy/">전략 보고서 보기 →</a>
         </div>
+        <section class="academy-usaco" id="academy-usaco" aria-labelledby="academy-usaco-title">
+          <div class="academy-head">
+            <div>
+              <p class="academy-eyebrow">STARGATE ACADEMY · USACO</p>
+              <h3 id="academy-usaco-title">국·수·정보·영재 아카데미 · USACO 로드맵</h3>
+              <p class="academy-lead">국어·수학·정보(USACO·KOI)·영재 4트랙 아카데미 구성과 USACO Bronze→Platinum 등급 로드맵, 2026-27 시즌 일정, 공식 기출 12선 해설·진단테스트를 한곳에 정리했습니다.</p>
+            </div>
+            <a class="academy-more" href="/research/academy-usaco/">아카데미 상세 보기 →</a>
+          </div>
+          <ul class="academy-tracks" aria-label="국·수·정보·영재 아카데미 4트랙">
+            <li class="academy-track">
+              <div class="meta"><span class="pill accent">국어</span><span class="pill">초4~고2</span></div>
+              <h4>문해력·비문학·서술형</h4>
+              <p>지문 구조 분석과 논리 요약으로 영재·내신 서술형을 대비합니다.</p>
+              <small>독해·첨삭 · 정규/특강</small>
+            </li>
+            <li class="academy-track">
+              <div class="meta"><span class="pill accent">수학</span><span class="pill">초3~고2</span></div>
+              <h4>내신·KMO·KJMO·성대경시</h4>
+              <p>공통수학1·2, 확률과 통계, KMO(대수·기하·정수·조합)와 KJMO 연계.</p>
+              <small>개념·경시 · 단계별</small>
+            </li>
+            <li class="academy-track">
+              <div class="meta"><span class="pill accent">정보</span><span class="pill">초4~고2</span></div>
+              <h4>USACO·KOI·알고리즘</h4>
+              <p>기출 12선·입반진단·자동채점으로 Bronze → Silver → Gold 승급을 목표로 합니다.</p>
+              <small>Python → C++ · Bronze~Gold</small>
+            </li>
+            <li class="academy-track">
+              <div class="meta"><span class="pill accent">영재</span><span class="pill">중1~중3</span></div>
+              <h4>영재학교·과학고 기출·융합</h4>
+              <p>영재학교 기출 해설, 통합사회·과학, 면접 구술까지 대비합니다.</p>
+              <small>수·과·정보 · 실전/모의</small>
+            </li>
+          </ul>
+          <div class="academy-cols">
+            <div class="academy-box">
+              <h4>USACO 등급 로드맵</h4>
+              <p>모든 참가자는 Bronze에서 시작해 대회 성적으로 다음 등급으로 승급합니다. (usaco.org 공식 안내)</p>
+              <ol class="academy-tiers">
+                <li class="academy-tier"><span class="tier-name">1 Bronze</span><span><b>입출력·시뮬레이션·완전탐색·정렬·문자열</b><small>기초 프로그래밍 입문 · 중학생 입문~고1 · 수록 기출 4선</small></span></li>
+                <li class="academy-tier"><span class="tier-name">2 Silver</span><span><b>누적합·이분탐색·BFS·DFS·그리디·투 포인터</b><small>기본 문제해결 기법과 자료구조 · 중2~고2 · 수록 기출 4선</small></span></li>
+                <li class="academy-tier"><span class="tier-name">3 Gold</span><span><b>DP·다익스트라·DSU·MST·트리·위상정렬</b><small>표준 알고리즘과 고급 자료구조 · 상위권 고등학생 · 수록 기출 4선</small></span></li>
+                <li class="academy-tier"><span class="tier-name">4 Platinum</span><span><b>세그먼트 트리·흐름·고난도 조합</b><small>복잡하고 개방적인 문제 · KOI 고등부 상위·IOI 지향</small></span></li>
+              </ol>
+              <ul class="academy-facts">
+                <li><b>4시간</b> · US Open 5시간</li>
+                <li><b>3~4문제</b> · 1,000점 만점</li>
+                <li><b>무료</b> · C/C++/Java/Python</li>
+              </ul>
+            </div>
+            <div class="academy-box">
+              <h4>2026-27 시즌 일정</h4>
+              <p>미 동부 시각 기준 · usaco.org 2026-12-27 확인</p>
+              <ul class="academy-season">
+                <li><span class="season-name">1차</span><span class="season-date">2027-01-08(금)~01-11(월)</span><span class="season-note">Platinum 1/9 12:00 ET · 1/2 사전 등록</span></li>
+                <li><span class="season-name">2차</span><span class="season-date">2027-01-29(금)~02-01(월)</span><span class="season-note">Platinum 1/30 12:00 ET · 1/23 사전 등록</span></li>
+                <li><span class="season-name">3차</span><span class="season-date">2027-02-19(금)~02-22(월)</span><span class="season-note">Platinum 2/20 12:00 ET · 2/13 사전 등록</span></li>
+                <li><span class="season-name">US Open</span><span class="season-date">2027-03-13(토) · 5시간</span><span class="season-note">시즌 최종전 · 초청제</span></li>
+              </ul>
+              <p class="academy-foot-note">응시 창(금~월)은 미 동부 시각 기준이라 한국은 토요일 낮~화요일 오전에 응시합니다. 2026-27 시즌부터 미국 응시자 Platinum은 온라인 감독 응시입니다.</p>
+            </div>
+          </div>
+          <div class="academy-box academy-assets">
+            <h4>보유 자료 · 진단테스트 · 바로가기</h4>
+            <p>USACO 통합 로드맵·기출 해설집은 Bronze·Silver·Gold 공식 기출 12선을 Python 3·C++17 코드와 함께 수록한 수업·상담용 교재(2026-12-19)입니다. 공개 페이지는 아래 링크로 바로 열립니다.</p>
+            <ul class="academy-links">
+              <li><a href="/koi-placement/">KOI 알고리즘 입반테스트<b> →</b><span>15문항·100점·40분 · 즉시 채점 · 입문/정규/KOI대비/심화 배정</span></a></li>
+              <li><a href="/winter-class/">2027 시즌 겨울방학 집중반<b> →</b><span>영재학교 지원반 · KOI 중등부·고등부 대비반 · 12/28~2/27 예정</span></a></li>
+              <li><a href="/koi-coach/">KOI 코칭·정보올림피아드 학습 안내<b> →</b><span>KOI 학습 로드맵과 1:1 수업 문의</span></a></li>
+              <li><a href="/koi-ebooks-2026/">KOI 알고리즘 전자책 2종<b> →</b><span>100개 핵심 알고리즘 가이드 · 2016–2025 본선 기출 풀이집</span></a></li>
+              <li><a href="/kmo-mock/">KMO 1차 대비 모의고사<b> →</b><span>단답형 자동 채점 · 영역별 정답률</span></a></li>
+              <li><a href="/research/koi-awards/">KOI 수상 통계<b> →</b><span>2024~2026 1차 대회 시상 기준 비교</span></a></li>
+              <li><a href="/research/kmo-combinatorics/">KMO 조합 연계 훈련 10선<b> →</b><span>조합 자체 연습 10문제</span></a></li>
+            </ul>
+          </div>
+        </section>
         <section class="hub-update" aria-labelledby="research-update-title">
           <p class="hub-update-eyebrow">UPDATE · 기준일 2026-12-23</p>
           <h3 id="research-update-title">2026-12-23 연구 업데이트</h3>
@@ -202,12 +325,12 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
         </section>
         <div class="toolbar">
           <div class="filters" role="group" aria-label="연구 대시보드 필터">
-            <button class="filter active" type="button" data-filter="all" data-analytics-ignore aria-pressed="true">전체 <span data-filter-count="">74</span></button>
+            <button class="filter active" type="button" data-filter="all" data-analytics-ignore aria-pressed="true">전체 <span data-filter-count="">75</span></button>
             <button class="filter" type="button" data-filter="urban" data-analytics-ignore aria-pressed="false">도시·공간 <span data-filter-count="">22</span></button>
             <button class="filter" type="button" data-filter="society" data-analytics-ignore aria-pressed="false">경제·사회 <span data-filter-count="">15</span></button>
             <button class="filter" type="button" data-filter="research" data-analytics-ignore aria-pressed="false">연구·AI <span data-filter-count="">13</span></button>
             <button class="filter" type="button" data-filter="essays" data-analytics-ignore aria-pressed="false">난제·에세이 <span data-filter-count="">9</span></button>
-            <button class="filter" type="button" data-filter="education" data-analytics-ignore aria-pressed="false">교육·수학 <span data-filter-count="">9</span></button>
+            <button class="filter" type="button" data-filter="education" data-analytics-ignore aria-pressed="false">교육·수학 <span data-filter-count="">10</span></button>
             <button class="filter" type="button" data-filter="operations" data-analytics-ignore aria-pressed="false">운영·제품 <span data-filter-count="">6</span></button>
           </div>
           <label class="search"><span hidden="">대시보드 검색</span><input type="search" aria-label="연구 대시보드 검색" placeholder="주제·데이터 검색" data-search=""></label>
@@ -737,8 +860,18 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
             </div>
           </details>
 
-          <details class="card-group" data-card-group="" data-lane="education" id="math-education" open=""><summary class="card-group-summary"><span class="card-group-title"><strong>교육·수학</strong><span>교육 · 입시·경시·수학 아카이브와 서술형 풀이 AI를 함께 제공합니다.</span></span><span class="card-group-meta"><span data-group-count="">9개</span><span class="chevron" aria-hidden="true"></span></span></summary><span id="education-research" aria-hidden="true"></span><span id="kmo-training" aria-hidden="true"></span>
+          <details class="card-group" data-card-group="" data-lane="education" id="math-education" open=""><summary class="card-group-summary"><span class="card-group-title"><strong>교육·수학</strong><span>교육 · 입시·경시·수학 아카이브와 서술형 풀이 AI, 국·수·정보·영재 아카데미·USACO를 함께 제공합니다.</span></span><span class="card-group-meta"><span data-group-count="">10개</span><span class="chevron" aria-hidden="true"></span></span></summary><span id="education-research" aria-hidden="true"></span><span id="kmo-training" aria-hidden="true"></span>
             <div class="grid">
+              <a class="project" href="/research/academy-usaco/" data-card="" data-category="education tools" data-primary="education">
+                <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(241,199,122,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(79,127,255,.34),transparent 50%),linear-gradient(145deg,#0b1738,#243866)">🎓</div>
+                <div class="project-body">
+                  <div class="meta"><span class="pill accent">New</span><span class="pill">4트랙 · USACO</span></div>
+                  <h3>국·수·정보·영재 아카데미 · USACO 로드맵</h3>
+                  <p>국어·수학·정보(USACO·KOI)·영재 4트랙과 USACO Bronze→Platinum 등급 로드맵, 2026-27 시즌 일정, 공식 기출 12선 해설을 정리했습니다.</p>
+                  <div class="project-footer"><span>기출 12선 · 4트랙 · KOI 입반테스트</span><b>로드맵 보기 →</b></div>
+                </div>
+              </a>
+
               <a class="project featured-learning-ai" href="/math-grader/" data-card="" data-category="ai tools education" data-primary="education">
                 <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(220,236,223,.48),transparent 52%),radial-gradient(circle at 82% 78%,rgba(244,154,82,.3),transparent 50%),linear-gradient(145deg,#0d2a20,#176b4b)">∑</div>
                 <div class="project-body">
@@ -914,6 +1047,36 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
   <audio id="homepage-music" src="/assets/lindy-conant-take-courage.mp3" loop preload="none" hidden></audio>
   <p id="homepage-music-hint" class="homepage-music-hint" role="status" hidden>화면을 한 번 누르면 음악이 재생됩니다</p>
   <script src="/assets/homepage-music.js?v=20261012-1" defer></script>
+  <script>
+    /* 아카데미·USACO 블록은 전체·교육·수학 필터에서만 보이고, 다른 분류·검색 중에는 숨깁니다. */
+    (function(){
+      var block=document.getElementById('academy-usaco');if(!block)return;
+      var input=document.querySelector('[data-search]');
+      var sync=function(){
+        var active=document.querySelector('[data-filter].active');
+        var filter=active?active.getAttribute('data-filter'):'all';
+        var query=input?input.value.trim():'';
+        block.hidden=!((filter==='all'||filter==='education')&&!query);
+      };
+      /* #academy-usaco 링크를 누르면 다른 필터·검색을 풀고 블록을 보여준 뒤 이동합니다. */
+      var reveal=function(){
+        var active=document.querySelector('[data-filter].active');
+        if(active&&active.getAttribute('data-filter')!=='all'){
+          var all=document.querySelector('[data-filter="all"]');if(all)all.click();
+        }
+        if(input&&input.value){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));}
+        block.hidden=false;
+        block.scrollIntoView({block:'start'});
+      };
+      document.addEventListener('click',function(e){
+        if(e.target.closest&&e.target.closest('a[href="#academy-usaco"]')){reveal();return;}
+        if(e.target.closest&&e.target.closest('[data-filter]'))setTimeout(sync,0);
+      });
+      window.addEventListener('hashchange',function(){if(location.hash==='#academy-usaco')reveal();});
+      if(input)input.addEventListener('input',sync);
+      sync();
+    })();
+  </script>
 <!-- ============================================================================
      [보존] 로그인 게이트 원본 코드 — 2026-12-13 해제
      이 페이지는 지금 로그인 없이 누구나 열립니다.
