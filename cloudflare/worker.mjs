@@ -200,3 +200,5 @@ export default {
 
 export {SmsRequest} from '../server/sms/worker.mjs';
 
+
+export {InvestorRecord} from './invest.mjs';
