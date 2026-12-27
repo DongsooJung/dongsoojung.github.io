@@ -99,5 +99,14 @@ h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.25;letter-spacing:-.03e
   <span>© 2026 Stargate Corporation</span>
   <span><a href="/">홈</a> · <a href="/admin/book-covers/">책 표지 갤러리</a></span>
 </footer>
+<script>
+(function () {
+  var WORKER_HOSTS = ['stargateedu.co.kr', 'www.stargateedu.co.kr'];
+  // 대표/www 도메인의 정적 화면은 관리자 인증이 있는 Worker 호스트의 같은 경로로 이동한다.
+  if (WORKER_HOSTS.indexOf(location.hostname) !== -1) {
+    location.replace('https://stargate.stargate8225.workers.dev/admin/' + location.hash);
+  }
+})();
+</script>
 </body>
 </html>
