@@ -6,6 +6,7 @@ import { SiteAlerts } from './site-alerts.mjs';
 import { handleChatbot,channelOverlay} from '../server/sms/chatbot.mjs';
 import {chatbotAdmin} from '../server/sms/chatbot-admin.mjs';
 import { handleMembers, handleGoogleLoginPost } from './members.mjs';
+import { subscribeNewsletter, countNewsletterSubscribers, buildNewsletterReport } from './newsletter-store.mjs';
 
 
 const memoOrigins = new Set(['https://stargateedu.co.kr', 'https://www.stargateedu.co.kr']);
@@ -156,6 +157,10 @@ export class VisitorAnalytics extends DurableObject {
       return true;
     });
   }
+  // 이메일 뉴스레터 구독자 — 이 사이트(stargateedu.co.kr) 구독자만 SQLite 테이블에 저장하고 수를 센다.
+  async newsletterSubscribe(payload) { return subscribeNewsletter(this.ctx.storage.sql, payload); }
+  async newsletterCount() { return countNewsletterSubscribers(this.ctx.storage.sql); }
+  async newsletterAdmin(options) { return buildNewsletterReport(this.ctx.storage.sql, options); }
   async importHistory(payload) {
     try { return { status: 200, result: this.store.importHistory(await prepareHistoryImport(payload)) }; }
     catch (error) {
