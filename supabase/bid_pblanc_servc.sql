@@ -20,7 +20,6 @@ create table if not exists public.bid_pblanc_servc (
   bid_ntce_dtl_url text not null default '',
   bid_ntce_url text not null default '',
   page_no integer not null default 1,
-  raw jsonb not null default '{}'::jsonb,
   fetched_at timestamptz not null default now(),
   created_at timestamptz not null default now(),
   unique (bid_ntce_no, bid_ntce_ord)

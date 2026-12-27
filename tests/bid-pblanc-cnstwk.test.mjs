@@ -81,6 +81,8 @@ test('parseBidPayload reads JSON list and totalCount', () => {
   assert.equal(row.ntce_instt_nm, '서울특별시');
   assert.equal(row.presmpt_prce, 150000000);
   assert.equal(row.page_no, 1);
+  // 원문(raw) 첨부는 중단 — DB의 raw 컬럼에 원문 JSON이 다시 쌓이지 않도록 한다.
+  assert.equal('raw' in row, false);
 });
 
 test('parseBidPayload wraps single item object', () => {
