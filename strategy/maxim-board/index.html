@@ -47,7 +47,7 @@ footer{padding:18px 0 30px;display:flex;justify-content:space-between;color:var(
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 <div class="tools"><button class="btn" id="copy" aria-label="격언 복사">복사</button><button class="btn" id="full" aria-label="전체화면">전체</button></div>
 </div>
-<div class="meta"><span id="counter">01 / 20</span><span id="category">실행</span><span>8초마다 자동 전환</span></div>
+<div class="meta"><span id="counter">01 / 22</span><span id="category">실행</span><span>8초마다 자동 전환</span></div>
 <div class="filters" aria-label="격언 카테고리">
 <button class="filter active" aria-pressed="true" data-filter="전체">전체</button><button class="filter" aria-pressed="false" data-filter="실행">실행</button><button class="filter" aria-pressed="false" data-filter="학습">학습</button><button class="filter" aria-pressed="false" data-filter="리더십">리더십</button><button class="filter" aria-pressed="false" data-filter="AI">AI</button><button class="filter" type="button" data-filter="독점" aria-pressed="false">독점</button><button class="filter" type="button" data-filter="창업" aria-pressed="false">창업</button><button class="filter" type="button" data-filter="경쟁" aria-pressed="false">경쟁</button><button class="filter" type="button" data-filter="Zero to One" aria-pressed="false">Zero to One</button><button class="filter" type="button" data-filter="전략" aria-pressed="false">전략</button>
 </div>
@@ -75,7 +75,8 @@ const quotes=[
 {"text":"다른 누구도 제공하지 않는 것을 세상에 제공해야 한다.","original":"You want to be offering something to the world that no one else is offering","author":"피터 틸 · 번역","context":"2014 · Authors@Wharton · 새로운 가치를 만드는 독점","category":"독점","sourceLabel":"Wharton 공식 대담 · 2014-10-03","source":"https://knowledge.wharton.upenn.edu/article/peter-thiels-notes-on-startups/","accent":"#ffd166"},
 {"text":"아주 작은 시장에서 시작해 그 시장 전체를 장악하라.","original":"You start with a really small market and you take over that whole market.","author":"피터 틸 · 번역","context":"2014 · Stanford CS183B · 작은 시장에서 시작해 점차 확장","category":"창업","sourceLabel":"Y Combinator 공식 강연 · 13:13부터","source":"https://www.youtube.com/watch?v=3Fx5Q8xGU8k&t=793s","accent":"#64f0ba"},
 {"text":"경쟁은 패자들의 것이다.","original":"Competition Is for Losers","author":"피터 틸 · 번역","context":"2014 · Authors@Wharton · 본인이 인용한 발췌 기사 제목 · 경쟁보다 고유한 가치","category":"경쟁","sourceLabel":"Wharton 공식 대담 · 2014-10-03","source":"https://knowledge.wharton.upenn.edu/article/peter-thiels-notes-on-startups/","accent":"#66d8ff"},
-{"text":"새로운 일을 할 때, 당신은 0에서 1로 나아간다.","original":"But when you do something new, you go from 0 to 1.","author":"피터 틸 · 블레이크 매스터스 · 번역","context":"2014 · Zero to One · 복제를 넘어 새로운 가치 창조","category":"Zero to One","sourceLabel":"Zero to One · 출판사 공식 소개","source":"https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/","accent":"#a99aff"}
+{"text":"새로운 일을 할 때, 당신은 0에서 1로 나아간다.","original":"But when you do something new, you go from 0 to 1.","author":"피터 틸 · 블레이크 매스터스 · 번역","context":"2014 · Zero to One · 복제를 넘어 새로운 가치 창조","category":"Zero to One","sourceLabel":"Zero to One · 출판사 공식 소개","source":"https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/","accent":"#a99aff"},
+{"text":"누구에게나 기회가 열려있는 자리는 누구에게나 대체될 수 있는 자리를 의미한다.","author":"격언","context":"열린 기회와 대체 가능성 · 누구나 들어올 수 있는 자리일수록 누구나 나올 수 있는 자리","category":"경쟁","accent":"#ff9e3d"}
 ];
 let filter="전체",visible=[...quotes],index=0,playing=true,timer,startAt;
 const DURATION=8000,q=id=>document.getElementById(id);
