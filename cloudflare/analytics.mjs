@@ -1,10 +1,11 @@
 import {resolveDistrict,districtForCode,DISTRICT_BOUNDARY_VERSION} from './district-geo.mjs';
-export const METHODS = new Set(['get_site_region_summary', 'get_site_region_stats', 'get_site_visit_stats', 'get_site_usage_stats', 'get_site_visit_summary', 'get_site_visit_daily', 'get_site_usage_summary', 'get_site_button_click_counts', 'record_site_visit', 'record_site_usage_event']);
+export const METHODS = new Set(['get_site_region_summary', 'get_site_region_stats', 'get_site_visit_stats', 'get_site_usage_stats', 'get_site_visit_summary', 'get_site_visit_daily', 'get_site_usage_summary', 'get_site_button_click_counts', 'record_site_visit', 'record_site_usage_event', 'record_visit_purpose', 'get_visit_purpose_counts']);
 export const MAX_BODY_BYTES = 8192;
 export const MAX_IMPORT_BYTES = 262144;
 export const HISTORY_SOURCE = 'supabase:inftexpcnfinglwlrvsj';
 export const HISTORY_EXPECTED = { visits: 385, events: 1375 };
 const DAY = 86400000;
+const VISIT_PURPOSES = ["수업·교육 프로그램 알아보기","강의·교재 찾기","연구·데이터 자료 찾아보기","상담·문의","기타"];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Only Cloudflare-provided coarse geography is accepted; never persist IPs.
@@ -68,6 +69,11 @@ export function validatePayload(method, payload, now = Date.now()) {
     return { p_days: days };
   }
   if (method === 'get_site_button_click_counts') return { p_page_path: relativePath(payload.p_page_path, 'p_page_path') };
+  if (method === 'get_visit_purpose_counts') return {};
+  if (method === 'record_visit_purpose') {
+    if (!VISIT_PURPOSES.includes(payload.purpose)) throw new RequestError('Invalid visit purpose');
+    return { purpose: payload.purpose, submission_id: uuid(payload.submission_id, 'submission_id') };
+  }
   const common = { p_visitor_id: uuid(payload.p_visitor_id, 'p_visitor_id') };
   if (method === 'record_site_visit') {
     if (payload.p_visit_date !== koreaDay(now)) throw new RequestError('p_visit_date must be today in Asia/Seoul');
@@ -199,6 +205,7 @@ export class AnalyticsStore {
     this.storage = storage;
     this.sql = storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS visit_purpose_responses (submission_id TEXT PRIMARY KEY NOT NULL, purpose TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS visits (visitor_id TEXT NOT NULL, visit_date TEXT NOT NULL, path TEXT NOT NULL, PRIMARY KEY(visitor_id, visit_date));
       CREATE INDEX IF NOT EXISTS visits_date ON visits(visit_date);
       CREATE TABLE IF NOT EXISTS day_counts (date TEXT PRIMARY KEY, visits INTEGER NOT NULL);
@@ -404,8 +411,22 @@ export class AnalyticsStore {
       return { completed: true, already_completed: false, historical_import: this.history() };
     });
   }
+  recordVisitPurpose({ submission_id, purpose }) {
+    // A retry reuses the response's random ID. No visitor ID, IP or timestamp is stored.
+    this.sql.exec('INSERT INTO visit_purpose_responses(submission_id,purpose) VALUES (?,?) ON CONFLICT(submission_id) DO NOTHING', submission_id, purpose);
+    return { saved: true };
+  }
+
+  visitPurposeCounts() {
+    const counts = new Map(this.rows('SELECT purpose, COUNT(*) AS responses FROM visit_purpose_responses GROUP BY purpose')
+      .map(row => [row.purpose, row.responses]));
+    return { source: 'cloudflare', purposes: VISIT_PURPOSES.map(purpose => ({ purpose, responses: counts.get(purpose) ?? 0 })) };
+  }
+
   call(method, payload, now = Date.now(), geo = null) {
     const p = validatePayload(method, payload, now);
+    if (method === 'record_visit_purpose') return this.recordVisitPurpose(p);
+    if (method === 'get_visit_purpose_counts') return this.visitPurposeCounts();
     this.prune(now);
     switch (method) {
       case 'record_site_visit': return this.recordVisit(p);

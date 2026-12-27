@@ -68,6 +68,25 @@ test('event-id retries do not change any counts and distinct users span days', (
   } finally { db.close(); }
 });
 
+test('anonymous survey stores one selected purpose per submission and no visitor data', () => {
+  const { db, storage, store } = database();
+  try {
+    const choice = { purpose: '상담·문의', submission_id: uid(101) };
+    assert.deepEqual(store.call('record_visit_purpose', { ...choice, visitor_id: uid(102) }), { saved: true });
+    assert.deepEqual(store.call('record_visit_purpose', choice), { saved: true });
+    assert.throws(() => store.call('record_visit_purpose', { ...choice, purpose: '임의 문장' }), /Invalid visit purpose/);
+    assert.throws(() => store.call('record_visit_purpose', { ...choice, submission_id: 'invalid' }), /Invalid submission_id/);
+    assert.deepEqual(
+      db.prepare('SELECT * FROM visit_purpose_responses').all().map(row => ({ ...row })),
+      [choice],
+    );
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM visits').get().n, 0);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM events').get().n, 0);
+    const { purposes } = new AnalyticsStore(storage).call('get_visit_purpose_counts', {});
+    assert.deepEqual(purposes.filter(row => row.responses), [{ purpose: choice.purpose, responses: 1 }]);
+  } finally { db.close(); }
+});
+
 test('90-day raw retention preserves lifetime visitor-days and button counts', () => {
   const { db, store } = database();
   try {

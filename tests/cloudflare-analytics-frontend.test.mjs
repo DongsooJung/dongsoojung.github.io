@@ -275,6 +275,7 @@ test('responses crossing import finalization cannot cache or present mismatched 
 
 test('finalized Cloudflare history enables a 90-day private query with matching labels and no persistent cache', async () => {
   const responses = {
+    get_visit_purpose_counts: { source: 'cloudflare', purposes: [{ purpose: '상담·문의', responses: 2 }] },
     get_site_visit_stats: { ...visitStats, period: 3, historical_import: historicalImport },
     get_site_usage_stats: { ...usageStats, historical_import: historicalImport },
   };
@@ -283,12 +284,16 @@ test('finalized Cloudflare history enables a 90-day private query with matching 
   await settle();
   assert.equal(env.nodes.get('period-control').hidden, false);
   assert.equal(env.nodes.get('period-days').disabled, false);
-  assert.ok(env.requests.every(row => row.payload.p_days === 30));
+  const periodRequests = () => env.requests.filter(row => !row.url.endsWith('get_visit_purpose_counts'));
+  assert.deepEqual(periodRequests().map(row => row.payload.p_days), [30, 30]);
+  assert.equal(env.nodes.get('visit-purpose-counts').hidden, false);
+  assert.equal(env.nodes.get('visit-purpose-counts').children[0].children[0].textContent, '상담·문의');
+  assert.equal(env.nodes.get('visit-purpose-status').textContent, '누적 2건');
   responses.get_site_visit_stats = { ...responses.get_site_visit_stats, period: 23 };
   env.nodes.get('period-days').value = '90';
   env.nodes.get('period-days').listeners.change();
   await settle();
-  assert.ok(env.requests.slice(-2).every(row => row.payload.p_days === 90));
+  assert.deepEqual(periodRequests().slice(-2).map(row => row.payload.p_days), [90, 90]);
   assert.equal(env.nodes.get('period-label').textContent, '90 DAYS · 최근 90일');
   assert.equal(env.nodes.get('visits-title').textContent, '최근 90일 방문 추이');
   assert.equal(env.nodes.get('usage-title').textContent, '버튼 사용 분석 · 최근 90일');
@@ -345,8 +350,9 @@ test('90-day control stays hidden on original hosts and before historical import
     env.nodes.get('period-days').value = '90';
     env.nodes.get('period-days').listeners.change();
     await settle();
-    assert.equal(env.requests.length, 2);
-    assert.ok(env.requests.every(row => row.payload.p_days === 30));
+    const periodRequests = env.requests.filter(row => !row.url.endsWith('get_visit_purpose_counts'));
+    assert.deepEqual(periodRequests.map(row => row.payload.p_days), [30, 30]);
+    assert.equal(env.requests.length, hostname === cloudflareHost ? 3 : 2);
   }
 });
 

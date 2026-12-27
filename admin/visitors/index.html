@@ -37,6 +37,11 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;paddin
     <h3 class="visitor-subtitle">시간대별 클릭 집계 · 한국시간</h3><div class="visitor-hourly-chart" data-hourly-chart aria-label="시간대별 클릭 집계"></div><p class="visitor-regions-note" data-hourly-status></p>
     <p class="visitor-regions-note">시군구 단위의 IP 추정치이며 VPN·이동통신망에 따라 실제 위치와 다를 수 있습니다. IP 원문과 정확한 위치는 저장하거나 표시하지 않습니다.</p>
   </section>
+  <section class="section" id="visit-purpose-section" aria-labelledby="visit-purpose-title" hidden>
+    <h2 id="visit-purpose-title">홈페이지 방문 목적 · 익명 응답</h2>
+    <p id="visit-purpose-status" role="status"></p>
+    <div class="table" id="visit-purpose-counts" hidden></div>
+  </section>
   <section class="section" aria-labelledby="usage-title">
     <h2 id="usage-title">버튼 사용 분석 · 최근 30일</h2>
     <div class="metrics usage-metrics">
@@ -163,6 +168,26 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;paddin
     if(cloudflareAnalytics&&data?.source!=='cloudflare')throw new Error(name+'_SOURCE_INVALID');
     return data;
   }
+  async function loadVisitPurposes(){
+    const section=$('visit-purpose-section'), surveyStatus=$('visit-purpose-status'), counts=$('visit-purpose-counts');
+    section.hidden=false;
+    counts.hidden=true;
+    counts.replaceChildren();
+    surveyStatus.textContent='설문 응답을 불러오는 중입니다.';
+    try {
+      const data=await fetchRpc('get_visit_purpose_counts',{});
+      counts.replaceChildren(...data.purposes.map(({purpose,responses})=>{
+        const row=document.createElement('div');row.className='row';
+        const label=document.createElement('span');label.textContent=purpose;
+        const value=document.createElement('span');value.textContent=fmt(responses)+'건';
+        row.append(label,value);return row;
+      }));
+      surveyStatus.textContent='누적 '+fmt(data.purposes.reduce((total,row)=>total+row.responses,0))+'건';
+      counts.hidden=false;
+    } catch {
+      surveyStatus.textContent='설문 응답을 불러오지 못했습니다.';
+    }
+  }
   function clearMetrics(){
     ['today','total','monthly','usage-views','usage-clicks','usage-clickers','usage-rate'].forEach(id=>$(id).textContent='—');
     ['chart','table','usage-pages','usage-buttons'].forEach(id=>$(id).replaceChildren());
@@ -179,6 +204,7 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:0 auto;paddin
     const [visitsResult,usageResult]=await Promise.allSettled([
       fetchRpc('get_site_visit_stats',{p_days:days}),
       fetchRpc('get_site_usage_stats',{p_days:days}),
+      cloudflareAnalytics ? loadVisitPurposes() : undefined,
     ]);
     if(cloudflareAnalytics&&[visitsResult,usageResult].some(result=>result.status==='rejected'&&result.reason?.authRequired)){
       clearPrivateSnapshots();clearMetrics();historicalScope=null;collectionStarted=null;
