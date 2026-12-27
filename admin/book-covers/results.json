@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "script": "collect_book_covers.py",
+    "started_at": "2026-12-27T15:52:31+09:00",
+    "input": "books.csv",
+    "book_count": 7,
+    "sources_order": [
+      "kakao(1번)",
+      "naver(2번)",
+      "aladin(레거시)"
+    ],
+    "kakao_api": "카카오 책 검색 API (/v3/search/book)",
+    "kakao_key_present": true,
+    "naver_api": "네이버 책 검색 API (/v1/search/book.json, /v1/search/book_adv.json)",
+    "naver_client_id": "iNvFSi9ppQJaEJpDiGGH",
+    "naver_key_present": true,
+    "naver_enabled": true,
+    "aladin_api": "알라딘 TTB Open API (ItemLookUp.aspx / ItemSearch.aspx) — 2026-10-30 종료",
+    "aladin_key_present": false,
+    "aladin_status": "skipped: ALADIN_TTB_KEY 미등록",
+    "image_download": true,
+    "naver_status": "blocked: scope_invalid (HTTP 401, errorCode 024)",
+    "naver_error": {
+      "http_status": 401,
+      "error_code": "024",
+      "error_message": "Scope Status Invalid : Authentication failed. (인증에 실패했습니다.)",
+      "hint": "네이버 개발자센터(developers.naver.com) > 내 애플리케이션 > API 설정의 '사용 API'에 '검색'이 추가되어 있는지 확인하세요. 이 앱이 네이버 로그인용으로만 등록돼 있으면 검색 API 권한이 없어 401/024가 납니다. 설정 변경은 직접 하셔야 합니다."
+    },
+    "naver_status_counts": {
+      "scope_invalid": 7
+    },
+    "naver_status_note": "네이버 검색 API 권한 오류(HTTP 401, errorCode 024 · 사용 API에 '검색' 미등록)",
+    "finished_at": "2026-12-27T15:52:41+09:00",
+    "api_calls": {
+      "kakao": 7,
+      "naver": 1,
+      "aladin": 0
+    },
+    "api_errors": {
+      "kakao": 0,
+      "naver": 1,
+      "aladin": 0
+    },
+    "summary": {
+      "total": 7,
+      "found": 7,
+      "not_found": 0,
+      "cover_downloaded": 7,
+      "duplicates": 0,
+      "kakao_matched": 7,
+      "naver_matched": 0,
+      "naver_scope_invalid": 7,
+      "comparisons": 0,
+      "by_list_type": {
+        "자사도서": {
+          "total": 4,
+          "found": 4,
+          "cover_downloaded": 4
+        },
+        "베스트셀러": {
+          "total": 0,
+          "found": 0,
+          "cover_downloaded": 0
+        },
+        "추천도서": {
+          "total": 2,
+          "found": 2,
+          "cover_downloaded": 2
+        },
+        "시장조사": {
+          "total": 1,
+          "found": 1,
+          "cover_downloaded": 1
+        }
+      }
+    },
+    "gallery_html": "gallery.html",
+    "contact_sheet": "contact_sheet.jpg"
+  },
+  "items": [
+    {
+      "id": "isbn_9791199491403",
+      "category": "코딩·AI",
+      "list_type": "자사도서",
+      "rank": "1",
+      "memo": "전자책",
+      "input_title": "KOI 본선 기출 풀이집 (2016-2025) 전자책",
+      "input_author": "별의문",
+      "input_publisher": "별의문",
+      "isbn13_input": "9791199491403",
+      "note": "전자책",
+      "collected_at": "2026-12-27T15:52:31+09:00",
+      "found": true,
+      "status": "ok",
+      "matched_by": "kakao:isbn",
+      "sources": [
+        {
+          "api": "kakao-book-search",
+          "rank": 1,
+          "matched_by": "isbn",
+          "url": "https://search.daum.net/search?w=bookpage&bookId=7353036&q=KOI+%EB%B3%B8%EC%84%A0+%EA%B8%B0%EC%B6%9C+%ED%92%80%EC%9D%B4%EC%A7%91",
+          "fetched_at": "2026-12-27T15:52:32+09:00"
+        }
+      ],
+      "kakao": {
+        "api": "kakao-book-search",
+        "matched": true,
+        "matched_by": "isbn",
+        "query": "9791199491403",
+        "target": "isbn",
+        "request_url": "https://dapi.kakao.com/v3/search/book?query=9791199491403&target=isbn&size=10",
+        "meta": {
+          "title": "KOI 본선 기출 풀이집",
+          "authors": [
+            "별의문"
+          ],
+          "translators": [],
+          "publisher": "별의문",
+          "datetime": "2026-10-27T00:00:00.000+09:00",
+          "isbn_field": "9791199491403",
+          "isbn13": "9791199491403",
+          "price": 29000,
+          "sale_price": -1,
+          "status": "정상판매",
+          "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7353036&q=KOI+%EB%B3%B8%EC%84%A0+%EA%B8%B0%EC%B6%9C+%ED%92%80%EC%9D%B4%EC%A7%91",
+          "thumbnail": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7353036%3Ftimestamp%3D20261111134127",
+          "cover_url_hires": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7353036%3Ftimestamp%3D20261111134127"
+        },
+        "image": {
+          "bytes": 18003,
+          "original_format": "WEBP",
+          "content_type": "image/webp",
+          "sha256_source": "b401489f272fa531f3d26ce5c2a9642121e1a5d0ce347f6bce4ee7c0883bdee8",
+          "width": 458,
+          "height": 388,
+          "format": "JPEG",
+          "converted_from": "WEBP",
+          "sha256": "567be5271785878e3bb3b3f470665e8ac7e5a8880c79ecceb2233621b92f0bbb",
+          "file": "images/isbn_9791199491403.jpg",
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7353036%3Ftimestamp%3D20261111134127",
+          "downloaded": true,
+          "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7353036%3Ftimestamp%3D20261111134127"
+        }
+      },
+      "naver": {
+        "api": "naver-book-search",
+        "matched": false,
+        "matched_by": null,
+        "status": "scope_invalid",
+        "meta": null,
+        "http_status": 401,
+        "error_code": "024",
+        "error_message": "Scope Status Invalid : Authentication failed. (인증에 실패했습니다.)",
+        "hint": "네이버 개발자센터(developers.naver.com) > 내 애플리케이션 > API 설정의 '사용 API'에 '검색'이 추가되어 있는지 확인하세요. 이 앱이 네이버 로그인용으로만 등록돼 있으면 검색 API 권한이 없어 401/024가 납니다. 설정 변경은 직접 하셔야 합니다.",
+        "request_url": "https://openapi.naver.com/v1/search/book_adv.json?d_isbn=9791199491403",
+        "endpoint": "https://openapi.naver.com/v1/search/book_adv.json"
+      },
+      "aladin": {
+        "matched": false,
+        "status": "skipped",
+        "reason": "ALADIN_TTB_KEY 환경변수 또는 --aladin-key 미제공 (2026-10-30 서비스 종료)"
+      },
+      "merged": {
+        "title": "KOI 본선 기출 풀이집",
+        "isbn13": "9791199491403",
+        "authors": [
+          "별의문"
+        ],
+        "publisher": "별의문",
+        "pubdate": "2026-10-27T00:00:00.000+09:00",
+        "price": 29000,
+        "sale_price": -1,
+        "status": "정상판매",
+        "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7353036&q=KOI+%EB%B3%B8%EC%84%A0+%EA%B8%B0%EC%B6%9C+%ED%92%80%EC%9D%B4%EC%A7%91",
+        "naver_link": "",
+        "aladin_link": "",
+        "_has_any_source": true
+      },
+      "comparison": null,
+      "cover": {
+        "bytes": 18003,
+        "original_format": "WEBP",
+        "content_type": "image/webp",
+        "sha256_source": "b401489f272fa531f3d26ce5c2a9642121e1a5d0ce347f6bce4ee7c0883bdee8",
+        "width": 458,
+        "height": 388,
+        "format": "JPEG",
+        "converted_from": "WEBP",
+        "sha256": "567be5271785878e3bb3b3f470665e8ac7e5a8880c79ecceb2233621b92f0bbb",
+        "file": "images/isbn_9791199491403.jpg",
+        "source": "kakao",
+        "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7353036%3Ftimestamp%3D20261111134127",
+        "downloaded": true,
+        "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7353036%3Ftimestamp%3D20261111134127"
+      },
+      "cover_candidates": [
+        {
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7353036%3Ftimestamp%3D20261111134127"
+        }
+      ],
+      "duplicate_of": null,
+      "error": null
+    },
+    {
+      "id": "isbn_9791199491410",
+      "category": "코딩·AI",
+      "list_type": "자사도서",
+      "rank": "2",
+      "memo": "전자책",
+      "input_title": "KOI 100개 핵심 알고리즘 가이드 전자책",
+      "input_author": "별의문",
+      "input_publisher": "별의문",
+      "isbn13_input": "9791199491410",
+      "note": "전자책",
+      "collected_at": "2026-12-27T15:52:33+09:00",
+      "found": true,
+      "status": "ok",
+      "matched_by": "kakao:isbn",
+      "sources": [
+        {
+          "api": "kakao-book-search",
+          "rank": 1,
+          "matched_by": "isbn",
+          "url": "https://search.daum.net/search?w=bookpage&bookId=7371530&q=KOI+100%EA%B0%9C+%ED%95%B5%EC%8B%AC+%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98+%EA%B0%80%EC%9D%B4%EB%93%9C",
+          "fetched_at": "2026-12-27T15:52:34+09:00"
+        }
+      ],
+      "kakao": {
+        "api": "kakao-book-search",
+        "matched": true,
+        "matched_by": "isbn",
+        "query": "9791199491410",
+        "target": "isbn",
+        "request_url": "https://dapi.kakao.com/v3/search/book?query=9791199491410&target=isbn&size=10",
+        "meta": {
+          "title": "KOI 100개 핵심 알고리즘 가이드",
+          "authors": [
+            "별의문"
+          ],
+          "translators": [],
+          "publisher": "별의문",
+          "datetime": "2026-11-26T00:00:00.000+09:00",
+          "isbn_field": "9791199491410",
+          "isbn13": "9791199491410",
+          "price": 29000,
+          "sale_price": -1,
+          "status": "정상판매",
+          "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7371530&q=KOI+100%EA%B0%9C+%ED%95%B5%EC%8B%AC+%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98+%EA%B0%80%EC%9D%B4%EB%93%9C",
+          "thumbnail": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7371530%3Ftimestamp%3D20261201122200",
+          "cover_url_hires": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7371530%3Ftimestamp%3D20261201122200"
+        },
+        "image": {
+          "bytes": 20035,
+          "original_format": "WEBP",
+          "content_type": "image/webp",
+          "sha256_source": "4820fd84eddd46696b45d642f80b91f1642ccea167c57d4400aae209a0b1ac23",
+          "width": 458,
+          "height": 647,
+          "format": "JPEG",
+          "converted_from": "WEBP",
+          "sha256": "c5a6703d3abe7d83c25d9a7144850f861f1edb5508dabb382ac092185d091e5b",
+          "file": "images/isbn_9791199491410.jpg",
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7371530%3Ftimestamp%3D20261201122200",
+          "downloaded": true,
+          "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7371530%3Ftimestamp%3D20261201122200"
+        }
+      },
+      "naver": {
+        "api": "naver-book-search",
+        "matched": false,
+        "matched_by": null,
+        "status": "scope_invalid",
+        "meta": null,
+        "http_status": 401,
+        "error_code": "024",
+        "error_message": "Scope Status Invalid : Authentication failed. (인증에 실패했습니다.)",
+        "hint": "네이버 개발자센터(developers.naver.com) > 내 애플리케이션 > API 설정의 '사용 API'에 '검색'이 추가되어 있는지 확인하세요. 이 앱이 네이버 로그인용으로만 등록돼 있으면 검색 API 권한이 없어 401/024가 납니다. 설정 변경은 직접 하셔야 합니다.",
+        "skipped_after_block": true,
+        "endpoint": "https://openapi.naver.com/v1/search/book_adv.json"
+      },
+      "aladin": {
+        "matched": false,
+        "status": "skipped",
+        "reason": "ALADIN_TTB_KEY 환경변수 또는 --aladin-key 미제공 (2026-10-30 서비스 종료)"
+      },
+      "merged": {
+        "title": "KOI 100개 핵심 알고리즘 가이드",
+        "isbn13": "9791199491410",
+        "authors": [
+          "별의문"
+        ],
+        "publisher": "별의문",
+        "pubdate": "2026-11-26T00:00:00.000+09:00",
+        "price": 29000,
+        "sale_price": -1,
+        "status": "정상판매",
+        "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7371530&q=KOI+100%EA%B0%9C+%ED%95%B5%EC%8B%AC+%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98+%EA%B0%80%EC%9D%B4%EB%93%9C",
+        "naver_link": "",
+        "aladin_link": "",
+        "_has_any_source": true
+      },
+      "comparison": null,
+      "cover": {
+        "bytes": 20035,
+        "original_format": "WEBP",
+        "content_type": "image/webp",
+        "sha256_source": "4820fd84eddd46696b45d642f80b91f1642ccea167c57d4400aae209a0b1ac23",
+        "width": 458,
+        "height": 647,
+        "format": "JPEG",
+        "converted_from": "WEBP",
+        "sha256": "c5a6703d3abe7d83c25d9a7144850f861f1edb5508dabb382ac092185d091e5b",
+        "file": "images/isbn_9791199491410.jpg",
+        "source": "kakao",
+        "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7371530%3Ftimestamp%3D20261201122200",
+        "downloaded": true,
+        "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7371530%3Ftimestamp%3D20261201122200"
+      },
+      "cover_candidates": [
+        {
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7371530%3Ftimestamp%3D20261201122200"
+        }
+      ],
+      "duplicate_of": null,
+      "error": null
+    },
+    {
+      "id": "isbn_9791199491427",
+      "category": "코딩·AI",
+      "list_type": "자사도서",
+      "rank": "3",
+      "memo": "종이책",
+      "input_title": "KOI 본선 기출 풀이집 (2016-2025) 종이책",
+      "input_author": "별의문",
+      "input_publisher": "별의문",
+      "isbn13_input": "9791199491427",
+      "note": "종이책",
+      "collected_at": "2026-12-27T15:52:35+09:00",
+      "found": true,
+      "status": "ok",
+      "matched_by": "kakao:isbn",
+      "sources": [
+        {
+          "api": "kakao-book-search",
+          "rank": 1,
+          "matched_by": "isbn",
+          "url": "https://search.daum.net/search?w=bookpage&bookId=7373854&q=KOI+%EB%B3%B8%EC%84%A0+%EA%B8%B0%EC%B6%9C+%ED%92%80%EC%9D%B4%EC%A7%91",
+          "fetched_at": "2026-12-27T15:52:35+09:00"
+        }
+      ],
+      "kakao": {
+        "api": "kakao-book-search",
+        "matched": true,
+        "matched_by": "isbn",
+        "query": "9791199491427",
+        "target": "isbn",
+        "request_url": "https://dapi.kakao.com/v3/search/book?query=9791199491427&target=isbn&size=10",
+        "meta": {
+          "title": "KOI 본선 기출 풀이집",
+          "authors": [
+            "별의문"
+          ],
+          "translators": [],
+          "publisher": "별의문",
+          "datetime": "2026-11-15T00:00:00.000+09:00",
+          "isbn_field": "9791199491427",
+          "isbn13": "9791199491427",
+          "price": 40000,
+          "sale_price": 40000,
+          "status": "정상판매",
+          "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7373854&q=KOI+%EB%B3%B8%EC%84%A0+%EA%B8%B0%EC%B6%9C+%ED%92%80%EC%9D%B4%EC%A7%91",
+          "thumbnail": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373854%3Ftimestamp%3D20261203143807",
+          "cover_url_hires": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373854%3Ftimestamp%3D20261203143807"
+        },
+        "image": {
+          "bytes": 24502,
+          "original_format": "JPEG",
+          "content_type": "image/jpeg",
+          "sha256_source": "61582d058a16574998382b8bacad5b73c6e9f23933eb988e114180d388ef2715",
+          "width": 458,
+          "height": 648,
+          "format": "JPEG",
+          "sha256": "61582d058a16574998382b8bacad5b73c6e9f23933eb988e114180d388ef2715",
+          "file": "images/isbn_9791199491427.jpg",
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373854%3Ftimestamp%3D20261203143807",
+          "downloaded": true,
+          "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373854%3Ftimestamp%3D20261203143807"
+        }
+      },
+      "naver": {
+        "api": "naver-book-search",
+        "matched": false,
+        "matched_by": null,
+        "status": "scope_invalid",
+        "meta": null,
+        "http_status": 401,
+        "error_code": "024",
+        "error_message": "Scope Status Invalid : Authentication failed. (인증에 실패했습니다.)",
+        "hint": "네이버 개발자센터(developers.naver.com) > 내 애플리케이션 > API 설정의 '사용 API'에 '검색'이 추가되어 있는지 확인하세요. 이 앱이 네이버 로그인용으로만 등록돼 있으면 검색 API 권한이 없어 401/024가 납니다. 설정 변경은 직접 하셔야 합니다.",
+        "skipped_after_block": true,
+        "endpoint": "https://openapi.naver.com/v1/search/book_adv.json"
+      },
+      "aladin": {
+        "matched": false,
+        "status": "skipped",
+        "reason": "ALADIN_TTB_KEY 환경변수 또는 --aladin-key 미제공 (2026-10-30 서비스 종료)"
+      },
+      "merged": {
+        "title": "KOI 본선 기출 풀이집",
+        "isbn13": "9791199491427",
+        "authors": [
+          "별의문"
+        ],
+        "publisher": "별의문",
+        "pubdate": "2026-11-15T00:00:00.000+09:00",
+        "price": 40000,
+        "sale_price": 40000,
+        "status": "정상판매",
+        "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7373854&q=KOI+%EB%B3%B8%EC%84%A0+%EA%B8%B0%EC%B6%9C+%ED%92%80%EC%9D%B4%EC%A7%91",
+        "naver_link": "",
+        "aladin_link": "",
+        "_has_any_source": true
+      },
+      "comparison": null,
+      "cover": {
+        "bytes": 24502,
+        "original_format": "JPEG",
+        "content_type": "image/jpeg",
+        "sha256_source": "61582d058a16574998382b8bacad5b73c6e9f23933eb988e114180d388ef2715",
+        "width": 458,
+        "height": 648,
+        "format": "JPEG",
+        "sha256": "61582d058a16574998382b8bacad5b73c6e9f23933eb988e114180d388ef2715",
+        "file": "images/isbn_9791199491427.jpg",
+        "source": "kakao",
+        "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373854%3Ftimestamp%3D20261203143807",
+        "downloaded": true,
+        "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373854%3Ftimestamp%3D20261203143807"
+      },
+      "cover_candidates": [
+        {
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373854%3Ftimestamp%3D20261203143807"
+        }
+      ],
+      "duplicate_of": null,
+      "error": null
+    },
+    {
+      "id": "isbn_9791199491434",
+      "category": "코딩·AI",
+      "list_type": "자사도서",
+      "rank": "4",
+      "memo": "종이책 (교보 POD 판매중)",
+      "input_title": "KOI 100개 핵심 알고리즘 가이드 종이책",
+      "input_author": "별의문",
+      "input_publisher": "별의문",
+      "isbn13_input": "9791199491434",
+      "note": "종이책 (교보 POD 판매중)",
+      "collected_at": "2026-12-27T15:52:36+09:00",
+      "found": true,
+      "status": "ok",
+      "matched_by": "kakao:isbn",
+      "sources": [
+        {
+          "api": "kakao-book-search",
+          "rank": 1,
+          "matched_by": "isbn",
+          "url": "https://search.daum.net/search?w=bookpage&bookId=7373638&q=KOI+100%EA%B0%9C+%ED%95%B5%EC%8B%AC+%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98+%EA%B0%80%EC%9D%B4%EB%93%9C",
+          "fetched_at": "2026-12-27T15:52:37+09:00"
+        }
+      ],
+      "kakao": {
+        "api": "kakao-book-search",
+        "matched": true,
+        "matched_by": "isbn",
+        "query": "9791199491434",
+        "target": "isbn",
+        "request_url": "https://dapi.kakao.com/v3/search/book?query=9791199491434&target=isbn&size=10",
+        "meta": {
+          "title": "KOI 100개 핵심 알고리즘 가이드",
+          "authors": [
+            "별의문"
+          ],
+          "translators": [],
+          "publisher": "별의문",
+          "datetime": "2026-12-01T00:00:00.000+09:00",
+          "isbn_field": "9791199491434",
+          "isbn13": "9791199491434",
+          "price": 49000,
+          "sale_price": 49000,
+          "status": "정상판매",
+          "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7373638&q=KOI+100%EA%B0%9C+%ED%95%B5%EC%8B%AC+%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98+%EA%B0%80%EC%9D%B4%EB%93%9C",
+          "thumbnail": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373638%3Ftimestamp%3D20261203143759",
+          "cover_url_hires": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373638%3Ftimestamp%3D20261203143759"
+        },
+        "image": {
+          "bytes": 23872,
+          "original_format": "JPEG",
+          "content_type": "image/jpeg",
+          "sha256_source": "f6ec7fe32ce2770d4925d4ad2d490521f6a31a59abb18e30a550aa6dfd8b39bf",
+          "width": 458,
+          "height": 648,
+          "format": "JPEG",
+          "sha256": "f6ec7fe32ce2770d4925d4ad2d490521f6a31a59abb18e30a550aa6dfd8b39bf",
+          "file": "images/isbn_9791199491434.jpg",
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373638%3Ftimestamp%3D20261203143759",
+          "downloaded": true,
+          "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373638%3Ftimestamp%3D20261203143759"
+        }
+      },
+      "naver": {
+        "api": "naver-book-search",
+        "matched": false,
+        "matched_by": null,
+        "status": "scope_invalid",
+        "meta": null,
+        "http_status": 401,
+        "error_code": "024",
+        "error_message": "Scope Status Invalid : Authentication failed. (인증에 실패했습니다.)",
+        "hint": "네이버 개발자센터(developers.naver.com) > 내 애플리케이션 > API 설정의 '사용 API'에 '검색'이 추가되어 있는지 확인하세요. 이 앱이 네이버 로그인용으로만 등록돼 있으면 검색 API 권한이 없어 401/024가 납니다. 설정 변경은 직접 하셔야 합니다.",
+        "skipped_after_block": true,
+        "endpoint": "https://openapi.naver.com/v1/search/book_adv.json"
+      },
+      "aladin": {
+        "matched": false,
+        "status": "skipped",
+        "reason": "ALADIN_TTB_KEY 환경변수 또는 --aladin-key 미제공 (2026-10-30 서비스 종료)"
+      },
+      "merged": {
+        "title": "KOI 100개 핵심 알고리즘 가이드",
+        "isbn13": "9791199491434",
+        "authors": [
+          "별의문"
+        ],
+        "publisher": "별의문",
+        "pubdate": "2026-12-01T00:00:00.000+09:00",
+        "price": 49000,
+        "sale_price": 49000,
+        "status": "정상판매",
+        "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7373638&q=KOI+100%EA%B0%9C+%ED%95%B5%EC%8B%AC+%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98+%EA%B0%80%EC%9D%B4%EB%93%9C",
+        "naver_link": "",
+        "aladin_link": "",
+        "_has_any_source": true
+      },
+      "comparison": null,
+      "cover": {
+        "bytes": 23872,
+        "original_format": "JPEG",
+        "content_type": "image/jpeg",
+        "sha256_source": "f6ec7fe32ce2770d4925d4ad2d490521f6a31a59abb18e30a550aa6dfd8b39bf",
+        "width": 458,
+        "height": 648,
+        "format": "JPEG",
+        "sha256": "f6ec7fe32ce2770d4925d4ad2d490521f6a31a59abb18e30a550aa6dfd8b39bf",
+        "file": "images/isbn_9791199491434.jpg",
+        "source": "kakao",
+        "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373638%3Ftimestamp%3D20261203143759",
+        "downloaded": true,
+        "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373638%3Ftimestamp%3D20261203143759"
+      },
+      "cover_candidates": [
+        {
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7373638%3Ftimestamp%3D20261203143759"
+        }
+      ],
+      "duplicate_of": null,
+      "error": null
+    },
+    {
+      "id": "t_파이썬",
+      "category": "코딩·AI",
+      "list_type": "추천도서",
+      "rank": "",
+      "memo": "제목 검색 검증용",
+      "input_title": "파이썬",
+      "input_author": "",
+      "input_publisher": "",
+      "isbn13_input": "",
+      "note": "제목 검색 검증용",
+      "collected_at": "2026-12-27T15:52:37+09:00",
+      "found": true,
+      "status": "ok",
+      "matched_by": "kakao:title:title",
+      "sources": [
+        {
+          "api": "kakao-book-search",
+          "rank": 1,
+          "matched_by": "title:title",
+          "url": "https://search.daum.net/search?w=bookpage&bookId=6361131&q=Do+it%21+%EC%A0%90%ED%94%84+%ED%88%AC+%ED%8C%8C%EC%9D%B4%EC%8D%AC",
+          "fetched_at": "2026-12-27T15:52:38+09:00"
+        }
+      ],
+      "kakao": {
+        "api": "kakao-book-search",
+        "matched": true,
+        "matched_by": "title:title",
+        "query": "파이썬",
+        "target": "title",
+        "request_url": "https://dapi.kakao.com/v3/search/book?query=%ED%8C%8C%EC%9D%B4%EC%8D%AC&target=title&size=10",
+        "meta": {
+          "title": "Do it! 점프 투 파이썬",
+          "authors": [
+            "박응용"
+          ],
+          "translators": [],
+          "publisher": "이지스퍼블리싱",
+          "datetime": "2023-06-15T00:00:00.000+09:00",
+          "isbn_field": "1163034738 9791163034735",
+          "isbn13": "9791163034735",
+          "price": 22000,
+          "sale_price": 19800,
+          "status": "정상판매",
+          "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=6361131&q=Do+it%21+%EC%A0%90%ED%94%84+%ED%88%AC+%ED%8C%8C%EC%9D%B4%EC%8D%AC",
+          "thumbnail": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6361131%3Ftimestamp%3D20250709143830",
+          "cover_url_hires": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6361131%3Ftimestamp%3D20250709143830"
+        },
+        "image": {
+          "bytes": 41735,
+          "original_format": "JPEG",
+          "content_type": "image/jpeg",
+          "sha256_source": "e66c0b338bedbc58ca0481b9843b4b802b43546cae343bc75aca9e4753eff51b",
+          "width": 458,
+          "height": 626,
+          "format": "JPEG",
+          "sha256": "e66c0b338bedbc58ca0481b9843b4b802b43546cae343bc75aca9e4753eff51b",
+          "file": "images/t_파이썬.jpg",
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6361131%3Ftimestamp%3D20250709143830",
+          "downloaded": true,
+          "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6361131%3Ftimestamp%3D20250709143830"
+        }
+      },
+      "naver": {
+        "api": "naver-book-search",
+        "matched": false,
+        "matched_by": null,
+        "status": "scope_invalid",
+        "meta": null,
+        "http_status": 401,
+        "error_code": "024",
+        "error_message": "Scope Status Invalid : Authentication failed. (인증에 실패했습니다.)",
+        "hint": "네이버 개발자센터(developers.naver.com) > 내 애플리케이션 > API 설정의 '사용 API'에 '검색'이 추가되어 있는지 확인하세요. 이 앱이 네이버 로그인용으로만 등록돼 있으면 검색 API 권한이 없어 401/024가 납니다. 설정 변경은 직접 하셔야 합니다.",
+        "skipped_after_block": true,
+        "endpoint": "https://openapi.naver.com/v1/search/book_adv.json"
+      },
+      "aladin": {
+        "matched": false,
+        "status": "skipped",
+        "reason": "ALADIN_TTB_KEY 환경변수 또는 --aladin-key 미제공 (2026-10-30 서비스 종료)"
+      },
+      "merged": {
+        "title": "Do it! 점프 투 파이썬",
+        "isbn13": "9791163034735",
+        "authors": [
+          "박응용"
+        ],
+        "publisher": "이지스퍼블리싱",
+        "pubdate": "2023-06-15T00:00:00.000+09:00",
+        "price": 22000,
+        "sale_price": 19800,
+        "status": "정상판매",
+        "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=6361131&q=Do+it%21+%EC%A0%90%ED%94%84+%ED%88%AC+%ED%8C%8C%EC%9D%B4%EC%8D%AC",
+        "naver_link": "",
+        "aladin_link": "",
+        "_has_any_source": true
+      },
+      "comparison": null,
+      "cover": {
+        "bytes": 41735,
+        "original_format": "JPEG",
+        "content_type": "image/jpeg",
+        "sha256_source": "e66c0b338bedbc58ca0481b9843b4b802b43546cae343bc75aca9e4753eff51b",
+        "width": 458,
+        "height": 626,
+        "format": "JPEG",
+        "sha256": "e66c0b338bedbc58ca0481b9843b4b802b43546cae343bc75aca9e4753eff51b",
+        "file": "images/t_파이썬.jpg",
+        "source": "kakao",
+        "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6361131%3Ftimestamp%3D20250709143830",
+        "downloaded": true,
+        "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6361131%3Ftimestamp%3D20250709143830"
+      },
+      "cover_candidates": [
+        {
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F6361131%3Ftimestamp%3D20250709143830"
+        }
+      ],
+      "duplicate_of": null,
+      "error": null
+    },
+    {
+      "id": "t_인공지능",
+      "category": "코딩·AI",
+      "list_type": "추천도서",
+      "rank": "",
+      "memo": "제목 검색 검증용",
+      "input_title": "인공지능",
+      "input_author": "",
+      "input_publisher": "",
+      "isbn13_input": "",
+      "note": "제목 검색 검증용",
+      "collected_at": "2026-12-27T15:52:38+09:00",
+      "found": true,
+      "status": "ok",
+      "matched_by": "kakao:title:title",
+      "sources": [
+        {
+          "api": "kakao-book-search",
+          "rank": 1,
+          "matched_by": "title:title",
+          "url": "https://search.daum.net/search?w=bookpage&bookId=7319578&q=%EC%84%9C%EB%8A%98%ED%95%9C+%EB%8C%80%ED%99%94",
+          "fetched_at": "2026-12-27T15:52:39+09:00"
+        }
+      ],
+      "kakao": {
+        "api": "kakao-book-search",
+        "matched": true,
+        "matched_by": "title:title",
+        "query": "인공지능",
+        "target": "title",
+        "request_url": "https://dapi.kakao.com/v3/search/book?query=%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5&target=title&size=10",
+        "meta": {
+          "title": "서늘한 대화",
+          "authors": [
+            "정재승"
+          ],
+          "translators": [],
+          "publisher": "어크로스",
+          "datetime": "2026-10-15T00:00:00.000+09:00",
+          "isbn_field": "1167743350 9791167743350",
+          "isbn13": "9791167743350",
+          "price": 22000,
+          "sale_price": 19800,
+          "status": "정상판매",
+          "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7319578&q=%EC%84%9C%EB%8A%98%ED%95%9C+%EB%8C%80%ED%99%94",
+          "thumbnail": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7319578%3Ftimestamp%3D20261205122452",
+          "cover_url_hires": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7319578%3Ftimestamp%3D20261205122452"
+        },
+        "image": {
+          "bytes": 47266,
+          "original_format": "JPEG",
+          "content_type": "image/jpeg",
+          "sha256_source": "b6e21951d2157d1daddb6d983070919e139b54a4ea46685eb076e3c542a75d06",
+          "width": 458,
+          "height": 687,
+          "format": "JPEG",
+          "sha256": "b6e21951d2157d1daddb6d983070919e139b54a4ea46685eb076e3c542a75d06",
+          "file": "images/t_인공지능.jpg",
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7319578%3Ftimestamp%3D20261205122452",
+          "downloaded": true,
+          "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7319578%3Ftimestamp%3D20261205122452"
+        }
+      },
+      "naver": {
+        "api": "naver-book-search",
+        "matched": false,
+        "matched_by": null,
+        "status": "scope_invalid",
+        "meta": null,
+        "http_status": 401,
+        "error_code": "024",
+        "error_message": "Scope Status Invalid : Authentication failed. (인증에 실패했습니다.)",
+        "hint": "네이버 개발자센터(developers.naver.com) > 내 애플리케이션 > API 설정의 '사용 API'에 '검색'이 추가되어 있는지 확인하세요. 이 앱이 네이버 로그인용으로만 등록돼 있으면 검색 API 권한이 없어 401/024가 납니다. 설정 변경은 직접 하셔야 합니다.",
+        "skipped_after_block": true,
+        "endpoint": "https://openapi.naver.com/v1/search/book_adv.json"
+      },
+      "aladin": {
+        "matched": false,
+        "status": "skipped",
+        "reason": "ALADIN_TTB_KEY 환경변수 또는 --aladin-key 미제공 (2026-10-30 서비스 종료)"
+      },
+      "merged": {
+        "title": "서늘한 대화",
+        "isbn13": "9791167743350",
+        "authors": [
+          "정재승"
+        ],
+        "publisher": "어크로스",
+        "pubdate": "2026-10-15T00:00:00.000+09:00",
+        "price": 22000,
+        "sale_price": 19800,
+        "status": "정상판매",
+        "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=7319578&q=%EC%84%9C%EB%8A%98%ED%95%9C+%EB%8C%80%ED%99%94",
+        "naver_link": "",
+        "aladin_link": "",
+        "_has_any_source": true
+      },
+      "comparison": null,
+      "cover": {
+        "bytes": 47266,
+        "original_format": "JPEG",
+        "content_type": "image/jpeg",
+        "sha256_source": "b6e21951d2157d1daddb6d983070919e139b54a4ea46685eb076e3c542a75d06",
+        "width": 458,
+        "height": 687,
+        "format": "JPEG",
+        "sha256": "b6e21951d2157d1daddb6d983070919e139b54a4ea46685eb076e3c542a75d06",
+        "file": "images/t_인공지능.jpg",
+        "source": "kakao",
+        "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7319578%3Ftimestamp%3D20261205122452",
+        "downloaded": true,
+        "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7319578%3Ftimestamp%3D20261205122452"
+      },
+      "cover_candidates": [
+        {
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F7319578%3Ftimestamp%3D20261205122452"
+        }
+      ],
+      "duplicate_of": null,
+      "error": null
+    },
+    {
+      "id": "t_부동산_전세",
+      "category": "부동산·경제",
+      "list_type": "시장조사",
+      "rank": "",
+      "memo": "제목 검색 검증용",
+      "input_title": "부동산 전세",
+      "input_author": "",
+      "input_publisher": "",
+      "isbn13_input": "",
+      "note": "제목 검색 검증용",
+      "collected_at": "2026-12-27T15:52:39+09:00",
+      "found": true,
+      "status": "ok",
+      "matched_by": "kakao:title:title",
+      "sources": [
+        {
+          "api": "kakao-book-search",
+          "rank": 1,
+          "matched_by": "title:title",
+          "url": "https://search.daum.net/search?w=bookpage&bookId=1555268&q=%EC%A0%84%EC%84%B8%EA%B0%80%EB%A5%BC+%EC%95%8C%EB%A9%B4+%EB%B6%80%EB%8F%99%EC%82%B0+%ED%88%AC%EC%9E%90%EA%B0%80+%EB%B3%B4%EC%9D%B8%EB%8B%A4",
+          "fetched_at": "2026-12-27T15:52:40+09:00"
+        }
+      ],
+      "kakao": {
+        "api": "kakao-book-search",
+        "matched": true,
+        "matched_by": "title:title",
+        "query": "부동산 전세",
+        "target": "title",
+        "request_url": "https://dapi.kakao.com/v3/search/book?query=%EB%B6%80%EB%8F%99%EC%82%B0+%EC%A0%84%EC%84%B8&target=title&size=10",
+        "meta": {
+          "title": "전세가를 알면 부동산 투자가 보인다",
+          "authors": [
+            "이현철"
+          ],
+          "translators": [],
+          "publisher": "매경출판",
+          "datetime": "2018-01-05T00:00:00.000+09:00",
+          "isbn_field": "1155420403 9791155420409",
+          "isbn13": "9791155420409",
+          "price": 18000,
+          "sale_price": 16200,
+          "status": "정상판매",
+          "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=1555268&q=%EC%A0%84%EC%84%B8%EA%B0%80%EB%A5%BC+%EC%95%8C%EB%A9%B4+%EB%B6%80%EB%8F%99%EC%82%B0+%ED%88%AC%EC%9E%90%EA%B0%80+%EB%B3%B4%EC%9D%B8%EB%8B%A4",
+          "thumbnail": "https://search1.kakaocdn.net/thumb/R120x174.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1555268%3Ftimestamp%3D20250822110155",
+          "cover_url_hires": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1555268%3Ftimestamp%3D20250822110155"
+        },
+        "image": {
+          "bytes": 58664,
+          "original_format": "JPEG",
+          "content_type": "image/jpeg",
+          "sha256_source": "4e3da885af7da1c7880477af283cd467926d053f759b5e4934a351e4d7ca98dc",
+          "width": 458,
+          "height": 678,
+          "format": "JPEG",
+          "sha256": "4e3da885af7da1c7880477af283cd467926d053f759b5e4934a351e4d7ca98dc",
+          "file": "images/t_부동산_전세.jpg",
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1555268%3Ftimestamp%3D20250822110155",
+          "downloaded": true,
+          "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1555268%3Ftimestamp%3D20250822110155"
+        }
+      },
+      "naver": {
+        "api": "naver-book-search",
+        "matched": false,
+        "matched_by": null,
+        "status": "scope_invalid",
+        "meta": null,
+        "http_status": 401,
+        "error_code": "024",
+        "error_message": "Scope Status Invalid : Authentication failed. (인증에 실패했습니다.)",
+        "hint": "네이버 개발자센터(developers.naver.com) > 내 애플리케이션 > API 설정의 '사용 API'에 '검색'이 추가되어 있는지 확인하세요. 이 앱이 네이버 로그인용으로만 등록돼 있으면 검색 API 권한이 없어 401/024가 납니다. 설정 변경은 직접 하셔야 합니다.",
+        "skipped_after_block": true,
+        "endpoint": "https://openapi.naver.com/v1/search/book_adv.json"
+      },
+      "aladin": {
+        "matched": false,
+        "status": "skipped",
+        "reason": "ALADIN_TTB_KEY 환경변수 또는 --aladin-key 미제공 (2026-10-30 서비스 종료)"
+      },
+      "merged": {
+        "title": "전세가를 알면 부동산 투자가 보인다",
+        "isbn13": "9791155420409",
+        "authors": [
+          "이현철"
+        ],
+        "publisher": "매경출판",
+        "pubdate": "2018-01-05T00:00:00.000+09:00",
+        "price": 18000,
+        "sale_price": 16200,
+        "status": "정상판매",
+        "kakao_book_url": "https://search.daum.net/search?w=bookpage&bookId=1555268&q=%EC%A0%84%EC%84%B8%EA%B0%80%EB%A5%BC+%EC%95%8C%EB%A9%B4+%EB%B6%80%EB%8F%99%EC%82%B0+%ED%88%AC%EC%9E%90%EA%B0%80+%EB%B3%B4%EC%9D%B8%EB%8B%A4",
+        "naver_link": "",
+        "aladin_link": "",
+        "_has_any_source": true
+      },
+      "comparison": null,
+      "cover": {
+        "bytes": 58664,
+        "original_format": "JPEG",
+        "content_type": "image/jpeg",
+        "sha256_source": "4e3da885af7da1c7880477af283cd467926d053f759b5e4934a351e4d7ca98dc",
+        "width": 458,
+        "height": 678,
+        "format": "JPEG",
+        "sha256": "4e3da885af7da1c7880477af283cd467926d053f759b5e4934a351e4d7ca98dc",
+        "file": "images/t_부동산_전세.jpg",
+        "source": "kakao",
+        "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1555268%3Ftimestamp%3D20250822110155",
+        "downloaded": true,
+        "download_url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1555268%3Ftimestamp%3D20250822110155"
+      },
+      "cover_candidates": [
+        {
+          "source": "kakao",
+          "url": "https://search1.kakaocdn.net/thumb/R600x800.q85/?fname=http%3A%2F%2Ft1.daumcdn.net%2Flbook%2Fimage%2F1555268%3Ftimestamp%3D20250822110155"
+        }
+      ],
+      "duplicate_of": null,
+      "error": null
+    }
+  ]
+}
