@@ -267,18 +267,6 @@ h1,h2,h3{margin:0}
 .invite-go{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--rule);background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:700;white-space:nowrap;transition:background .15s ease,color .15s ease}
 .invite-go:hover{background:var(--paper);color:var(--ink)}
 .invite-status{min-height:1.6em;padding-top:8px;font-size:12.5px;color:var(--sub)}
-.usecases{margin-top:34px}
-.usecases-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px}
-.usecases-head h3{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.3;letter-spacing:-.015em}
-.usecases-head span{font-size:12.5px;color:var(--muted)}
-.usecase-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.usecase{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 28px 16px 0;border-bottom:1px solid var(--hair)}
-.usecase:nth-child(odd){padding-right:28px}
-.usecase:nth-child(even){padding-left:28px;padding-right:0;border-left:1px solid var(--hair)}
-.usecase:nth-last-child(-n+2){border-bottom:0}
-.usecase-kicker{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.usecase h4{margin:0;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.005em}
-.usecase p{font-size:13px;line-height:1.7;color:var(--sub)}
 .invite-notes{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 28px;margin-top:22px}
 .invite-rule{flex:1 1 340px;padding:12px 14px;border-left:2px solid var(--ink);background:var(--wash);font-size:13px;line-height:1.65}
 .invite-rule b{margin-right:6px}
@@ -473,19 +461,12 @@ h1,h2,h3{margin:0}
   .invites{grid-template-columns:minmax(0,1fr)}
   .invite{padding:22px 0 24px}
   .invite + .invite{border-left:0;border-top:1px solid var(--rule);padding-left:0}
-  .usecase-list{grid-template-columns:minmax(0,1fr)}
-  .usecase,.usecase:nth-child(odd),.usecase:nth-child(even){padding:14px 0;border-left:0}
-  .usecase{border-bottom:1px solid var(--hair)}
-  .usecase:nth-last-child(-n+2){border-bottom:1px solid var(--hair)}
-  .usecase:last-child{border-bottom:0}
 }
 @media (max-width:760px){
   .invite h3{font-size:22px}
   .invite-code{font-size:15px}
   .invite-no{min-width:46px}
   .invite-row{gap:6px 10px}
-  .usecases-head h3{font-size:20px}
-  .usecase h4{font-size:15px}
 }
 @media (max-width:400px){
   .wrap{padding:0 16px}
@@ -539,12 +520,20 @@ h1,h2,h3{margin:0}
         <span class="hero-invites-label">Invite</span>
         <ul class="hero-invite-chips">
           <li class="hero-invite-chip">
-            <a href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer"><span>피클 1</span><code>VTLHPHV3JT5S</code></a>
-            <button type="button" class="copy-btn" data-copy="VTLHPHV3JT5S" data-copy-name="피클 초대 코드 1" aria-label="피클 초대 코드 1 VTLHPHV3JT5S 복사">복사</button>
+            <a href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer"><span>우주인1</span><code>VTLHPHV3JT5S</code></a>
+            <button type="button" class="copy-btn" data-copy="VTLHPHV3JT5S" data-copy-name="우주인1 피클 초대 코드" aria-label="우주인1 피클 초대 코드 VTLHPHV3JT5S 복사">복사</button>
           </li>
           <li class="hero-invite-chip">
-            <a href="https://pickle.com/i/6B6KHXZWTCLY" target="_blank" rel="noopener noreferrer"><span>피클 2</span><code>6B6KHXZWTCLY</code></a>
-            <button type="button" class="copy-btn" data-copy="6B6KHXZWTCLY" data-copy-name="피클 초대 코드 2" aria-label="피클 초대 코드 2 6B6KHXZWTCLY 복사">복사</button>
+            <a href="https://pickle.com/i/6B6KHXZWTCLY" target="_blank" rel="noopener noreferrer"><span>우주인2</span><code>6B6KHXZWTCLY</code></a>
+            <button type="button" class="copy-btn" data-copy="6B6KHXZWTCLY" data-copy-name="우주인2 피클 초대 코드" aria-label="우주인2 피클 초대 코드 6B6KHXZWTCLY 복사">복사</button>
+          </li>
+          <li class="hero-invite-chip">
+            <a href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer"><span>우주인3</span><code>F3R5JJGKH8Q6</code></a>
+            <button type="button" class="copy-btn" data-copy="F3R5JJGKH8Q6" data-copy-name="우주인3 피클 초대 코드" aria-label="우주인3 피클 초대 코드 F3R5JJGKH8Q6 복사">복사</button>
+          </li>
+          <li class="hero-invite-chip">
+            <a href="https://pickle.com/i/PWPQGDNR2VFW" target="_blank" rel="noopener noreferrer"><span>우주인5</span><code>PWPQGDNR2VFW</code></a>
+            <button type="button" class="copy-btn" data-copy="PWPQGDNR2VFW" data-copy-name="우주인5 피클 초대 코드" aria-label="우주인5 피클 초대 코드 PWPQGDNR2VFW 복사">복사</button>
           </li>
           <li class="hero-invite-chip">
             <a href="https://muse.ai/join" target="_blank" rel="noopener noreferrer"><span>Muse</span><code>UWE08I</code></a>
@@ -962,7 +951,7 @@ h1,h2,h3{margin:0}
         <p class="sec-kicker">Invite · AI Assistant</p>
         <h2 id="pickle-title">AI 비서 피클(Pickle)과 Muse 초대장</h2>
       </div>
-      <p class="sec-lead">초대 코드 3개 · 2026년 12월 26일 기준</p>
+      <p class="sec-lead">피클 4개 · Muse 1개</p>
     </header>
     <div class="invites">
       <article class="invite" aria-labelledby="invite-pickle-title">
@@ -972,19 +961,35 @@ h1,h2,h3{margin:0}
         <p class="invite-benefit"><b>초대 혜택</b>초대 링크로 가입을 마치면 초대한 사람과 초대받은 사람 모두 하루 사용량을 처음으로 되돌리는 티켓을 받습니다. 받는 개수는 앱의 초대 화면에 표시됩니다.</p>
         <ul class="invite-list">
           <li class="invite-row">
-            <span class="invite-no">초대 1</span>
+            <span class="invite-no">우주인1</span>
             <code class="invite-code">VTLHPHV3JT5S</code>
             <span class="invite-actions">
-              <button type="button" class="copy-btn" data-copy="VTLHPHV3JT5S" data-copy-name="피클 초대 코드 1" aria-label="피클 초대 코드 1 VTLHPHV3JT5S 복사">복사</button>
-              <a class="invite-go" href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer">가입하기 ↗</a>
+              <button type="button" class="copy-btn" data-copy="VTLHPHV3JT5S" data-copy-name="우주인1 피클 초대 코드" aria-label="우주인1 피클 초대 코드 VTLHPHV3JT5S 복사">복사</button>
+              <a class="invite-go" href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer" aria-label="우주인1 피클 초대장으로 가입하기">가입하기 ↗</a>
             </span>
           </li>
           <li class="invite-row">
-            <span class="invite-no">초대 2</span>
+            <span class="invite-no">우주인2</span>
             <code class="invite-code">6B6KHXZWTCLY</code>
             <span class="invite-actions">
-              <button type="button" class="copy-btn" data-copy="6B6KHXZWTCLY" data-copy-name="피클 초대 코드 2" aria-label="피클 초대 코드 2 6B6KHXZWTCLY 복사">복사</button>
-              <a class="invite-go" href="https://pickle.com/i/6B6KHXZWTCLY" target="_blank" rel="noopener noreferrer">가입하기 ↗</a>
+              <button type="button" class="copy-btn" data-copy="6B6KHXZWTCLY" data-copy-name="우주인2 피클 초대 코드" aria-label="우주인2 피클 초대 코드 6B6KHXZWTCLY 복사">복사</button>
+              <a class="invite-go" href="https://pickle.com/i/6B6KHXZWTCLY" target="_blank" rel="noopener noreferrer" aria-label="우주인2 피클 초대장으로 가입하기">가입하기 ↗</a>
+            </span>
+          </li>
+          <li class="invite-row">
+            <span class="invite-no">우주인3</span>
+            <code class="invite-code">F3R5JJGKH8Q6</code>
+            <span class="invite-actions">
+              <button type="button" class="copy-btn" data-copy="F3R5JJGKH8Q6" data-copy-name="우주인3 피클 초대 코드" aria-label="우주인3 피클 초대 코드 F3R5JJGKH8Q6 복사">복사</button>
+              <a class="invite-go" href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer" aria-label="우주인3 피클 초대장으로 가입하기">가입하기 ↗</a>
+            </span>
+          </li>
+          <li class="invite-row">
+            <span class="invite-no">우주인5</span>
+            <code class="invite-code">PWPQGDNR2VFW</code>
+            <span class="invite-actions">
+              <button type="button" class="copy-btn" data-copy="PWPQGDNR2VFW" data-copy-name="우주인5 피클 초대 코드" aria-label="우주인5 피클 초대 코드 PWPQGDNR2VFW 복사">복사</button>
+              <a class="invite-go" href="https://pickle.com/i/PWPQGDNR2VFW" target="_blank" rel="noopener noreferrer" aria-label="우주인5 피클 초대장으로 가입하기">가입하기 ↗</a>
             </span>
           </li>
         </ul>
@@ -1001,7 +1006,7 @@ h1,h2,h3{margin:0}
         </ol>
         <ul class="invite-list">
           <li class="invite-row">
-            <span class="invite-no">초대 3</span>
+            <span class="invite-no">Muse</span>
             <code class="invite-code">UWE08I</code>
             <span class="invite-actions">
               <button type="button" class="copy-btn" data-copy="UWE08I" data-copy-name="Muse 초대 코드" aria-label="Muse 초대 코드 UWE08I 복사">복사</button>
@@ -1013,37 +1018,9 @@ h1,h2,h3{margin:0}
     </div>
     <p class="invite-status" id="invite-status" role="status" aria-live="polite"></p>
 
-    <div class="usecases">
-      <div class="usecases-head">
-        <h3>실제로 맡기는 일</h3>
-        <span>블로그 사용기에 적은 내용 그대로입니다.</span>
-      </div>
-      <div class="usecase-list">
-        <div class="usecase">
-          <span class="usecase-kicker">01 · Mail &amp; Calendar</span>
-          <h4>메일과 일정 정리</h4>
-          <p>구글 메일 3개, 캘린더 3개, 드라이브, 노션, 슬랙, 깃허브, 네이버 메일을 연결했습니다. 밀린 메일은 회신이 필요한 것부터 순서대로 올라오고, 카카오톡으로 그날 할 일 목록을 먼저 받습니다.</p>
-        </div>
-        <div class="usecase">
-          <span class="usecase-kicker">02 · Coupang Wing</span>
-          <h4>쿠팡 윙 발주와 고객 문의</h4>
-          <p>도매 상품을 500건 단위로 올리고, 주문 확인, 송장 입력, 반품 접수, 고객 상품문의 답변을 맡깁니다. 상품명 규칙과 마진 하한을 정해 두면 다음 회차부터는 "500건 더"라고만 보내도 같은 기준으로 처리합니다.</p>
-        </div>
-        <div class="usecase">
-          <span class="usecase-kicker">03 · Homepage</span>
-          <h4>홈페이지 문의와 방문 통계</h4>
-          <p>스타게이트에듀 홈페이지의 빠른 문의 양식, 1:1 문의 게시판, 카카오톡 상담 버튼을 만들었습니다. 3개 사이트와 블로그 방문 통계는 매일 아침 8시 45분에 자동으로 갱신되는 미니앱으로 봅니다.</p>
-        </div>
-        <div class="usecase">
-          <span class="usecase-kicker">04 · Documents</span>
-          <h4>문서, 제안서, 해커톤</h4>
-          <p>제안서 초안, 논문 투고 서류, 지원서 양식, 엑셀 정리를 맡깁니다. 12월 20일에는 해커톤 예선 기획서 16쪽 초안을 만들어 접수했습니다.</p>
-        </div>
-      </div>
-      <div class="invite-notes">
-        <p class="invite-rule"><b>멈추는 선</b>돈이 나가거나, 사람에게 연락이 가거나, 계정 상태가 바뀌는 일은 먼저 묻습니다. 처음 해보는 결제는 카드 정보를 넣는 단계에서 멈춥니다.</p>
-        <p class="invite-links"><a href="https://blog.stargateedu.co.kr/posts/pickle-invite/">피클 3주 사용기 →</a><a href="https://blog.stargateedu.co.kr/posts/pickle-review-dec/">12월 사용 후기와 초대장 →</a></p>
-      </div>
+    <div class="invite-notes">
+      <p class="invite-rule"><b>멈추는 선</b>돈이 나가거나, 사람에게 연락이 가거나, 계정 상태가 바뀌는 일은 먼저 묻습니다. 처음 해보는 결제는 카드 정보를 넣는 단계에서 멈춥니다.</p>
+      <p class="invite-links"><a href="https://blog.stargateedu.co.kr/posts/pickle-invite/">피클 3주 사용기 →</a><a href="https://blog.stargateedu.co.kr/posts/pickle-review-dec/">12월 사용 후기와 초대장 →</a></p>
     </div>
   </section>
 
