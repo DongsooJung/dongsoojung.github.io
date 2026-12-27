@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>책 표지 갤러리 · STARGATE EDU</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="발행 전 책 표지 검수용 관리자 갤러리입니다. 별의문 자사도서와 참고 도서 표지를 확인합니다.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+<style>
+:root{--fg:#1F2430;--muted:#5A6273;--line:#E6E9F2;--soft:#F6F7FB;--link:#1B2A6B;--brand:#1B2A6B;--warn:#B25E09;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:#fff;color:var(--fg);}
+body{font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1280px;margin:0 auto;padding:36px 24px 64px;}
+header h1{font-size:24px;font-weight:700;margin:0 0 6px;letter-spacing:-0.02em;}
+header p{margin:0;color:var(--muted);font-size:13.5px;}
+.controls{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;}
+.tab{border:1px solid var(--line);background:#fff;color:#333;padding:7px 12px;font:inherit;font-size:13.5px;border-radius:4px;cursor:pointer;}
+.tab:hover{border-color:#999;}
+.tab.is-active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.tab .count{font-size:12px;margin-left:4px;opacity:.65;}
+.filters{display:flex;flex-wrap:wrap;gap:8px;}
+.filters input[type=search],.filters select{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:#fff;color:var(--fg);}
+.filters input[type=search]{width:224px;}
+.filters input[type=search]:focus,.filters select:focus{outline:2px solid #6B8AFD;outline-offset:2px;}
+.summary{margin:14px 0 0;color:var(--muted);font-size:13px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:32px 20px;margin-top:18px;}
+.card{display:flex;flex-direction:column;min-width:0;}
+.cover{height:270px;display:flex;align-items:center;justify-content:center;background:var(--soft);border:1px solid var(--line);border-radius:2px;overflow:hidden;}
+.cover img{max-width:100%;max-height:100%;display:block;}
+.cover .noimg{color:#999;font-size:12.5px;}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px;min-height:20px;}
+.badge{font-size:11px;line-height:1.65;padding:0 6px;border:1px solid var(--line);border-radius:3px;color:#555;background:#fff;}
+.badge.kakao{border-color:#e6d97a;background:#fdf8dc;color:#5c5200;}
+.badge.naver{border-color:#b9e3b5;background:#eef9ed;color:#1c6a1c;}
+.badge.aladin{border-color:#d8c7ea;background:#f6effc;color:#5a3380;}
+.badge.none{border-color:var(--line);background:var(--soft);color:#777;}
+.card h2{font-size:15px;font-weight:600;margin:4px 0 3px;line-height:1.4;letter-spacing:-0.01em;word-break:keep-all;}
+.card .byline{color:var(--muted);font-size:12.5px;margin:0 0 7px;}
+.meta{margin:0;font-size:12.5px;color:#555;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;}
+.meta dt{color:#999;}
+.meta dd{margin:0;word-break:break-all;}
+.memo{margin:7px 0 0;font-size:12.5px;color:#555;word-break:keep-all;}
+.links{margin-top:8px;font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;}
+.links a{color:var(--link);text-decoration:none;}
+.links a:hover{text-decoration:underline;}
+.empty{padding:48px 0;text-align:center;color:#888;font-size:14px;}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:#999;font-size:12px;}
+/* 관리자 영역 공통 헤더·안내 배지 */
+a{color:var(--link)}
+.site-head{max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.site-head .brand{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--fg);text-decoration:none}
+.site-head nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+.site-head nav a{color:var(--muted);text-decoration:none}
+.site-head nav a:hover{text-decoration:underline}
+.site-head nav [aria-current]{color:var(--brand);font-weight:700}
+.admin-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.admin-badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--warn);background:#FFF7E6;border:1px solid #FFE2A8;white-space:nowrap}
+.back-link{font-size:13.5px;font-weight:600;color:var(--brand);text-decoration:none}
+.back-link:hover{text-decoration:underline}
+.eyebrow{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--brand)}
+.cover-link{display:flex;width:100%;height:100%;align-items:center;justify-content:center;text-decoration:none}
+footer a{color:var(--link);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .site-head{padding:14px 16px}
+  .site-head nav{gap:12px;font-size:13px}
+  .wrap{padding:24px 16px 48px;}
+  header h1{font-size:20px;}
+  .controls{flex-direction:column;align-items:stretch;}
+  .filters{width:100%;}
+  .filters input[type=search]{flex:1 1 100%;width:auto;}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;}
+  .cover{height:210px;}
+  .card h2{font-size:14px;}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/">✦ STARGATE EDU</a>
+  <nav aria-label="주 메뉴">
+    <a href="/admin/">관리자 홈</a>
+    <a href="/admin/inquiry/">문의 관리</a>
+    <a href="/admin/phone-consult/">전화상담 관리</a>
+    <a href="/admin/board/">방문자 게시판 관리</a>
+    <a href="/admin/book-covers/" aria-current="page">책 표지 갤러리</a>
+  </nav>
+</header>
+<div class="wrap">
+<header>
+<div class="admin-bar"><span class="admin-badge">발행 전 검수용 · 관리자 전용</span><a class="back-link" href="/admin/">← 관리자 홈</a></div>
+<p class="eyebrow">ADMIN · BOOK COVERS</p>
+<h1>책 표지 갤러리</h1>
+<p id="subtitle">7권 · 2026-12-27 15:52 KST 생성 · 출처 API: 카카오 책 검색(1번) → 네이버 책 검색(2번) · 네이버 검색 API 권한 오류(HTTP 401, errorCode 024 · 사용 API에 &#x27;검색&#x27; 미등록)</p>
+</header>
+<div class="controls">
+<div class="tabs" id="tabs" role="tablist" aria-label="목록 구분 필터"><button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="전체">전체<span class="count">7</span></button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="자사도서">자사도서<span class="count">4</span></button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="베스트셀러">베스트셀러<span class="count">0</span></button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="추천도서">추천도서<span class="count">2</span></button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="시장조사">시장조사<span class="count">1</span></button></div>
+<div class="filters">
+<input type="search" id="q" placeholder="제목·저자·ISBN 검색" aria-label="제목·저자·ISBN 검색">
+<select id="category" aria-label="분류 필터"><option value="전체">분류: 전체</option><option value="코딩·AI">코딩·AI</option><option value="부동산·경제">부동산·경제</option></select>
+<select id="sort" aria-label="정렬">
+<option value="default">기본 순서</option>
+<option value="rank">순위순</option>
+<option value="price_asc">가격 낮은순</option>
+<option value="price_desc">가격 높은순</option>
+</select>
+</div>
+</div>
+<p class="summary" id="summary"></p>
+<main class="grid" id="grid">
+<article class="card" data-idx="0" data-listtype="자사도서" data-category="코딩·AI" data-rank="1" data-price="29000" data-q="koi본선기출풀이집별의문9791199491403별의문전자책코딩·ai자사도서"><div class="cover"><a class="cover-link" href="images/isbn_9791199491403.jpg" target="_blank" rel="noopener noreferrer" title="KOI 본선 기출 풀이집 표지 — 원본 이미지 열기"><img src="images/isbn_9791199491403.jpg" alt="KOI 본선 기출 풀이집 표지" width="458" height="388" loading="lazy" decoding="async"></a></div><div class="badges"><span class="badge kakao" title="카카오 책 검색 API 매칭">카카오</span></div><h2>KOI 본선 기출 풀이집</h2><p class="byline">별의문 · 별의문</p><dl class="meta"><dt>정가</dt><dd>29,000원</dd><dt>ISBN</dt><dd>9791199491403</dd><dt>출간</dt><dd>2026-10-27</dd><dt>구분</dt><dd>자사도서 · 코딩·AI · 1순위</dd></dl><p class="memo">메모: 전자책</p><div class="links"><a href="https://search.daum.net/search?w=bookpage&amp;bookId=7353036&amp;q=KOI+%EB%B3%B8%EC%84%A0+%EA%B8%B0%EC%B6%9C+%ED%92%80%EC%9D%B4%EC%A7%91" target="_blank" rel="noopener noreferrer">카카오 책 보기</a></div></article>
+<article class="card" data-idx="1" data-listtype="자사도서" data-category="코딩·AI" data-rank="2" data-price="29000" data-q="koi100개핵심알고리즘가이드별의문9791199491410별의문전자책코딩·ai자사도서"><div class="cover"><a class="cover-link" href="images/isbn_9791199491410.jpg" target="_blank" rel="noopener noreferrer" title="KOI 100개 핵심 알고리즘 가이드 표지 — 원본 이미지 열기"><img src="images/isbn_9791199491410.jpg" alt="KOI 100개 핵심 알고리즘 가이드 표지" width="458" height="647" loading="lazy" decoding="async"></a></div><div class="badges"><span class="badge kakao" title="카카오 책 검색 API 매칭">카카오</span></div><h2>KOI 100개 핵심 알고리즘 가이드</h2><p class="byline">별의문 · 별의문</p><dl class="meta"><dt>정가</dt><dd>29,000원</dd><dt>ISBN</dt><dd>9791199491410</dd><dt>출간</dt><dd>2026-11-26</dd><dt>구분</dt><dd>자사도서 · 코딩·AI · 2순위</dd></dl><p class="memo">메모: 전자책</p><div class="links"><a href="https://search.daum.net/search?w=bookpage&amp;bookId=7371530&amp;q=KOI+100%EA%B0%9C+%ED%95%B5%EC%8B%AC+%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98+%EA%B0%80%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener noreferrer">카카오 책 보기</a></div></article>
+<article class="card" data-idx="2" data-listtype="자사도서" data-category="코딩·AI" data-rank="3" data-price="40000" data-q="koi본선기출풀이집별의문9791199491427별의문종이책코딩·ai자사도서"><div class="cover"><a class="cover-link" href="images/isbn_9791199491427.jpg" target="_blank" rel="noopener noreferrer" title="KOI 본선 기출 풀이집 표지 — 원본 이미지 열기"><img src="images/isbn_9791199491427.jpg" alt="KOI 본선 기출 풀이집 표지" width="458" height="648" loading="lazy" decoding="async"></a></div><div class="badges"><span class="badge kakao" title="카카오 책 검색 API 매칭">카카오</span></div><h2>KOI 본선 기출 풀이집</h2><p class="byline">별의문 · 별의문</p><dl class="meta"><dt>정가</dt><dd>40,000원</dd><dt>ISBN</dt><dd>9791199491427</dd><dt>출간</dt><dd>2026-11-15</dd><dt>구분</dt><dd>자사도서 · 코딩·AI · 3순위</dd></dl><p class="memo">메모: 종이책</p><div class="links"><a href="https://search.daum.net/search?w=bookpage&amp;bookId=7373854&amp;q=KOI+%EB%B3%B8%EC%84%A0+%EA%B8%B0%EC%B6%9C+%ED%92%80%EC%9D%B4%EC%A7%91" target="_blank" rel="noopener noreferrer">카카오 책 보기</a></div></article>
+<article class="card" data-idx="3" data-listtype="자사도서" data-category="코딩·AI" data-rank="4" data-price="49000" data-q="koi100개핵심알고리즘가이드별의문9791199491434별의문종이책(교보pod판매중)코딩·ai자사도서"><div class="cover"><a class="cover-link" href="images/isbn_9791199491434.jpg" target="_blank" rel="noopener noreferrer" title="KOI 100개 핵심 알고리즘 가이드 표지 — 원본 이미지 열기"><img src="images/isbn_9791199491434.jpg" alt="KOI 100개 핵심 알고리즘 가이드 표지" width="458" height="648" loading="lazy" decoding="async"></a></div><div class="badges"><span class="badge kakao" title="카카오 책 검색 API 매칭">카카오</span></div><h2>KOI 100개 핵심 알고리즘 가이드</h2><p class="byline">별의문 · 별의문</p><dl class="meta"><dt>정가</dt><dd>49,000원</dd><dt>ISBN</dt><dd>9791199491434</dd><dt>출간</dt><dd>2026-12-01</dd><dt>구분</dt><dd>자사도서 · 코딩·AI · 4순위</dd></dl><p class="memo">메모: 종이책 (교보 POD 판매중)</p><div class="links"><a href="https://search.daum.net/search?w=bookpage&amp;bookId=7373638&amp;q=KOI+100%EA%B0%9C+%ED%95%B5%EC%8B%AC+%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98+%EA%B0%80%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener noreferrer">카카오 책 보기</a></div></article>
+<article class="card" data-idx="4" data-listtype="추천도서" data-category="코딩·AI" data-rank="" data-price="22000" data-q="doit!점프투파이썬박응용9791163034735이지스퍼블리싱제목검색검증용코딩·ai추천도서"><div class="cover"><a class="cover-link" href="images/t_%ED%8C%8C%EC%9D%B4%EC%8D%AC.jpg" target="_blank" rel="noopener noreferrer" title="Do it! 점프 투 파이썬 표지 — 원본 이미지 열기"><img src="images/t_%ED%8C%8C%EC%9D%B4%EC%8D%AC.jpg" alt="Do it! 점프 투 파이썬 표지" width="458" height="626" loading="lazy" decoding="async"></a></div><div class="badges"><span class="badge kakao" title="카카오 책 검색 API 매칭">카카오</span></div><h2>Do it! 점프 투 파이썬</h2><p class="byline">박응용 · 이지스퍼블리싱</p><dl class="meta"><dt>정가</dt><dd>22,000원</dd><dt>판매가</dt><dd>19,800원</dd><dt>ISBN</dt><dd>9791163034735</dd><dt>출간</dt><dd>2023-06-15</dd><dt>구분</dt><dd>추천도서 · 코딩·AI</dd></dl><p class="memo">메모: 제목 검색 검증용</p><div class="links"><a href="https://search.daum.net/search?w=bookpage&amp;bookId=6361131&amp;q=Do+it%21+%EC%A0%90%ED%94%84+%ED%88%AC+%ED%8C%8C%EC%9D%B4%EC%8D%AC" target="_blank" rel="noopener noreferrer">카카오 책 보기</a></div></article>
+<article class="card" data-idx="5" data-listtype="추천도서" data-category="코딩·AI" data-rank="" data-price="22000" data-q="서늘한대화정재승9791167743350어크로스제목검색검증용코딩·ai추천도서"><div class="cover"><a class="cover-link" href="images/t_%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5.jpg" target="_blank" rel="noopener noreferrer" title="서늘한 대화 표지 — 원본 이미지 열기"><img src="images/t_%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5.jpg" alt="서늘한 대화 표지" width="458" height="687" loading="lazy" decoding="async"></a></div><div class="badges"><span class="badge kakao" title="카카오 책 검색 API 매칭">카카오</span></div><h2>서늘한 대화</h2><p class="byline">정재승 · 어크로스</p><dl class="meta"><dt>정가</dt><dd>22,000원</dd><dt>판매가</dt><dd>19,800원</dd><dt>ISBN</dt><dd>9791167743350</dd><dt>출간</dt><dd>2026-10-15</dd><dt>구분</dt><dd>추천도서 · 코딩·AI</dd></dl><p class="memo">메모: 제목 검색 검증용</p><div class="links"><a href="https://search.daum.net/search?w=bookpage&amp;bookId=7319578&amp;q=%EC%84%9C%EB%8A%98%ED%95%9C+%EB%8C%80%ED%99%94" target="_blank" rel="noopener noreferrer">카카오 책 보기</a></div></article>
+<article class="card" data-idx="6" data-listtype="시장조사" data-category="부동산·경제" data-rank="" data-price="18000" data-q="전세가를알면부동산투자가보인다이현철9791155420409매경출판제목검색검증용부동산·경제시장조사"><div class="cover"><a class="cover-link" href="images/t_%EB%B6%80%EB%8F%99%EC%82%B0_%EC%A0%84%EC%84%B8.jpg" target="_blank" rel="noopener noreferrer" title="전세가를 알면 부동산 투자가 보인다 표지 — 원본 이미지 열기"><img src="images/t_%EB%B6%80%EB%8F%99%EC%82%B0_%EC%A0%84%EC%84%B8.jpg" alt="전세가를 알면 부동산 투자가 보인다 표지" width="458" height="678" loading="lazy" decoding="async"></a></div><div class="badges"><span class="badge kakao" title="카카오 책 검색 API 매칭">카카오</span></div><h2>전세가를 알면 부동산 투자가 보인다</h2><p class="byline">이현철 · 매경출판</p><dl class="meta"><dt>정가</dt><dd>18,000원</dd><dt>판매가</dt><dd>16,200원</dd><dt>ISBN</dt><dd>9791155420409</dd><dt>출간</dt><dd>2018-01-05</dd><dt>구분</dt><dd>시장조사 · 부동산·경제</dd></dl><p class="memo">메모: 제목 검색 검증용</p><div class="links"><a href="https://search.daum.net/search?w=bookpage&amp;bookId=1555268&amp;q=%EC%A0%84%EC%84%B8%EA%B0%80%EB%A5%BC+%EC%95%8C%EB%A9%B4+%EB%B6%80%EB%8F%99%EC%82%B0+%ED%88%AC%EC%9E%90%EA%B0%80+%EB%B3%B4%EC%9D%B8%EB%8B%A4" target="_blank" rel="noopener noreferrer">카카오 책 보기</a></div></article>
+</main>
+<div class="empty" id="empty" hidden>조건에 맞는 도서가 없습니다.</div>
+<footer>생성: collect_book_covers.py · 2026-12-27 15:52 KST · 표지 출처와 매칭 API는 카드의 배지와 출처 링크 참고 · 원본 데이터 <a href="results.json">results.json</a> · <a href="/admin/">관리자 홈</a></footer>
+</div>
+<script>
+(function () {
+  var grid = document.getElementById('grid');
+  var cards = Array.prototype.slice.call(grid.children);
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var q = document.getElementById('q');
+  var cat = document.getElementById('category');
+  var sort = document.getElementById('sort');
+  var summary = document.getElementById('summary');
+  var empty = document.getElementById('empty');
+  var state = { tab: '\uC804\uCCB4', category: '\uC804\uCCB4', q: '', sort: 'default' };
+
+  function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function idx(c) { return parseInt(c.getAttribute('data-idx'), 10) || 0; }
+
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = true;
+      if (state.tab !== '\uC804\uCCB4' && c.getAttribute('data-listtype') !== state.tab) ok = false;
+      if (ok && state.category !== '\uC804\uCCB4' && c.getAttribute('data-category') !== state.category) ok = false;
+      if (ok && state.q && (c.getAttribute('data-q') || '').indexOf(state.q) === -1) ok = false;
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    var list = cards.slice();
+    list.sort(function (a, b) {
+      if (state.sort === 'rank') {
+        var ra = a.getAttribute('data-rank'), rb = b.getAttribute('data-rank');
+        if (ra === '' && rb === '') return idx(a) - idx(b);
+        if (ra === '') return 1;
+        if (rb === '') return -1;
+        return (parseFloat(ra) - parseFloat(rb)) || (idx(a) - idx(b));
+      }
+      if (state.sort === 'price_asc' || state.sort === 'price_desc') {
+        var pa = parseFloat(a.getAttribute('data-price')), pb = parseFloat(b.getAttribute('data-price'));
+        var fa = isNaN(pa) || pa < 0, fb = isNaN(pb) || pb < 0;
+        if (fa && fb) return idx(a) - idx(b);
+        if (fa) return 1;
+        if (fb) return -1;
+        var d = state.sort === 'price_asc' ? pa - pb : pb - pa;
+        return d || (idx(a) - idx(b));
+      }
+      return idx(a) - idx(b);
+    });
+    list.forEach(function (c) { grid.appendChild(c); });
+    summary.textContent = shown + '\uAD8C \uD45C\uC2DC \uC911 (\uC804\uCCB4 ' + cards.length + '\uAD8C)';
+    empty.hidden = shown !== 0;
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) {
+        x.classList.remove('is-active');
+        x.setAttribute('aria-selected', 'false');
+      });
+      t.classList.add('is-active');
+      t.setAttribute('aria-selected', 'true');
+      state.tab = t.getAttribute('data-tab');
+      apply();
+    });
+  });
+  q.addEventListener('input', function () { state.q = norm(q.value); apply(); });
+  cat.addEventListener('change', function () { state.category = cat.value; apply(); });
+  sort.addEventListener('change', function () { state.sort = sort.value; apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

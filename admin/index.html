@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>관리자 홈 · STARGATE EDU</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="스타게이트에듀 운영 화면 모음입니다. 문의·전화상담·게시판 관리, 사이트 사용 분석, 책 표지 갤러리로 이동합니다.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+<style>
+:root{--ink:#1F2430;--sub:#5A6273;--muted:#868E96;--line:#E6E9F2;--soft:#F6F7FB;--brand:#1B2A6B;--brand-strong:#121D4D;--gold:#F5B700;--warn:#B25E09;}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{color:var(--ink);font-family:var(--sg-font,"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif);line-height:1.65;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:var(--brand);text-decoration:none}
+a:focus-visible{outline:3px solid #6B8AFD;outline-offset:2px}
+.site-head{max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--ink)}
+.site-head nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+.site-head nav a{color:var(--sub)}
+.site-head nav a:hover{text-decoration:underline}
+.site-head nav [aria-current]{color:var(--brand);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 30px}
+.eyebrow{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--brand)}
+h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.25;letter-spacing:-.03em}
+.lead{margin:12px 0 0;color:var(--sub);font-size:16px;max-width:640px}
+.board{border-top:1px solid var(--line);padding:28px 0 64px}
+.board-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.menu-grid{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.menu-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:20px 20px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.menu-card:hover{border-color:var(--brand);box-shadow:0 8px 24px rgba(27,42,107,.08);text-decoration:none}
+.menu-card strong{font-size:17px;letter-spacing:-.01em;color:var(--brand)}
+.menu-desc{font-size:13.5px;color:var(--sub);line-height:1.6}
+.menu-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.menu-tag{align-self:flex-start;display:inline-flex;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;color:var(--warn);background:#FFF7E6;border:1px solid #FFE2A8}
+.board-note{margin:22px 0 0;padding:12px 14px;border-radius:10px;background:var(--soft);color:var(--sub);font-size:12.5px;line-height:1.6}
+.site-foot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;max-width:1080px;margin:0 auto;padding:0 20px 36px;font-size:12px;color:var(--muted)}
+.site-foot a{color:var(--muted)}
+.site-foot a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .site-head{padding:14px 16px}
+  .site-head nav{gap:12px;font-size:13px}
+  .wrap{padding:0 16px}
+  .hero{padding:30px 0 22px}
+  .menu-grid{grid-template-columns:1fr}
+  .site-foot{padding:0 16px 32px}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/">✦ STARGATE EDU</a>
+  <nav aria-label="주 메뉴">
+    <a href="/admin/" aria-current="page">관리자 홈</a>
+    <a href="/admin/inquiry/">문의 관리</a>
+    <a href="/admin/phone-consult/">전화상담 관리</a>
+    <a href="/admin/board/">방문자 게시판 관리</a>
+    <a href="/admin/book-covers/">책 표지 갤러리</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">ADMIN</p>
+    <h1>관리자 홈</h1>
+    <p class="lead">스타게이트에듀 운영 화면을 한곳에 모았습니다. 이 영역은 Cloudflare Access 관리자 인증 뒤에서 열립니다.</p>
+  </section>
+  <section class="board" aria-labelledby="menu-title">
+    <div class="board-head"><h2 id="menu-title">관리 메뉴</h2></div>
+    <ul class="menu-grid">
+      <li><a class="menu-card" href="/admin/book-covers/">
+        <span class="menu-tag">발행 전 검수용</span>
+        <strong>책 표지 갤러리</strong>
+        <span class="menu-desc">별의문 자사도서와 참고 도서의 표지·서지 정보를 발행 전에 확인합니다. 구분 탭, 제목·저자·ISBN 검색, 분류 필터, 순위·가격 정렬을 지원합니다.</span>
+        <span class="menu-meta">7권 · 2026-12-27 갱신</span>
+      </a></li>
+      <li><a class="menu-card" href="/admin/inquiry/">
+        <strong>1:1 문의 관리</strong>
+        <span class="menu-desc">접수된 1:1 문의를 확인하고 답변을 저장합니다.</span>
+      </a></li>
+      <li><a class="menu-card" href="/admin/phone-consult/">
+        <strong>대표 전화상담 관리</strong>
+        <span class="menu-desc">홈페이지에서 접수된 전화상담 신청을 확인하고 처리 상태를 바꿉니다.</span>
+      </a></li>
+      <li><a class="menu-card" href="/admin/board/">
+        <strong>방문자 게시판 관리</strong>
+        <span class="menu-desc">방문자 게시글을 확인하고 답변을 등록합니다.</span>
+      </a></li>
+      <li><a class="menu-card" href="/admin/visitors/">
+        <strong>사이트 사용 분석</strong>
+        <span class="menu-desc">한국시간 기준 방문자와 페이지별·버튼별 사용 통계를 확인합니다.</span>
+      </a></li>
+    </ul>
+    <p class="board-note">책 표지 갤러리와 도서 정보는 발행 전 검수용입니다. 외부에 공유하거나 게시하지 마세요.</p>
+  </section>
+</main>
+<footer class="site-foot">
+  <span>© 2026 Stargate Corporation</span>
+  <span><a href="/">홈</a> · <a href="/admin/book-covers/">책 표지 갤러리</a></span>
+</footer>
+</body>
+</html>
