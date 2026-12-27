@@ -304,9 +304,14 @@ def collect_market_map(
     *,
     workers: int = API_MAX_WORKERS,
 ) -> tuple[dict[str, dict[str, str]], list[str]]:
-    """corp_code → 기업개황(corp_cls 등). 실패한 코드는 따로 돌려준다."""
+    """corp_code → 기업개황(corp_cls 등).
+
+    응답이 없는 코드(013)는 missing 으로 따로 돌려준다. 요청 자체가 실패한 건수는
+    일부러 숨기지 않는다: 전체의 1%를 넘거나 20건을 넘으면 ApiError 로 멈춘다.
+    """
     overviews: dict[str, dict[str, str]] = {}
-    failed: list[str] = []
+    missing: list[str] = []
+    errors: list[str] = []
 
     def fetch_one(corp_code: str) -> tuple[str, dict[str, str] | None]:
         return corp_code, fetch_company_overview(key, corp_code)
@@ -318,16 +323,22 @@ def collect_market_map(
             completed += 1
             try:
                 corp_code, overview = future.result()
-            except Exception as exc:  # 개별 실패는 모아서 마지막에 보고한다.
-                failed.append(exc.__class__.__name__)
+            except Exception as exc:  # 개별 실패는 모아서 마지막에 판정한다.
+                errors.append(f"{exc.__class__.__name__}: {exc}")
                 continue
             if overview is None:
-                failed.append(corp_code)
+                missing.append(corp_code)
                 continue
             overviews[corp_code] = overview
             if completed % 250 == 0 or completed == len(corp_codes):
                 print(f"company.json {completed}/{len(corp_codes)}", flush=True)
-    return overviews, failed
+    if errors:
+        print(f"company.json 오류 {len(errors)}건: {errors[0]}", file=sys.stderr, flush=True)
+        if len(errors) > max(20, len(corp_codes) // 100):
+            raise ApiError(
+                f"company.json failed for {len(errors)}/{len(corp_codes)} companies: {errors[0]}"
+            )
+    return overviews, missing
 
 
 # ---------------------------------------------------------------------------
@@ -749,7 +760,7 @@ def run(
     print(f"   재무값이 있는 상장 법인: {len(with_data):,}개사", flush=True)
 
     print(f"3/4 company.json 으로 시장 구분(corp_cls) 확인: {len(with_data):,}개사", flush=True)
-    overviews, _failed = collect_market_map(key, [c["corp_code"] for c in with_data], workers=workers)
+    overviews, _missing = collect_market_map(key, [c["corp_code"] for c in with_data], workers=workers)
 
     excluded_market: dict[str, int] = defaultdict(int)
     products: list[dict[str, Any]] = []
