@@ -121,9 +121,21 @@ ul,ol{padding:0;list-style:none}
 .hero h1 .grad{background:var(--purple-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin-top:18px;font-size:clamp(1.02rem,1.5vw,1.17rem);color:var(--ink-soft);max-width:36em}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.url-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px;font-size:.95rem;color:var(--muted)}
-.url-line .url-label{display:inline-block;padding:2px 9px;border-radius:6px;background:#f1ecff;color:var(--purple-strong);font-size:.78rem;font-weight:700;letter-spacing:.02em}
-.url-line a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.95rem;font-weight:600;word-break:break-all}
+/* Invite links (5 codes) */
+.invite-panel{margin-top:20px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+.invite-panel-label{display:block;padding:9px 15px;border-bottom:1px solid var(--line);background:var(--purple-soft);color:var(--purple-strong);font-size:.82rem;font-weight:800;letter-spacing:.01em;line-height:1.5}
+.invite-list{display:grid}
+.invite-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 13px;border-bottom:1px solid var(--line)}
+.invite-row:last-child{border-bottom:0}
+.invite-who{flex:none;min-width:46px;font-size:.82rem;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.invite-link{flex:1 1 190px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.86rem;font-weight:600;color:var(--purple-strong);word-break:break-all}
+.invite-row .copy-btn{flex:none;min-height:34px;padding:.3em .9em;font-size:.84rem}
+@media (max-width:600px){
+  .invite-row{padding:8px 12px}
+  .invite-who{order:1}
+  .invite-row .copy-btn{order:2;margin-left:auto}
+  .invite-link{order:3;flex-basis:100%;font-size:.8rem}
+}
 .hero-note{margin-top:10px;font-size:.9rem;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chips li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--ink-soft);box-shadow:var(--shadow-sm)}
@@ -222,8 +234,18 @@ ul,ol{padding:0;list-style:none}
 .btn-white:hover{color:var(--purple-strong);background:#f4efff}
 .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .btn-outline:hover{color:#fff;background:rgba(255,255,255,.12);border-color:#fff}
-.cta-url{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px;font-size:.95rem;color:#e9e1fb;position:relative;z-index:1}
-.cta-url a{color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-weight:700;word-break:break-all}
+.cta-invites{display:grid;margin-top:18px;border:1px solid rgba(255,255,255,.28);border-radius:16px;background:rgba(255,255,255,.08);overflow:hidden;position:relative;z-index:1}
+.cta-invite-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 13px;border-bottom:1px solid rgba(255,255,255,.18)}
+.cta-invite-row:last-child{border-bottom:0}
+.cta-invite-who{flex:none;min-width:46px;font-size:.82rem;font-weight:800;color:#d8c9ff;letter-spacing:.01em}
+.cta-invite-row a{flex:1 1 190px;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.86rem;font-weight:700;word-break:break-all}
+.cta-invite-row .copy-btn{flex:none;min-height:34px;padding:.3em .9em;font-size:.84rem}
+@media (max-width:600px){
+  .cta-invite-row{padding:8px 12px}
+  .cta-invite-who{order:1}
+  .cta-invite-row .copy-btn{order:2;margin-left:auto}
+  .cta-invite-row a{order:3;flex-basis:100%;font-size:.8rem}
+}
 .cta-note{margin-top:10px;font-size:.86rem;color:#cdbdf3;position:relative;z-index:1}
 
 /* Footer */
@@ -260,7 +282,7 @@ ul,ol{padding:0;list-style:none}
       <a href="#honest">솔직한 이야기</a>
       <a href="#faq">시작 전 확인</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer">초대 링크 열기 <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="btn btn-primary btn-sm" href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer">초대 링크 열기 <span class="arrow" aria-hidden="true">↗</span></a>
   </div>
 </header>
 
@@ -275,12 +297,40 @@ ul,ol{padding:0;list-style:none}
         <p class="lead">웹 탐색, 일정·메일 정리, 공고 모니터링, 문서 초안, 커머스 운영 보조까지. 말로 시키면 알아서 처리하고 결과를 보고하는 비서입니다. 질문에 답만 하는 챗봇과는 다릅니다.</p>
 
         <div class="cta-row">
-          <a class="btn btn-primary btn-lg" href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer">피클 초대 링크로 시작하기 <span class="arrow" aria-hidden="true">↗</span></a>
-          <button class="btn btn-ghost btn-lg copy-btn" type="button" data-copy="https://pickle.com/i/F3R5JJGKH8Q6" aria-label="초대 링크 복사"><span class="copy-label">링크 복사</span></button>
+          <a class="btn btn-primary btn-lg" href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer">피클 초대 링크로 시작하기 <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
 
-        <p class="url-line"><span class="url-label">초대 링크</span><a href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer">https://pickle.com/i/F3R5JJGKH8Q6</a></p>
-        <p class="hero-note">초대 링크로 가입하면 대기 없이 바로 시작할 수 있습니다. · iPhone · Android</p>
+        <div class="invite-panel" id="invite" aria-label="피클 초대 링크 5개">
+          <span class="invite-panel-label">피클 초대 링크 5개 — 아무 링크로 들어가면 대기 없이 바로 시작됩니다</span>
+          <ul class="invite-list">
+            <li class="invite-row">
+              <span class="invite-who">우주인1</span>
+              <a class="invite-link" href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer">https://pickle.com/i/VTLHPHV3JT5S</a>
+              <button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/VTLHPHV3JT5S" aria-label="우주인1 초대 링크 복사"><span class="copy-label">복사</span></button>
+            </li>
+            <li class="invite-row">
+              <span class="invite-who">우주인2</span>
+              <a class="invite-link" href="https://pickle.com/i/6B6KHXZWTCLY" target="_blank" rel="noopener noreferrer">https://pickle.com/i/6B6KHXZWTCLY</a>
+              <button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/6B6KHXZWTCLY" aria-label="우주인2 초대 링크 복사"><span class="copy-label">복사</span></button>
+            </li>
+            <li class="invite-row">
+              <span class="invite-who">우주인3</span>
+              <a class="invite-link" href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer">https://pickle.com/i/F3R5JJGKH8Q6</a>
+              <button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/F3R5JJGKH8Q6" aria-label="우주인3 초대 링크 복사"><span class="copy-label">복사</span></button>
+            </li>
+            <li class="invite-row">
+              <span class="invite-who">우주인4</span>
+              <a class="invite-link" href="https://pickle.com/i/J4824HFYN7NP" target="_blank" rel="noopener noreferrer">https://pickle.com/i/J4824HFYN7NP</a>
+              <button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/J4824HFYN7NP" aria-label="우주인4 초대 링크 복사"><span class="copy-label">복사</span></button>
+            </li>
+            <li class="invite-row">
+              <span class="invite-who">우주인5</span>
+              <a class="invite-link" href="https://pickle.com/i/PWPQGDNR2VFW" target="_blank" rel="noopener noreferrer">https://pickle.com/i/PWPQGDNR2VFW</a>
+              <button class="btn btn-ghost btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/PWPQGDNR2VFW" aria-label="우주인5 초대 링크 복사"><span class="copy-label">복사</span></button>
+            </li>
+          </ul>
+        </div>
+        <p class="hero-note">초대 링크 5개 중 아무거나 눌러도 대기 없이 바로 가입 화면으로 넘어갑니다. · iPhone · Android</p>
 
         <ul class="chips" aria-label="핵심 특징">
           <li>백그라운드 처리 후 결과 보고</li>
@@ -505,7 +555,7 @@ ul,ol{padding:0;list-style:none}
         <details>
           <summary>초대 링크가 닫히면 어떻게 하나요?</summary>
           <div class="a">
-            <p>초대 링크로 들어가면 대기 없이 바로 가입 화면으로 넘어갑니다. 링크마다 초대 인원이 정해져 있어 다 차면 마감될 수 있습니다. 링크가 닫혔다면 앱에서 입장 대기열을 신청하는 방법이 있고, 아니면 저에게 새 링크를 한번 물어봐 주세요.</p>
+            <p>초대 링크로 들어가면 대기 없이 바로 가입 화면으로 넘어갑니다. 링크마다 초대 인원이 정해져 있어 다 차면 마감될 수 있습니다. 이 페이지에는 링크가 다섯 개 있으니 하나가 닫혔다면 다른 링크를 눌러 보시고, 모두 닫혔다면 앱에서 입장 대기열을 신청하거나 저에게 새 링크를 한번 물어봐 주세요.</p>
           </div>
         </details>
         <details>
@@ -524,15 +574,40 @@ ul,ol{padding:0;list-style:none}
       <div class="cta-card">
         <p class="kicker">Invite link</p>
         <h2 id="cta-title">직접 써 보시겠어요?</h2>
-        <p class="sub">아래 초대 링크로 들어가면 대기 없이 바로 가입 화면으로 넘어갑니다. 아이폰·안드로이드 앱에서 시작해 보세요.</p>
+        <p class="sub">아래 초대 링크 중 아무거나 눌러 들어가면 대기 없이 바로 가입 화면으로 넘어갑니다. 아이폰·안드로이드 앱에서 시작해 보세요.</p>
 
         <div class="cta-actions">
-          <a class="btn btn-white btn-lg" href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer">피클 초대 링크로 시작하기 <span class="arrow" aria-hidden="true">↗</span></a>
-          <button class="btn btn-outline btn-lg copy-btn" type="button" data-copy="https://pickle.com/i/F3R5JJGKH8Q6" aria-label="초대 링크 복사"><span class="copy-label">링크 복사</span></button>
+          <a class="btn btn-white btn-lg" href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer">피클 초대 링크로 시작하기 <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
 
-        <p class="cta-url"><span>초대 링크</span> <a href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer">https://pickle.com/i/F3R5JJGKH8Q6</a></p>
-        <p class="cta-note">링크마다 초대 인원이 정해져 있어 다 차면 마감될 수 있습니다. · 최종 확인 2026-12-25</p>
+        <ul class="cta-invites" aria-label="피클 초대 링크 5개">
+          <li class="cta-invite-row">
+            <span class="cta-invite-who">우주인1</span>
+            <a href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer">https://pickle.com/i/VTLHPHV3JT5S</a>
+            <button class="btn btn-outline btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/VTLHPHV3JT5S" aria-label="우주인1 초대 링크 복사"><span class="copy-label">복사</span></button>
+          </li>
+          <li class="cta-invite-row">
+            <span class="cta-invite-who">우주인2</span>
+            <a href="https://pickle.com/i/6B6KHXZWTCLY" target="_blank" rel="noopener noreferrer">https://pickle.com/i/6B6KHXZWTCLY</a>
+            <button class="btn btn-outline btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/6B6KHXZWTCLY" aria-label="우주인2 초대 링크 복사"><span class="copy-label">복사</span></button>
+          </li>
+          <li class="cta-invite-row">
+            <span class="cta-invite-who">우주인3</span>
+            <a href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer">https://pickle.com/i/F3R5JJGKH8Q6</a>
+            <button class="btn btn-outline btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/F3R5JJGKH8Q6" aria-label="우주인3 초대 링크 복사"><span class="copy-label">복사</span></button>
+          </li>
+          <li class="cta-invite-row">
+            <span class="cta-invite-who">우주인4</span>
+            <a href="https://pickle.com/i/J4824HFYN7NP" target="_blank" rel="noopener noreferrer">https://pickle.com/i/J4824HFYN7NP</a>
+            <button class="btn btn-outline btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/J4824HFYN7NP" aria-label="우주인4 초대 링크 복사"><span class="copy-label">복사</span></button>
+          </li>
+          <li class="cta-invite-row">
+            <span class="cta-invite-who">우주인5</span>
+            <a href="https://pickle.com/i/PWPQGDNR2VFW" target="_blank" rel="noopener noreferrer">https://pickle.com/i/PWPQGDNR2VFW</a>
+            <button class="btn btn-outline btn-sm copy-btn" type="button" data-copy="https://pickle.com/i/PWPQGDNR2VFW" aria-label="우주인5 초대 링크 복사"><span class="copy-label">복사</span></button>
+          </li>
+        </ul>
+        <p class="cta-note">링크마다 초대 인원이 정해져 있어 다 차면 마감될 수 있습니다. · 최종 확인 2026-12-28</p>
       </div>
     </div>
   </section>
@@ -543,7 +618,7 @@ ul,ol{padding:0;list-style:none}
   <div class="wrap">
     <p>이 페이지는 1인 기업 대표이자 박사과정 연구자로 일하는 작성자의 실제 사용 경험을 바탕으로 만든 소개 페이지이며, 피클(Pickle, Inc.)의 공식 페이지가 아닙니다. 제품 기능과 정책은 바뀔 수 있으니 가입 전 공식 앱·안내를 확인해 주세요.</p>
     <p class="ai-note">본 페이지는 AI 도구와 함께 제작되었습니다.</p>
-    <p class="copy">© 2026 피클(Pickle) 초대장 · 최종 확인 2026-12-25</p>
+    <p class="copy">© 2026 피클(Pickle) 초대장 · 최종 확인 2026-12-28</p>
   </div>
 </footer>
 

@@ -1,4 +1,4 @@
-// 메인 페이지의 빠른 문의 양식과 플로팅 '문의 · 상담' 버튼.
+// 메인 페이지의 빠른 문의 양식과 플로팅 '우주인 마을' 버튼.
 // 문의 접수·설정 API는 Cloudflare Worker(stargate.stargate8225.workers.dev)가 제공하고,
 // 정적 페이지(stargateedu.co.kr)에서는 CORS로 호출한다. Worker 호스트에서 열면 같은 출처로 부른다.
 (function () {
@@ -8,7 +8,7 @@
   var form = $('quick-inquiry-form');
   var fab = $('quick-fab');
 
-  /* ---------------------------------------------------- 플로팅 문의·상담 버튼 */
+  /* ---------------------------------------------------- 플로팅 우주인 마을 버튼 */
   if (fab) {
     var fabButton = $('quick-fab-button');
     var fabMenu = $('quick-fab-menu');
@@ -34,8 +34,15 @@
         if (fabMenu.hidden) openMenu(); else closeMenu(false);
       });
       fabMenu.addEventListener('click', function (event) {
-        var link = event.target && event.target.closest ? event.target.closest('a[data-fab-action="form"]') : null;
+        var link = event.target && event.target.closest ? event.target.closest('a') : null;
         if (!link) { closeMenu(false); return; }
+        if (link.getAttribute('data-fab-action') === 'village') {
+          event.preventDefault();
+          closeMenu(false);
+          if (window.StargateVillage && typeof window.StargateVillage.open === 'function') window.StargateVillage.open();
+          return;
+        }
+        if (link.getAttribute('data-fab-action') !== 'form') { closeMenu(false); return; }
         event.preventDefault();
         closeMenu(false);
         if (window.startQuickInquiry) window.startQuickInquiry();

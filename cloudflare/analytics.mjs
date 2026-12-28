@@ -1,10 +1,11 @@
 import {resolveDistrict,districtForCode,DISTRICT_BOUNDARY_VERSION} from './district-geo.mjs';
-export const METHODS = new Set(['get_site_region_summary', 'get_site_region_stats', 'get_site_visit_stats', 'get_site_usage_stats', 'get_site_visit_summary', 'get_site_visit_daily', 'get_site_usage_summary', 'get_site_button_click_counts', 'record_site_visit', 'record_site_usage_event']);
+export const METHODS = new Set(['get_site_region_summary', 'get_site_region_stats', 'get_site_visit_stats', 'get_site_usage_stats', 'get_site_visit_summary', 'get_site_visit_daily', 'get_site_usage_summary', 'get_site_button_click_counts', 'record_site_visit', 'record_site_usage_event', 'record_visit_purpose', 'record_visit_purpose_skip', 'get_visit_purpose_counts']);
 export const MAX_BODY_BYTES = 8192;
 export const MAX_IMPORT_BYTES = 262144;
 export const HISTORY_SOURCE = 'supabase:inftexpcnfinglwlrvsj';
 export const HISTORY_EXPECTED = { visits: 385, events: 1375 };
 const DAY = 86400000;
+const VISIT_PURPOSES = ["수업·교육 프로그램 알아보기","강의·교재 찾기","연구·데이터 자료 찾아보기","상담·문의","기타"];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Only Cloudflare-provided coarse geography is accepted; never persist IPs.
@@ -68,6 +69,12 @@ export function validatePayload(method, payload, now = Date.now()) {
     return { p_days: days };
   }
   if (method === 'get_site_button_click_counts') return { p_page_path: relativePath(payload.p_page_path, 'p_page_path') };
+  if (method === 'get_visit_purpose_counts') return {};
+  if (method === 'record_visit_purpose_skip') return { submission_id: uuid(payload.submission_id, 'submission_id') };
+  if (method === 'record_visit_purpose') {
+    if (!VISIT_PURPOSES.includes(payload.purpose)) throw new RequestError('Invalid visit purpose');
+    return { purpose: payload.purpose, submission_id: uuid(payload.submission_id, 'submission_id') };
+  }
   const common = { p_visitor_id: uuid(payload.p_visitor_id, 'p_visitor_id') };
   if (method === 'record_site_visit') {
     if (payload.p_visit_date !== koreaDay(now)) throw new RequestError('p_visit_date must be today in Asia/Seoul');
@@ -199,6 +206,9 @@ export class AnalyticsStore {
     this.storage = storage;
     this.sql = storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS visit_purpose_responses (submission_id TEXT PRIMARY KEY NOT NULL, purpose TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS visit_purpose_skips (submission_id TEXT PRIMARY KEY NOT NULL, skip_date TEXT NOT NULL);
+      CREATE INDEX IF NOT EXISTS visit_purpose_skips_date ON visit_purpose_skips(skip_date);
       CREATE TABLE IF NOT EXISTS visits (visitor_id TEXT NOT NULL, visit_date TEXT NOT NULL, path TEXT NOT NULL, PRIMARY KEY(visitor_id, visit_date));
       CREATE INDEX IF NOT EXISTS visits_date ON visits(visit_date);
       CREATE TABLE IF NOT EXISTS day_counts (date TEXT PRIMARY KEY, visits INTEGER NOT NULL);
@@ -228,6 +238,8 @@ export class AnalyticsStore {
     this.sql.exec('CREATE TABLE IF NOT EXISTS click_hours (date TEXT NOT NULL,hour INTEGER NOT NULL,clicks INTEGER NOT NULL,PRIMARY KEY(date,hour))');
     this.sql.exec('INSERT OR IGNORE INTO metadata(key,value) VALUES (?,?)','district_started_at',new Date(now).toISOString());
     this.districtStartedAt=this.rows("SELECT value FROM metadata WHERE key='district_started_at'")[0].value;
+    this.sql.exec('INSERT OR IGNORE INTO metadata(key,value) VALUES (?,?)', 'survey_skip_started_at', new Date(now).toISOString());
+    this.skipStartedAt = this.rows("SELECT value FROM metadata WHERE key='survey_skip_started_at'")[0].value;
     this.lastPrunedDay = null;
   }
 
@@ -404,8 +416,34 @@ export class AnalyticsStore {
       return { completed: true, already_completed: false, historical_import: this.history() };
     });
   }
+  recordVisitPurpose({ submission_id, purpose }) {
+    // A retry reuses the response's random ID. No visitor ID, IP or timestamp is stored.
+    this.sql.exec('INSERT INTO visit_purpose_responses(submission_id,purpose) VALUES (?,?) ON CONFLICT(submission_id) DO NOTHING', submission_id, purpose);
+    return { saved: true };
+  }
+
+  recordVisitPurposeSkip({ submission_id }, now) {
+    // Random survey-only ID: one browser/day; retry cannot increment twice.
+    this.sql.exec('INSERT OR IGNORE INTO visit_purpose_skips(submission_id,skip_date) VALUES (?,?)', submission_id, koreaDay(now));
+    return { saved: true };
+  }
+
+  visitPurposeCounts(now) {
+    const counts = new Map(this.rows('SELECT purpose, COUNT(*) AS responses FROM visit_purpose_responses GROUP BY purpose')
+      .map(row => [row.purpose, row.responses]));
+    const today = koreaDay(now);
+    const first = [koreaDay(Date.parse(this.skipStartedAt)), koreaDay(now - 29 * DAY)].sort().at(-1);
+    const byDay = new Map(this.rows('SELECT skip_date AS date, COUNT(*) AS skips FROM visit_purpose_skips WHERE skip_date BETWEEN ? AND ? GROUP BY skip_date', first, today).map(row => [row.date, row.skips]));
+    const daily = [];
+    for (let day = first; day <= today; day = new Date(Date.parse(day + 'T00:00:00Z') + DAY).toISOString().slice(0,10)) daily.push({ date: day, skips: byDay.get(day) ?? 0 });
+    return { source: 'cloudflare', purposes: VISIT_PURPOSES.map(purpose => ({ purpose, responses: counts.get(purpose) ?? 0 })), skip_summary: { started_at: this.skipStartedAt, today: byDay.get(today) ?? 0, total: this.rows('SELECT COUNT(*) AS n FROM visit_purpose_skips')[0].n, daily } };
+  }
+
   call(method, payload, now = Date.now(), geo = null) {
     const p = validatePayload(method, payload, now);
+    if (method === 'record_visit_purpose') return this.recordVisitPurpose(p);
+    if (method === 'record_visit_purpose_skip') return this.recordVisitPurposeSkip(p, now);
+    if (method === 'get_visit_purpose_counts') return this.visitPurposeCounts(now);
     this.prune(now);
     switch (method) {
       case 'record_site_visit': return this.recordVisit(p);

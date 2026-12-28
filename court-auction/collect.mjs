@@ -12,11 +12,8 @@ import {
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = parseArgs(process.argv.slice(2));
-const now = new Date();
-const month =
-  !args.month || args.month === "current"
-    ? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`
-    : normalizeMonth(args.month);
+const autoMonth = !args.month || args.month === "current";
+let month = autoMonth ? currentMonthInSeoul() : normalizeMonth(args.month);
 
 const client = new CourtAuctionHttpClient({
   timeoutMs: 30_000,
@@ -37,12 +34,14 @@ client.postJson = async (...request) => {
 };
 
 console.log(`[1/3] ${month} 대한민국법원 매각공고 목록 조회`);
-const notices = await searchSaleNotices({
-  date: month,
-  courtCode: args.court || "",
-  bidType: "date",
-  client,
-});
+let notices = await findNotices(month);
+if (!notices.items.length && autoMonth) {
+  // 법원 목록은 남은 매각기일만 돌려주므로 월말에는 당월 공고가 0건이 된다.
+  const upcoming = nextMonth(month);
+  console.log(`  ${month}에 남은 매각공고가 없어 ${upcoming} 공고를 조회합니다.`);
+  month = upcoming;
+  notices = await findNotices(month);
+}
 if (!notices.items.length) {
   throw new Error(`${month}에 조회된 매각공고가 없습니다.`);
 }
@@ -106,6 +105,24 @@ for (const category of ["주택", "상업용"]) {
 }
 
 console.log(`[3/3] 완료 · 총 ${records.length}건 · 생성 ${generatedAt}`);
+
+function findNotices(date) {
+  return searchSaleNotices({
+    date,
+    courtCode: args.court || "",
+    bidType: "date",
+    client,
+  });
+}
+
+function currentMonthInSeoul() {
+  return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 7);
+}
+
+function nextMonth(value) {
+  const [year, monthNumber] = value.split("-").map(Number);
+  return new Date(Date.UTC(year, monthNumber, 1)).toISOString().slice(0, 7);
+}
 
 function parseArgs(tokens) {
   const result = {};

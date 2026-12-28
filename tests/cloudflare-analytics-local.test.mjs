@@ -53,6 +53,17 @@ test('local Durable Object validates HTTP, deduplicates writes and serves aggreg
   assert.equal((await fetch(`${base}/api/analytics/get_site_visit_stats`)).status, 405);
   assert.equal((await rpc('not-a-method', {})).status, 404);
   assert.equal((await rpc('get_site_usage_stats',{})).status,404);
+  const survey = { purpose: '상담·문의', submission_id: randomUUID() };
+  assert.equal((await rpc('record_visit_purpose', survey, { Origin: 'https://stargatelearn.com' })).status, 403);
+  assert.equal((await rpc('record_visit_purpose', { ...survey, purpose: '임의 문장' })).status, 400);
+  const saved = await rpc('record_visit_purpose', survey, { Origin: 'https://stargateedu.co.kr' });
+  assert.deepEqual(saved, { status: 200, data: { saved: true }, cache: 'no-store' });
+  assert.deepEqual((await rpc('record_visit_purpose', survey)).data, { saved: true });
+  assert.equal((await rpc('get_visit_purpose_counts', {})).status, 404);
+  const privateSurvey = await fetch(base+'/api/admin/analytics/get_visit_purpose_counts',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:'{}',
+  });
+  assert.equal(privateSurvey.status, 401);
   for(const endpoint of ['/admin/visitors/','/api/admin/analytics/get_site_visit_stats','/api/admin/analytics/get_site_usage_stats']) {
     const protectedResponse=await fetch(base+endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
     assert.equal(protectedResponse.status,401);

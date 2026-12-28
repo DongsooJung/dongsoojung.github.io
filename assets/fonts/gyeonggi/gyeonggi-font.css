@@ -1,0 +1,49 @@
+/*!
+ * 경기도 서체(경기천년체) 웹폰트 — STARGATE EDU (stargateedu.co.kr)
+ * 출처: 경기도청 경기도 서체 (https://www.gg.go.kr) · 공공누리 제1유형(출처표시)
+ * 라이선스: 누구나 무료 사용 가능(웹·인쇄·영상·앱 등). 폰트 파일 자체의 판매·유료 양도만 금지.
+ * 원본: 경기도 공식 배포 경기서체웹폰트.zip(2026-09-17)의 WOFF 5종을 WOFF2로 재압축(글리프 변경 없음).
+ *       세로 제목(GyeonggiTitleV)은 웹에서 쓰지 않아 넣지 않았다.
+ */
+@font-face {
+  font-family: "GyeonggiTitle";
+  src: url("./GyeonggiTitle-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GyeonggiTitle";
+  src: url("./GyeonggiTitle-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GyeonggiTitle";
+  src: url("./GyeonggiTitle-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GyeonggiBatang";
+  src: url("./GyeonggiBatang-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GyeonggiBatang";
+  src: url("./GyeonggiBatang-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 제목·내비게이션·버튼·UI */
+  --gg-font-title: "GyeonggiTitle", "Pretendard", system-ui, sans-serif;
+  /* 긴 본문(기사·연구 글) */
+  --gg-font-batang: "GyeonggiBatang", "Pretendard", system-ui, serif;
+}
