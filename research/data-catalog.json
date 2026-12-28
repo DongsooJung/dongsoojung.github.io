@@ -7874,17 +7874,17 @@
     },
     {
       "source": {
-        "label": "국토부31·RONE아파트360/연립60/오피스텔110 원표대조;다른849행미대조",
-        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/A_2024_00107.do",
+        "label": "국토부31·RONE전세가율530/전환율180 원표대조;다른669행미대조",
+        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/A_2024_00155.do",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "국토부2026-10 31행·RONE2026-02~11 아파트360/연립60/오피스텔110값 범위별대조;다른기간혼합",
-      "snapshotUpdatedAt": "2026-12-26T15:54:00.422097+00:00",
-      "collectedAt": "2026-12-26T15:49:00.567Z",
-      "checkedAt": "2026-12-26T15:54:00.422097+00:00",
+      "dataPeriod": "국토부2026-10 31행·전세가율2026-02~11 530값·주택전환율2026-01~10 180값 범위대조;다른기간혼합",
+      "snapshotUpdatedAt": "2026-12-27T06:56:22.831929+00:00",
+      "collectedAt": "2026-12-27T06:51:36.633Z",
+      "checkedAt": "2026-12-27T06:56:22.831929+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "molit31_rone_apartment360_otherhousing170_verified_other849pending",
+      "freshness": "molit31_rone_jeonse530_conversion180_verified_other669pending",
       "evidence": [
         {
           "kind": "published-snapshot",
@@ -7950,12 +7950,56 @@
           "sha256": "1ce18b6141aada3fe439dacc83e13af9a93b59b5d0339578f270db710cc57b7b",
           "checkedAt": "2026-12-26T15:54:00.422097+00:00",
           "scope": "오피스텔규모전체/평균110값;중위별도대조1값"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-27-jeonse-conversion.json",
+          "checkedAt": "2026-12-27T06:56:22.831929+00:00",
+          "scope": "종합주택/아파트/연립다세대 각6지역·2026-01~10 60값,합계180값만 대조. 원응답 전체지역·과거연말·오피스텔 전환율은 미대조."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "statblId": "A_2024_00155",
+          "captureCompletedAt": "2026-12-27T06:51:36.633Z",
+          "sha256": "a3f8609cefaca982f843c4649a5fff790c336a2c3ef12f0fbe4b2eb88cfcca74",
+          "checkedAt": "2026-12-27T06:56:22.831929+00:00",
+          "scope": "2026-01~10 6지역60값;지역계층/원자료OD"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "statblId": "A_2024_00156",
+          "captureCompletedAt": "2026-12-27T06:51:40.788Z",
+          "sha256": "f03a42b090b2c09c7e470e472d375318eee0f26ff3b933874e67fb34aa8bad69",
+          "checkedAt": "2026-12-27T06:56:22.831929+00:00",
+          "scope": "2026-01~10 6지역60값;지역계층/원자료OD"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "statblId": "A_2024_00157",
+          "captureCompletedAt": "2026-12-27T06:51:45.384Z",
+          "sha256": "71cc37e2fd2d545a4dcadaf24675caa7daae4fad4080bbf9f426aec4083340e4",
+          "checkedAt": "2026-12-27T06:56:22.831929+00:00",
+          "scope": "2026-01~10 6지역60값;지역계층/원자료OD"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/images/rone/portal/img0202_tab05_01.png",
+          "status": 200,
+          "contentType": "image/png",
+          "captureCompletedAt": "2026-12-27T06:53:17.970Z",
+          "bytes": 7972,
+          "sha256": "45778fdc9c6300223c3e0051bb392c27cd98969da40017b90df633acb6d99fc4",
+          "checkedAt": "2026-12-27T06:56:22.831929+00:00",
+          "scope": "공식 설명의 연환산 산식 이미지 육안대조"
         }
       ],
       "issues": [
-        "누적561행(국토부31·아파트360·연립60·오피스텔110)은 범위별 원표대조 완료이며 다른849행·과거연말·전환율/수급/HUG는 미대조입니다.",
-        "연립은 표본별비율 산술평균,오피스텔은 전체규모 평균항목만 대조했습니다. 중위·세부면적·중첩계층을 합산하지 않습니다.",
-        "실제공표/최종수정일 및 오피스텔 세부가중 산식은 이번 범위에서 미확인입니다. 개방일·관측월·기존발표일·보존/대조일을 구분합니다."
+        "누적741/1410행은 범위별 원표대조 완료이며 다른669행·오피스텔전환율·수급·HUG·과거연말은 미대조입니다.",
+        "전월세전환율은 연세/(전세금-보증금)×100의 연환산 비율이며 중첩 지역을 합산하지 않습니다. 원시거래/지역가중집계는 미검증입니다.",
+        "실제공표/최종수정일과 오피스텔 세부가중 산식은 미확인입니다. 관측월·개방일·기존발표일·수신/대조일을 구분합니다."
       ],
       "key": "/research/jeonse-crisis-2027/",
       "url": "/research/jeonse-crisis-2027/",
