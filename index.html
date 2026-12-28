@@ -461,37 +461,61 @@ h1,h2,h3{margin:0}
 }
 
 
-#visit-purpose {
-  width: min(32rem, calc(100% - 1.5rem));
+/* ── 우주인 마을 팝업 ───────────────────────────────────────── */
+#wooju-village {
+  width: min(44rem, calc(100% - 1.5rem));
   max-height: calc(100% - 1.5rem);
-  padding: clamp(1.125rem, 5vw, 1.875rem);
+  padding: 0;
   border: 1px solid var(--rule);
   color: var(--ink);
   background: var(--paper);
   box-shadow: 0 1.25rem 4rem #0003;
+  overflow: auto;
 }
-#visit-purpose::backdrop { background: #0008; }
-#visit-purpose h2 { font-size: clamp(1.25rem, 4vw, 1.6rem); line-height: 1.35; }
-#visit-purpose h2:focus { outline: none; }
-#visit-purpose-note, #visit-purpose-done p { margin-top: .5rem; color: var(--sub); }
-#visit-purpose fieldset { padding: 0; margin: 1rem 0 0; border: 0; min-width: 0; }
-#visit-purpose label {
+#wooju-village::backdrop { background: #0008; }
+.village-head {
   display: flex;
-  align-items: center;
-  gap: .625rem;
-  min-height: 2.75rem;
-  padding: .5rem .75rem;
-  border: 1px solid var(--hair);
-  cursor: pointer;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(1.125rem, 4vw, 1.75rem) clamp(1.125rem, 4vw, 1.75rem) 16px;
+  border-bottom: 1px solid var(--rule);
 }
-#visit-purpose label + label { margin-top: .375rem; }
-#visit-purpose label:hover, #visit-purpose label:has(input:checked) { background: var(--wash); border-color: var(--ink); }
-#visit-purpose input { width: 1rem; height: 1rem; margin: 0; flex: none; accent-color: var(--ink); }
-#visit-purpose-status:not(:empty) { margin-top: .75rem; }
-.visit-purpose-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
-.visit-purpose-actions .btn { font-family: inherit; cursor: pointer; }
-.visit-purpose-actions .btn:disabled { cursor: wait; opacity: .65; }
-.visit-purpose-actions .visit-purpose-submit { background: var(--ink); color: var(--paper); }
+.village-kicker { margin-bottom: 8px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+#wooju-village h2 { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+#wooju-village h2:focus { outline: none; }
+.village-note { margin-top: 8px; max-width: 34em; font-size: 13.5px; line-height: 1.65; color: var(--sub); }
+.village-x { flex: none; width: 36px; height: 36px; padding: 0; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 400 20px/1 var(--sans); cursor: pointer; transition: background .15s ease, color .15s ease; }
+.village-x:hover { background: var(--ink); color: var(--paper); }
+.village-crew { padding: 0 clamp(1.125rem, 4vw, 1.75rem); }
+.village-member { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; column-gap: 18px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--hair); }
+.village-member:last-child { border-bottom: 0; }
+.vm-id { display: flex; flex-direction: column; gap: 2px; }
+.vm-name { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.vm-role { font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; color: var(--muted); }
+.vm-desc { font-size: 13px; line-height: 1.55; color: var(--sub); }
+.vm-actions { display: flex; align-items: center; gap: 8px; }
+.vm-code { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .05em; white-space: nowrap; }
+.village-go { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--rule); background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: background .15s ease, color .15s ease; }
+.village-go:hover { background: var(--paper); color: var(--ink); }
+.village-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px clamp(1.125rem, 4vw, 1.75rem) clamp(1rem, 4vw, 1.5rem); border-top: 1px solid var(--rule); font-size: 12.5px; }
+.village-page-link { font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 2px; white-space: nowrap; }
+.village-contact { color: var(--sub); }
+.village-contact b { margin-right: 6px; font-weight: 600; color: var(--muted); }
+.village-contact a { font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--hair); padding-bottom: 1px; white-space: nowrap; }
+.village-contact a:hover { border-bottom-color: var(--ink); }
+.village-buttons { display: flex; gap: 8px; margin-left: auto; }
+.village-buttons button { min-height: 36px; padding: 0 14px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 700 12.5px/1 var(--sans); letter-spacing: .01em; cursor: pointer; white-space: nowrap; transition: background .15s ease, color .15s ease; }
+.village-buttons button:hover { background: var(--ink); color: var(--paper); }
+.village-buttons .village-close { background: var(--ink); color: var(--paper); }
+.village-buttons .village-close:hover { background: var(--paper); color: var(--ink); }
+@media (max-width: 640px) {
+  .village-member { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 12px 0; }
+  .vm-id { flex-direction: row; align-items: baseline; gap: 8px; }
+  .vm-code { font-size: 11.5px; }
+  .village-buttons { margin-left: 0; width: 100%; }
+  .village-buttons button { flex: 1 1 auto; }
+}
 
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5623542094341529" crossorigin="anonymous"></script>
@@ -1150,14 +1174,15 @@ h1,h2,h3{margin:0}
 <script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
 <div class="quick-fab" id="quick-fab">
   <div class="quick-fab-menu" id="quick-fab-menu" hidden>
+    <a href="#wooju-village" data-fab-action="village"><span class="qfm-kicker">PICKLE</span>우주인 마을 열기</a>
     <a href="#customer-care" data-fab-action="form"><span class="qfm-kicker">THIS PAGE</span>빠른 문의 남기기</a>
     <a href="https://stargateedu.co.kr/inquiry/"><span class="qfm-kicker">BOARD</span>1:1 문의 게시판</a>
     <a href="https://stargateedu.co.kr/callback/?from=home"><span class="qfm-kicker">CALLBACK</span>대표와의 전화상담</a>
     <a href="https://stargateedu.co.kr/consult/"><span class="qfm-kicker">KAKAO</span>카카오톡 상담 신청</a>
   </div>
-  <button type="button" class="quick-fab-button" id="quick-fab-button" aria-expanded="false" aria-controls="quick-fab-menu">문의 · 상담</button>
+  <button type="button" class="quick-fab-button" id="quick-fab-button" aria-expanded="false" aria-controls="quick-fab-menu">우주인 마을</button>
 </div>
-<script src="/assets/quick-inquiry.js?v=20261220-quick-1" defer></script>
+<script src="/assets/quick-inquiry.js?v=20261228-village-1" defer></script>
 <script>
 (function(){
   var statusEl = document.getElementById('invite-status');
@@ -1211,30 +1236,71 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
 }
 </script>
-<dialog id="visit-purpose" aria-labelledby="visit-purpose-title" aria-describedby="visit-purpose-note">
-  <h2 id="visit-purpose-title" tabindex="-1" autofocus>이 홈페이지를 방문하신 목적이 무엇인가요?</h2>
-  <p id="visit-purpose-note">응답과 건너뛰기는 익명으로 집계됩니다.</p>
-  <form id="visit-purpose-form">
-    <fieldset aria-labelledby="visit-purpose-title">
-      <label><input type="radio" name="purpose" value="수업·교육 프로그램 알아보기" required> 수업·교육 프로그램 알아보기</label>
-      <label><input type="radio" name="purpose" value="강의·교재 찾기"> 강의·교재 찾기</label>
-      <label><input type="radio" name="purpose" value="연구·데이터 자료 찾아보기"> 연구·데이터 자료 찾아보기</label>
-      <label><input type="radio" name="purpose" value="상담·문의"> 상담·문의</label>
-      <label><input type="radio" name="purpose" value="기타"> 기타</label>
-    </fieldset>
-    <p id="visit-purpose-status" role="status"></p>
-    <div class="visit-purpose-actions">
-      <button type="button" class="btn" data-dismiss-survey data-skip-survey data-analytics-ignore>건너뛰기</button>
-      <button type="submit" class="btn visit-purpose-submit" data-analytics-ignore>제출하기</button>
+<dialog id="wooju-village" aria-labelledby="wooju-village-title" aria-describedby="wooju-village-note">
+  <div class="village-head">
+    <div>
+      <p class="village-kicker">AI 비서 피클</p>
+      <h2 id="wooju-village-title" tabindex="-1" autofocus>우주인 마을</h2>
+      <p class="village-note" id="wooju-village-note">스타게이트에듀가 일을 나눠 맡기는 개인 AI 비서 피클 다섯입니다. 초대 링크는 어느 것이든 대기 없이 바로 시작됩니다.</p>
     </div>
-  </form>
-  <div id="visit-purpose-done" hidden>
-    <p role="status">응답을 저장했습니다. 참여해 주셔서 감사합니다.</p>
-    <div class="visit-purpose-actions">
-      <button type="button" class="btn" data-dismiss-survey data-analytics-ignore>닫기</button>
-    </div>
+    <button type="button" class="village-x" data-village-close data-analytics-ignore aria-label="우주인 마을 닫기"><span aria-hidden="true">×</span></button>
+  </div>
+  <ul class="village-crew" aria-label="우주인 1~5">
+    <li class="village-member">
+      <div class="vm-id"><span class="vm-name">우주인1</span><span class="vm-role">총괄</span></div>
+      <p class="vm-desc">할 일을 나누고 보고를 모읍니다.</p>
+      <div class="vm-actions">
+        <code class="vm-code">VTLHPHV3JT5S</code>
+        <button type="button" class="copy-btn" data-copy="VTLHPHV3JT5S" data-copy-name="우주인1 피클 초대 코드" aria-label="우주인1 피클 초대 코드 VTLHPHV3JT5S 복사">복사</button>
+        <a class="village-go" href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener noreferrer" aria-label="우주인1 피클 초대장으로 가입하기">가입하기 ↗</a>
+      </div>
+    </li>
+    <li class="village-member">
+      <div class="vm-id"><span class="vm-name">우주인2</span><span class="vm-role">기술</span></div>
+      <p class="vm-desc">기술과 인프라, 공고 수집을 맡습니다.</p>
+      <div class="vm-actions">
+        <code class="vm-code">6B6KHXZWTCLY</code>
+        <button type="button" class="copy-btn" data-copy="6B6KHXZWTCLY" data-copy-name="우주인2 피클 초대 코드" aria-label="우주인2 피클 초대 코드 6B6KHXZWTCLY 복사">복사</button>
+        <a class="village-go" href="https://pickle.com/i/6B6KHXZWTCLY" target="_blank" rel="noopener noreferrer" aria-label="우주인2 피클 초대장으로 가입하기">가입하기 ↗</a>
+      </div>
+    </li>
+    <li class="village-member">
+      <div class="vm-id"><span class="vm-name">우주인3</span><span class="vm-role">재무</span></div>
+      <p class="vm-desc">커머스 운영과 정산을 맡습니다.</p>
+      <div class="vm-actions">
+        <code class="vm-code">F3R5JJGKH8Q6</code>
+        <button type="button" class="copy-btn" data-copy="F3R5JJGKH8Q6" data-copy-name="우주인3 피클 초대 코드" aria-label="우주인3 피클 초대 코드 F3R5JJGKH8Q6 복사">복사</button>
+        <a class="village-go" href="https://pickle.com/i/F3R5JJGKH8Q6" target="_blank" rel="noopener noreferrer" aria-label="우주인3 피클 초대장으로 가입하기">가입하기 ↗</a>
+      </div>
+    </li>
+    <li class="village-member">
+      <div class="vm-id"><span class="vm-name">우주인4</span><span class="vm-role">자동화</span></div>
+      <p class="vm-desc">공용 스킬과 자동화, GitHub 점검을 맡습니다.</p>
+      <div class="vm-actions">
+        <code class="vm-code">J4824HFYN7NP</code>
+        <button type="button" class="copy-btn" data-copy="J4824HFYN7NP" data-copy-name="우주인4 피클 초대 코드" aria-label="우주인4 피클 초대 코드 J4824HFYN7NP 복사">복사</button>
+        <a class="village-go" href="https://pickle.com/i/J4824HFYN7NP" target="_blank" rel="noopener noreferrer" aria-label="우주인4 피클 초대장으로 가입하기">가입하기 ↗</a>
+      </div>
+    </li>
+    <li class="village-member">
+      <div class="vm-id"><span class="vm-name">우주인5</span><span class="vm-role">운영</span></div>
+      <p class="vm-desc">주문과 배송, 고객 응대를 맡습니다.</p>
+      <div class="vm-actions">
+        <code class="vm-code">PWPQGDNR2VFW</code>
+        <button type="button" class="copy-btn" data-copy="PWPQGDNR2VFW" data-copy-name="우주인5 피클 초대 코드" aria-label="우주인5 피클 초대 코드 PWPQGDNR2VFW 복사">복사</button>
+        <a class="village-go" href="https://pickle.com/i/PWPQGDNR2VFW" target="_blank" rel="noopener noreferrer" aria-label="우주인5 피클 초대장으로 가입하기">가입하기 ↗</a>
+      </div>
+    </li>
+  </ul>
+  <div class="village-foot">
+    <a class="village-page-link" href="/pickle-invite/">피클 초대장 페이지 →</a>
+    <span class="village-contact"><b>고객 문의</b><a href="https://stargateedu.co.kr/inquiry/">1:1 문의</a> · <a href="https://stargateedu.co.kr/callback/?from=home">전화상담</a></span>
+    <span class="village-buttons">
+      <button type="button" data-village-today data-analytics-ignore>오늘 하루 보지 않기</button>
+      <button type="button" class="village-close" data-village-close data-analytics-ignore>닫기</button>
+    </span>
   </div>
 </dialog>
-<script src="/assets/visit-purpose.js?v=20261227-skip" defer></script>
+<script src="/assets/wooju-village.js?v=20261228-village-1" defer></script>
 </body>
 </html>
