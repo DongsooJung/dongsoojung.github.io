@@ -76,7 +76,7 @@ h1,h2,h3{margin:0}
 .cat-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--accent);background:var(--paper)}
 .cat-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .today-flag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
-blockquote{margin:0;font-family:var(--gg-font-batang);font-size:clamp(30px,4.7vw,54px);line-height:1.34;font-weight:700;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
+blockquote{margin:0;font-family:var(--gg-font-batang);font-size:clamp(30px,4.7vw,54px);line-height:1.34;font-weight:700;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere;white-space:pre-line}
 blockquote.is-long{font-size:clamp(21px,3vw,34px);line-height:1.5;letter-spacing:-.025em}
 blockquote.is-xlong{font-size:clamp(18px,2.4vw,27px);line-height:1.55}
 .quote-original-wrap{margin:16px 0 0;padding-left:14px;border-left:2px solid var(--accent)}
@@ -136,7 +136,7 @@ blockquote.is-xlong{font-size:clamp(18px,2.4vw,27px);line-height:1.55}
 .qcard-main{flex:1;display:block;width:100%;text-align:left;border:0;background:var(--paper);padding:18px 20px 12px;min-width:0;transition:background .15s}
 .qcard-main:hover{background:var(--wash)}
 .qcard-cat{display:block;margin-bottom:8px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
-.qcard-text{display:block;font-family:var(--gg-font-batang);font-size:16.5px;line-height:1.55;font-weight:700;letter-spacing:-.015em}
+.qcard-text{display:block;font-family:var(--gg-font-batang);font-size:16.5px;line-height:1.55;font-weight:700;letter-spacing:-.015em;white-space:pre-line}
 .qcard-author{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
 .qcard-actions{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 14px}
 .qcard-btn{border:1px solid var(--hair);background:var(--paper);min-height:34px;padding:0 10px;font-size:12px;font-weight:700;white-space:nowrap}
@@ -376,28 +376,28 @@ const QUOTES = [
  {
   "id": "buffett-love-work",
   "cat": "실행과 습관",
-  "text": "나는 내가 좋아하는 일을<br>24시간 하면서 산다",
+  "text": "나는 내가 좋아하는 일을\n24시간 하면서 산다",
   "author": "워런 버핏",
   "note": "좋아하는 일을 오래 하려면 생활 리듬과 체력도 함께 챙겨야 한다."
  },
  {
   "id": "altos-pareto",
   "cat": "실행과 습관",
-  "text": "성과의 80%를 만드는<br>핵심 20%를 찾아 집중하라",
+  "text": "성과의 80%를 만드는\n핵심 20%를 찾아 집중하라",
   "author": "알토스벤처스 투자 철학에서 착안",
   "note": "모든 일에 힘을 나누지 말고 결과를 만드는 소수에 먼저 시간을 배분한다."
  },
  {
   "id": "stargate-10min-10yr",
   "cat": "실행과 습관",
-  "text": "10분 뒤와 10년 뒤를<br>동시에 생각하라",
+  "text": "10분 뒤와 10년 뒤를\n동시에 생각하라",
   "author": "STARGATE 실행 원칙",
   "note": "눈앞의 선택이 오래 남는 결과를 만들지는 늘 함께 확인한다."
  },
  {
   "id": "stargate-direction",
   "cat": "실행과 습관",
-  "text": "속도보다는<br>방향이다",
+  "text": "속도보다는\n방향이다",
   "author": "STARGATE 실행 원칙",
   "note": "빠르게 가도 방향이 틀리면 더 멀어질 뿐이다."
  },
@@ -411,7 +411,7 @@ const QUOTES = [
  {
   "id": "laozi-thousand-miles",
   "cat": "실행과 습관",
-  "text": "천 리 길도<br>한 걸음부터 시작된다.",
+  "text": "천 리 길도\n한 걸음부터 시작된다.",
   "author": "노자",
   "original": "千里之行，始於足下。",
   "context": "「도덕경」 64장",
@@ -421,7 +421,7 @@ const QUOTES = [
  {
   "id": "goethe-apply",
   "cat": "실행과 습관",
-  "text": "아는 것만으로는 충분하지 않다. 적용해야 한다.<br>바라는 것만으로는 충분하지 않다. 행동해야 한다.",
+  "text": "아는 것만으로는 충분하지 않다. 적용해야 한다.\n바라는 것만으로는 충분하지 않다. 행동해야 한다.",
   "author": "요한 볼프강 폰 괴테",
   "original": "Es ist nicht genug zu wissen, man muß auch anwenden; es ist nicht genug zu wollen, man muß auch tun.",
   "context": "「빌헬름 마이스터의 편력시대」 (1829)",
@@ -431,7 +431,7 @@ const QUOTES = [
  {
   "id": "durant-habit",
   "cat": "실행과 습관",
-  "text": "우리는 반복하는 행동으로 만들어진다.<br>그러므로 탁월함은 행동이 아니라 습관이다.",
+  "text": "우리는 반복하는 행동으로 만들어진다.\n그러므로 탁월함은 행동이 아니라 습관이다.",
   "author": "윌 듀런트",
   "original": "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
   "context": "「철학 이야기」 (1926) · 아리스토텔레스 「니코마코스 윤리학」을 요약한 문장",
@@ -441,7 +441,7 @@ const QUOTES = [
  {
   "id": "franklin-well-done",
   "cat": "실행과 습관",
-  "text": "잘한 일이<br>잘 말한 것보다 낫다.",
+  "text": "잘한 일이\n잘 말한 것보다 낫다.",
   "author": "벤저민 프랭클린",
   "original": "Well done is better than well said.",
   "context": "「가난한 리처드의 연감」 (1737)",
@@ -451,7 +451,7 @@ const QUOTES = [
  {
   "id": "seneca-imagination",
   "cat": "실행과 습관",
-  "text": "우리는 상상 속에서<br>실제보다 더 많이 고통받는다.",
+  "text": "우리는 상상 속에서\n실제보다 더 많이 고통받는다.",
   "author": "세네카",
   "original": "We suffer more often in imagination than in reality.",
   "context": "「루킬리우스에게 보내는 편지」 13",
@@ -461,7 +461,7 @@ const QUOTES = [
  {
   "id": "aurelius-be-one",
   "cat": "실행과 습관",
-  "text": "좋은 사람이란 무엇인지 논쟁하며 시간을 쓰지 말고,<br>그냥 좋은 사람이 되라.",
+  "text": "좋은 사람이란 무엇인지 논쟁하며 시간을 쓰지 말고,\n그냥 좋은 사람이 되라.",
   "author": "마르쿠스 아우렐리우스",
   "original": "Waste no more time arguing about what a good man should be. Be one.",
   "context": "「명상록」 10.16",
@@ -471,7 +471,7 @@ const QUOTES = [
  {
   "id": "vangogh-paint",
   "cat": "실행과 습관",
-  "text": "속에서 '넌 그림을 못 그려'라고 말하는 목소리가 들리면,<br>어쨌든 그리고 그 목소리를 잠재워라.",
+  "text": "속에서 '넌 그림을 못 그려'라고 말하는 목소리가 들리면,\n어쨌든 그리고 그 목소리를 잠재워라.",
   "author": "빈센트 반 고흐",
   "original": "If you hear a voice within you say 'you cannot paint,' then by all means paint and that voice will be silenced.",
   "context": "테오에게 보낸 편지 (1883년 10월)",
@@ -481,7 +481,7 @@ const QUOTES = [
  {
   "id": "csikszentmihalyi-flow",
   "cat": "실행과 습관",
-  "text": "인생의 가장 좋은 순간은 수동적으로 쉬는 시간이 아니다.<br>어렵고 가치 있는 일을 위해 몸과 마음을 자발적으로 한계까지 밀어붙일 때 찾아온다.",
+  "text": "인생의 가장 좋은 순간은 수동적으로 쉬는 시간이 아니다.\n어렵고 가치 있는 일을 위해 몸과 마음을 자발적으로 한계까지 밀어붙일 때 찾아온다.",
   "author": "미하이 칙센트미하이",
   "original": "The best moments in our lives are not the passive, receptive, relaxing times... The best moments usually occur if a person's body or mind is stretched to its limits in a voluntary effort to accomplish something difficult and worthwhile.",
   "context": "「몰입의 즐거움(Flow)」 (1990)",
@@ -491,7 +491,7 @@ const QUOTES = [
  {
   "id": "duckworth-grit",
   "cat": "실행과 습관",
-  "text": "그릿은<br>아주 오랜 목표를 향한 열정과 끈기다.",
+  "text": "그릿은\n아주 오랜 목표를 향한 열정과 끈기다.",
   "author": "앤절라 더크워스",
   "original": "Grit is passion and perseverance for very long-term goals.",
   "context": "TED 강연 (2013)",
@@ -501,7 +501,7 @@ const QUOTES = [
  {
   "id": "clear-habits",
   "cat": "실행과 습관",
-  "text": "습관은<br>자기 개선의 복리다.",
+  "text": "습관은\n자기 개선의 복리다.",
   "author": "제임스 클리어",
   "original": "Habits are the compound interest of self-improvement.",
   "context": "「아주 작은 습관의 힘(Atomic Habits)」 (2018)",
@@ -511,7 +511,7 @@ const QUOTES = [
  {
   "id": "xunzi-carve",
   "cat": "실행과 습관",
-  "text": "끊었다 그만두면 썩은 나무도 자르지 못하고,<br>멈추지 않고 새기면 금과 돌도 뚫을 수 있다.",
+  "text": "끊었다 그만두면 썩은 나무도 자르지 못하고,\n멈추지 않고 새기면 금과 돌도 뚫을 수 있다.",
   "author": "순자",
   "original": "锲而舍之，朽木不折；锲而不舍，金石可镂。",
   "context": "「순자」 권학편",
@@ -521,7 +521,7 @@ const QUOTES = [
  {
   "id": "edison-perspiration",
   "cat": "실행과 습관",
-  "text": "천재는 1퍼센트의 영감과<br>99퍼센트의 땀이다.",
+  "text": "천재는 1퍼센트의 영감과\n99퍼센트의 땀이다.",
   "author": "토머스 에디슨",
   "original": "Genius is one percent inspiration and ninety-nine percent perspiration.",
   "context": "1903년 하퍼스 매거진 인터뷰로 널리 인용",
@@ -531,7 +531,7 @@ const QUOTES = [
  {
   "id": "euclid-royal-road",
   "cat": "수학과 사고력",
-  "text": "기하학에는<br>왕도가 없다.",
+  "text": "기하학에는\n왕도가 없다.",
   "author": "에우클레이데스",
   "original": "There is no royal road to geometry.",
   "context": "프로클로스 「유클리드 원론 주석」에 전해지는 말",
@@ -541,7 +541,7 @@ const QUOTES = [
  {
   "id": "gauss-queen",
   "cat": "수학과 사고력",
-  "text": "수학은 과학의 여왕이고,<br>정수론은 수학의 여왕이다.",
+  "text": "수학은 과학의 여왕이고,\n정수론은 수학의 여왕이다.",
   "author": "카를 프리드리히 가우스",
   "original": "Mathematics is the queen of the sciences and number theory is the queen of mathematics.",
   "context": "발터스하우젠의 회고록에 전해지는 말",
@@ -551,7 +551,7 @@ const QUOTES = [
  {
   "id": "galileo-book",
   "cat": "수학과 사고력",
-  "text": "자연이라는 책은<br>수학의 언어로 쓰여 있다.",
+  "text": "자연이라는 책은\n수학의 언어로 쓰여 있다.",
   "author": "갈릴레오 갈릴레이",
   "original": "Philosophy is written in this grand book... it is written in the language of mathematics.",
   "context": "「시금자(Il Saggiatore)」 (1623)",
@@ -561,7 +561,7 @@ const QUOTES = [
  {
   "id": "poincare-same-name",
   "cat": "수학과 사고력",
-  "text": "수학은 서로 다른 것에<br>같은 이름을 붙이는 기술이다.",
+  "text": "수학은 서로 다른 것에\n같은 이름을 붙이는 기술이다.",
   "author": "앙리 푸앵카레",
   "original": "Mathematics is the art of giving the same name to different things.",
   "context": "「과학과 방법」 (1908)",
@@ -571,7 +571,7 @@ const QUOTES = [
  {
   "id": "hilbert-will-know",
   "cat": "수학과 사고력",
-  "text": "우리는 알아야 한다.<br>우리는 알게 될 것이다.",
+  "text": "우리는 알아야 한다.\n우리는 알게 될 것이다.",
   "author": "다비트 힐베르트",
   "original": "Wir müssen wissen. Wir werden wissen.",
   "context": "1930년 쾨니히스베르크 수리과학회 연설",
@@ -581,7 +581,7 @@ const QUOTES = [
  {
   "id": "hardy-beauty",
   "cat": "수학과 사고력",
-  "text": "아름다움은 첫 번째 시험이다.<br>추한 수학이 이 세상에 영구히 자리할 곳은 없다.",
+  "text": "아름다움은 첫 번째 시험이다.\n추한 수학이 이 세상에 영구히 자리할 곳은 없다.",
   "author": "G. H. 하디",
   "original": "Beauty is the first test: there is no permanent place in the world for ugly mathematics.",
   "context": "「어느 수학자의 변명」 (1940)",
@@ -591,7 +591,7 @@ const QUOTES = [
  {
   "id": "erdos-beethoven",
   "cat": "수학과 사고력",
-  "text": "숫자는 왜 아름다운가?<br>베토벤 9번 교향곡이 왜 아름다운지 묻는 것과 같다.",
+  "text": "숫자는 왜 아름다운가?\n베토벤 9번 교향곡이 왜 아름다운지 묻는 것과 같다.",
   "author": "폴 에르되시",
   "original": "Why are numbers beautiful? It's like asking why is Beethoven's Ninth Symphony beautiful.",
   "context": "「숫자만 사랑한 수학자」에 전해지는 말",
@@ -601,7 +601,7 @@ const QUOTES = [
  {
   "id": "einstein-poetry",
   "cat": "수학과 사고력",
-  "text": "순수 수학은, 나름의 방식으로,<br>논리적 사상의 시다.",
+  "text": "순수 수학은, 나름의 방식으로,\n논리적 사상의 시다.",
   "author": "알베르트 아인슈타인",
   "original": "Pure mathematics is, in its way, the poetry of logical ideas.",
   "context": "1935년 에미 뇌터 추모 글",
@@ -611,7 +611,7 @@ const QUOTES = [
  {
   "id": "polya-easier-problem",
   "cat": "수학과 사고력",
-  "text": "풀 수 없는 문제에 부딪히면,<br>풀 수 있는 더 쉬운 문제를 찾아라. 그것이 해법이다.",
+  "text": "풀 수 없는 문제에 부딪히면,\n풀 수 있는 더 쉬운 문제를 찾아라. 그것이 해법이다.",
   "author": "조지 폴리아",
   "original": "If you can't solve a problem, then there is an easier problem you can solve: find it.",
   "context": "「어떻게 문제를 풀 것인가」 (1945)",
@@ -621,7 +621,7 @@ const QUOTES = [
  {
   "id": "cantor-freedom",
   "cat": "수학과 사고력",
-  "text": "수학의 본질은<br>그 자유에 있다.",
+  "text": "수학의 본질은\n그 자유에 있다.",
   "author": "게오르크 칸토어",
   "original": "Das Wesen der Mathematik liegt in ihrer Freiheit.",
   "context": "1883년 논문",
@@ -631,7 +631,7 @@ const QUOTES = [
  {
   "id": "descartes-rule",
   "cat": "수학과 사고력",
-  "text": "내가 푼 각각의 문제는<br>그 뒤의 문제를 푸는 규칙이 되었다.",
+  "text": "내가 푼 각각의 문제는\n그 뒤의 문제를 푸는 규칙이 되었다.",
   "author": "르네 데카르트",
   "original": "Each problem that I solved became a rule which served afterwards to solve other problems.",
   "context": "「방법서설」 2부 (1637)",
@@ -641,7 +641,7 @@ const QUOTES = [
  {
   "id": "leibniz-music",
   "cat": "수학과 사고력",
-  "text": "음악은 세지 않고도 세는 것을<br>영혼이 느끼는 즐거움이다.",
+  "text": "음악은 세지 않고도 세는 것을\n영혼이 느끼는 즐거움이다.",
   "author": "고트프리트 빌헬름 라이프니츠",
   "original": "Music is the pleasure the human soul experiences from counting without being aware that it is counting.",
   "context": "1712년 골드바흐에게 보낸 편지",
@@ -651,7 +651,7 @@ const QUOTES = [
  {
   "id": "wiles-privilege",
   "cat": "수학과 사고력",
-  "text": "나는 어른이 되어서도<br>어린 시절 꿈을 이어 갈 수 있는 아주 드문 특권을 누렸다.",
+  "text": "나는 어른이 되어서도\n어린 시절 꿈을 이어 갈 수 있는 아주 드문 특권을 누렸다.",
   "author": "앤드루 와일스",
   "original": "I had this very rare privilege of being able to pursue in my adult life what had been my childhood dream.",
   "context": "페르마의 마지막 정리 증명 후 PBS NOVA 인터뷰 (1997)",
@@ -662,7 +662,7 @@ const QUOTES = [
  {
   "id": "ramanujan-god",
   "cat": "수학과 사고력",
-  "text": "방정식은 내게 아무 의미가 없다.<br>그것이 신의 생각을 나타내지 않는 한.",
+  "text": "방정식은 내게 아무 의미가 없다.\n그것이 신의 생각을 나타내지 않는 한.",
   "author": "스리니바사 라마누잔",
   "original": "An equation has no meaning for me unless it expresses a thought of GOD.",
   "context": "친구에게 한 말 · 「라마누잔, 사람과 수학자」 (1967)",
@@ -672,7 +672,7 @@ const QUOTES = [
  {
   "id": "hilbert-infinite",
   "cat": "수학과 사고력",
-  "text": "무한!<br>다른 어떤 질문도 인간 정신을 이토록 깊이 움직이지 못했다.",
+  "text": "무한!\n다른 어떤 질문도 인간 정신을 이토록 깊이 움직이지 못했다.",
   "author": "다비트 힐베르트",
   "original": "The infinite! No other question has ever moved so profoundly the spirit of man.",
   "context": "1925년 「무한에 관하여」 강연",
@@ -682,7 +682,7 @@ const QUOTES = [
  {
   "id": "jacobi-invert",
   "cat": "수학과 사고력",
-  "text": "뒤집어라,<br>항상 뒤집어라.",
+  "text": "뒤집어라,\n항상 뒤집어라.",
   "author": "카를 구스타프 야코프 야코비",
   "original": "Man muss immer umkehren.",
   "context": "야코비가 자주 했다는 말 · 찰리 멍거가 애용한 사고법",
@@ -692,14 +692,14 @@ const QUOTES = [
  {
   "id": "stargate-taste",
   "cat": "교육과 성장",
-  "text": "실력보다<br>안목이다",
+  "text": "실력보다\n안목이다",
   "author": "STARGATE 실행 원칙",
   "note": "한 문제를 푸는 실력보다 무엇을 왜 배울지 고르는 안목이 먼저다."
  },
  {
   "id": "drucker-new-subject",
   "cat": "교육과 성장",
-  "text": "Every three or four years<br>I pick a new subject",
+  "text": "Every three or four years\nI pick a new subject",
   "author": "피터 드러커",
   "context": "3~4년마다 새로운 주제를 골라 집중적으로 공부했다는 말",
   "note": "낯선 주제를 주기적으로 골라 공부하는 것이 평생 학습의 방식이었다."
@@ -707,7 +707,7 @@ const QUOTES = [
  {
   "id": "confucius-learn",
   "cat": "교육과 성장",
-  "text": "배우고 때때로 익히면,<br>기쁘지 않은가.",
+  "text": "배우고 때때로 익히면,\n기쁘지 않은가.",
   "author": "공자",
   "original": "學而時習之，不亦說乎.",
   "context": "「논어」 학이편 1장",
@@ -717,7 +717,7 @@ const QUOTES = [
  {
   "id": "confucius-know-you-know",
   "cat": "교육과 성장",
-  "text": "아는 것을 아는 것으로, 모르는 것을 모르는 것으로 아는 것,<br>그것이 앎이다.",
+  "text": "아는 것을 아는 것으로, 모르는 것을 모르는 것으로 아는 것,\n그것이 앎이다.",
   "author": "공자",
   "original": "知之為知之，不知為不知，是知也.",
   "context": "「논어」 위정편 17장",
@@ -727,7 +727,7 @@ const QUOTES = [
  {
   "id": "confucius-learn-think",
   "cat": "교육과 성장",
-  "text": "배우기만 하고 생각하지 않으면 막히고,<br>생각만 하고 배우지 않으면 위태롭다.",
+  "text": "배우기만 하고 생각하지 않으면 막히고,\n생각만 하고 배우지 않으면 위태롭다.",
   "author": "공자",
   "original": "學而不思則罔，思而不學則殆.",
   "context": "「논어」 위정편 15장",
@@ -737,7 +737,7 @@ const QUOTES = [
  {
   "id": "confucius-love",
   "cat": "교육과 성장",
-  "text": "아는 사람은 좋아하는 사람만 못하고,<br>좋아하는 사람은 즐기는 사람만 못하다.",
+  "text": "아는 사람은 좋아하는 사람만 못하고,\n좋아하는 사람은 즐기는 사람만 못하다.",
   "author": "공자",
   "original": "知之者不如好之者，好之者不如樂之者.",
   "context": "「논어」 옹야편 20장",
@@ -747,7 +747,7 @@ const QUOTES = [
  {
   "id": "plutarch-fire",
   "cat": "교육과 성장",
-  "text": "마음은 채워야 할 그릇이 아니라<br>불을 붙여야 할 불이다.",
+  "text": "마음은 채워야 할 그릇이 아니라\n불을 붙여야 할 불이다.",
   "author": "플루타르코스",
   "original": "The mind is not a vessel to be filled, but a fire to be kindled.",
   "context": "「강의를 듣는 법에 관하여」 (Moralia)",
@@ -757,7 +757,7 @@ const QUOTES = [
  {
   "id": "einstein-training",
   "cat": "교육과 성장",
-  "text": "교육은 많은 사실을 배우는 일이 아니라<br>생각하는 마음을 훈련하는 일이다.",
+  "text": "교육은 많은 사실을 배우는 일이 아니라\n생각하는 마음을 훈련하는 일이다.",
   "author": "알베르트 아인슈타인",
   "original": "The value of a college education is not the learning of many facts but the training of the mind to think.",
   "context": "1921년 뉴욕타임스 인터뷰",
@@ -767,7 +767,7 @@ const QUOTES = [
  {
   "id": "einstein-questioning",
   "cat": "교육과 성장",
-  "text": "중요한 것은<br>질문을 멈추지 않는 것이다.",
+  "text": "중요한 것은\n질문을 멈추지 않는 것이다.",
   "author": "알베르트 아인슈타인",
   "original": "The important thing is not to stop questioning.",
   "context": "1955년 「라이프」 인터뷰",
@@ -777,7 +777,7 @@ const QUOTES = [
  {
   "id": "einstein-imagination",
   "cat": "교육과 성장",
-  "text": "상상력은 지식보다 중요하다.<br>지식에는 한계가 있지만 상상력은 온 세계를 감싼다.",
+  "text": "상상력은 지식보다 중요하다.\n지식에는 한계가 있지만 상상력은 온 세계를 감싼다.",
   "author": "알베르트 아인슈타인",
   "original": "Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world.",
   "context": "1929년 조지 실베스터 비렉 인터뷰",
@@ -787,7 +787,7 @@ const QUOTES = [
  {
   "id": "piaget-new-things",
   "cat": "교육과 성장",
-  "text": "교육의 주된 목표는 새로운 일을 해낼 수 있는 사람,<br>이전 세대가 한 일을 단순히 반복하지 않는 사람을 만드는 것이다.",
+  "text": "교육의 주된 목표는 새로운 일을 해낼 수 있는 사람,\n이전 세대가 한 일을 단순히 반복하지 않는 사람을 만드는 것이다.",
   "author": "장 피아제",
   "original": "The principal goal of education is to create men who are capable of doing new things, not simply of repeating what other generations have done.",
   "context": "엘리너 덕워스가 정리한 1964년 강연 「Piaget Rediscovered」",
@@ -797,7 +797,7 @@ const QUOTES = [
  {
   "id": "dewey-living",
   "cat": "교육과 성장",
-  "text": "교육은 미래의 삶을 위한 준비가 아니라<br>바로 삶 그 자체의 과정이다.",
+  "text": "교육은 미래의 삶을 위한 준비가 아니라\n바로 삶 그 자체의 과정이다.",
   "author": "존 듀이",
   "original": "Education, therefore, is a process of living and not a preparation for future living.",
   "context": "「나의 교육 신조」 (1897)",
@@ -807,7 +807,7 @@ const QUOTES = [
  {
   "id": "dewey-failure",
   "cat": "교육과 성장",
-  "text": "실패는 가르침이 된다.<br>진정으로 생각하는 사람은 성공에서만큼이나 실패에서도 많이 배운다.",
+  "text": "실패는 가르침이 된다.\n진정으로 생각하는 사람은 성공에서만큼이나 실패에서도 많이 배운다.",
   "author": "존 듀이",
   "original": "Failure is instructive. The person who really thinks learns quite as much from his failures as from his successes.",
   "context": "「우리는 어떻게 생각하는가」 (1910)",
@@ -817,7 +817,7 @@ const QUOTES = [
  {
   "id": "montessori-success",
   "cat": "교육과 성장",
-  "text": "교사의 가장 큰 성공은<br>아이들이 마치 내가 없는 것처럼 스스로 일하게 되는 것이다.",
+  "text": "교사의 가장 큰 성공은\n아이들이 마치 내가 없는 것처럼 스스로 일하게 되는 것이다.",
   "author": "마리아 몬테소리",
   "original": "The greatest sign of success for a teacher is to be able to say, \"The children are now working as if I did not exist.\"",
   "context": "「흡수하는 정신」 27장 (1949)",
@@ -827,7 +827,7 @@ const QUOTES = [
  {
   "id": "papert-position",
   "cat": "교육과 성장",
-  "text": "가르칠 수 있는 모든 것을 가르칠 수는 없다.<br>가장 좋은 일은 배워야 할 때 배울 것을 찾을 수 있는 자리에 사람을 세워 두는 것이다.",
+  "text": "가르칠 수 있는 모든 것을 가르칠 수는 없다.\n가장 좋은 일은 배워야 할 때 배울 것을 찾을 수 있는 자리에 사람을 세워 두는 것이다.",
   "author": "시모어 페퍼트",
   "original": "You can't teach people everything they need to know. The best you can do is position them where they can find what they need to know when they need to know it.",
   "context": "「Multimedia Today」 인터뷰 (1995)",
@@ -881,7 +881,7 @@ const QUOTES = [
  {
   "id": "thiel-contrarian",
   "cat": "창업과 판단",
-  "text": "가장 반대되는 일은 군중에 맞서는 것이 아니라,<br>스스로 생각하는 것이다.",
+  "text": "가장 반대되는 일은 군중에 맞서는 것이 아니라,\n스스로 생각하는 것이다.",
   "author": "피터 틸 · 번역",
   "original": "The most contrarian thing of all is not to oppose the crowd but to think for yourself.",
   "context": "「제로 투 원」 (2014)",
@@ -891,7 +891,7 @@ const QUOTES = [
  {
   "id": "pg-want",
   "cat": "창업과 판단",
-  "text": "사람들이 원하는 것을<br>만들어라.",
+  "text": "사람들이 원하는 것을\n만들어라.",
   "author": "폴 그레이엄",
   "original": "Make something people want.",
   "context": "Y Combinator의 모토",
@@ -911,7 +911,7 @@ const QUOTES = [
  {
   "id": "jobs-design",
   "cat": "창업과 판단",
-  "text": "디자인은 겉모습이나 느낌이 아니다.<br>디자인은 그것이 어떻게 작동하는가다.",
+  "text": "디자인은 겉모습이나 느낌이 아니다.\n디자인은 그것이 어떻게 작동하는가다.",
   "author": "스티브 잡스",
   "original": "Design is not just what it looks like and feels like. Design is how it works.",
   "context": "2003년 뉴욕타임스 인터뷰",
@@ -921,7 +921,7 @@ const QUOTES = [
  {
   "id": "buffett-price",
   "cat": "창업과 판단",
-  "text": "가격은 당신이 내는 것이고,<br>가치는 당신이 얻는 것이다.",
+  "text": "가격은 당신이 내는 것이고,\n가치는 당신이 얻는 것이다.",
   "author": "워런 버핏",
   "original": "Price is what you pay. Value is what you get.",
   "context": "버크셔 해서웨이 주주서한 (2008)",
@@ -931,7 +931,7 @@ const QUOTES = [
  {
   "id": "buffett-fear",
   "cat": "창업과 판단",
-  "text": "다른 사람이 탐욕스러울 때 두려워하고,<br>다른 사람이 두려워할 때 탐욕스러워져라.",
+  "text": "다른 사람이 탐욕스러울 때 두려워하고,\n다른 사람이 두려워할 때 탐욕스러워져라.",
   "author": "워런 버핏",
   "original": "Be fearful when others are greedy, and greedy when others are fearful.",
   "context": "버크셔 해서웨이 주주서한",
@@ -941,7 +941,7 @@ const QUOTES = [
  {
   "id": "munger-waiting",
   "cat": "창업과 판단",
-  "text": "큰돈은 사고파는 데 있지 않고<br>기다리는 데 있다.",
+  "text": "큰돈은 사고파는 데 있지 않고\n기다리는 데 있다.",
   "author": "찰리 멍거",
   "original": "The big money is not in the buying and the selling, but in the waiting.",
   "context": "찰리 멍거가 자주 한 말",
@@ -951,7 +951,7 @@ const QUOTES = [
  {
   "id": "drucker-customer",
   "cat": "창업과 판단",
-  "text": "기업의 목적은<br>고객을 창조하는 것이다.",
+  "text": "기업의 목적은\n고객을 창조하는 것이다.",
   "author": "피터 드러커",
   "original": "The purpose of a business is to create a customer.",
   "context": "「경영의 실제」 (1954)",
@@ -961,7 +961,7 @@ const QUOTES = [
  {
   "id": "drucker-useless-efficiency",
   "cat": "창업과 판단",
-  "text": "하지 말아야 할 일을<br>아주 효율적으로 하는 것만큼 쓸모없는 일은 없다.",
+  "text": "하지 말아야 할 일을\n아주 효율적으로 하는 것만큼 쓸모없는 일은 없다.",
   "author": "피터 드러커",
   "original": "There is surely nothing quite so useless as doing with great efficiency what should not be done at all.",
   "context": "하버드 비즈니스 리뷰 「Managing for Business Effectiveness」 (1963)",
@@ -971,7 +971,7 @@ const QUOTES = [
  {
   "id": "collins-good-enemy",
   "cat": "창업과 판단",
-  "text": "좋은 것은<br>위대한 것의 적이다.",
+  "text": "좋은 것은\n위대한 것의 적이다.",
   "author": "짐 콜린스",
   "original": "Good is the enemy of great.",
   "context": "「좋은 기업을 넘어 위대한 기업으로」 (2001)",
@@ -981,7 +981,7 @@ const QUOTES = [
  {
   "id": "bezos-day1",
   "cat": "창업과 판단",
-  "text": "Day 2는 정체이고, 이어서 무관심, 이어서 고통스러운 쇠퇴, 이어서 죽음이다.<br>그래서 항상 Day 1이다.",
+  "text": "Day 2는 정체이고, 이어서 무관심, 이어서 고통스러운 쇠퇴, 이어서 죽음이다.\n그래서 항상 Day 1이다.",
   "author": "제프 베조스",
   "original": "Day 2 is stasis. Followed by irrelevance. Followed by excruciating, painful decline. Followed by death. And that is why it is always Day 1.",
   "context": "아마존 주주서한 (2016)",
@@ -991,7 +991,7 @@ const QUOTES = [
  {
   "id": "hoffman-embarrassed",
   "cat": "창업과 판단",
-  "text": "첫 제품이 부끄럽지 않다면<br>너무 늦게 출시한 것이다.",
+  "text": "첫 제품이 부끄럽지 않다면\n너무 늦게 출시한 것이다.",
   "author": "리드 호프만",
   "original": "If you're not embarrassed by the first version of your product, you've shipped too late.",
   "context": "LinkedIn 글 (2017)에서 자신이 만든 말이라 밝힘",
@@ -1001,7 +1001,7 @@ const QUOTES = [
  {
   "id": "ries-learn",
   "cat": "창업과 판단",
-  "text": "이기는 유일한 방법은<br>누구보다 빠르게 배우는 것이다.",
+  "text": "이기는 유일한 방법은\n누구보다 빠르게 배우는 것이다.",
   "author": "에릭 리스",
   "original": "The only way to win is to learn faster than anyone else.",
   "context": "「린 스타트업」 (2011)",
@@ -1011,7 +1011,7 @@ const QUOTES = [
  {
   "id": "andreessen-pmf",
   "cat": "창업과 판단",
-  "text": "제품·시장 적합성을 찾는 것만이<br>유일하게 중요한 일이다.",
+  "text": "제품·시장 적합성을 찾는 것만이\n유일하게 중요한 일이다.",
   "author": "마크 앤드리슨",
   "original": "The only thing that matters is getting to product/market fit.",
   "context": "에세이 「The Only Thing That Matters」 (2007)",
@@ -1021,7 +1021,7 @@ const QUOTES = [
  {
   "id": "christensen-principles",
   "cat": "창업과 판단",
-  "text": "원칙은 98퍼센트 지키는 것보다<br>100퍼센트 지키는 것이 쉽다.",
+  "text": "원칙은 98퍼센트 지키는 것보다\n100퍼센트 지키는 것이 쉽다.",
   "author": "클레이턴 크리스텐슨",
   "original": "It's easier to hold to your principles 100% of the time than it is to hold to them 98% of the time.",
   "context": "하버드 비즈니스 리뷰 「How Will You Measure Your Life?」 (2010)",
@@ -1031,7 +1031,7 @@ const QUOTES = [
  {
   "id": "p-vs-np",
   "cat": "데이터와 AI 시대",
-  "text": "정답을 검증할 수 있다면,<br>정답도 빠르게 찾을 수 있을까?",
+  "text": "정답을 검증할 수 있다면,\n정답도 빠르게 찾을 수 있을까?",
   "author": "STARGATE EDU · P vs NP 연구 질문",
   "context": "2026.11 기준 Clay 공식 미해결 · 증명과 계산 실험은 구분해야 한다",
   "sourceLabel": "Clay Mathematics Institute · P vs NP",
@@ -1041,7 +1041,7 @@ const QUOTES = [
  {
   "id": "riemann-ai",
   "cat": "데이터와 AI 시대",
-  "text": "167년간 풀리지 않았던 리만 가설.<br>인간의 통찰과 AI의 지능이 만나,<br>불가능이라 여겼던 수학의 경계를 넘어서다.",
+  "text": "167년간 풀리지 않았던 리만 가설.\n인간의 통찰과 AI의 지능이 만나,\n불가능이라 여겼던 수학의 경계를 넘어서다.",
   "author": "STARGATE EDU",
   "context": "2026.11.20 Alpöge·Claude 증명 발표 · 11.21 Lean·Mathlib 공동 검증 · Clay 공식 인정 전",
   "sourceLabel": "Lean·Mathlib 공동 검증 발표",
@@ -1051,7 +1051,7 @@ const QUOTES = [
  {
   "id": "thiel-crypto-ai",
   "cat": "데이터와 AI 시대",
-  "text": "암호화폐는 분산시키지만,<br>AI는 중앙집중화한다.",
+  "text": "암호화폐는 분산시키지만,\nAI는 중앙집중화한다.",
   "author": "피터 틸 (2018 · 번역)",
   "original": "Crypto's decentralizing, AI is centralizing.",
   "context": "2018 · Cardinal Conversations · 리드 호프먼과의 대담",
@@ -1062,7 +1062,7 @@ const QUOTES = [
  {
   "id": "thiel-internet-ai",
   "cat": "데이터와 AI 시대",
-  "text": "인터넷을 금지했더라면 지금 AI까지 금지한다면,<br>경제성장은 사실상 없을 것이다.",
+  "text": "인터넷을 금지했더라면 지금 AI까지 금지한다면,\n경제성장은 사실상 없을 것이다.",
   "author": "피터 틸 (2026 · 번역)",
   "original": "But I would say if we had outlawed the internet and if we now outlaw AI, there will be virtually no growth.",
   "context": "2026 · 팟캐스트 대담",
@@ -1073,7 +1073,7 @@ const QUOTES = [
  {
   "id": "turing-short-distance",
   "cat": "데이터와 AI 시대",
-  "text": "우리는 앞을 조금밖에 볼 수 없지만,<br>해야 할 일이 아주 많다는 것은 볼 수 있다.",
+  "text": "우리는 앞을 조금밖에 볼 수 없지만,\n해야 할 일이 아주 많다는 것은 볼 수 있다.",
   "author": "앨런 튜링",
   "original": "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
   "context": "「계산 기계와 지능」 (1950)",
@@ -1083,7 +1083,7 @@ const QUOTES = [
  {
   "id": "lovelace-originate",
   "cat": "데이터와 AI 시대",
-  "text": "분석 엔진은 무언가를 새로 만들어 낼 것이라는<br>어떤 주장도 하지 않는다.",
+  "text": "분석 엔진은 무언가를 새로 만들어 낼 것이라는\n어떤 주장도 하지 않는다.",
   "author": "에이다 러브레이스",
   "original": "The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform.",
   "context": "「해석기관에 관한 주석」 (1843)",
@@ -1093,7 +1093,7 @@ const QUOTES = [
  {
   "id": "shannon-communication",
   "cat": "데이터와 AI 시대",
-  "text": "통신의 근본 문제는 한 지점에서 선택된 메시지를<br>다른 지점에서 정확히 또는 근사하게 재현하는 것이다.",
+  "text": "통신의 근본 문제는 한 지점에서 선택된 메시지를\n다른 지점에서 정확히 또는 근사하게 재현하는 것이다.",
   "author": "클로드 섀넌",
   "original": "The fundamental problem of communication is that of reproducing at one point either exactly or approximately a message selected at another point.",
   "context": "「통신의 수학적 이론」 (1948)",
@@ -1103,7 +1103,7 @@ const QUOTES = [
  {
   "id": "feynman-not-fool",
   "cat": "데이터와 AI 시대",
-  "text": "첫 번째 원칙은 스스로를 속이지 말라는 것이다.<br>그리고 자신이 가장 속이기 쉬운 사람이다.",
+  "text": "첫 번째 원칙은 스스로를 속이지 말라는 것이다.\n그리고 자신이 가장 속이기 쉬운 사람이다.",
   "author": "리처드 파인만",
   "original": "The first principle is that you must not fool yourself — and you are the easiest person to fool.",
   "context": "1974년 캘리포니아공대 졸업 축사",
@@ -1113,7 +1113,7 @@ const QUOTES = [
  {
   "id": "tufte-picture",
   "cat": "데이터와 AI 시대",
-  "text": "그림의 가장 큰 가치는,<br>우리가 예상하지 못했던 것을 보도록 강제하는 데 있다.",
+  "text": "그림의 가장 큰 가치는,\n우리가 예상하지 못했던 것을 보도록 강제하는 데 있다.",
   "author": "에드워드 터프트",
   "original": "The greatest value of a picture is when it forces us to notice what we never expected to see.",
   "context": "「정량 정보의 시각적 표현」 (1983)",
@@ -1123,7 +1123,7 @@ const QUOTES = [
  {
   "id": "tufte-data",
   "cat": "데이터와 AI 시대",
-  "text": "무엇보다도<br>데이터를 보여 주라.",
+  "text": "무엇보다도\n데이터를 보여 주라.",
   "author": "에드워드 터프트",
   "original": "Above all else show the data.",
   "context": "「정량 정보의 시각적 표현」 (1983)",
@@ -1133,7 +1133,7 @@ const QUOTES = [
  {
   "id": "simon-attention",
   "cat": "데이터와 AI 시대",
-  "text": "정보의 풍요는<br>주의의 빈곤을 만든다.",
+  "text": "정보의 풍요는\n주의의 빈곤을 만든다.",
   "author": "허버트 A. 사이먼",
   "original": "A wealth of information creates a poverty of attention.",
   "context": "1971년 논문 「정보가 풍부한 세상을 위한 조직 설계」",
@@ -1143,7 +1143,7 @@ const QUOTES = [
  {
   "id": "shirky-filter",
   "cat": "데이터와 AI 시대",
-  "text": "정보 과잉이 아니다.<br>필터의 실패다.",
+  "text": "정보 과잉이 아니다.\n필터의 실패다.",
   "author": "클레이 셔키",
   "original": "It's not information overload. It's filter failure.",
   "context": "2008년 Web 2.0 Expo 발표",
@@ -1153,7 +1153,7 @@ const QUOTES = [
  {
   "id": "silver-signal",
   "cat": "데이터와 AI 시대",
-  "text": "신호는 진실이다.<br>잡음은 우리를 진실에서 멀어지게 하는 것이다.",
+  "text": "신호는 진실이다.\n잡음은 우리를 진실에서 멀어지게 하는 것이다.",
   "author": "네이트 실버",
   "original": "The signal is the truth. The noise is what distracts us from the truth.",
   "context": "「신호와 소음」 (2012)",
@@ -1163,7 +1163,7 @@ const QUOTES = [
  {
   "id": "rosling-numbers",
   "cat": "데이터와 AI 시대",
-  "text": "세상은 숫자 없이는 이해할 수 없다.<br>그러나 숫자만으로는 세상을 이해할 수 없다.",
+  "text": "세상은 숫자 없이는 이해할 수 없다.\n그러나 숫자만으로는 세상을 이해할 수 없다.",
   "author": "한스 로슬링",
   "original": "The world cannot be understood without numbers. And it cannot be understood with numbers alone.",
   "context": "「팩트풀니스」 (2018)",
@@ -1173,7 +1173,7 @@ const QUOTES = [
  {
   "id": "clarke-magic",
   "cat": "데이터와 AI 시대",
-  "text": "충분히 발달한 기술은<br>마법과 구분되지 않는다.",
+  "text": "충분히 발달한 기술은\n마법과 구분되지 않는다.",
   "author": "아서 C. 클라크",
   "original": "Any sufficiently advanced technology is indistinguishable from magic.",
   "context": "「미래의 프로필」 (1973)",
@@ -1183,7 +1183,7 @@ const QUOTES = [
  {
   "id": "kranzberg-neutral",
   "cat": "데이터와 AI 시대",
-  "text": "기술은 선하지도 악하지도 않다.<br>그러나 중립적이지도 않다.",
+  "text": "기술은 선하지도 악하지도 않다.\n그러나 중립적이지도 않다.",
   "author": "멜빈 크란츠버그",
   "original": "Technology is neither good nor bad; nor is it neutral.",
   "context": "크란츠버그의 제1법칙 (1986)",
@@ -1203,14 +1203,14 @@ const QUOTES = [
  {
   "id": "dignity-99997",
   "cat": "고전과 철학",
-  "text": "0.001%가 플랫폼을 쥐고, 0.002%가 인기를 누려도,<br>99.997%의 삶을 지탱하는 것은 사람의 존엄과 연대다.",
+  "text": "0.001%가 플랫폼을 쥐고, 0.002%가 인기를 누려도,\n99.997%의 삶을 지탱하는 것은 사람의 존엄과 연대다.",
   "author": "DS",
   "note": "숫자에 드러나지 않는 다수의 존엄을 지키는 일이 사회의 바탕이라는 말."
  },
  {
   "id": "socrates-unexamined",
   "cat": "고전과 철학",
-  "text": "검토되지 않은 삶은<br>살 가치가 없다.",
+  "text": "검토되지 않은 삶은\n살 가치가 없다.",
   "author": "소크라테스",
   "original": "ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ",
   "context": "플라톤 「변명」 38a",
@@ -1220,7 +1220,7 @@ const QUOTES = [
  {
   "id": "plato-wonder",
   "cat": "고전과 철학",
-  "text": "철학은<br>경이에서 시작된다.",
+  "text": "철학은\n경이에서 시작된다.",
   "author": "플라톤",
   "original": "Wonder is the feeling of a philosopher, and philosophy begins in wonder.",
   "context": "「테아이테토스」 155d",
@@ -1230,7 +1230,7 @@ const QUOTES = [
  {
   "id": "socrates-know-nothing",
   "cat": "고전과 철학",
-  "text": "내가 아는 것은<br>내가 모른다는 것뿐이다.",
+  "text": "내가 아는 것은\n내가 모른다는 것뿐이다.",
   "author": "소크라테스",
   "original": "I know that I know nothing.",
   "context": "플라톤 「변명」 21d에서 자신의 지혜를 설명한 말",
@@ -1240,7 +1240,7 @@ const QUOTES = [
  {
   "id": "aristotle-desire-know",
   "cat": "고전과 철학",
-  "text": "모든 인간은<br>본성상 알고자 한다.",
+  "text": "모든 인간은\n본성상 알고자 한다.",
   "author": "아리스토텔레스",
   "original": "All men by nature desire to know.",
   "context": "「형이상학」 1권 1장",
@@ -1250,7 +1250,7 @@ const QUOTES = [
  {
   "id": "confucius-golden-rule",
   "cat": "고전과 철학",
-  "text": "자기가 원하지 않는 것을<br>남에게 하지 마라.",
+  "text": "자기가 원하지 않는 것을\n남에게 하지 마라.",
   "author": "공자",
   "original": "己所不欲，勿施於人.",
   "context": "「논어」 위령공편 24장",
@@ -1260,7 +1260,7 @@ const QUOTES = [
  {
   "id": "laozi-self-knowing",
   "cat": "고전과 철학",
-  "text": "남을 아는 사람은 지혜롭고,<br>자신을 아는 사람은 밝다.",
+  "text": "남을 아는 사람은 지혜롭고,\n자신을 아는 사람은 밝다.",
   "author": "노자",
   "original": "知人者智，自知者明.",
   "context": "「도덕경」 33장",
@@ -1270,7 +1270,7 @@ const QUOTES = [
  {
   "id": "zhuangzi-limits",
   "cat": "고전과 철학",
-  "text": "내 삶에는 끝이 있지만,<br>앎에는 끝이 없다.",
+  "text": "내 삶에는 끝이 있지만,\n앎에는 끝이 없다.",
   "author": "장자",
   "original": "吾生也有涯，而知也無涯.",
   "context": "「장자」 양생주편",
@@ -1280,7 +1280,7 @@ const QUOTES = [
  {
   "id": "zhuangzi-frog",
   "cat": "고전과 철학",
-  "text": "우물 안 개구리에게는<br>바다를 말할 수 없다.",
+  "text": "우물 안 개구리에게는\n바다를 말할 수 없다.",
   "author": "장자",
   "original": "井蛙不可以語於海者.",
   "context": "「장자」 추수편",
@@ -1290,7 +1290,7 @@ const QUOTES = [
  {
   "id": "heraclitus-river",
   "cat": "고전과 철학",
-  "text": "같은 강에<br>두 번 들어갈 수 없다.",
+  "text": "같은 강에\n두 번 들어갈 수 없다.",
   "author": "헤라클레이토스",
   "original": "You cannot step twice into the same river.",
   "context": "플라톤 「크라틸로스」 402a에 인용된 말",
@@ -1300,7 +1300,7 @@ const QUOTES = [
  {
   "id": "seneca-short-life",
   "cat": "고전과 철학",
-  "text": "삶이 짧은 것이 아니라,<br>우리가 삶을 낭비하는 것이다.",
+  "text": "삶이 짧은 것이 아니라,\n우리가 삶을 낭비하는 것이다.",
   "author": "세네카",
   "original": "It is not that we have a short time to live, but that we waste much of it.",
   "context": "「삶의 짧음에 관하여」 1장",
@@ -1310,7 +1310,7 @@ const QUOTES = [
  {
   "id": "epictetus-views",
   "cat": "고전과 철학",
-  "text": "사람을 괴롭히는 것은 일이 아니라<br>그 일에 대한 생각이다.",
+  "text": "사람을 괴롭히는 것은 일이 아니라\n그 일에 대한 생각이다.",
   "author": "에픽테토스",
   "original": "Men are disturbed not by things, but by the views which they take of them.",
   "context": "「엥케이리디온」 5장",
@@ -1320,7 +1320,7 @@ const QUOTES = [
  {
   "id": "epicurus-desire",
   "cat": "고전과 철학",
-  "text": "가지지 못한 것을 바라는 것으로<br>가진 것을 망치지 마라. 지금 가진 것도 한때 바라던 것이다.",
+  "text": "가지지 못한 것을 바라는 것으로\n가진 것을 망치지 마라. 지금 가진 것도 한때 바라던 것이다.",
   "author": "에피쿠로스",
   "original": "Do not spoil what you have by desiring what you have not; remember that what you now have was once among the things you only hoped for.",
   "context": "「바티칸 격언집」 35",
@@ -1330,7 +1330,7 @@ const QUOTES = [
  {
   "id": "montaigne-que-sais-je",
   "cat": "고전과 철학",
-  "text": "내가<br>무엇을 아는가?",
+  "text": "내가\n무엇을 아는가?",
   "author": "미셸 드 몽테뉴",
   "original": "Que sais-je?",
   "context": "「수상록」의 좌우명",
@@ -1340,7 +1340,7 @@ const QUOTES = [
  {
   "id": "descartes-cogito",
   "cat": "고전과 철학",
-  "text": "나는 생각한다,<br>그러므로 나는 존재한다.",
+  "text": "나는 생각한다,\n그러므로 나는 존재한다.",
   "author": "르네 데카르트",
   "original": "Je pense, donc je suis.",
   "context": "「방법서설」 (1637)",
@@ -1389,8 +1389,7 @@ const emptyStateText = el("emptyStateText");
 const emptyReset = el("emptyReset");
 const tabsWrap = el("categoryTabs");
 
-const stripHtml = value => String(value || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, "");
-const plainQuote = q => stripHtml(q.text).replace(/\s+/g, " ").trim();
+const plainQuote = q => String(q.text || "").replace(/\s+/g, " ").trim();
 const searchBlob = new Map();
 QUOTES.forEach(q => searchBlob.set(q.id, [plainQuote(q), q.author, q.context || "", q.note || "", q.original || "", q.sourceLabel || "", q.cat].join(" ").toLowerCase()));
 
@@ -1482,7 +1481,7 @@ function paintQuote() {
   const accent = CAT_COLORS[q.cat] || "#111111";
   board.style.setProperty("--accent", accent);
   quoteCategory.textContent = q.cat;
-  quoteText.innerHTML = q.text;
+  quoteText.textContent = q.text;
   const len = plainQuote(q).length;
   quoteText.classList.toggle("is-long", len > 46);
   quoteText.classList.toggle("is-xlong", len > 110);
@@ -1685,7 +1684,7 @@ function renderGrid() {
     cat.textContent = q.cat + " · " + pad2(i + 1);
     const txt = document.createElement("span");
     txt.className = "qcard-text";
-    txt.innerHTML = q.text;
+    txt.textContent = q.text;
     const auth = document.createElement("span");
     auth.className = "qcard-author";
     auth.textContent = "— " + q.author;
