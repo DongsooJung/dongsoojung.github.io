@@ -36,8 +36,10 @@ function readFavorites() {
   }
 }
 
+// 사건번호는 법원마다 따로 매겨져 겹친다. 서울중앙지법은 기존에 저장된 키 형식을 유지한다.
 function recordKey(record) {
-  return `${record.사건번호 || ""}:${record.물건번호 || ""}`;
+  const key = `${record.사건번호 || ""}:${record.물건번호 || ""}`;
+  return !record.법원코드 || record.법원코드 === "B000210" ? key : `${record.법원코드}:${key}`;
 }
 
 function isFavorite(record) {
@@ -96,10 +98,10 @@ $("filter-reset").addEventListener("click", () => {
   render();
 });
 
-$("load-more").addEventListener("click", () => {
+["load-more", "load-more-table"].forEach((id) => $(id).addEventListener("click", () => {
   state.limit += 40;
   render();
-});
+}));
 $("deal-load").addEventListener("click", loadDeals);
 $("deal-month").value = previousMonth();
 
@@ -142,8 +144,12 @@ function setOptions(id, values, firstLabel) {
 function syncMeta() {
   $("live-chip").textContent = "● 법원 원문 파싱 데이터";
   $("generated-chip").textContent = `수집 ${formatDateTime(state.meta.generated_at)}`;
-  $("source-chip").textContent = `공고 ${won.format(state.meta.notice_count || 0)}건 · ${(state.meta.courts || []).join(" · ")} · 전수 미확인`;
+  $("source-chip").textContent = `공고 ${won.format(state.meta.notice_count || 0)}건 · ${courtSummary(state.meta.courts || [])} · 전수 미확인`;
   $("footer").textContent = `출처: ${state.meta.source} · 국토교통부 아파트 매매 실거래가 · 기준: ${state.meta.basis || "매각기일"} · ${state.meta.coverage || "반환 범위만 표시 · 전국/월 전수 미확인"} · 입찰 전 원문을 확인해야 합니다.`;
+}
+
+function courtSummary(courts) {
+  return courts.length > 3 ? `법원 ${won.format(courts.length)}곳` : courts.join(" · ");
 }
 
 function filtered() {
@@ -277,7 +283,9 @@ function renderCards(records) {
 
 function renderTable(records) {
   $("empty").hidden = records.length > 0;
-  $("rows").innerHTML = records.map((record) => {
+  const visible = records.slice(0, state.limit);
+  $("load-more-table").hidden = visible.length >= records.length;
+  $("rows").innerHTML = visible.map((record) => {
     const index = state.records.indexOf(record);
     const favorite = isFavorite(record);
     const comparable = canCompare(record);
