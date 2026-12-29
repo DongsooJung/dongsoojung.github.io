@@ -17,22 +17,31 @@ const CODES = {
   우주인5: 'PWPQGDNR2VFW',
 };
 
-test('homepage wooju village dialog lists the five verified Pickle invite codes', () => {
+test('homepage wooju village dialog shows the illustrated classroom and contact controls', () => {
   const dialog = /<dialog id="wooju-village"[\s\S]*?<\/dialog>/.exec(html);
   assert.ok(dialog, 'wooju village dialog expected');
   assert.match(dialog[0], /<h2[^>]*>우주인 마을<\/h2>/);
-  assert.equal((dialog[0].match(/class="village-member"/g) || []).length, 5);
-  for (const [name, code] of Object.entries(CODES)) {
-    assert.ok(invite.includes(code), `${name} code expected in /pickle-invite/`);
-    assert.match(dialog[0], new RegExp(`>${name}<`), `${name} row`);
-    assert.match(dialog[0], new RegExp(`data-copy="${code}"`), `${name} copy button`);
-    assert.match(dialog[0], new RegExp(`href="https://pickle\\.com/i/${code}"`), `${name} invite link`);
-  }
-  assert.match(dialog[0], /href="\/pickle-invite\/"[^>]*>피클 초대장 페이지/);
+  assert.match(dialog[0], /<img\b[^>]*src="\/assets\/wooju-village\.webp"[^>]*alt="[^"]+"/);
+  assert.ok(fs.statSync(path.join(root, 'assets', 'wooju-village.webp')).size > 0);
+  assert.doesNotMatch(dialog[0], /data-copy=/);
   assert.match(dialog[0], /href="https:\/\/stargateedu\.co\.kr\/inquiry\/"[^>]*>1:1 문의</);
   assert.match(dialog[0], /href="https:\/\/stargateedu\.co\.kr\/callback\/\?from=home"[^>]*>전화상담</);
   assert.match(dialog[0], /data-village-today/);
   assert.match(dialog[0], /data-village-close/);
+});
+
+test('homepage Pickle invite section lists all five verified invite codes', () => {
+  const section = /<article class="invite" aria-labelledby="invite-pickle-title">[\s\S]*?<\/article>/.exec(html);
+  assert.ok(section, 'Pickle invite section expected');
+  const rows = section[0].match(/<li class="invite-row">[\s\S]*?<\/li>/g) || [];
+  assert.equal(rows.length, 5);
+  for (const [name, code] of Object.entries(CODES)) {
+    assert.ok(invite.includes(code), `${name} code expected in /pickle-invite/`);
+    const row = rows.find(item => item.includes('>' + name + '<'));
+    assert.ok(row, `${name} row`);
+    assert.ok(row.includes('data-copy="' + code + '"'), `${name} copy button`);
+    assert.ok(row.includes('href="https://pickle.com/i/' + code + '"'), `${name} invite link`);
+  }
 });
 
 test('homepage replaces the visit purpose question popup and floating inquiry label', () => {
