@@ -308,6 +308,8 @@ h1,h2,h3{margin:0}
 .quick-fab-button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--paper);transition:background .15s ease}
 .quick-fab-button:hover,.quick-fab-button[aria-expanded="true"]{background:var(--paper);color:var(--ink)}
 .quick-fab-button:hover::before,.quick-fab-button[aria-expanded="true"]::before{background:var(--ink)}
+.quick-fab-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.quick-fab-link{text-decoration:none}
 .quick-fab-menu{width:236px;border:1px solid var(--rule);background:var(--paper);box-shadow:0 12px 36px rgba(0,0,0,.14)}
 .quick-fab-menu a{display:block;padding:11px 14px;border-bottom:1px solid var(--hair);font-size:13.5px;font-weight:700;line-height:1.4}
 .quick-fab-menu a:last-child{border-bottom:0}
@@ -1151,7 +1153,10 @@ h1,h2,h3{margin:0}
     <a href="https://stargateedu.co.kr/callback/?from=home"><span class="qfm-kicker">CALLBACK</span>대표와의 전화상담</a>
     <a href="https://stargateedu.co.kr/consult/"><span class="qfm-kicker">KAKAO</span>카카오톡 상담 신청</a>
   </div>
-  <button type="button" class="quick-fab-button" id="quick-fab-button" aria-expanded="false" aria-controls="quick-fab-menu">우주인 마을</button>
+  <div class="quick-fab-row">
+    <a class="quick-fab-button quick-fab-link" href="/aphorisms.html">오늘의 격언</a>
+    <button type="button" class="quick-fab-button" id="quick-fab-button" aria-expanded="false" aria-controls="quick-fab-menu">우주인 마을</button>
+  </div>
 </div>
 <script src="/assets/quick-inquiry.js?v=20261228-village-1" defer></script>
 <script>
