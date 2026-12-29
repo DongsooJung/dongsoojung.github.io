@@ -113,7 +113,7 @@ for (const category of ["주택", "상업용"]) {
       ...commonMeta,
       source_url: "https://www.courtauction.go.kr/pgj/index.on",
       courts: [...new Set(categoryRecords.map(record => record.법원))].sort(),
-      coverage: `법원 ${courts.length}곳의 기일입찰 공고 조회${failures.length ? ` · 요청 ${failures.length}건 실패` : ""}. 반환된 공고의 물건만 포함하며 전수는 미확인.`,
+      coverage: `법원 ${courts.length}곳의 기일입찰 공고 조회${failures.length ? ` · 요청 ${failures.length}건 실패` : ""}. 반환된 공고의 물건만 포함. 전수 미확인.`,
       partial: true,
       category,
       count: categoryRecords.length,
@@ -211,7 +211,7 @@ function normalizeRecord(notice, item) {
     담당계: notice.judgeDeptName || "",
     물건번호: String(item.itemSeq || ""),
     용도: cleanText(item.usage),
-    시도: address.split(/\s+/)[0] || "",
+    시도: currentSido(address.split(/\s+/)[0] || ""),
     소재지: address,
     감정가: appraisal,
     최저매각가: minimum,
@@ -222,6 +222,16 @@ function normalizeRecord(notice, item) {
     비고: cleanText(item.remarks),
     실거래조회지역: extractLegalDong(address),
   };
+}
+
+// 법원마다 신·구 행정구역 명칭이 섞여 있어 필터가 갈라지지 않게 현재 명칭으로 맞춘다. 소재지는 원문 그대로 둔다.
+function currentSido(name) {
+  return {
+    강원도: "강원특별자치도",
+    전라북도: "전북특별자치도",
+    전라남도: "전남광주통합특별시",
+    광주광역시: "전남광주통합특별시",
+  }[name] || name;
 }
 
 function cleanText(value) {
