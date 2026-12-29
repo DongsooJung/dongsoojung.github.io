@@ -8,6 +8,7 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'assets', 'wooju-village.js'), 'utf8');
 const invite = fs.readFileSync(path.join(root, 'pickle-invite', 'index.html'), 'utf8');
+const maximBoard = fs.readFileSync(path.join(root, 'strategy', 'maxim-board', 'index.html'), 'utf8');
 
 const CODES = {
   우주인1: 'VTLHPHV3JT5S',
@@ -17,7 +18,7 @@ const CODES = {
   우주인5: 'PWPQGDNR2VFW',
 };
 
-test('homepage wooju village dialog shows the illustrated classroom and contact controls', () => {
+test('homepage wooju village popup shows the 2,000 visitor milestone and maxim board update', () => {
   const dialog = /<dialog id="wooju-village"[\s\S]*?<\/dialog>/.exec(html);
   assert.ok(dialog, 'wooju village dialog expected');
   assert.match(dialog[0], /<h2[^>]*>우주인 마을<\/h2>/);
@@ -26,8 +27,23 @@ test('homepage wooju village dialog shows the illustrated classroom and contact 
   assert.doesNotMatch(dialog[0], /data-copy=/);
   assert.match(dialog[0], /href="https:\/\/stargateedu\.co\.kr\/inquiry\/"[^>]*>1:1 문의</);
   assert.match(dialog[0], /href="https:\/\/stargateedu\.co\.kr\/callback\/\?from=home"[^>]*>전화상담</);
-  assert.match(dialog[0], /data-village-today/);
+
+  // 누적 방문객 2,000명 돌파 소식 — 실측 수치가 들어가고 방문 통계 페이지로 연결됩니다.
+  assert.match(dialog[0], /누적 방문객 2,000명 돌파/);
+  assert.match(dialog[0], /data-village-visitors>[\d,]+명</);
+  assert.match(dialog[0], /href="https:\/\/stargateedu\.co\.kr\/visitors\/"[^>]*>방문자 통계</);
+
+  // 격언 대시보드 업데이트 소식 — 실제 페이지(/strategy/maxim-board/)로 연결되고 문구가 페이지 내용과 맞습니다.
+  assert.match(dialog[0], /격언 대시보드 업데이트/);
+  assert.match(dialog[0], /href="https:\/\/stargateedu\.co\.kr\/strategy\/maxim-board\/"[^>]*>격언 대시보드 열기/);
+  assert.match(maximBoard, /<title>격언 대시보드 \| STARGATE<\/title>/);
+  assert.match(maximBoard, /data-filter="전략"/);
+  assert.match(maximBoard, /평화를 원하거든 전쟁을 준비하라/);
+
+  // 지속 표시: '오늘 하루 보지 않기'로 숨기지 않고 닫기만 둡니다.
   assert.match(dialog[0], /data-village-close/);
+  assert.doesNotMatch(dialog[0], /data-village-today/);
+  assert.doesNotMatch(dialog[0], /오늘 하루 보지 않기/);
 });
 
 test('homepage Pickle invite section lists all five verified invite codes', () => {
@@ -57,7 +73,7 @@ test('homepage replaces the visit purpose question popup and floating inquiry la
   assert.match(fab[0], /href="https:\/\/stargateedu\.co\.kr\/callback\/\?from=home"[\s\S]*대표와의 전화상담/);
 });
 
-function environment({ search = '', storage = {}, session = {} } = {}) {
+function environment({ fetchImpl } = {}) {
   const dialogListeners = {};
   const makeButton = () => {
     const button = {
@@ -67,41 +83,38 @@ function environment({ search = '', storage = {}, session = {} } = {}) {
     };
     return button;
   };
-  const closeButtons = [makeButton()];
-  const todayButtons = [makeButton()];
+  const closeButtons = [makeButton(), makeButton()];
+  const visitors = { textContent: '2,154명' };
+  let showModalCalls = 0;
   const dialog = {
     open: false,
-    showModal() { this.open = true; },
+    showModal() { showModalCalls += 1; this.open = true; },
     close() { this.open = false; (dialogListeners.close || []).forEach(listener => listener()); },
     addEventListener(name, listener) { (dialogListeners[name] ||= []).push(listener); },
+    querySelector(selector) {
+      return selector === '[data-village-visitors]' ? visitors : null;
+    },
     querySelectorAll(selector) {
       if (selector === '[data-village-close]') return closeButtons;
-      if (selector === '[data-village-today]') return todayButtons;
       return [];
     },
   };
   const title = { focused: false, focus() { this.focused = true; } };
-  const asStorage = map => ({
-    getItem: key => (map.has(key) ? map.get(key) : null),
-    setItem: (key, value) => map.set(key, String(value)),
-  });
-  const localMap = new Map(Object.entries(storage));
-  const sessionMap = new Map(Object.entries(session));
   const context = {
     Date, Number, String, URLSearchParams,
-    location: { search },
-    localStorage: asStorage(localMap),
-    sessionStorage: asStorage(sessionMap),
+    location: { search: '' },
     document: {
       getElementById: id => (id === 'wooju-village' ? dialog : id === 'wooju-village-title' ? title : null),
     },
   };
+  if (fetchImpl) context.fetch = fetchImpl;
   context.window = context;
-  return { context, dialog, title, closeButtons, todayButtons, dialogListeners, localMap, sessionMap };
+  return { context, dialog, title, closeButtons, visitors, dialogListeners, showModalCalls: () => showModalCalls };
 }
 
-test('wooju village popup opens once per session and supports today hide', () => {
+test('wooju village popup opens on every visit and closing does not hide it for long', () => {
   assert.doesNotThrow(() => new vm.Script(script, { filename: 'wooju-village.js' }));
+  assert.doesNotMatch(script, /localStorage|sessionStorage/);
 
   const first = environment();
   vm.runInNewContext(script, first.context);
@@ -111,31 +124,49 @@ test('wooju village popup opens once per session and supports today hide', () =>
 
   first.closeButtons[0].click();
   assert.equal(first.dialog.open, false);
-  assert.equal(first.sessionMap.get('stargate-wooju-village-seen-v1'), '1');
+  first.context.StargateVillage.open();
+  assert.equal(first.dialog.open, true);
+  assert.equal(first.showModalCalls(), 2);
 
-  const again = environment({ session: { 'stargate-wooju-village-seen-v1': '1' } });
+  // 플로팅 메뉴에서 다시 열어도 이미 열려 있으면 그대로 둡니다.
+  first.context.StargateVillage.open();
+  assert.equal(first.showModalCalls(), 2);
+
+  first.dialogListeners.click[0]({ target: first.dialog });
+  assert.equal(first.dialog.open, false);
+
+  // 닫은 뒤 새 방문(새 실행)에서도 다시 열립니다.
+  const again = environment();
   vm.runInNewContext(script, again.context);
-  assert.equal(again.dialog.open, false);
+  assert.equal(again.dialog.open, true);
 
-  const forced = environment({ search: '?popup=village', session: { 'stargate-wooju-village-seen-v1': '1' } });
-  vm.runInNewContext(script, forced.context);
-  assert.equal(forced.dialog.open, true);
+  // 닫기 버튼 두 개(상단 X, 하단 닫기) 모두 닫습니다.
+  const buttons = environment();
+  vm.runInNewContext(script, buttons.context);
+  buttons.closeButtons[1].click();
+  assert.equal(buttons.dialog.open, false);
+});
 
-  const today = environment();
-  vm.runInNewContext(script, today.context);
-  today.todayButtons[0].click();
-  assert.equal(today.dialog.open, false);
-  assert.ok(Number(today.localMap.get('stargate-wooju-village-hide-until')) > Date.now());
+test('popup refreshes the verified visitor total from the public visitor summary API', async () => {
+  let request = null;
+  const ok = environment({
+    fetchImpl: (url, options) => {
+      request = { url, options };
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ source: 'cloudflare', today: 2, total: 2154, historical_included: true }),
+      });
+    },
+  });
+  vm.runInNewContext(script, ok.context);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(String(request.url), /\/api\/analytics\/get_site_visit_summary$/);
+  assert.equal(request.options.method, 'POST');
+  assert.deepEqual(JSON.parse(request.options.body), { p_days: 30 });
+  assert.equal(ok.visitors.textContent, '2,154명');
 
-  const hidden = environment({ storage: { 'stargate-wooju-village-hide-until': String(Date.now() + 3600000) } });
-  vm.runInNewContext(script, hidden.context);
-  assert.equal(hidden.dialog.open, false);
-
-  const reopened = environment();
-  vm.runInNewContext(script, reopened.context);
-  reopened.closeButtons[0].click();
-  reopened.context.StargateVillage.open();
-  assert.equal(reopened.dialog.open, true);
-  reopened.dialogListeners.click[0]({ target: reopened.dialog });
-  assert.equal(reopened.dialog.open, false);
+  const failing = environment({ fetchImpl: () => Promise.reject(new Error('offline')) });
+  vm.runInNewContext(script, failing.context);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(failing.visitors.textContent, '2,154명');
 });
