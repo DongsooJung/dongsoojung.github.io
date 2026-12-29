@@ -191,6 +191,19 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
       <span class="refresh-status" id="refreshStatus" role="status" aria-live="polite">환율·금리·물가·비트코인·시장 데이터를 최신 파일에서 다시 확인합니다.</span>
     </div>
   </header>
+
+  <style>html{scroll-behavior:smooth}.indicator-jump a.fbtn{text-decoration:none}.indicator-jump a.fbtn:hover{text-decoration:none;border-color:var(--acc);color:var(--ink)}</style>
+  <nav class="indicator-jump" aria-label="지표 바로가기"
+       style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 4px">
+    <span style="font-size:12px;color:var(--muted);font-weight:600">지표 바로가기</span>
+    <a class="fbtn" href="#kpis">💱 환율</a>
+    <a class="fbtn" href="#sec-macro">🏦 금리·물가</a>
+    <a class="fbtn" href="#sec-btc">₿ 비트코인</a>
+    <a class="fbtn" href="#sec-market">💾 DRAM·유가</a>
+    <a class="fbtn" href="#sec-commodity">🪙 금·구리·가스</a>
+    <a class="fbtn" href="#sec-rategap">📊 한·미 금리차</a>
+  </nav>
+
 <section class="source-followup" aria-labelledby="world-bank-review-title"><h2 id="world-bank-review-title">세계은행 금·구리·미국 천연가스 원표 대조</h2><p>2026년 10월 관측치와 1999년 1월부터 334개월의 자료를 확인했습니다. 2026년 연간 수치는 1~10월 10개 관측치의 부분 평균입니다.</p><p>원표 갱신 2026-11-03 · 자동 수집 및 게시 파일 생성 2026-11-04 KST · 독립 대조 2026-11-04 KST. <a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx">세계은행 월별 원표</a> · <a href="/research/source-reviews/2026-11-04-world-bank-fsc.json" download>원표 해시·단위·검증 기록 내려받기</a></p></section>
 <section class="source-followup" aria-labelledby="source-followup-title"><h2 id="source-followup-title">원출처 대조 · 5개 모듈 저장본 검증 완료 · 2026-10-25</h2><p>환율334개월·BTC111개월·Brent28년을 원문과 대조했습니다. 환율은ECB7,121관측일이며10월은23일까지17관측일 부분집계입니다. 원문에없는초기CNY63개월은빈칸입니다. BTC는USDT의월고저중간값으로10월은진행중인부분월봉이며9월이마지막완결월입니다.</p><p>Brent는FRED/EIA일자료로10월20일까지203관측일의2026년부분평균입니다. 세계은행월자료9개월과단위가다릅니다. DRAM·금·구리·가스의28년값/관측수,한국은행329개월,금리차360개월은기존원문대조완료본과동일해당시검증일을유지합니다. 세계은행월표를새로조회하거나10월값을추정하지않았습니다.</p><p>환율수집 2026-10-24T17:37:55.921438+00:00 · BTC수집 2026-10-24T17:37:24.373692+00:00 · 유가수집 2026-10-24T17:37:24.213280+00:00. 파일생성·개별원문대조시각은다운로드JSON에구분했습니다. BTC현월의실제관측시각은원문미제공입니다. 이후자동갱신본은이검증일의저장본과구분해야합니다. <a href="/research/source-reviews/2026-10-25-exchange-closeout.json" download>모듈별원출처·기간·검증JSON 내려받기</a></p></section>
 
@@ -226,7 +239,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
     <p class="range-hint" id="rangeHint">커버리지 로딩 중…</p>
   </div>
 
-  <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
+  <section class="kpis" id="kpis" aria-label="핵심 지표" style="scroll-margin-top:72px"></section>
 
   <section class="cards">
     <div class="card full">
@@ -247,7 +260,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div class="chart-box"><canvas id="momChart" role="img" aria-label="선택 통화 전월비 증감률 막대 그래프"></canvas></div>
     </div>
 
-    <div class="sec-divider" style="grid-column:1/-1;margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+    <div id="sec-macro" class="sec-divider" style="grid-column:1/-1;margin-top:12px;scroll-margin-top:72px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
       <h2 style="font-size:19px;margin:0">거시 지표 · 금리 &amp; 물가</h2>
       <span class="cap" style="margin:0">한국은행 ECOS 경제통계 — 기준금리와 소비자물가 상승률(전년동월비)</span>
     </div>
@@ -260,7 +273,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div class="chart-box"><canvas id="macroChart" role="img" aria-label="한국은행 기준금리와 소비자물가 상승률, 소비자물가지수의 월별 추이 선 그래프. 동일한 값은 아래 표에서 확인할 수 있습니다."></canvas></div>
     </div>
 
-    <div class="sec-divider" style="grid-column:1/-1;margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+    <div id="sec-btc" class="sec-divider" style="grid-column:1/-1;margin-top:12px;scroll-margin-top:72px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
       <h2 style="font-size:19px;margin:0">디지털 자산 · 비트코인</h2>
       <span class="cap" style="margin:0">Binance BTC/USDT 월봉 · 고저 중간값=(고가+저가)/2 · 단위 USDT · 상단 기간 필터 연동</span>
     </div>
@@ -278,7 +291,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div class="chart-box"><canvas id="btcChart" role="img" aria-label="비트코인 월 고저 중간값과 월중 최저·최고 변동밴드 선 그래프"></canvas></div>
     </div>
 
-    <div class="sec-divider" style="grid-column:1/-1;margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+    <div id="sec-market" class="sec-divider" style="grid-column:1/-1;margin-top:12px;scroll-margin-top:72px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
       <h2 style="font-size:19px;margin:0">산업·에너지 가격 · DRAM &amp; 유가</h2>
       <span class="cap" style="margin:0">연간 평균 · DRAM 최저 소매가격(USD/GB)과 브렌트유 현물가격(USD/배럴)</span>
     </div>
@@ -296,7 +309,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
       <div class="chart-box"><canvas id="marketChart" role="img" aria-label="DRAM 최저 소비자 소매가격과 브렌트유 현물가격의 연간 평균 추이 선 그래프"></canvas></div>
     </div>
 
-    <div class="sec-divider" style="grid-column:1/-1;margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+    <div id="sec-commodity" class="sec-divider" style="grid-column:1/-1;margin-top:12px;scroll-margin-top:72px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
       <h2 style="font-size:19px;margin:0">글로벌 원자재 · 금 · 구리 · 천연가스</h2>
       <span class="cap" style="margin:0" id="commoditySectionCap">세계은행 Pink Sheet 월별 가격의 연평균 · 기준연도=100 비교지수</span>
     </div>
@@ -310,7 +323,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
     </div>
 
     <div class="card full">
-      <div class="thead-row"><h2>한·미 단기금리 차 · 30년</h2><button class="dl" id="rateGapCsvBtn" type="button">⬇ 금리차 CSV</button></div>
+      <div class="thead-row"><h2 id="sec-rategap" style="scroll-margin-top:72px">한·미 단기금리 차 · 30년</h2><button class="dl" id="rateGapCsvBtn" type="button">⬇ 금리차 CSV</button></div>
       <div class="cap">월별 · 한국 콜머니·은행간 익일물 금리 − 미국 실효 연방기금금리 · 0선 위는 한국 금리가 높음 · 상단 기간 필터 연동</div>
       <div class="chart-box"><canvas id="rateGapChart" role="img" aria-label="지난 30년간 한국 콜머니·은행간 익일물 금리와 미국 실효 연방기금금리, 한국에서 미국을 뺀 금리차의 월별 시계열 선 그래프"></canvas></div>
     </div>
