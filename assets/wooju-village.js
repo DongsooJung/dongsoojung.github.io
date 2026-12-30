@@ -1,25 +1,13 @@
-/* 홈페이지 '우주인 마을' 팝업. ?popup=village 로 바로 열 수 있습니다.
-   닫으면 이번 브라우저 세션에는 다시 뜨지 않고, '오늘 하루 보지 않기'는 다음 날 0시까지 숨깁니다. */
+/* 홈페이지 '우주인 마을' 소식 팝업.
+   누적 방문객 2,000명 돌파와 격언 대시보드 업데이트 소식을 매 방문마다 보여 줍니다.
+   닫아도 다음 방문에 다시 열리고, 플로팅 버튼(우주인 마을 → 우주인 마을 열기)으로 언제든 다시 열 수 있습니다. */
 (function () {
   'use strict';
 
   var dialog = document.getElementById('wooju-village');
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
-  var SESSION_KEY = 'stargate-wooju-village-seen-v1';
-  var TODAY_KEY = 'stargate-wooju-village-hide-until';
-  var params = new URLSearchParams(location.search);
-  var force = params.get('popup') === 'village' || params.get('village') === '1';
-
-  function read(storageName, key) {
-    try { return window[storageName].getItem(key); } catch (error) { return null; }
-  }
-  function write(storageName, key, value) {
-    try { window[storageName].setItem(key, value); } catch (error) { /* 저장소를 막은 브라우저는 그냥 넘어갑니다. */ }
-  }
-  function hiddenToday() {
-    return Number(read('localStorage', TODAY_KEY) || 0) > Date.now();
-  }
+  var VISIT_SUMMARY_URL = 'https://stargate.stargate8225.workers.dev/api/analytics/get_site_visit_summary';
 
   function open() {
     if (dialog.open) return;
@@ -32,26 +20,34 @@
     if (dialog.open) dialog.close();
   }
 
-  dialog.addEventListener('close', function () {
-    write('sessionStorage', SESSION_KEY, '1');
-  });
   dialog.addEventListener('click', function (event) {
     if (event.target === dialog) close();
   });
   dialog.querySelectorAll('[data-village-close]').forEach(function (button) {
     button.addEventListener('click', close);
   });
-  dialog.querySelectorAll('[data-village-today]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var next = new Date();
-      next.setHours(24, 0, 0, 0);
-      write('localStorage', TODAY_KEY, String(next.getTime()));
-      close();
-    });
-  });
+
+  function loadVisitorTotal() {
+    if (typeof fetch !== 'function') return;
+    var target = dialog.querySelector('[data-village-visitors]');
+    if (!target) return;
+    fetch(VISIT_SUMMARY_URL, {
+      method: 'POST',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_days: 30 })
+    }).then(function (response) {
+      if (!response.ok) throw new Error('VISIT_HTTP');
+      return response.json();
+    }).then(function (data) {
+      if (!data || data.source !== 'cloudflare' || !Number.isFinite(data.total)) return;
+      target.textContent = data.total.toLocaleString('ko-KR') + '명';
+    }).catch(function () { /* 조회에 실패하면 화면에 적힌 실측값을 그대로 둡니다. */ });
+  }
 
   window.StargateVillage = { open: open, close: close };
 
-  if (!force && (hiddenToday() || read('sessionStorage', SESSION_KEY))) return;
+  loadVisitorTotal();
   open();
 })();

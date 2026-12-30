@@ -489,19 +489,20 @@ h1,h2,h3{margin:0}
 .village-note { margin-top: 8px; max-width: 34em; font-size: 13.5px; line-height: 1.65; color: var(--sub); }
 .village-x { flex: none; width: 36px; height: 36px; padding: 0; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 400 20px/1 var(--sans); cursor: pointer; transition: background .15s ease, color .15s ease; }
 .village-x:hover { background: var(--ink); color: var(--paper); }
-.village-crew { padding: 0 clamp(1.125rem, 4vw, 1.75rem); }
-.village-member { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; column-gap: 18px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--hair); }
-.village-member:last-child { border-bottom: 0; }
-.vm-id { display: flex; flex-direction: column; gap: 2px; }
-.vm-name { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
-.vm-role { font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; color: var(--muted); }
-.vm-desc { font-size: 13px; line-height: 1.55; color: var(--sub); }
-.vm-actions { display: flex; align-items: center; gap: 8px; }
-.vm-code { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .05em; white-space: nowrap; }
-.village-go { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--rule); background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: background .15s ease, color .15s ease; }
-.village-go:hover { background: var(--paper); color: var(--ink); }
+.village-news { padding: 0 clamp(1.125rem, 4vw, 1.75rem); }
+.village-news-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+.village-news-item:last-child { border-bottom: 0; }
+.village-news-tag { justify-self: start; align-self: start; display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border: 1px solid var(--ink); font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; line-height: 1; white-space: nowrap; }
+.village-news-body { min-width: 0; }
+.village-news-body h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.village-news-body p { margin-top: 5px; font-size: 13.5px; line-height: 1.65; color: var(--sub); }
+.village-news-body b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.village-news-note { margin-top: 6px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.village-news-note a { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--hair); }
+.village-news-note a:hover { border-bottom-color: var(--ink); }
+.village-news-link { display: inline-flex; align-items: center; min-height: 38px; margin-top: 10px; padding: 0 14px; border: 1px solid var(--rule); background: var(--ink); color: var(--paper); font-size: 12.5px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; transition: background .15s ease, color .15s ease; }
+.village-news-link:hover { background: var(--paper); color: var(--ink); }
 .village-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px clamp(1.125rem, 4vw, 1.75rem) clamp(1rem, 4vw, 1.5rem); border-top: 1px solid var(--rule); font-size: 12.5px; }
-.village-page-link { font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 2px; white-space: nowrap; }
 .village-contact { color: var(--sub); }
 .village-contact b { margin-right: 6px; font-weight: 600; color: var(--muted); }
 .village-contact a { font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--hair); padding-bottom: 1px; white-space: nowrap; }
@@ -512,9 +513,8 @@ h1,h2,h3{margin:0}
 .village-buttons .village-close { background: var(--ink); color: var(--paper); }
 .village-buttons .village-close:hover { background: var(--paper); color: var(--ink); }
 @media (max-width: 640px) {
-  .village-member { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 12px 0; }
-  .vm-id { flex-direction: row; align-items: baseline; gap: 8px; }
-  .vm-code { font-size: 11.5px; }
+  .village-news-item { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 14px 0; }
+  .village-news-body h3 { font-size: 17px; }
   .village-buttons { margin-left: 0; width: 100%; }
   .village-buttons button { flex: 1 1 auto; }
 }
@@ -565,7 +565,6 @@ h1,h2,h3{margin:0}
       <div class="profile-id">
         <p class="profile-overline">별의문 · STARGATE</p>
         <p class="profile-name">STARGATE EDU</p>
-        <p class="profile-role">정동수 · 주식회사 별의문 대표 · 대치동 수학·경시·KOI 강사</p>
       </div>
       <dl class="kv">
         <div><dt>학력</dt><dd>서울대 스마트도시공학 박사과정 수료</dd></div>
@@ -588,7 +587,6 @@ h1,h2,h3{margin:0}
     </div>
     <div class="notice-cols" aria-hidden="true"><span>날짜</span><span>구분</span><span>제목</span><span></span></div>
     <ul class="notice-list">
-      <li><a href="https://stargateedu.co.kr/winter-class/#seminar"><span class="n-date">12/20(일) · 12/27(일)<small>19:00</small></span><span class="n-kind">설명회</span><span class="n-body"><b>학부모 및 학생 설명회 (ZOOM)</b><small>실시간 온라인</small></span><span class="n-go">안내 →</span></a></li>
       <li><a href="https://stargateedu.co.kr/winter-class/"><span class="n-date">—</span><span class="n-kind">모집</span><span class="n-body"><b>2027 시즌 겨울방학 집중반</b><small>KOI 중등부·고등부, 영재학교 대비 사전 상담</small></span><span class="n-go">공고 보기 →</span></a></li>
       <li><a href="https://stargateedu.co.kr/zoom-class/"><span class="n-date">—</span><span class="n-kind">LIVE</span><span class="n-body"><b>ZOOM 실시간 수업 개강</b><small>KOI·알고리즘·수학을 대치동 강사와 실시간으로</small></span><span class="n-go">안내 →</span></a></li>
       <li><a href="https://stargateedu.co.kr/quiz/"><span class="n-date">매일<small>자정 갱신</small></span><span class="n-kind">DAILY</span><span class="n-body"><b>오늘의 사고력 퀴즈 3문제</b><small>매일 자정에 바뀌는 규칙·논리·알고리즘 문제</small></span><span class="n-go">도전 →</span></a></li>
@@ -839,7 +837,7 @@ h1,h2,h3{margin:0}
         <span class="p-go">열기 →</span></a>
       <a href="https://stargateedu.co.kr/smart-city-gis/dashboard/" class="proj-row"><span class="p-no">43</span>
         <span class="p-cat">연구</span>
-        <span class="p-main"><span class="p-title">강남 보행성 · 15분도시 대시보드 (Live)</span><span class="p-sub">Spatial Econometrics Lab 라이브 데모 — 보행성 지수·15분도시 점수 코로플레스와 강남역 등시선(5·10·15·20분), 2019–2026 개발 시나리오 시계열 슬라이더를 제공합니다.</span><span class="p-tag">Leaflet · Isochrone · Time-series</span></span>
+        <span class="p-main"><span class="p-title">강남 보행성 · 15분도시 대시보드 (Live)</span><span class="p-sub">Spatial Econometrics Lab 라이브 데모 — 보행성 지수·15분도시 점수 코로플레스와 강남역 등시선(5·10·15·20분)을 인터랙티브 지도로 제공합니다. OSM 기반 2026 수집 스냅샷.</span><span class="p-tag">Leaflet · Isochrone · Choropleth</span></span>
         <span class="p-go">열기 →</span></a>
       <a href="https://stargateedu.co.kr/public-data-collector/" class="proj-row"><span class="p-no">44</span>
         <span class="p-cat">연구</span>
@@ -1215,19 +1213,37 @@ if ('serviceWorker' in navigator) {
 <dialog id="wooju-village" aria-labelledby="wooju-village-title">
   <div class="village-head">
     <div>
+      <p class="village-kicker">STARGATE EDU · NEWS</p>
       <h2 id="wooju-village-title" tabindex="-1" autofocus>우주인 마을</h2>
     </div>
     <button type="button" class="village-x" data-village-close data-analytics-ignore aria-label="우주인 마을 닫기"><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="village-news" aria-label="스타게이트에듀 새 소식">
+    <article class="village-news-item">
+      <span class="village-news-tag">방문자</span>
+      <div class="village-news-body">
+        <h3>누적 방문객 2,000명 돌파</h3>
+        <p>스타게이트에듀를 찾아온 누적 방문객이 2,000명을 넘었습니다. 지금까지 <b data-village-visitors>2,154명</b>이 다녀갔습니다.</p>
+        <p class="village-news-note">고유 브라우저·일 단위 집계 · <a href="https://stargateedu.co.kr/visitors/">방문자 통계</a></p>
+      </div>
+    </article>
+    <article class="village-news-item">
+      <span class="village-news-tag">업데이트</span>
+      <div class="village-news-body">
+        <h3>격언 대시보드 업데이트</h3>
+        <p>새 ‘전략’ 주제와 베게티우스의 「평화를 원하거든 전쟁을 준비하라」를 더했습니다. 주제별로 고르고 8초마다 자동으로 넘겨 보세요.</p>
+        <a class="village-news-link" href="https://stargateedu.co.kr/strategy/maxim-board/">격언 대시보드 열기 →</a>
+      </div>
+    </article>
   </div>
   <img src="/assets/wooju-village.webp" width="1000" height="563" style="display:block;width:100%;height:auto" alt="달 마을에서 우주인 선생님과 학생 세 명이 입체도형을 살펴보는 모습">
   <div class="village-foot">
     <span class="village-contact"><b>고객 문의</b><a href="https://stargateedu.co.kr/inquiry/">1:1 문의</a> · <a href="https://stargateedu.co.kr/callback/?from=home">전화상담</a></span>
     <span class="village-buttons">
-      <button type="button" data-village-today data-analytics-ignore>오늘 하루 보지 않기</button>
       <button type="button" class="village-close" data-village-close data-analytics-ignore>닫기</button>
     </span>
   </div>
 </dialog>
-<script src="/assets/wooju-village.js?v=20261228-village-1" defer></script>
+<script src="/assets/wooju-village.js?v=20261230-news-1" defer></script>
 </body>
 </html>
