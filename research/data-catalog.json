@@ -7874,17 +7874,17 @@
     },
     {
       "source": {
-        "label": "국토부31·RONE전세가율530/전환율180 원표대조;다른669행미대조",
-        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/A_2024_00155.do",
+        "label": "국토부31·RONE전세가율530/전환율290 원표대조;다른559행미대조",
+        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/T241163133546529.do",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "국토부2026-10 31행·전세가율2026-02~11 530값·주택전환율2026-01~10 180값 범위대조;다른기간혼합",
-      "snapshotUpdatedAt": "2026-12-27T06:56:22.831929+00:00",
-      "collectedAt": "2026-12-27T06:51:36.633Z",
-      "checkedAt": "2026-12-27T06:56:22.831929+00:00",
+      "dataPeriod": "국토부2026-10 31행·전세가율2026-02~11 530값·주택전환율2026-01~10 180값·오피스텔전환율2026-02~11 110값 범위대조;다른기간혼합",
+      "snapshotUpdatedAt": "2026-12-29T08:00:35.018720+00:00",
+      "collectedAt": "2026-12-29T07:57:18.295Z",
+      "checkedAt": "2026-12-29T08:00:35.018720+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "molit31_rone_jeonse530_conversion180_verified_other669pending",
+      "freshness": "molit31_rone_jeonse530_conversion290_verified_other559pending",
       "evidence": [
         {
           "kind": "published-snapshot",
@@ -7994,12 +7994,36 @@
           "sha256": "45778fdc9c6300223c3e0051bb392c27cd98969da40017b90df633acb6d99fc4",
           "checkedAt": "2026-12-27T06:56:22.831929+00:00",
           "scope": "공식 설명의 연환산 산식 이미지 육안대조"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2026-12-29-jeonse-office-conversion.json",
+          "checkedAt": "2026-12-29T08:00:35.018720+00:00",
+          "scope": "2026년 2~11월 오피스텔 규모 전체의 11개 지역·권역, 총 110값을 공식 원자료와 대조했습니다. 모두 일치해 기존 숫자는 유지하고 비고 110행을 보완했습니다."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "statblId": "T241163133546529",
+          "captureCompletedAt": "2026-12-29T07:57:18.295Z",
+          "sha256": "244688db73aeecd18a58eb1ee733007fb700bd06f5a9172c06b93a65856af019",
+          "checkedAt": "2026-12-29T08:00:35.018720+00:00",
+          "scope": "2026-02~11 11개지역·권역 규모전체110값"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/selectEasyStatDtl.do",
+          "statblId": "T241163133546529",
+          "captureCompletedAt": "2026-12-29T07:57:17.625Z",
+          "sha256": "a7716045aa636d5ca2aed3f507d96a5e194025ad617c1503b886ab8ce3d93a7a",
+          "checkedAt": "2026-12-29T08:00:35.018720+00:00",
+          "scope": "오피스텔 전환율 산식·조사월까지 신고된 실거래 기반 산출 설명"
         }
       ],
       "issues": [
-        "누적741/1410행은 범위별 원표대조 완료이며 다른669행·오피스텔전환율·수급·HUG·과거연말은 미대조입니다.",
-        "전월세전환율은 연세/(전세금-보증금)×100의 연환산 비율이며 중첩 지역을 합산하지 않습니다. 원시거래/지역가중집계는 미검증입니다.",
-        "실제공표/최종수정일과 오피스텔 세부가중 산식은 미확인입니다. 관측월·개방일·기존발표일·수신/대조일을 구분합니다."
+        "누적851/1410행은 범위별 원표대조 완료이며 다른559행·수급·HUG·과거연말은 미대조입니다.",
+        "오피스텔전환율은 규모 전체의 공식 공표값·연환산 산식만 대조했습니다. 원시거래·지역가중집계와 개별계약 적용률은 미검증입니다.",
+        "실제공표/수정시각 및 기존 오피스텔 전세가율의 세부가중 산식은 미확인입니다. 관측월·개방일·기존발표일·수신/대조일을 구분합니다."
       ],
       "key": "/research/jeonse-crisis-2027/",
       "url": "/research/jeonse-crisis-2027/",

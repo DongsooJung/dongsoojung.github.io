@@ -1795,32 +1795,39 @@
         },
         "/research/jeonse-crisis-2027/": {
           "status": "needs_review",
-          "checkedAt": "2026-12-27T06:56:22.831929+00:00",
-          "audit": "/research/source-reviews/2026-12-27-jeonse-conversion.json",
+          "checkedAt": "2026-12-29T08:00:35.018720+00:00",
+          "audit": "/research/source-reviews/2026-12-29-jeonse-office-conversion.json",
           "previousResult": {
             "status": "needs_review",
-            "checkedAt": "2026-12-26T15:54:00.422097+00:00",
-            "audit": "/research/source-reviews/2026-12-27-jeonse-housing.json",
+            "checkedAt": "2026-12-27T06:56:22.831929+00:00",
+            "audit": "/research/source-reviews/2026-12-27-jeonse-conversion.json",
             "previousResult": {
               "status": "needs_review",
-              "checkedAt": "2026-12-26T00:52:55.113020+00:00",
-              "audit": "/research/source-reviews/2026-12-26-jeonse-rone.json",
+              "checkedAt": "2026-12-26T15:54:00.422097+00:00",
+              "audit": "/research/source-reviews/2026-12-27-jeonse-housing.json",
               "previousResult": {
                 "status": "needs_review",
-                "checkedAt": "2026-12-25T09:49:31.263373+00:00",
-                "audit": "/research/source-reviews/2026-12-25-jeonse-molit.json",
-                "scope": "국토부10월31행/30고유원표셀·범위/비고14행수정;R-ONE/HUG/다른1379행미대조",
-                "previousResult": null,
-                "nextAction": "완료한31행은새판본/정정전반복하지않음. R-ONE/HUG·다른기간의유효공식원문/승인경로확보시해당범위만재개."
+                "checkedAt": "2026-12-26T00:52:55.113020+00:00",
+                "audit": "/research/source-reviews/2026-12-26-jeonse-rone.json",
+                "previousResult": {
+                  "status": "needs_review",
+                  "checkedAt": "2026-12-25T09:49:31.263373+00:00",
+                  "audit": "/research/source-reviews/2026-12-25-jeonse-molit.json",
+                  "scope": "국토부10월31행/30고유원표셀·범위/비고14행수정;R-ONE/HUG/다른1379행미대조",
+                  "previousResult": null,
+                  "nextAction": "완료한31행은새판본/정정전반복하지않음. R-ONE/HUG·다른기간의유효공식원문/승인경로확보시해당범위만재개."
+                },
+                "scope": "국토부31행보존·R-ONE아파트360값대조/산식·계층비고추가;나머지1019행미대조",
+                "nextAction": "완료한31행/360값은원표정정·새판본전반복하지않음. 다른지표/HUG/과거연말원문·승인경로가확보될때그미완료범위만재개."
               },
-              "scope": "국토부31행보존·R-ONE아파트360값대조/산식·계층비고추가;나머지1019행미대조",
-              "nextAction": "완료한31행/360값은원표정정·새판본전반복하지않음. 다른지표/HUG/과거연말원문·승인경로가확보될때그미완료범위만재개."
+              "scope": "연립60/오피스텔110값대조·평균/중위/규모구분;이전391행보존·누적561/1410·나머지849행미대조",
+              "nextAction": "완료한561행은원표개정/정정전반복하지않음. 다른기간/전환율/수급/HUG 등 유효공식원문/승인경로확보시해당미완료묶음만재개."
             },
-            "scope": "연립60/오피스텔110값대조·평균/중위/규모구분;이전391행보존·누적561/1410·나머지849행미대조",
-            "nextAction": "완료한561행은원표개정/정정전반복하지않음. 다른기간/전환율/수급/HUG 등 유효공식원문/승인경로확보시해당미완료묶음만재개."
+            "scope": "주택전환율3유형180값·산식대조;기존561행보존·누적741/1410·669행미대조",
+            "nextAction": "완료741행은새원표/정정전반복하지않음. 오피스텔전환율/수급/HUG/과거연말 등 유효원문확보시 독립미완료묶음만재개."
           },
-          "scope": "주택전환율3유형180값·산식대조;기존561행보존·누적741/1410·669행미대조",
-          "nextAction": "완료741행은새원표/정정전반복하지않음. 오피스텔전환율/수급/HUG/과거연말 등 유효원문확보시 독립미완료묶음만재개."
+          "scope": "오피스텔 전환율110값·공식설명 산식대조;이전741행보존·누적851/1410·559행미대조",
+          "nextAction": "완료851행은새원표/정정전반복하지않음. 수급/HUG/과거연말 등 유효공식원문확보시 독립미완료묶음만재개."
         }
       },
       "checkpoints": {
@@ -4095,6 +4102,34 @@
               "Annual rent divided by jeonse-deposit difference;hierarchy and dates clarified;180notes updated;1410values/four charts/prior561rows preserved",
               "PDF three pages text/links and visual review;mobile390;74unique cards/seven alphabeticalfilters/nineessays",
               "15hub/catalog regression tests;73other catalog records and1410individual values preserved"
+            ]
+          }
+        },
+        {
+          "id": "jeonse-office-conversion-20261229",
+          "status": "partial",
+          "checkedAt": "2026-12-29T08:00:35.018720+00:00",
+          "keys": [
+            "/research/jeonse-crisis-2027/"
+          ],
+          "audit": "/research/source-reviews/2026-12-29-jeonse-office-conversion.json",
+          "outcome": "office_conversion110_allsize_values_and_definition_verified_no_numeric_changes",
+          "release": {
+            "branch": "codex/jeonse-office-conversion-20261229",
+            "status": "awaiting_checks",
+            "liveUrl": "https://www.stargateedu.co.kr/research/jeonse-crisis-2027/#source-review-office-conversion-20261229",
+            "sourceReviewUrl": "https://www.stargateedu.co.kr/research/source-reviews/2026-12-29-jeonse-office-conversion.json",
+            "pullRequest": "https://github.com/DongsooJung/dongsoojung.github.io/pull/431",
+            "resumedAt": "2026-12-30T13:55:16.997801+00:00",
+            "retryHistory": [
+              {
+                "head": "2bdd48ada2cb0cb674fc99754a5c0939cd5b9a95",
+                "reason": "Vercel two preview contexts: deployment rate limited, retry in24hours",
+                "failedAt": "2026-12-29T08:03:36Z",
+                "retryNotBefore": "2026-12-30T08:03:36Z",
+                "resumedAt": "2026-12-30T13:55:16.997801+00:00",
+                "dataRecollected": false
+              }
             ]
           }
         }
