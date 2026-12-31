@@ -8140,6 +8140,115 @@
       "primary": "society",
       "classification": "경제·사회",
       "sourceHint": "기준일 2026-12-31 · 와이즈앱·리테일 · 조선비즈 보도"
+    },
+    {
+      "source": {
+        "label": "한국부동산원 R-ONE 전세가율(2026-11)·HUG 전세보증금반환보증 연도별 현황·HUG 지역별 전세금반환보증 사고현황(2026-08-31)",
+        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/T241163133546529.do",
+        "verification": "pending"
+      },
+      "dataAsOf": "2026-12-31",
+      "dataPeriod": "한국부동산원 R-ONE 2026-11 · HUG 연도별 2015~2025·2026 1~4월 · HUG 지역별 최근 3개월 2026-08-31 기준",
+      "snapshotUpdatedAt": "2026-12-31",
+      "collectedAt": null,
+      "checkedAt": "2026-12-31T00:45:56Z",
+      "reviewStatus": "needs_review",
+      "freshness": "rone_2026_11_hug_annual_2025_hug_sido_3m_2026_08_31_single_summary",
+      "evidence": [
+        {
+          "kind": "published-snapshot",
+          "url": "https://stargateedu.co.kr/research/jeonse-ratio-risk-map-2027/",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "2026-12-31 게시 HTML. R-ONE 유형·자치구 25개 값, HUG 연도별·누적·시도별 값을 research/jeonse-crisis-2027의 원표 대조값과 CSV에서 옮겼고 시도별 3개월 사고 건수 합계(813건)가 전국 값과 맞는지 확인함."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/T241163133546529.do",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "한국부동산원 R-ONE 2026년 11월 전세가율(아파트·연립다세대·오피스텔)과 2026년 2월·11월 서울 자치구 값. 원표 대조 기록은 /research/jeonse-crisis-2027/의 source-reviews 참고."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.data.go.kr/data/15134221/fileData.do",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "HUG 지역별 전세금반환보증 사고현황 파일(2026-08-31 기준, 최근 3개월) 존재·기준일·항목 확인. 원본 XLSX는 직접 내려받지 않았고 공개 요약 페이지 값을 옮김."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.yna.co.kr/view/AKR20260523049900003",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "연합뉴스 2026-05-24 보도에서 HUG 2026년 1~4월 사고 2,693억 원·1,450건, 대위변제 3,061억 원·1,661건, 회수율 156% 확인."
+        }
+      ],
+      "issues": [
+        "시도별 최근 3개월 HUG 사고 수치는 공공데이터포털 공개 파일을 요약한 페이지에서 옮겼고 원본 파일을 대조하지 않았습니다.",
+        "2026년 연간 HUG 사고율, 2025년 이후 지역별 누적 사고는 공개된 공식 집계를 확인하지 못했습니다.",
+        "자치구 4구간(60% 이상·55~60%·50~55%·50% 미만)은 이 페이지가 읽기 쉽도록 나눈 기준이며 HUG 보증 가입 기준(90%)과 다릅니다."
+      ],
+      "key": "/research/jeonse-ratio-risk-map-2027/",
+      "url": "/research/jeonse-ratio-risk-map-2027/",
+      "title": "2027 전국 전세가율·보증사고 위험 지도",
+      "primary": "urban",
+      "classification": "도시·공간",
+      "sourceHint": "기준일 2026-12-31 · R-ONE · HUG"
+    },
+    {
+      "source": {
+        "label": "과기정통부 2027년 예산 확정 보도자료(2026-12-03)·2027 예산안 AI통합바우처 사업설명·NIPA 2027 공급기업 모집 공고(2026-12-30)·조달청 2025 공공조달 통계연보(2026-06-26)",
+        "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977134",
+        "verification": "pending"
+      },
+      "dataAsOf": "2026-12-31",
+      "dataPeriod": "과기정통부 2027 예산·예산안 사업별 설명, 2026 AI통합바우처 공고, NIPA 2027-01-12 마감 공고, 조달청 2025 통계연보·2026-02-04 AI 조달 대책, 프리비드 2026-12-01 기준 집계",
+      "snapshotUpdatedAt": "2026-12-31",
+      "collectedAt": null,
+      "checkedAt": "2026-12-31T00:45:56Z",
+      "reviewStatus": "needs_review",
+      "freshness": "msit_2027_budget_plan_nipa_2027_notice_pps_2025_yearbook_private_bid_analysis",
+      "evidence": [
+        {
+          "kind": "published-snapshot",
+          "url": "https://stargateedu.co.kr/research/ai-voucher-public-bid-2027/",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "2026-12-31 게시 HTML. 2027 AI통합바우처 표 6행·2026 4종 표·NIPA 2027 공고 4건·조달 수치·민간 집계 표를 수집한 출처 값과 대조함."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977134",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "정책브리핑 2026-12-03 보도에서 과기정통부 2027년 예산 29조 7,290억 원·전년 추경 대비 5조 9,086억 원(24.8%) 증가 확인."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.nipa.kr/home/bsnsAll/3/nttList?bbsNo=4&bsnsDtlsIemNo=&curPage=1&tab=3",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "NIPA 사업공고 목록에서 2027년 AI바우처·AX원스톱·AI 청년창업기업 동반성장·클라우드 공급기업 모집 4건과 신청 기간(2026-12-30~2027-01-12 17:00) 확인."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.pps.go.kr/kor/bbs/view.do?bbsSn=2606260005&key=00634",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "조달청 2025 공공조달 통계연보 보도자료에서 전체 238.5조 원·나라장터 145.8조 원·용역 57.3조 원 확인."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://mofe.go.kr/com/cmm/fms/FileDown.do?atchFileId=ATCH_000000000030943&fileSn=8",
+          "checkedAt": "2026-12-31T00:45:56Z",
+          "scope": "관계부처 합동 공공조달 AI 활성화 방안에서 나라장터 AI 물품·서비스 조달 2025년 4,093억 원(서비스 3,248억·물품 845억), 연도별 실적, AI 혁신제품 677억 원·278개 확인."
+        }
+      ],
+      "issues": [
+        "2027 AI통합바우처 사업별 금액은 국회 확정 전 정부안(예산안 사업별 설명자료)이며 과기정통부 확정 보도자료에는 사업별 금액이 없습니다.",
+        "예산안 사업별 설명 내역은 공개 게재본(budget.moislab.net)을 통해 옮겼고 원문 HWP를 직접 확인하지 않았습니다.",
+        "AI SW·GIS 공고 집계는 민간 업체(프리비드)의 키워드 분류 값이며 조달청 공식 통계와 합산하지 않았습니다.",
+        "2027년 수요기업 공고·일정과 최종 지원 한도는 2026-12-31 기준 미게시입니다."
+      ],
+      "key": "/research/ai-voucher-public-bid-2027/",
+      "url": "/research/ai-voucher-public-bid-2027/",
+      "title": "2027 AI·SW 바우처·공공입찰 시장 규모 분석",
+      "primary": "research",
+      "classification": "연구·AI",
+      "sourceHint": "기준일 2026-12-31 · 과기정통부 · 조달청"
     }
   ]
 }
