@@ -3,7 +3,7 @@
  "hub": "research",
  "title": "연구 대시보드",
  "source": "research/index.html",
- "count": 74,
+ "count": 77,
  "group_count": 9,
  "groups": [
   {
@@ -31,7 +31,7 @@
    "title": "접근·부동산",
    "description": "관측 · 보행 접근성과 분양·실거래·경매를 탐색합니다.",
    "lane": "observation",
-   "count": 8,
+   "count": 9,
    "primary": [
     "urban"
    ]
@@ -41,7 +41,7 @@
    "title": "거시·산업",
    "description": "관측 · 경제·조달·관광·숙박·소비와 사회 통계를 관측합니다.",
    "lane": "observation",
-   "count": 13,
+   "count": 14,
    "primary": [
     "society"
    ]
@@ -61,7 +61,7 @@
    "title": "연구 방법·AI",
    "description": "연구 · 정책효과·정보경제·데이터 수집과 AI 분석 방법을 연구합니다.",
    "lane": "research",
-   "count": 13,
+   "count": 14,
    "primary": [
     "research"
    ]
@@ -657,8 +657,42 @@
    "lane": "observation"
   },
   {
-   "id": "research-startup-industries",
+   "id": "research-jeonse-ratio-risk-map-2027",
    "index": 22,
+   "href": "/research/jeonse-ratio-risk-map-2027/",
+   "external": false,
+   "title": "2027 전국 전세가율·보증사고 위험 지도",
+   "summary": "한국부동산원 R-ONE 2026년 11월 전세가율과 HUG 전세보증 사고 자료를 지역·유형·시기별로 정리했습니다. 서울 25개 자치구 아파트 전세가율은 43.9~62.7%입니다.",
+   "badges": [
+    "New · Risk Map",
+    "전세가율·보증사고"
+   ],
+   "tags": [
+    "기준일 2026-12-31 · R-ONE · HUG"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "지도",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(255,176,108,.48),transparent 52%),radial-gradient(circle at 80% 76%,rgba(153,190,255,.34),transparent 50%),linear-gradient(145deg,#2a1420,#5c2430)",
+   "categories": [
+    "전세가율",
+    "전세보증",
+    "HUG",
+    "보증사고",
+    "위험지도",
+    "부동산",
+    "jeonse",
+    "ratio",
+    "risk",
+    "map"
+   ],
+   "primary": "urban",
+   "group": "access-real-estate",
+   "group_title": "접근·부동산",
+   "lane": "observation"
+  },
+  {
+   "id": "research-startup-industries",
+   "index": 23,
    "href": "/research/startup-industries/",
    "external": false,
    "title": "신규 창업 업종 관측 · 법인·개인사업자",
@@ -689,7 +723,7 @@
   },
   {
    "id": "research-monthly-marriages",
-   "index": 23,
+   "index": 24,
    "href": "/research/monthly-marriages/",
    "external": false,
    "title": "전국 월별 혼인건수 추이",
@@ -719,7 +753,7 @@
   },
   {
    "id": "research-crime-statistics",
-   "index": 24,
+   "index": 25,
    "href": "/research/crime-statistics/",
    "external": false,
    "title": "범죄 발생·검거 현황 4개 분기 추이",
@@ -745,7 +779,7 @@
   },
   {
    "id": "research-new-car-sales",
-   "index": 25,
+   "index": 26,
    "href": "/research/new-car-sales/",
    "external": false,
    "title": "신차 등록과 중산층 소비 관측",
@@ -769,8 +803,42 @@
    "lane": "observation"
   },
   {
+   "id": "research-app-usage-2026",
+   "index": 27,
+   "href": "/research/app-usage-2026/",
+   "external": false,
+   "title": "2026년 한국인이 가장 많이 사용한 앱 TOP 10",
+   "summary": "와이즈앱·리테일이 2026년 1~11월 월평균 앱 사용자를 추정한 순위입니다. 카카오톡 4,762만 명 1위, 생성형 AI 챗GPT 2,395만 명 10위입니다.",
+   "badges": [
+    "New · App Usage",
+    "소비 통계"
+   ],
+   "tags": [
+    "기준일 2026-12-31 · 와이즈앱·리테일"
+   ],
+   "action": "연구 보기 →",
+   "emoji": "📱",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(255,159,90,.45),transparent 52%),radial-gradient(circle at 82% 78%,rgba(96,165,250,.32),transparent 50%),linear-gradient(145deg,#1b1220,#3a2a1e)",
+   "categories": [
+    "app",
+    "앱",
+    "사용자",
+    "통계",
+    "와이즈앱",
+    "카카오톡",
+    "유튜브",
+    "챗GPT",
+    "소비",
+    "consumption"
+   ],
+   "primary": "society",
+   "group": "macro-industry",
+   "group_title": "거시·산업",
+   "lane": "observation"
+  },
+  {
    "id": "airbnb",
-   "index": 26,
+   "index": 28,
    "href": "/airbnb/",
    "external": false,
    "title": "부산 공유숙박 매물 검토",
@@ -795,7 +863,7 @@
   },
   {
    "id": "index",
-   "index": 27,
+   "index": 29,
    "href": "https://metro-lodging-data.stargate8224.chatgpt.site",
    "external": true,
    "title": "수도권 숙박시설 데이터",
@@ -823,7 +891,7 @@
   },
   {
    "id": "exchange-rate",
-   "index": 28,
+   "index": 30,
    "href": "/exchange-rate/",
    "external": false,
    "title": "환율·금리·물가 대시보드",
@@ -849,7 +917,7 @@
   },
   {
    "id": "trade",
-   "index": 29,
+   "index": 31,
    "href": "/trade/",
    "external": false,
    "title": "국가별 수출입 대시보드",
@@ -875,7 +943,7 @@
   },
   {
    "id": "google-trends",
-   "index": 30,
+   "index": 32,
    "href": "/google-trends/",
    "external": false,
    "title": "Google Trends 상위 100",
@@ -901,7 +969,7 @@
   },
   {
    "id": "korea-tourism",
-   "index": 31,
+   "index": 33,
    "href": "/korea-tourism/",
    "external": false,
    "title": "방한 관광객 대시보드",
@@ -927,7 +995,7 @@
   },
   {
    "id": "bid-pblanc-cnstwk",
-   "index": 32,
+   "index": 34,
    "href": "/bid-pblanc-cnstwk/",
    "external": false,
    "title": "나라장터 공사 입찰공고",
@@ -953,7 +1021,7 @@
   },
   {
    "id": "bid-pblanc-servc",
-   "index": 33,
+   "index": 35,
    "href": "/bid-pblanc-servc/",
    "external": false,
    "title": "나라장터 용역 입찰공고",
@@ -979,7 +1047,7 @@
   },
   {
    "id": "fsc-financial",
-   "index": 34,
+   "index": 36,
    "href": "/fsc-financial/",
    "external": false,
    "title": "금융위원회 기업재무 대시보드",
@@ -1005,7 +1073,7 @@
   },
   {
    "id": "index",
-   "index": 35,
+   "index": 37,
    "href": "https://civic-participation-hub.stargate8224.chatgpt.site",
    "external": true,
    "title": "민원·국민참여 플랫폼 대시보드",
@@ -1031,7 +1099,7 @@
   },
   {
    "id": "naver-cafe-research",
-   "index": 36,
+   "index": 38,
    "href": "/naver-cafe-research/",
    "external": false,
    "title": "부동산 스터디 인기글 관측소",
@@ -1056,7 +1124,7 @@
   },
   {
    "id": "research-multi-agent-scaling",
-   "index": 37,
+   "index": 39,
    "href": "/research/multi-agent-scaling/",
    "external": false,
    "title": "멀티 에이전트 스케일링 연구",
@@ -1085,7 +1153,7 @@
   },
   {
    "id": "research-quantum-cryptography",
-   "index": 38,
+   "index": 40,
    "href": "/research/quantum-cryptography/",
    "external": false,
    "title": "양자암호 연구 대시보드",
@@ -1118,7 +1186,7 @@
   },
   {
    "id": "research-information-economics",
-   "index": 39,
+   "index": 41,
    "href": "/research/information-economics/",
    "external": false,
    "title": "정보경제학의 3대 연구문제",
@@ -1145,7 +1213,7 @@
   },
   {
    "id": "research-researcher-vision",
-   "index": 40,
+   "index": 42,
    "href": "/research/researcher-vision/",
    "external": false,
    "title": "보이는 통계 너머의 현실을 읽는 연구자",
@@ -1172,7 +1240,7 @@
   },
   {
    "id": "research-random-forest",
-   "index": 41,
+   "index": 43,
    "href": "/research/random-forest/",
    "external": false,
    "title": "Random Forest 연구 대시보드",
@@ -1199,7 +1267,7 @@
   },
   {
    "id": "research-ai-freshness",
-   "index": 42,
+   "index": 44,
    "href": "/research/ai-freshness/",
    "external": false,
    "title": "AI 모델과 실시간 검색 데이터",
@@ -1225,7 +1293,7 @@
   },
   {
    "id": "research-immigration-policy",
-   "index": 43,
+   "index": 45,
    "href": "/research/immigration-policy/",
    "external": false,
    "title": "한국 F‑2·F‑5·F‑6 비자·외국인정책 연구",
@@ -1250,7 +1318,7 @@
   },
   {
    "id": "public-data-collector",
-   "index": 44,
+   "index": 46,
    "href": "/public-data-collector/",
    "external": false,
    "title": "공공데이터 수집 기록소",
@@ -1276,7 +1344,7 @@
   },
   {
    "id": "did",
-   "index": 45,
+   "index": 47,
    "href": "/did/",
    "external": false,
    "title": "DID 정책효과",
@@ -1301,7 +1369,7 @@
   },
   {
    "id": "research-debate-analyzer",
-   "index": 46,
+   "index": 48,
    "href": "/research/debate-analyzer/",
    "external": false,
    "title": "3자 정치토론 AI 분석기",
@@ -1327,7 +1395,7 @@
   },
   {
    "id": "rag-graphrag",
-   "index": 47,
+   "index": 49,
    "href": "/rag-graphrag/",
    "external": false,
    "title": "RAG × GraphRAG 실무 의사결정 보고서",
@@ -1352,7 +1420,7 @@
   },
   {
    "id": "research-china-ai-monitor",
-   "index": 48,
+   "index": 50,
    "href": "/research/china-ai-monitor/",
    "external": false,
    "title": "중국 AI 기사 모니터링",
@@ -1387,7 +1455,7 @@
   },
   {
    "id": "research-admin-automation-ai-2027",
-   "index": 49,
+   "index": 51,
    "href": "/research/admin-automation-ai-2027/",
    "external": false,
    "title": "2027 공공·기업 행정 자동화 AI 시장 분석",
@@ -1420,8 +1488,44 @@
    "lane": "research"
   },
   {
+   "id": "research-ai-voucher-public-bid-2027",
+   "index": 52,
+   "href": "/research/ai-voucher-public-bid-2027/",
+   "external": false,
+   "title": "2027 AI·SW 바우처·공공입찰 시장 규모 분석",
+   "summary": "2027 AI통합바우처 정부안 8,977.5억 원, 2026 바우처 4종 625억 4,600만 원, 나라장터 AI 조달 4,093억 원, 2027 공공 SW·ICT 수요 7조 2,931억 원을 정리했습니다.",
+   "badges": [
+    "New · Voucher",
+    "공공입찰"
+   ],
+   "tags": [
+    "기준일 2026-12-31 · 과기정통부 · 조달청"
+   ],
+   "action": "보고서 열기 →",
+   "emoji": "₩",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(96,165,250,.5),transparent 52%),radial-gradient(circle at 80% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#0b1c33,#143a4a)",
+   "categories": [
+    "ai",
+    "바우처",
+    "공공입찰",
+    "나라장터",
+    "조달청",
+    "SW",
+    "GIS",
+    "과기정통부",
+    "NIPA",
+    "voucher",
+    "public",
+    "bid"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
    "id": "research-riemann-hypothesis",
-   "index": 50,
+   "index": 53,
    "href": "/research/riemann-hypothesis/",
    "external": false,
    "title": "리만 가설 — AI 형식 증명과 검증",
@@ -1458,7 +1562,7 @@
   },
   {
    "id": "research-p-vs-np",
-   "index": 51,
+   "index": 54,
    "href": "/research/p-vs-np/",
    "external": false,
    "title": "P vs NP — 검증과 해결의 차이",
@@ -1495,7 +1599,7 @@
   },
   {
    "id": "research-contradiction-lab",
-   "index": 52,
+   "index": 55,
    "href": "/research/contradiction-lab/",
    "external": false,
    "title": "모순연구소 — AI는 인간의 모순을 풀 수 있는가",
@@ -1521,7 +1625,7 @@
   },
   {
    "id": "research-climate-algebraic-geometry",
-   "index": 53,
+   "index": 56,
    "href": "/research/climate-algebraic-geometry/",
    "external": false,
    "title": "기후변화 난제 3가지",
@@ -1548,7 +1652,7 @@
   },
   {
    "id": "research-korea-challenges",
-   "index": 54,
+   "index": 57,
    "href": "/research/korea-challenges/",
    "external": false,
    "title": "대한민국의 난제 3가지",
@@ -1575,7 +1679,7 @@
   },
   {
    "id": "research-korean-unification-challenges",
-   "index": 55,
+   "index": 58,
    "href": "/research/korean-unification-challenges/",
    "external": false,
    "title": "한반도 통일의 난제 3가지",
@@ -1602,7 +1706,7 @@
   },
   {
    "id": "research-quantum-physics-challenges",
-   "index": 56,
+   "index": 59,
    "href": "/research/quantum-physics-challenges/",
    "external": false,
    "title": "현대 양자물리학의 3대 난제",
@@ -1628,7 +1732,7 @@
   },
   {
    "id": "research-deep-earth-ocean-challenges",
-   "index": 57,
+   "index": 60,
    "href": "/research/deep-earth-ocean-challenges/",
    "external": false,
    "title": "심해·지구 내부의 난제",
@@ -1655,7 +1759,7 @@
   },
   {
    "id": "research-disease-challenges",
-   "index": 58,
+   "index": 61,
    "href": "/research/disease-challenges/",
    "external": false,
    "title": "질병의 3대 난제",
@@ -1681,7 +1785,7 @@
   },
   {
    "id": "math-grader",
-   "index": 59,
+   "index": 62,
    "href": "/math-grader/",
    "external": false,
    "title": "STARGATE MATH 서술형 풀이 AI",
@@ -1708,7 +1812,7 @@
   },
   {
    "id": "research-koi-awards",
-   "index": 60,
+   "index": 63,
    "href": "/research/koi-awards/",
    "external": false,
    "title": "한국정보올림피아드(KOI) 수상 통계",
@@ -1732,7 +1836,7 @@
   },
   {
    "id": "research-kmo-combinatorics",
-   "index": 61,
+   "index": 64,
    "href": "/research/kmo-combinatorics/",
    "external": false,
    "title": "KMO 조합 연계 훈련 10선",
@@ -1758,7 +1862,7 @@
   },
   {
    "id": "research-seoul-science-high-admission",
-   "index": 62,
+   "index": 65,
    "href": "/research/seoul-science-high-admission/",
    "external": false,
    "title": "서울과고 3단계 전형 연구",
@@ -1784,7 +1888,7 @@
   },
   {
    "id": "research-daechi-coding-18",
-   "index": 63,
+   "index": 66,
    "href": "/research/daechi-coding-18/",
    "external": false,
    "title": "대치동 코딩학원 18곳 원표 비교",
@@ -1809,7 +1913,7 @@
   },
   {
    "id": "research-math-archive",
-   "index": 64,
+   "index": 67,
    "href": "/research/math/archive/",
    "external": false,
    "title": "중등 수학 문제 14문제 아카이브",
@@ -1836,7 +1940,7 @@
   },
   {
    "id": "research-math-2027-june-mock-15",
-   "index": 65,
+   "index": 68,
    "href": "/research/math/2027-june-mock-15/",
    "external": false,
    "title": "2027학년도 6월 평가원 수학 15번",
@@ -1863,7 +1967,7 @@
   },
   {
    "id": "research-math-skku-middle-factorial",
-   "index": 66,
+   "index": 69,
    "href": "/research/math/skku-middle-factorial/",
    "external": false,
    "title": "성대경시 중등부 팩토리얼 유형",
@@ -1889,7 +1993,7 @@
   },
   {
    "id": "research-math-thinking-bull-remainder",
-   "index": 67,
+   "index": 70,
    "href": "/research/math/thinking-bull-remainder/",
    "external": false,
    "title": "황소형 배수·나머지 사고력 문제",
@@ -1915,7 +2019,7 @@
   },
   {
    "id": "cybersecurity",
-   "index": 68,
+   "index": 71,
    "href": "/cybersecurity/",
    "external": false,
    "title": "3AI Cybersecurity Suite",
@@ -1940,7 +2044,7 @@
   },
   {
    "id": "research-app-privacy",
-   "index": 69,
+   "index": 72,
    "href": "/research/app-privacy/",
    "external": false,
    "title": "스타게이트 에듀 개인정보처리방침",
@@ -1965,7 +2069,7 @@
   },
   {
    "id": "sms",
-   "index": 70,
+   "index": 73,
    "href": "/sms/",
    "external": false,
    "title": "고객 문자 발송 콘솔",
@@ -1990,7 +2094,7 @@
   },
   {
    "id": "quote-maker",
-   "index": 71,
+   "index": 74,
    "href": "/quote-maker/",
    "external": false,
    "title": "하루 견적서 · Quote Maker",
@@ -2015,7 +2119,7 @@
   },
   {
    "id": "dashboard",
-   "index": 72,
+   "index": 75,
    "href": "https://2026-plan.vercel.app/dashboard",
    "external": true,
    "title": "2026 구독 관리 대시보드",
@@ -2040,7 +2144,7 @@
   },
   {
    "id": "onenote-notion-status",
-   "index": 73,
+   "index": 76,
    "href": "/onenote-notion-status/",
    "external": false,
    "title": "OneNote · Notion 상태판",
@@ -2064,5 +2168,5 @@
    "lane": "operations"
   }
  ],
- "generated_at": "2026-12-26T02:05:07Z"
+ "generated_at": "2026-12-31T00:44:00Z"
 }

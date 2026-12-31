@@ -1,3 +1,77 @@
+## 2026-12-31
+
+**Repository status summary**
+
+- Last push: 2026-12-31 00:11 UTC (2026-12-31 09:11 KST) — `Merge pull request #434 from DongsooJung/feat/jeonse-crisis-2027-cta
+
+feat(research): 전세대란 2027 페이지 상단·하단 상담·출간 알림 CTA 추가`
+- Open issues: 6 (including collector-failure ticket #375 for K-Startup data collection, collector-failure ticket #369 for 월부 강의 데이터 수집, collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Remote Service Health Check | success | 2026-12-30 23:41 |
+| Update exchange rate data | success | 2026-12-30 23:39 |
+| Update airport congestion data | success | 2026-12-30 22:40 |
+| Update Gimpo airport congestion data | success | 2026-12-30 22:06 |
+| Verify published data freshness | success | 2026-12-30 20:26 |
+| Update Naver Cafe popular articles | success | 2026-12-30 19:52 |
+| Remote Service Health Check | success | 2026-12-30 17:42 |
+| Update airport congestion data | success | 2026-12-30 16:53 |
+
+**Health of update loops**: Healthy. All recent scheduled data-refresh and health-check workflows completed successfully. Related older collector-failure issues remain open. No failures or outages observed in the latest batch of runs.
+
+---
+
+## 2026-12-30
+
+**Repository status summary**
+
+- Last push: 2026-12-29 23:45 UTC (2026-12-30 08:45 KST) — `chore(exchange-rate): 환율·금리·물가·비트코인·DRAM·유가 데이터 자동 갱신`
+- Open issues: 6 (including collector-failure ticket #375 for K-Startup data collection, collector-failure ticket #369 for 월부 강의 데이터 수집, collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update exchange rate data | success | 2026-12-29 23:42 |
+| Remote Service Health Check | success | 2026-12-29 21:15 |
+| Verify published data freshness | success | 2026-12-29 20:57 |
+| Update Naver Cafe popular articles | success | 2026-12-29 20:26 |
+| Update expressway rest-area bid radar | success | 2026-12-29 19:54 |
+| Update airport congestion data | success | 2026-12-29 19:50 |
+| Update Gimpo airport congestion data | success | 2026-12-29 18:50 |
+| Remote Service Health Check | success | 2026-12-29 13:36 |
+
+**Health of update loops**: Healthy. All recent scheduled data-refresh and health-check workflows completed successfully. Related older collector-failure issues remain open. No failures or outages observed in the latest batch of runs.
+
+---
+
+## 2026-12-29
+
+**Repository status summary**
+
+- Last push: 2026-12-28 22:57 UTC (2026-12-29 07:57 KST) — `data: update Naver Cafe popular articles`
+- Open issues: 6 (including collector-failure ticket #375 for K-Startup data collection, collector-failure ticket #369 for 월부 강의 데이터 수집, collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Verify published data freshness | success | 2026-12-28 23:31 |
+| Update Naver Cafe popular articles | success | 2026-12-28 22:56 |
+| Remote Service Health Check | success | 2026-12-28 22:34 |
+| Update expressway rest-area bid radar | success | 2026-12-28 22:23 |
+| Update airport congestion data | success | 2026-12-28 20:38 |
+| Update Gimpo airport congestion data | success | 2026-12-28 19:03 |
+| Remote Service Health Check | success | 2026-12-28 11:42 |
+| Update airport congestion data | success | 2026-12-28 09:24 |
+
+**Health of update loops**: Healthy. All recent scheduled data-refresh and health-check workflows completed successfully. Related older collector-failure issues remain open. No failures or outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-28
 
 **Repository status summary**
