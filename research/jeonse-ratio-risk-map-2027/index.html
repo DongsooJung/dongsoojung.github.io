@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2027 전국 전세가율·보증사고 위험 지도: 서울 25개 자치구 43.9~62.7% | STARGATE RESEARCH</title>
+  <meta name="description" content="한국부동산원 R-ONE 2026년 11월 전세가율과 HUG 전세보증금반환보증 사고 자료를 지역·유형·시기별로 정리했습니다. 서울 아파트 전세가율은 52.6%이고 자치구 최고 강북구 62.7%와 최저 용산구 43.9%는 18.8%포인트 차이입니다.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stargateedu.co.kr/research/jeonse-ratio-risk-map-2027/">
+  <meta property="og:title" content="2027 전국 전세가율·보증사고 위험 지도: 서울 25개 자치구 43.9~62.7%">
+  <meta property="og:description" content="한국부동산원 R-ONE 2026년 11월 전세가율과 HUG 전세보증금반환보증 사고 자료를 지역·유형·시기별로 정리했습니다. 서울 아파트 전세가율 52.6%, 자치구 격차 18.8%포인트.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stargateedu.co.kr/research/jeonse-ratio-risk-map-2027/">
+  <meta property="og:site_name" content="STARGATE EDU">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2027 전국 전세가율·보증사고 위험 지도">
+  <meta name="twitter:description" content="서울 25개 자치구 아파트 전세가율 43.9~62.7%, HUG 전세보증 사고 시도별 최근 3개월 사고율과 연도별 추이.">
+  <meta property="og:image" content="https://stargateedu.co.kr/assets/og/research.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"2027 전국 전세가율·보증사고 위험 지도: 서울 25개 자치구 43.9~62.7%","description":"한국부동산원 R-ONE 2026년 11월 전세가율과 HUG 전세보증금반환보증 사고 자료를 지역·유형·시기별로 정리한 페이지. 서울 아파트 전세가율 52.6%, 자치구 최고와 최저 차이 18.8%포인트.","inLanguage":"ko","datePublished":"2026-12-31","dateModified":"2026-12-31","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/research/jeonse-ratio-risk-map-2027/"},"author":{"@type":"Person","name":"Dongsoo Jung"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
+  </script>
+  <style>
+    :root{--ink:#111;--muted:#666;--line:#e2e2e2;--track:#f0f0f0}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.68;word-break:keep-all;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-underline-offset:3px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .site-head{border-bottom:1px solid var(--line)}
+    .site-head .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;text-decoration:none;letter-spacing:.02em;font-size:15px}
+    .brand span{font-weight:400;color:var(--muted);margin-left:6px}
+    .topnav{display:flex;gap:18px;font-size:14px}
+    .topnav a{color:var(--muted);text-decoration:none}
+    .topnav a:hover{color:var(--ink)}
+    .hero{padding:52px 0 20px}
+    .kicker{font-size:13px;color:var(--muted)}
+    h1{font-size:clamp(27px,4.4vw,42px);line-height:1.24;letter-spacing:-.02em;margin:12px 0 16px;font-weight:700}
+    .lede{font-size:17px;max-width:800px;margin:0 0 10px;color:#222}
+    .meta{font-size:13px;color:var(--muted);margin-top:16px}
+    section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+    h2{font-size:clamp(21px,2.8vw,27px);line-height:1.35;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+    h3{font-size:18px;line-height:1.45;margin:26px 0 8px;font-weight:700}
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 16px}
+    .stat{background:#fff;padding:18px 18px 16px}
+    .stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .stat .value{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+    .stat .sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+    .bars{margin:16px 0 14px;max-width:900px}
+    .bar-row{display:grid;grid-template-columns:230px minmax(0,1fr) 112px;gap:12px;align-items:center;padding:5px 0;font-size:14px}
+    .bar-name{display:flex;align-items:baseline;gap:8px;min-width:0}
+    .bar-name .rank{display:inline-block;min-width:1.4em;color:var(--muted);font-variant-numeric:tabular-nums}
+    .bar-name strong{font-weight:600}
+    .bar-name .cat{font-size:12px;color:var(--muted);white-space:nowrap}
+    .bar-track{height:12px;background:var(--track)}
+    .bar-fill{height:100%;background:#222}
+    .bar-fill.b4{background:#111}
+    .bar-fill.b3{background:#444}
+    .bar-fill.b2{background:#888}
+    .bar-fill.b1{background:#c4c4c4}
+    .bar-val{text-align:right;color:#333;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+    .band{background:#fff;padding:14px 16px}
+    .band .mark{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:middle}
+    .band .mark.b4{background:#111} .band .mark.b3{background:#444} .band .mark.b2{background:#888} .band .mark.b1{background:#c4c4c4}
+    .band .name{font-size:13px;color:var(--muted)}
+    .band .count{font-size:24px;font-weight:700;margin:4px 0 2px}
+    .band .who{font-size:12px;color:var(--muted);line-height:1.55}
+    .table-wrap{overflow-x:auto;margin-top:16px}
+    table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+    table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.5}
+    table.data thead th{border-top:1px solid #111;border-bottom:1px solid #999;font-size:13px;font-weight:600;white-space:nowrap}
+    table.data tbody th{font-weight:600;white-space:nowrap}
+    table.data tbody tr:hover{background:#fafafa}
+    table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .table-caption{font-size:13px;color:var(--muted);margin:20px 0 6px}
+    .note{font-size:13px;color:var(--muted);line-height:1.65}
+    .plain-list{font-size:15px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .plain-list li{margin-bottom:6px}
+    .source-list{font-size:14px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .source-list li{margin-bottom:4px;overflow-wrap:anywhere}
+    .cta{margin:48px 0 8px;padding:26px 0 4px;border-top:1px solid var(--line)}
+    .cta h2{margin-bottom:8px}
+    .cta-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0 8px}
+    .cta-card{background:#fff;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px}
+    .cta-card .tag{margin:0;font-size:12px;color:var(--muted)}
+    .cta-card h3{margin:0;font-size:17px;line-height:1.42}
+    .cta-card p{margin:0;font-size:14px;line-height:1.65;color:#333}
+    .cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #111;text-decoration:none;font-size:14px;font-weight:600;margin-top:auto}
+    .cta-btn:hover{background:#111;color:#fff}
+    .cta-btn.primary{background:#111;color:#fff}
+    .cta-btn.primary:hover{background:#000}
+    .related{margin-top:24px}
+    .related h3{margin:0 0 6px;font-size:16px}
+    .related-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    .related-links li{border-bottom:1px solid var(--line)}
+    .related-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;text-decoration:none;font-size:14px}
+    .related-links a:hover{text-decoration:underline}
+    .related-links a span{color:var(--muted);font-size:13px}
+    footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+    footer a{color:var(--ink)}
+    @media (max-width:860px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .bands{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .cta-cards{grid-template-columns:1fr}
+      .related-links{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .topnav{display:none}
+      .hero{padding-top:36px}
+      section{padding-top:32px;margin-top:24px}
+      .bar-row{grid-template-columns:150px minmax(0,1fr) 92px;gap:8px;font-size:13px}
+      .bar-name .cat{display:none}
+    }
+    @media (max-width:480px){
+      .stats{grid-template-columns:1fr}
+      .wrap{padding:0 16px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">STARGATE EDU<span>RESEARCH</span></a>
+    <nav class="topnav" aria-label="상위 메뉴">
+      <a href="/research/">연구 대시보드</a>
+      <a href="/research/jeonse-crisis-2027/">전세대란 2027</a>
+      <a href="/strategy/">전략</a>
+      <a href="/inquiry/">1:1 문의</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <div class="kicker">전세가율·전세보증 사고 위험 지도 · 한국부동산원 R-ONE · HUG</div>
+      <h1>2027 전국 전세가율·보증사고 위험 지도</h1>
+      <p class="lede">2026년 11월 서울 아파트 전세가율은 52.6%다. 자치구별로는 강북구 62.7%에서 용산구 43.9%까지 18.8%포인트 차이가 난다. HUG 전세보증금반환보증 사고는 2024년 정점 뒤 줄었고, 2026년 8월 말 기준 최근 3개월 사고율은 0.9%다. 공개된 공식 수치만 지역·유형·시기별로 나눠 정리했다.</p>
+      <p class="meta">자료 한국부동산원 R-ONE 2026년 11월분, HUG 전세보증금반환보증 연도별 현황(2015~2025년·2026년 1~4월), HUG 지역별 전세금반환보증 사고현황 공개 파일(2026년 8월 31일 기준). 정리 2026년 12월 31일.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="label">서울 아파트 전세가율, 2026년 11월</div>
+        <div class="value">52.6%</div>
+        <div class="sub">전국 69.3% · 수도권 63.1% · 지방 75.2%</div>
+      </div>
+      <div class="stat">
+        <div class="label">서울 자치구 최고와 최저 차이</div>
+        <div class="value">18.8%p</div>
+        <div class="sub">강북구 62.7% · 용산구 43.9% (2026년 11월)</div>
+      </div>
+      <div class="stat">
+        <div class="label">HUG 전세보증 사고율, 최근 3개월</div>
+        <div class="value">0.9%</div>
+        <div class="sub">2026년 8월 31일 기준 · 전국 813건, 1,516억 7,781만 원</div>
+      </div>
+    </div>
+
+    <section id="type" aria-labelledby="type-title">
+      <h2 id="type-title">2026년 11월 전세가율: 주택 유형에 따라 13~34%포인트 차이</h2>
+      <p>한국부동산원 R-ONE이 표본조사로 내는 평균 전세가율이다. 2026년 11월 기준으로 아파트는 전국 69.3%, 서울 52.6%인데 연립다세대는 전국 68.0%, 서울 65.6%로 서울 안에서 아파트와 13.0%포인트 차이가 난다. 오피스텔은 전국 86.76%로 아파트보다 17.5%포인트 높다.</p>
+      <div class="bars" role="list" aria-label="2026년 11월 주택 유형별·지역별 전세가율">
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>오피스텔 전국</strong></div><div class="bar-track"><div class="bar-fill " style="width:86.8%"></div></div><div class="bar-val">86.76%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>오피스텔 서울</strong></div><div class="bar-track"><div class="bar-fill " style="width:85.0%"></div></div><div class="bar-val">85.02%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>아파트 지방</strong></div><div class="bar-track"><div class="bar-fill " style="width:75.2%"></div></div><div class="bar-val">75.20%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>아파트 전국</strong></div><div class="bar-track"><div class="bar-fill " style="width:69.3%"></div></div><div class="bar-val">69.30%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>연립다세대 전국</strong></div><div class="bar-track"><div class="bar-fill " style="width:68.0%"></div></div><div class="bar-val">68.00%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>연립다세대 서울</strong></div><div class="bar-track"><div class="bar-fill " style="width:65.6%"></div></div><div class="bar-val">65.60%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>아파트 수도권</strong></div><div class="bar-track"><div class="bar-fill " style="width:63.1%"></div></div><div class="bar-val">63.10%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>아파트 서울</strong></div><div class="bar-track"><div class="bar-fill " style="width:52.6%"></div></div><div class="bar-val">52.60%</div></div>
+      </div>
+      <p class="table-caption">표 1. 주택 유형별·지역별 전세가율, 2022년 12월·2025년 12월·2026년 11월 (단위 %)</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">유형과 지역</th><th class="num" scope="col">2022-12</th><th class="num" scope="col">2025-12</th><th class="num" scope="col">2026-11</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">아파트 전국</th><td class="num">68.2</td><td class="num">68.3</td><td class="num">69.3</td></tr>
+            <tr><th scope="row">아파트 수도권</th><td class="num">62.2</td><td class="num">62.2</td><td class="num">63.1</td></tr>
+            <tr><th scope="row">아파트 지방</th><td class="num">73.7</td><td class="num">74.0</td><td class="num">75.2</td></tr>
+            <tr><th scope="row">아파트 서울</th><td class="num">55.9</td><td class="num">52.5</td><td class="num">52.6</td></tr>
+            <tr><th scope="row">연립다세대 전국</th><td class="num">67.9</td><td class="num">68.2</td><td class="num">68.0</td></tr>
+            <tr><th scope="row">연립다세대 수도권</th><td class="num">69.0</td><td class="num">68.7</td><td class="num">68.3</td></tr>
+            <tr><th scope="row">연립다세대 지방</th><td class="num">65.0</td><td class="num">66.9</td><td class="num">67.4</td></tr>
+            <tr><th scope="row">연립다세대 서울</th><td class="num">70.1</td><td class="num">67.5</td><td class="num">65.6</td></tr>
+            <tr><th scope="row">오피스텔 전국</th><td class="num">84.89</td><td class="num">85.44</td><td class="num">86.76</td></tr>
+            <tr><th scope="row">오피스텔 수도권</th><td class="num">85.59</td><td class="num">85.71</td><td class="num">87.06</td></tr>
+            <tr><th scope="row">오피스텔 지방</th><td class="num">82.00</td><td class="num">84.38</td><td class="num">85.60</td></tr>
+            <tr><th scope="row">오피스텔 서울</th><td class="num">84.18</td><td class="num">84.32</td><td class="num">85.02</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">출처: 한국부동산원 R-ONE 통계표 A_2024_00072(아파트), A_2024_00107(연립다세대), T247423133502115(오피스텔). R-ONE 전세가율은 표본조사 기반 평균값이지 개별 단지나 개별 호의 비율이 아니다. 2026년 11월분 공표일은 2026년 12월 18일이다.</p>
+    </section>
+
+    <section id="seoul" aria-labelledby="seoul-title">
+      <h2 id="seoul-title">서울 25개 자치구 아파트 전세가율: 60% 이상 4곳, 50% 미만 7곳</h2>
+      <p>같은 2026년 11월 값으로 서울 25개 자치구 아파트 전세가율을 네 구간으로 나눴다. 60% 이상은 강북구, 중랑구, 금천구, 구로구 4곳이고 50% 미만은 마포구, 양천구, 서초구, 강남구, 성동구, 송파구, 용산구 7곳이다. 구간은 이 페이지가 보기 쉽도록 나눈 것이며 HUG 보증 가입 기준(2023년 5월부터 전세가율 90%)과는 다른 잣대다.</p>
+      <div class="bands" aria-label="자치구 전세가율 구간별 개수">
+        <div class="band"><div class="name"><span class="mark b4"></span>60% 이상</div><div class="count">4곳</div><div class="who">강북구 62.7 · 중랑구 62.0 · 금천구 60.2 · 구로구 60.0</div></div>
+        <div class="band"><div class="name"><span class="mark b3"></span>55~60%</div><div class="count">7곳</div><div class="who">종로구 · 은평구 · 성북구 · 관악구 · 중구 · 동대문구 · 도봉구</div></div>
+        <div class="band"><div class="name"><span class="mark b2"></span>50~55%</div><div class="count">7곳</div><div class="who">노원구 · 강동구 · 서대문구 · 강서구 · 광진구 · 동작구 · 영등포구</div></div>
+        <div class="band"><div class="name"><span class="mark b1"></span>50% 미만</div><div class="count">7곳</div><div class="who">마포구 · 양천구 · 서초구 · 강남구 · 성동구 · 송파구 · 용산구</div></div>
+      </div>
+      <div class="bars" role="list" aria-label="2026년 11월 서울 25개 자치구 아파트 전세가율">
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">1</span><strong>강북구</strong><span class="cat">60% 이상</span></div><div class="bar-track"><div class="bar-fill b4" style="width:100.0%"></div></div><div class="bar-val">62.7%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">2</span><strong>중랑구</strong><span class="cat">60% 이상</span></div><div class="bar-track"><div class="bar-fill b4" style="width:98.9%"></div></div><div class="bar-val">62.0%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">3</span><strong>금천구</strong><span class="cat">60% 이상</span></div><div class="bar-track"><div class="bar-fill b4" style="width:96.0%"></div></div><div class="bar-val">60.2%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">4</span><strong>구로구</strong><span class="cat">60% 이상</span></div><div class="bar-track"><div class="bar-fill b4" style="width:95.7%"></div></div><div class="bar-val">60.0%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">5</span><strong>종로구</strong><span class="cat">55~60%</span></div><div class="bar-track"><div class="bar-fill b3" style="width:94.7%"></div></div><div class="bar-val">59.4%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">6</span><strong>은평구</strong><span class="cat">55~60%</span></div><div class="bar-track"><div class="bar-fill b3" style="width:93.5%"></div></div><div class="bar-val">58.6%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">7</span><strong>성북구</strong><span class="cat">55~60%</span></div><div class="bar-track"><div class="bar-fill b3" style="width:92.7%"></div></div><div class="bar-val">58.1%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">8</span><strong>관악구</strong><span class="cat">55~60%</span></div><div class="bar-track"><div class="bar-fill b3" style="width:91.2%"></div></div><div class="bar-val">57.2%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">9</span><strong>중구</strong><span class="cat">55~60%</span></div><div class="bar-track"><div class="bar-fill b3" style="width:91.1%"></div></div><div class="bar-val">57.1%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">10</span><strong>동대문구</strong><span class="cat">55~60%</span></div><div class="bar-track"><div class="bar-fill b3" style="width:90.7%"></div></div><div class="bar-val">56.9%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">11</span><strong>도봉구</strong><span class="cat">55~60%</span></div><div class="bar-track"><div class="bar-fill b3" style="width:89.8%"></div></div><div class="bar-val">56.3%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">12</span><strong>노원구</strong><span class="cat">50~55%</span></div><div class="bar-track"><div class="bar-fill b2" style="width:87.6%"></div></div><div class="bar-val">54.9%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">13</span><strong>강동구</strong><span class="cat">50~55%</span></div><div class="bar-track"><div class="bar-fill b2" style="width:87.6%"></div></div><div class="bar-val">54.9%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">14</span><strong>서대문구</strong><span class="cat">50~55%</span></div><div class="bar-track"><div class="bar-fill b2" style="width:86.3%"></div></div><div class="bar-val">54.1%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">15</span><strong>강서구</strong><span class="cat">50~55%</span></div><div class="bar-track"><div class="bar-fill b2" style="width:86.0%"></div></div><div class="bar-val">53.9%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">16</span><strong>광진구</strong><span class="cat">50~55%</span></div><div class="bar-track"><div class="bar-fill b2" style="width:83.4%"></div></div><div class="bar-val">52.3%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">17</span><strong>동작구</strong><span class="cat">50~55%</span></div><div class="bar-track"><div class="bar-fill b2" style="width:82.5%"></div></div><div class="bar-val">51.7%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">18</span><strong>영등포구</strong><span class="cat">50~55%</span></div><div class="bar-track"><div class="bar-fill b2" style="width:79.9%"></div></div><div class="bar-val">50.1%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">19</span><strong>마포구</strong><span class="cat">50% 미만</span></div><div class="bar-track"><div class="bar-fill b1" style="width:78.3%"></div></div><div class="bar-val">49.1%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">20</span><strong>양천구</strong><span class="cat">50% 미만</span></div><div class="bar-track"><div class="bar-fill b1" style="width:76.1%"></div></div><div class="bar-val">47.7%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">21</span><strong>서초구</strong><span class="cat">50% 미만</span></div><div class="bar-track"><div class="bar-fill b1" style="width:75.8%"></div></div><div class="bar-val">47.5%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">22</span><strong>강남구</strong><span class="cat">50% 미만</span></div><div class="bar-track"><div class="bar-fill b1" style="width:72.6%"></div></div><div class="bar-val">45.5%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">23</span><strong>성동구</strong><span class="cat">50% 미만</span></div><div class="bar-track"><div class="bar-fill b1" style="width:72.2%"></div></div><div class="bar-val">45.3%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">24</span><strong>송파구</strong><span class="cat">50% 미만</span></div><div class="bar-track"><div class="bar-fill b1" style="width:70.7%"></div></div><div class="bar-val">44.3%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">25</span><strong>용산구</strong><span class="cat">50% 미만</span></div><div class="bar-track"><div class="bar-fill b1" style="width:70.0%"></div></div><div class="bar-val">43.9%</div></div>
+      </div>
+      <p class="table-caption">표 2. 서울 25개 자치구 아파트 전세가율, 2026년 2월과 11월 (단위 %)</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th class="num" scope="col">순위</th><th scope="col">자치구</th><th class="num" scope="col">2026-02</th><th class="num" scope="col">2026-11</th><th class="num" scope="col">2월 대비(%p)</th><th scope="col">구간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td>강북구</td><td class="num">62.8</td><td class="num">62.7</td><td class="num">-0.1</td><td>60% 이상</td></tr>
+            <tr><td class="num">2</td><td>중랑구</td><td class="num">63.4</td><td class="num">62.0</td><td class="num">-1.4</td><td>60% 이상</td></tr>
+            <tr><td class="num">3</td><td>금천구</td><td class="num">58.8</td><td class="num">60.2</td><td class="num">+1.4</td><td>60% 이상</td></tr>
+            <tr><td class="num">4</td><td>구로구</td><td class="num">61.2</td><td class="num">60.0</td><td class="num">-1.2</td><td>60% 이상</td></tr>
+            <tr><td class="num">5</td><td>종로구</td><td class="num">60.3</td><td class="num">59.4</td><td class="num">-0.9</td><td>55~60%</td></tr>
+            <tr><td class="num">6</td><td>은평구</td><td class="num">59.3</td><td class="num">58.6</td><td class="num">-0.7</td><td>55~60%</td></tr>
+            <tr><td class="num">7</td><td>성북구</td><td class="num">58.1</td><td class="num">58.1</td><td class="num">0.0</td><td>55~60%</td></tr>
+            <tr><td class="num">8</td><td>관악구</td><td class="num">58.2</td><td class="num">57.2</td><td class="num">-1.0</td><td>55~60%</td></tr>
+            <tr><td class="num">9</td><td>중구</td><td class="num">58.3</td><td class="num">57.1</td><td class="num">-1.2</td><td>55~60%</td></tr>
+            <tr><td class="num">10</td><td>동대문구</td><td class="num">57.9</td><td class="num">56.9</td><td class="num">-1.0</td><td>55~60%</td></tr>
+            <tr><td class="num">11</td><td>도봉구</td><td class="num">55.5</td><td class="num">56.3</td><td class="num">+0.8</td><td>55~60%</td></tr>
+            <tr><td class="num">12</td><td>노원구</td><td class="num">53.9</td><td class="num">54.9</td><td class="num">+1.0</td><td>50~55%</td></tr>
+            <tr><td class="num">13</td><td>강동구</td><td class="num">53.2</td><td class="num">54.9</td><td class="num">+1.7</td><td>50~55%</td></tr>
+            <tr><td class="num">14</td><td>서대문구</td><td class="num">56.0</td><td class="num">54.1</td><td class="num">-1.9</td><td>50~55%</td></tr>
+            <tr><td class="num">15</td><td>강서구</td><td class="num">55.7</td><td class="num">53.9</td><td class="num">-1.8</td><td>50~55%</td></tr>
+            <tr><td class="num">16</td><td>광진구</td><td class="num">51.6</td><td class="num">52.3</td><td class="num">+0.7</td><td>50~55%</td></tr>
+            <tr><td class="num">17</td><td>동작구</td><td class="num">51.1</td><td class="num">51.7</td><td class="num">+0.6</td><td>50~55%</td></tr>
+            <tr><td class="num">18</td><td>영등포구</td><td class="num">49.8</td><td class="num">50.1</td><td class="num">+0.3</td><td>50~55%</td></tr>
+            <tr><td class="num">19</td><td>마포구</td><td class="num">48.8</td><td class="num">49.1</td><td class="num">+0.3</td><td>50% 미만</td></tr>
+            <tr><td class="num">20</td><td>양천구</td><td class="num">47.6</td><td class="num">47.7</td><td class="num">+0.1</td><td>50% 미만</td></tr>
+            <tr><td class="num">21</td><td>서초구</td><td class="num">45.8</td><td class="num">47.5</td><td class="num">+1.7</td><td>50% 미만</td></tr>
+            <tr><td class="num">22</td><td>강남구</td><td class="num">42.6</td><td class="num">45.5</td><td class="num">+2.9</td><td>50% 미만</td></tr>
+            <tr><td class="num">23</td><td>성동구</td><td class="num">43.7</td><td class="num">45.3</td><td class="num">+1.6</td><td>50% 미만</td></tr>
+            <tr><td class="num">24</td><td>송파구</td><td class="num">40.7</td><td class="num">44.3</td><td class="num">+3.6</td><td>50% 미만</td></tr>
+            <tr><td class="num">25</td><td>용산구</td><td class="num">42.7</td><td class="num">43.9</td><td class="num">+1.2</td><td>50% 미만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">출처: 한국부동산원 R-ONE 통계표 A_2024_00072, 시군구 단위 평균. 2026년 2월과 11월을 비교하면 송파구 3.6%포인트, 강남구 2.9%포인트, 서초구 1.7%포인트, 강동구 1.7%포인트 올랐고 서대문구 1.9%포인트, 강서구 1.8%포인트, 중랑구 1.4%포인트 내렸다. 한 시점의 구간은 계약 위험을 뜻하지 않는다.</p>
+    </section>
+
+    <section id="regional" aria-labelledby="regional-title">
+      <h2 id="regional-title">시도별 HUG 전세보증 사고: 최근 3개월 사고율 0.9%, 제주·전남이 높다</h2>
+      <p>HUG가 공공데이터포털에 올린 지역별 전세금반환보증 사고현황 파일은 2026년 8월 31일 기준 최근 3개월의 시도·구별 사고 건수, 사고금액, 평균 사고율을 담는다. 전국은 813건, 1,516억 7,781만 원, 사고율 0.9%다. 시도별로는 제주 3.5%, 전남 2.3%, 경남 1.8%가 높고 서울 0.7%, 경기 0.8%가 낮다.</p>
+      <div class="bars" role="list" aria-label="2026년 8월 31일 기준 최근 3개월 시도별 HUG 전세보증 사고율">
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">1</span><strong>제주</strong><span class="cat">9건</span></div><div class="bar-track"><div class="bar-fill " style="width:100.0%"></div></div><div class="bar-val">3.5%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">2</span><strong>전남</strong><span class="cat">10건</span></div><div class="bar-track"><div class="bar-fill " style="width:65.7%"></div></div><div class="bar-val">2.3%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">3</span><strong>경남</strong><span class="cat">42건</span></div><div class="bar-track"><div class="bar-fill " style="width:51.4%"></div></div><div class="bar-val">1.8%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">4</span><strong>경북</strong><span class="cat">27건</span></div><div class="bar-track"><div class="bar-fill " style="width:45.7%"></div></div><div class="bar-val">1.6%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">5</span><strong>인천</strong><span class="cat">146건</span></div><div class="bar-track"><div class="bar-fill " style="width:42.9%"></div></div><div class="bar-val">1.5%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">6</span><strong>전북</strong><span class="cat">11건</span></div><div class="bar-track"><div class="bar-fill " style="width:37.1%"></div></div><div class="bar-val">1.3%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">7</span><strong>부산</strong><span class="cat">63건</span></div><div class="bar-track"><div class="bar-fill " style="width:34.3%"></div></div><div class="bar-val">1.2%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">8</span><strong>강원</strong><span class="cat">8건</span></div><div class="bar-track"><div class="bar-fill " style="width:28.6%"></div></div><div class="bar-val">1.0%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">9</span><strong>충남</strong><span class="cat">15건</span></div><div class="bar-track"><div class="bar-fill " style="width:28.6%"></div></div><div class="bar-val">1.0%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">10</span><strong>광주</strong><span class="cat">15건</span></div><div class="bar-track"><div class="bar-fill " style="width:25.7%"></div></div><div class="bar-val">0.9%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">11</span><strong>경기</strong><span class="cat">246건</span></div><div class="bar-track"><div class="bar-fill " style="width:22.9%"></div></div><div class="bar-val">0.8%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">12</span><strong>서울</strong><span class="cat">183건</span></div><div class="bar-track"><div class="bar-fill " style="width:20.0%"></div></div><div class="bar-val">0.7%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">13</span><strong>충북</strong><span class="cat">10건</span></div><div class="bar-track"><div class="bar-fill " style="width:17.1%"></div></div><div class="bar-val">0.6%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">14</span><strong>대구</strong><span class="cat">15건</span></div><div class="bar-track"><div class="bar-fill " style="width:14.3%"></div></div><div class="bar-val">0.5%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">15</span><strong>대전</strong><span class="cat">7건</span></div><div class="bar-track"><div class="bar-fill " style="width:11.4%"></div></div><div class="bar-val">0.4%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">16</span><strong>울산</strong><span class="cat">3건</span></div><div class="bar-track"><div class="bar-fill " style="width:11.4%"></div></div><div class="bar-val">0.4%</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank">17</span><strong>세종</strong><span class="cat">3건</span></div><div class="bar-track"><div class="bar-fill " style="width:11.4%"></div></div><div class="bar-val">0.4%</div></div>
+      </div>
+      <p class="table-caption">표 3. 시도별 HUG 전세보증금반환보증 최근 3개월 사고, 2026년 8월 31일 기준 (사고율 내림차순)</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th class="num" scope="col">순위</th><th scope="col">지역</th><th class="num" scope="col">사고 건수</th><th class="num" scope="col">사고금액</th><th class="num" scope="col">사고율(%)</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td>제주</td><td class="num">9</td><td class="num">19억 3,800만</td><td class="num">3.5</td><td></td></tr>
+            <tr><td class="num">2</td><td>전남</td><td class="num">10</td><td class="num">16억 2,990만</td><td class="num">2.3</td><td></td></tr>
+            <tr><td class="num">3</td><td>경남</td><td class="num">42</td><td class="num">72억 9,825만</td><td class="num">1.8</td><td></td></tr>
+            <tr><td class="num">4</td><td>경북</td><td class="num">27</td><td class="num">34억 2,750만</td><td class="num">1.6</td><td></td></tr>
+            <tr><td class="num">5</td><td>인천</td><td class="num">146</td><td class="num">245억 9,714만</td><td class="num">1.5</td><td></td></tr>
+            <tr><td class="num">6</td><td>전북</td><td class="num">11</td><td class="num">19억 6,480만</td><td class="num">1.3</td><td></td></tr>
+            <tr><td class="num">7</td><td>부산</td><td class="num">63</td><td class="num">99억 3,365만</td><td class="num">1.2</td><td></td></tr>
+            <tr><td class="num">8</td><td>강원</td><td class="num">8</td><td class="num">14억 2,250만</td><td class="num">1.0</td><td></td></tr>
+            <tr><td class="num">9</td><td>충남</td><td class="num">15</td><td class="num">23억 7,600만</td><td class="num">1.0</td><td></td></tr>
+            <tr><td class="num">10</td><td>광주</td><td class="num">15</td><td class="num">19억 2,971만</td><td class="num">0.9</td><td></td></tr>
+            <tr><td class="num">11</td><td>경기</td><td class="num">246</td><td class="num">497억 5,550만</td><td class="num">0.8</td><td></td></tr>
+            <tr><td class="num">12</td><td>서울</td><td class="num">183</td><td class="num">402억 3,685만</td><td class="num">0.7</td><td></td></tr>
+            <tr><td class="num">13</td><td>충북</td><td class="num">10</td><td class="num">12억 3,200만</td><td class="num">0.6</td><td></td></tr>
+            <tr><td class="num">14</td><td>대구</td><td class="num">15</td><td class="num">17억 7,700만</td><td class="num">0.5</td><td></td></tr>
+            <tr><td class="num">15</td><td>대전</td><td class="num">7</td><td class="num">10억 1,250만</td><td class="num">0.4</td><td></td></tr>
+            <tr><td class="num">16</td><td>울산</td><td class="num">3</td><td class="num">6억 4,450만</td><td class="num">0.4</td><td>5건 미만</td></tr>
+            <tr><td class="num">17</td><td>세종</td><td class="num">3</td><td class="num">5억 200만</td><td class="num">0.4</td><td>5건 미만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">출처: HUG 주택도시보증공사 「주택도시보증공사_지역별 전세금반환보증 사고현황_20260831」(공공데이터포털 파일데이터, 2026년 9월 29일 등록·12월 17일 수정). 이 파일의 시도별 값을 요약한 공개 페이지에서 옮겼고 원본 XLSX 파일은 직접 내려받아 대조하지 않았다. 17개 시도 사고 건수를 모두 더하면 813건으로 전국 값과 맞는다. 사고 건수가 5건 미만인 지역(울산, 세종)은 1~2건의 변화로 사고율이 크게 움직이므로 사고율 순위로 읽지 않는다.</p>
+    </section>
+
+    <section id="annual" aria-labelledby="annual-title">
+      <h2 id="annual-title">HUG 전세보증 사고는 2024년 정점 뒤 2025년에 72.3% 줄었다</h2>
+      <p>HUG 전세보증금반환보증 사고액은 2021년 5,790억 원에서 2024년 4조 4,896억 원까지 늘었다가 2025년 1조 2,446억 원으로 72.3% 줄었다. 사고 건수는 같은 기간 2,799건에서 20,941건, 다시 6,677건으로 움직였다. 2026년 1~4월 사고액은 2,693억 원(1,450건)으로 2025년 같은 기간 5,743억 원보다 53.1% 적다.</p>
+      <div class="bars" role="list" aria-label="HUG 전세보증 사고액 연도별 추이">
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>2020</strong><span class="cat">사고 2,408건</span></div><div class="bar-track"><div class="bar-fill " style="width:10.4%"></div></div><div class="bar-val">4,682억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>2021</strong><span class="cat">사고 2,799건</span></div><div class="bar-track"><div class="bar-fill " style="width:12.9%"></div></div><div class="bar-val">5,790억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>2022</strong><span class="cat">사고 5,443건</span></div><div class="bar-track"><div class="bar-fill " style="width:26.1%"></div></div><div class="bar-val">11,726억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>2023</strong><span class="cat">사고 19,350건</span></div><div class="bar-track"><div class="bar-fill " style="width:96.5%"></div></div><div class="bar-val">43,347억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>2024</strong><span class="cat">사고 20,941건</span></div><div class="bar-track"><div class="bar-fill " style="width:100.0%"></div></div><div class="bar-val">44,896억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>2025</strong><span class="cat">사고 6,677건</span></div><div class="bar-track"><div class="bar-fill " style="width:27.7%"></div></div><div class="bar-val">12,446억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>2026 1~4월</strong><span class="cat">사고 1,450건</span></div><div class="bar-track"><div class="bar-fill " style="width:6.0%"></div></div><div class="bar-val">2,693억 원</div></div>
+      </div>
+      <p class="table-caption">표 4. HUG 전세보증금반환보증 사고와 대위변제, 연도별 (금액 단위: 억 원)</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">연도</th><th class="num" scope="col">사고 건수</th><th class="num" scope="col">사고액</th><th class="num" scope="col">대위변제 건수</th><th class="num" scope="col">대위변제액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2015</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+            <tr><td>2016</td><td class="num">27</td><td class="num">34</td><td class="num">23</td><td class="num">26</td></tr>
+            <tr><td>2017</td><td class="num">33</td><td class="num">74</td><td class="num">15</td><td class="num">34</td></tr>
+            <tr><td>2018</td><td class="num">372</td><td class="num">792</td><td class="num">285</td><td class="num">583</td></tr>
+            <tr><td>2019</td><td class="num">1,630</td><td class="num">3,442</td><td class="num">1,364</td><td class="num">2,837</td></tr>
+            <tr><td>2020</td><td class="num">2,408</td><td class="num">4,682</td><td class="num">2,266</td><td class="num">4,415</td></tr>
+            <tr><td>2021</td><td class="num">2,799</td><td class="num">5,790</td><td class="num">2,476</td><td class="num">5,041</td></tr>
+            <tr><td>2022</td><td class="num">5,443</td><td class="num">11,726</td><td class="num">4,296</td><td class="num">9,241</td></tr>
+            <tr><td>2023</td><td class="num">19,350</td><td class="num">43,347</td><td class="num">16,040</td><td class="num">35,544</td></tr>
+            <tr><td>2024</td><td class="num">20,941</td><td class="num">44,896</td><td class="num">18,553</td><td class="num">39,948</td></tr>
+            <tr><td>2025</td><td class="num">6,677</td><td class="num">12,446</td><td class="num">9,124</td><td class="num">17,935</td></tr>
+            <tr><td>2026 1~4월</td><td class="num">1,450</td><td class="num">2,693</td><td class="num">1,661</td><td class="num">3,061</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">출처: HUG 주택도시보증공사. 2015~2025년은 국회 제출자료와 보도 인용, 2026년 1~4월은 연합뉴스 2026년 5월 24일 보도(HUG 발표) 기준이다. 사고액은 임대인이 돌려주지 않은 보증금이고 대위변제액은 HUG가 세입자에게 실제로 지급한 금액이라 두 값은 다르다. 사고율은 2021년 1.9%, 2022년 3.2%, 2023년 8.1%, 2024년 7.4%였고 2025년 8월 말 기준 2.2%다. 2025년 연간 사고율은 확인하지 못했다. 2026년 1~4월은 채권 회수액 4,701억 원이 대위변제액 3,061억 원을 넘어 회수율 156%를 기록했다.</p>
+    </section>
+
+    <section id="cumulative" aria-labelledby="cumulative-title">
+      <h2 id="cumulative-title">2020~2024년 누적 사고: 수도권 85.7%, 다세대·오피스텔 69.7%</h2>
+      <p>2020년부터 2024년까지 누적 사고는 전국 50,941건, 11조 441억 원이다. 경기·서울·인천 수도권 세 지역이 건수의 85.7%, 금액의 88.1%를 차지한다. 공개된 세 주택 유형 가운데 다세대와 오피스텔을 합하면 건수의 69.7%, 금액의 66.8%다.</p>
+      <div class="bars" role="list" aria-label="2020~2024년 누적 HUG 전세보증 사고액, 지역과 유형별">
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>경기</strong><span class="cat">15,523건</span></div><div class="bar-track"><div class="bar-fill " style="width:100.0%"></div></div><div class="bar-val">36,628억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>서울</strong><span class="cat">13,511건</span></div><div class="bar-track"><div class="bar-fill " style="width:92.4%"></div></div><div class="bar-val">33,854억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>인천</strong><span class="cat">14,638건</span></div><div class="bar-track"><div class="bar-fill " style="width:73.2%"></div></div><div class="bar-val">26,824억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>다세대</strong><span class="cat">24,870건</span></div><div class="bar-track"><div class="bar-fill " style="width:100.0%"></div></div><div class="bar-val">51,960억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>아파트</strong><span class="cat">13,251건</span></div><div class="bar-track"><div class="bar-fill " style="width:62.9%"></div></div><div class="bar-val">32,685억 원</div></div>
+        <div class="bar-row" role="listitem"><div class="bar-name"><span class="rank"></span><strong>오피스텔</strong><span class="cat">10,648건</span></div><div class="bar-track"><div class="bar-fill " style="width:42.0%"></div></div><div class="bar-val">21,802억 원</div></div>
+      </div>
+      <p class="table-caption">표 5. HUG 전세보증금반환보증 사고, 2020~2024년 누적 (금액 단위: 억 원)</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">구분</th><th class="num" scope="col">사고 건수</th><th class="num" scope="col">사고액</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">전국</th><td class="num">50,941</td><td class="num">110,441</td></tr>
+            <tr><th scope="row">경기</th><td class="num">15,523</td><td class="num">36,628</td></tr>
+            <tr><th scope="row">서울</th><td class="num">13,511</td><td class="num">33,854</td></tr>
+            <tr><th scope="row">인천</th><td class="num">14,638</td><td class="num">26,824</td></tr>
+            <tr><th scope="row">아파트</th><td class="num">13,251</td><td class="num">32,685</td></tr>
+            <tr><th scope="row">다세대</th><td class="num">24,870</td><td class="num">51,960</td></tr>
+            <tr><th scope="row">오피스텔</th><td class="num">10,648</td><td class="num">21,802</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">출처: HUG 제출자료를 인용한 보도(2025년 10월). 아파트·다세대·오피스텔 세 유형의 합계는 전국 값에 미치지 않는다. 자료에 따로 표시되지 않은 주택 유형이 있어 비중은 공개된 세 유형만으로 계산한 값이다. 이 표에는 시도별·유형별 세부 값만 있고 2025년 이후 지역별 누적 사고는 공개된 공식 집계를 확인하지 못했다.</p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">자료 기준과 확인하지 못한 것</h2>
+      <ul class="plain-list">
+        <li>전세가율은 한국부동산원 R-ONE 2026년 11월 값이다. 표본조사 기반 평균이라 개별 단지·개별 호의 전세가율과 다르다.</li>
+        <li>서울 25개 자치구 구간(60% 이상, 55~60%, 50~55%, 50% 미만)은 이 페이지가 읽기 쉽도록 나눈 것이고 공식 위험 등급이 아니다.</li>
+        <li>시도별 HUG 사고 수치는 2026년 8월 31일 기준 최근 3개월이다. 한 시점의 3개월 값이라 연간 추세로 이어 보지 않는다.</li>
+        <li>시도별 표는 공공데이터포털에 공개된 HUG 파일의 요약 페이지에서 옮겼다. 원본 파일을 직접 대조하지 않았으므로 수치 검증 상태는 '검토 필요'다.</li>
+        <li>확인하지 못한 항목: 2026년 연간 HUG 사고율, 2025년 이후 시도별·구별 누적 사고액, 9월 이후 지역별 3개월 사고현황(차기 등록 예정일은 2027년 9월 29일), 국토교통부 주택통계에서 지역별 전세가율을 따로 공표하는 항목은 확인하지 못했다.</li>
+        <li>이 페이지는 공개 자료 정리이며 법률·투자·세무 자문이 아니다. 계약 전에는 등기부등본, 선순위 권리, 시세를 직접 확인한다.</li>
+      </ul>
+      <h3>출처</h3>
+      <ul class="source-list">
+        <li><a href="https://www.reb.or.kr/r-one/portal/stat/easyStatPage/T241163133546529.do" target="_blank" rel="noopener noreferrer">한국부동산원 R-ONE, 아파트 전세가율(통계표 A_2024_00072)·연립다세대(A_2024_00107)·오피스텔(T247423133502115), 2026년 11월</a></li>
+        <li><a href="https://www.data.go.kr/data/15134221/fileData.do" target="_blank" rel="noopener noreferrer">공공데이터포털, 주택도시보증공사_지역별 전세금반환보증 사고현황_20260831 (2026-09-29 등록)</a></li>
+        <li><a href="https://www.yna.co.kr/view/AKR20260523049900003" target="_blank" rel="noopener noreferrer">연합뉴스, 「HUG 올해 보증사고 채권회수액, 대위변제 앞질러…'골든크로스'」 (2026-05-24)</a></li>
+        <li><a href="/research/jeonse-crisis-2027/" target="_blank" rel="noopener noreferrer">STARGATE RESEARCH, 전세대란 2027: 전세시장 공공데이터 1,410행 (원표 대조·요약 CSV)</a></li>
+      </ul>
+    </section>
+
+    <section class="cta" id="inquiry" aria-label="전세대란 종합 가이드 출간 알림과 상담">
+      <h2>2027 계약 전 확인 항목과 출간 알림</h2>
+      <p>지역별 전세가율과 보증 사고 위험, 계약 전 확인 항목은 1:1 상담에서 안내한다. 『전세대란 종합 가이드』(A5 전자책, 정가 12,000원)는 2027년 1월 15일 출간 예정이다.</p>
+      <div class="cta-cards">
+        <article class="cta-card">
+          <p class="tag">출간 알림</p>
+          <h3>『전세대란 종합 가이드』</h3>
+          <p>2027년 1월 15일 출간 예정. 출간되면 알림과 사전 문의를 받는다.</p>
+          <a class="cta-btn primary" href="/consult/?topic=jeonse-book&amp;utm_source=jeonse-ratio-risk-map-2027&amp;utm_medium=cta&amp;utm_campaign=book_alert" data-conversion-step="research_to_consult" data-conversion-topic="jeonse-book">출간 알림 받기</a>
+        </article>
+        <article class="cta-card">
+          <p class="tag">1:1 상담</p>
+          <h3>계약 전 확인 상담</h3>
+          <p>보증금과 선순위 채권, 시세를 두고 확인할 항목을 함께 정리한다.</p>
+          <a class="cta-btn" href="/consult/?topic=research&amp;utm_source=jeonse-ratio-risk-map-2027&amp;utm_medium=cta" data-conversion-step="research_to_consult" data-conversion-topic="research">1:1 상담 신청</a>
+        </article>
+        <article class="cta-card">
+          <p class="tag">전체 데이터</p>
+          <h3>전세대란 2027 공공데이터 1,410행</h3>
+          <p>국토부·한국부동산원·HUG 자료와 30초 위험도 계산기를 함께 본다.</p>
+          <a class="cta-btn" href="/research/jeonse-crisis-2027/" data-conversion-step="jeonse_map_to_crisis">전세대란 2027 보기</a>
+        </article>
+      </div>
+      <div class="related">
+        <h3>이어서 볼 리서치</h3>
+        <ul class="related-links">
+          <li><a href="/research/jeonse-crisis-2027/">전세대란 2027: 전세시장 공공데이터 1,410행 <span>→</span></a></li>
+          <li><a href="/research/">연구 대시보드 전체 보기 <span>→</span></a></li>
+          <li><a href="/research/ai-voucher-public-bid-2027/">2027 AI·SW 바우처·공공입찰 시장 규모 분석 <span>→</span></a></li>
+          <li><a href="/strategy/public-procurement-roadmap-2027/">공공조달 실행 로드맵 <span>→</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 주식회사 별의문, Stargate Corporation. 자료 정리 2026년 12월 31일. <a href="/research/">연구 대시보드로 돌아가기</a>
+  </div>
+</footer>
+<script src="/assets/conversion-track.js" defer></script>
+<script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
+<script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
+</body>
+</html>
