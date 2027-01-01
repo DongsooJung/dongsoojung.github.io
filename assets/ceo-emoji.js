@@ -23,7 +23,7 @@
     row.className = 'sg-options';
     const status = document.createElement('p');
     status.setAttribute('role','status');
-    const hint = '이름 없이 한 번에 보내요. 대표님 수신함에 3시간마다 모여요.';
+    const hint = '이름 없이 한 번에 보내요.';
     status.textContent = hint;
     let busy = false;
     function pause(ms) {
