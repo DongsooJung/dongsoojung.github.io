@@ -8291,6 +8291,51 @@
       "primary": "research",
       "classification": "연구·AI",
       "sourceHint": "기준일 2026-12-31 · 과기정통부 · 조달청"
+    },
+    {
+      "source": {
+        "label": "DongsooJung/ds-auto-cowork-system PR #9 (hwp-docx-bridge v1.0)와 저장소 SKILL.md·README.md·시험 재실행 기록",
+        "url": "https://github.com/DongsooJung/ds-auto-cowork-system/pull/9",
+        "verification": "verified"
+      },
+      "dataAsOf": "2027-01-01",
+      "dataPeriod": "2027-01-01 hwp-docx-bridge v1.0 머지·시험 재실행, 2026-12-31 송구영신예배 자동 자막 정리 사례",
+      "snapshotUpdatedAt": "2027-01-01",
+      "collectedAt": null,
+      "checkedAt": "2027-01-01T09:35:00Z",
+      "reviewStatus": "verified",
+      "freshness": "github_pr9_merged_and_local_rerun_2027_01_01",
+      "evidence": [
+        {
+          "kind": "published-snapshot",
+          "url": "https://stargateedu.co.kr/research/youtube-hwp-automation/",
+          "checkedAt": "2027-01-01T09:35:00Z",
+          "scope": "2027-01-01 게시 HTML. 5단계 파이프라인·실측 지표·형식 비교표·적용 사례·저장소 정보를 PR #9와 저장소 문서, 시험 재실행 값에 대조함."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://github.com/DongsooJung/ds-auto-cowork-system/pull/9",
+          "checkedAt": "2027-01-01T09:35:00Z",
+          "scope": "PR #9 MERGED(2027-01-01T05:26:49Z, merge commit ea01037b6b477ea8e0c155ed6a7d61bb9825622a), 파일 7개 +2,201/-0, .claude/skills/hwp-docx-bridge/ 경로 확인."
+        },
+        {
+          "kind": "audit-record",
+          "url": "https://github.com/DongsooJung/ds-auto-cowork-system",
+          "checkedAt": "2027-01-01T09:35:00Z",
+          "scope": "저장소 main 클론에서 pytest 11 passed 재실행, fidelity_check similarity 0.9859·missingCount 0·tableCountMatch true 확인."
+        }
+      ],
+      "issues": [
+        "유사도 0.9859·숫자·날짜 누락 0건은 중립 더미 샘플 기준이며 실제 문서에서는 값이 달라질 수 있습니다.",
+        "261231 사례의 정리본 9쪽·설교 색인 41편 갱신은 우주인1 비서 보고 기준이고 쪽수는 직접 세지 않았습니다.",
+        "한글 조판·교차검증 파이프라인은 자동화 도구이며 최종 검수·발행 판단은 사람이 합니다."
+      ],
+      "key": "/research/youtube-hwp-automation/",
+      "url": "/research/youtube-hwp-automation/",
+      "title": "YouTube 링크 → 한글 문서 자동 발행 파이프라인",
+      "primary": "research",
+      "classification": "연구·AI",
+      "sourceHint": "pytest 11 passed · 왕복 유사도 0.9859 · 누락 0건"
     }
   ]
 }
