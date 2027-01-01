@@ -1,0 +1,13 @@
+#sg-cheer {grid-column:1/-1;min-width:0;padding-top:17px;color:var(--ink,#111);text-align:left}
+#sg-cheer[hidden] {display:none}
+#sg-cheer h3 {font:700 17px/1.45 var(--sans,system-ui);margin:0 0 11px;letter-spacing:-.035em}
+#sg-cheer .sg-options {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#sg-cheer button {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:64px;padding:8px 0;border:1px solid var(--hair,#ccc);border-radius:5px;background:white;color:#222;font:600 clamp(10px,2.8vw,12px)/1.4 var(--sans,system-ui);letter-spacing:-.055em;cursor:pointer;touch-action:manipulation;overflow:visible}
+#sg-cheer button span {display:block;font:normal 23px/28px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#sg-cheer button .sg-fly {position:absolute;top:8px;pointer-events:none;z-index:2}
+#sg-cheer button:focus-visible {outline:2px solid #111;outline-offset:2px}
+#sg-cheer button:not([aria-disabled]):is(:hover,:focus-visible) {background:#fff7d6;border-color:#222}
+#sg-cheer button[aria-disabled] {cursor:default;background:#f7f7f7;color:#555}
+#sg-cheer p {margin:10px 0 0;color:var(--muted,#555);font:400 12px/1.6 var(--sans,system-ui);letter-spacing:-.025em;min-height:3.2em;word-break:keep-all}
+@container (max-width:250px) {#sg-cheer .sg-options {grid-template-columns:repeat(3,minmax(0,1fr))}}
+#sg-cheer {container-type:inline-size}
