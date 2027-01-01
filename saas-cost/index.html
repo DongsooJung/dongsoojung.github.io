@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SaaS 구독비, 갱신 일정, 대체 솔루션과 절감 시나리오를 관리하는 스타게이트 도구">
+<title>SaaS 비용 절감 시스템 | Stargate</title>
+<style>
+:root{color-scheme:light;--ink:#17253a;--muted:#5e6e82;--line:#dce4e9;--navy:#10263a;--teal:#007568;--paper:#f4f7f6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif}a{color:inherit}header{background:var(--navy);color:white;padding:18px max(20px,calc((100% - 1240px)/2))}header a{text-decoration:none;font-weight:750}header small{display:block;color:#b6d6db;letter-spacing:.12em}
+main{max-width:1240px;margin:auto;padding:34px 20px 64px}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:24px}h1{font-size:clamp(30px,4vw,45px);line-height:1.15;letter-spacing:-.055em;margin:8px 0 12px}h2{font-size:20px;margin:0 0 14px;letter-spacing:-.025em}p{margin:0 0 10px;color:var(--muted)}.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.14em;font-size:12px}.privacy{font-size:13px;max-width:660px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+button,input,select{font:inherit}button{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:650}button:hover{border-color:var(--teal)}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.danger{color:#a7292c}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6bbab3;outline-offset:2px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.card,.panel{border:1px solid var(--line);background:white;border-radius:12px;padding:19px;box-shadow:0 2px 8px #10263a08}.card span{color:var(--muted);font-size:13px}.card b{display:block;font-size:clamp(23px,2.5vw,31px);line-height:1.3;letter-spacing:-.04em;margin:7px 0}.card em{font-style:normal;color:var(--muted);font-size:12px}.card.accent{background:#e8f5ef;border-color:#b8e0d1}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin:16px 0}.panel{min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:flex;flex-direction:column;font-size:13px;gap:4px;font-weight:650}input,select{width:100%;padding:9px;border:1px solid #cbd6df;border-radius:6px;background:white;color:var(--ink)}.span{grid-column:1/-1}.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.bar-row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin:12px 0}.bar-label{font-size:13px;font-weight:650;overflow-wrap:anywhere}.track{background:#e8eeee;border-radius:5px;min-height:25px;overflow:hidden;position:relative}.fill{height:25px;background:#168778;border-radius:5px}.track output{position:absolute;inset:2px 8px;text-align:right;font-size:13px;font-weight:750;color:#122a39;text-shadow:0 0 5px white,0 0 5px white}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:1000px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);white-space:nowrap}td{font-size:13px}td strong{display:block;font-size:14px}td small{color:var(--muted);display:block}td button{padding:5px 8px;font-size:12px}.positive{color:var(--teal);font-weight:750}.badge{border-radius:20px;background:#edf2f3;padding:3px 8px;display:inline-block;white-space:nowrap}.warn{color:#944a12;background:#fff2d9}.section-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}.section-head h2{margin:0}.filter{max-width:240px}.empty{padding:22px;text-align:center;color:var(--muted)}.list{padding-left:20px;margin:0}.list li{margin:8px 0}.note{font-size:12px;color:var(--muted)}#notice{min-height:24px;color:var(--teal);font-weight:650}footer{margin-top:20px;font-size:12px;color:var(--muted)}@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.panel,.card{padding:15px}}@media(max-width:400px){.fields{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card b{font-size:20px}.bar-row{grid-template-columns:80px 1fr}}
+</style>
+</head>
+<body>
+<header><a href="/">STARGATE PORTAL</a><small>BUSINESS OPERATIONS</small></header>
+<main>
+<div class="intro"><div><div class="eyebrow">COST MANAGEMENT</div><h1>SaaS 비용 절감 시스템</h1><p>구독을 파악하고, 대체 비용을 비교하고, 갱신 전에 실행하세요.</p><p class="privacy">데이터는 현재 브라우저의 로컬 저장소에만 보관됩니다. 공용 기기에서는 입력을 피하고, 백업 파일은 직접 관리하세요. 실제 결제·해지는 각 서비스에서 진행하세요.</p></div><div class="toolbar"><button id="demo">예시 추가</button><button id="export">JSON 백업</button><button id="import">백업 복원</button><input type="file" accept=".json,application/json" id="file" hidden></div></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="cards" aria-label="비용 요약">
+<div class="card"><span>현재 월 환산비</span><b id="current">₩0</b><em>연간 구독은 12개월로 환산</em></div>
+<div class="card"><span>전환 후 월 예상비</span><b id="target">₩0</b><em>등록한 대체안 반영</em></div>
+<div class="card accent"><span>연간 예상 순절감</span><b id="annual">₩0</b><em id="rate">전환비 포함</em></div>
+<div class="card"><span>30일 이내 갱신</span><b id="renew">0건</b><em id="count">서비스 0개</em></div>
+</section>
+<div class="grid">
+<section class="panel"><h2 id="formTitle">구독 등록</h2><form id="form"><div class="fields">
+<label>서비스명<input name="name" maxlength="80" required placeholder="예: 협업 도구"></label>
+<label>업무 분류<select name="category"><option>AI·API</option><option>협업·문서</option><option>개발·인프라</option><option>마케팅·디자인</option><option>교육·운영</option><option>기타</option></select></label>
+<label>청구 금액 (원)<input name="amount" type="number" min="0" max="100000000000" step="1" required placeholder="0"></label>
+<label>청구 주기<select name="cycle"><option value="monthly">매월</option><option value="yearly">매년</option></select></label>
+<label>사용 좌석 / 구매 좌석<input name="seats" maxlength="30" placeholder="예: 3 / 10"></label>
+<label>다음 갱신일<input name="renewal" type="date"></label>
+<label>조치<select name="action"><option value="keep">유지</option><option value="downgrade">다운그레이드</option><option value="replace">대체·자체 구축</option><option value="cancel">해지</option></select></label>
+<label>대체 후 월 비용 (원)<input name="replacement" type="number" min="0" max="100000000000" step="1" value="0"></label>
+<label>일회성 전환 비용 (원)<input name="migration" type="number" min="0" max="100000000000" step="1" value="0"></label>
+<label>검토 상태<select name="status"><option>미검토</option><option>검토 중</option><option>전환 예정</option><option>전환 완료</option></select></label>
+<label class="span">대체 방식 및 검증 메모<input name="alternative" maxlength="180" placeholder="예: 기존 기능·보안·데이터 이전·운영 시간 확인"></label>
+</div><p class="note">청구 금액은 서비스 전체의 원화 환산액을 입력하세요. 대체 비용에는 호스팅·API·유지보수비를 포함하세요. 유지 또는 해지는 대체 비용이 자동 반영됩니다.</p><div class="actions"><button class="primary" type="submit">저장</button><button type="button" id="reset">입력 초기화</button></div></form></section>
+<section class="panel"><h2>비용 분석</h2><div id="bars"></div><h2 style="margin-top:24px">우선 검토 대상</h2><ul class="list" id="priority"></ul><h2 style="margin-top:24px">전환 검증 체크리스트</h2><ol class="list"><li>실제 청구액, 사용 좌석과 업무 의존성 확인</li><li>기능·데이터 이동성·보안·서비스 가용성 검증</li><li>호스팅, API, 유지보수와 이전 비용을 포함해 총비용 비교</li><li>병행 시험 후 백업, 복구 계획, 갱신·해지 기한 확인</li></ol></section>
+</div>
+<section class="panel"><div class="section-head"><h2>구독 현황 및 절감 계획</h2><input class="filter" id="search" type="search" aria-label="구독 검색" placeholder="서비스·분류·조치 검색"></div><div class="scroll"><table><thead><tr><th>서비스 / 분류</th><th>현재 월 비용</th><th>대체 월 비용</th><th>연간 순절감</th><th>회수기간</th><th>갱신일</th><th>조치 / 상태</th><th>관리</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">연간 순절감 = (현재 월 환산비 − 대체 월비) × 12 − 일회성 전환비. 갱신 이후 전환을 가정한 12개월 시나리오이며 계약 잔액·세금·환율·실제 해지일은 별도 확인이 필요합니다. 예시 자료가 포함된 경우 합계에 포함됩니다.</p></section>
+<footer>STARGATE · SaaS Cost Management</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const form=$("form"), storageKey="stargate.saas-cost.v1", actions={keep:"유지",downgrade:"다운그레이드",replace:"대체·자체 구축",cancel:"해지"};
+const categories=["AI·API","협업·문서","개발·인프라","마케팅·디자인","교육·운영","기타"],statuses=["미검토","검토 중","전환 예정","전환 완료"];
+let items=[],editing=null;
+const money=n=>new Intl.NumberFormat("ko-KR",{style:"currency",currency:"KRW",maximumFractionDigits:0}).format(n);
+const monthly=x=>x.amount/(x.cycle==="yearly"?12:1);
+const target=x=>x.action==="keep"?monthly(x):x.action==="cancel"?0:x.replacement;
+const savings=x=>(monthly(x)-target(x))*12-(x.action==="keep"?0:x.migration);
+const days=x=>{if(!x.renewal)return Infinity;const now=new Date();return Math.round((Date.parse(x.renewal+"T00:00:00Z")-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/86400000)};
+const id=()=>crypto.randomUUID();
+function normalize(x){if(!x||typeof x!=="object"||typeof x.name!=="string"||!x.name.trim()||!categories.includes(x.category)||!["monthly","yearly"].includes(x.cycle)||!Object.hasOwn(actions,x.action)||!statuses.includes(x.status))throw Error("지원하지 않는 구독 데이터입니다.");
+const amounts=["amount","replacement","migration"];for(const key of amounts){if(typeof x[key]!=="number"||!Number.isFinite(x[key])||x[key]<0||x[key]>100000000000)throw Error("비용 입력값을 확인하세요.");}
+const renewal=x.renewal||"";if(typeof renewal!=="string"||(renewal&&(!/^\d{4}-\d{2}-\d{2}$/.test(renewal)||!Number.isFinite(Date.parse(renewal))||new Date(renewal).toISOString().slice(0,10)!==renewal)))throw Error("갱신일 입력값을 확인하세요.");
+return {id:typeof x.id==="string"&&x.id?x.id:id(),name:x.name.trim().slice(0,80),category:x.category,amount:x.amount,cycle:x.cycle,seats:String(x.seats||"").slice(0,30),renewal,action:x.action,replacement:x.replacement,migration:x.migration,status:x.status,alternative:String(x.alternative||"").slice(0,180),demo:x.demo===true};}
+function decode(data){if(!Array.isArray(data)||data.length>2000)throw Error("지원하는 백업 형식이 아닙니다.");const result=data.map(normalize);if(new Set(result.map(x=>x.id)).size!==result.length)throw Error("중복 구독 ID가 있습니다.");return result;}
+function message(text){$("notice").textContent=text;}
+function commit(next){try{localStorage.setItem(storageKey,JSON.stringify(next));items=next;render();return true;}catch(e){message("저장 실패: 브라우저 저장 공간 또는 권한을 확인하세요.");return false;}}
+function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function render(){
+const current=items.reduce((s,x)=>s+monthly(x),0),next=items.reduce((s,x)=>s+target(x),0),annual=items.reduce((s,x)=>s+savings(x),0);
+$("current").textContent=money(current);$("target").textContent=money(next);$("annual").textContent=money(annual);$("rate").textContent=current?"12개월 순절감률 "+(annual/(current*12)*100).toFixed(1)+"%":"전환비 포함";
+$("renew").textContent=items.filter(x=>days(x)>=0&&days(x)<=30).length+"건";$("count").textContent="서비스 "+items.length+"개 · 예시 "+items.filter(x=>x.demo).length+"개";
+const bars=$("bars");bars.replaceChildren();for(const key of categories){const total=items.filter(x=>x.category===key).reduce((s,x)=>s+monthly(x),0);if(!total)continue;const row=node("div",undefined,"bar-row"),t=node("div",undefined,"track"),f=node("div",undefined,"fill");f.style.width=(total/current*100)+"%";t.append(f,node("output",money(total)));row.append(node("span",key,"bar-label"),t);bars.append(row);}if(!bars.children.length)bars.append(node("p","등록하면 분류별 비용이 표시됩니다."));
+const prio=$("priority");prio.replaceChildren();const candidates=items.filter(x=>x.status!=="전환 완료"&&(savings(x)>0||days(x)<=30)).sort((a,b)=>Number(days(b)<=30)-Number(days(a)<=30)||savings(b)-savings(a)).slice(0,5);for(const x of candidates){const d=days(x);prio.append(node("li",x.name+" · "+(d<=30?(d<0?"갱신일 경과":d+"일 후 갱신")+" · ":"")+money(savings(x))+"/년 예상"));}if(!candidates.length)prio.append(node("li","예상 절감액 또는 갱신 임박 내역이 없습니다."));
+const query=$("search").value.toLowerCase().trim();const visible=items.filter(x=>[x.name,x.category,actions[x.action],x.status,x.alternative].join(" ").toLowerCase().includes(query)).sort((a,b)=>savings(b)-savings(a));const tbody=$("rows");tbody.replaceChildren();
+for(const x of visible){const row=node("tr"),desc=node("td"),d=days(x),m=monthly(x)-target(x),pay=x.action==="keep"?"—":m>0?(x.migration/m).toFixed(1)+"개월":"—";desc.append(node("strong",x.name+(x.demo?" (예시)":"")),node("small",x.category+(x.seats?" · 좌석 "+x.seats:"")),node("small",x.alternative));row.append(desc,node("td",money(monthly(x))),node("td",money(target(x))),node("td",money(savings(x)),savings(x)>0?"positive":""),node("td",pay));const renewal=node("td");renewal.append(node("span",x.renewal||"미입력",d<=30?"badge warn":""));if(d<0)renewal.append(node("small","경과"));row.append(renewal);const status=node("td");status.append(node("strong",actions[x.action]),node("small",x.status));row.append(status);const manage=node("td"),edit=node("button","수정"),del=node("button","삭제","danger");edit.onclick=()=>editItem(x);del.onclick=()=>{if(confirm(x.name+" 구독 항목을 삭제하시겠습니까?")&&commit(items.filter(y=>y.id!==x.id))){if(editing===x.id)reset();message("구독 항목을 삭제했습니다.");}};manage.append(edit,del);row.append(manage);tbody.append(row);}
+if(!visible.length){const row=node("tr"),cell=node("td",query?"검색 결과가 없습니다.":"아직 등록된 구독이 없습니다. 구독 등록 또는 예시 추가를 선택하세요.","empty");cell.colSpan=8;row.append(cell);tbody.append(row);}
+}
+function reset(){editing=null;form.reset();$("formTitle").textContent="구독 등록";}
+function editItem(x){editing=x.id;for(const [k,v] of Object.entries(x)){if(form.elements.namedItem(k))form.elements.namedItem(k).value=v;}$("formTitle").textContent="구독 수정";form.scrollIntoView({behavior:"smooth",block:"start"});form.elements.namedItem("name").focus();}
+form.addEventListener("submit",e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));for(const k of ["amount","replacement","migration"])data[k]=Number(data[k]);const old=items.find(x=>x.id===editing);try{const entry=normalize({...data,id:editing||id(),demo:old?.demo||false});if(commit(old?items.map(x=>x.id===entry.id?entry:x):[...items,entry])){reset();message("저장했습니다.");}}catch(err){message(err.message);}});
+$("reset").onclick=reset;$("search").oninput=render;
+$("demo").onclick=()=>{if(items.some(x=>x.demo)){message("이미 예시 데이터가 있습니다.");return;}const sample=[{name:"예시 AI 협업 서비스",category:"AI·API",amount:90000,cycle:"monthly",seats:"2 / 5",renewal:"",action:"downgrade",replacement:45000,migration:30000,status:"검토 중",alternative:"하위 요금제 기능 검증",demo:true},{name:"예시 자동화 플랫폼",category:"개발·인프라",amount:480000,cycle:"yearly",seats:"",renewal:"",action:"replace",replacement:15000,migration:100000,status:"미검토",alternative:"자체 호스팅 및 운영비 포함",demo:true}].map(normalize);if(commit([...items,...sample]))message("가상 예시 2건을 추가했습니다.");};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=node("a");a.href=url;a.download="stargate-saas-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5000000)throw Error("백업 파일이 너무 큽니다.");const data=decode(JSON.parse(await file.text()));if(confirm("현재 목록을 백업의 "+data.length+"개 구독으로 교체하시겠습니까?")&&commit(data)){reset();message("백업을 복원했습니다.");}}catch(err){message("복원 실패: "+err.message);}finally{e.target.value="";}};
+try{const saved=localStorage.getItem(storageKey);if(saved)items=decode(JSON.parse(saved));}catch(e){message("저장된 데이터를 불러오지 못했습니다. 백업을 확인하세요.");}
+render();
+</script>
+</body>
+</html>
