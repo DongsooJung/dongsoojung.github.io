@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>YouTube 링크 → 한글 문서 자동 발행 파이프라인: hwp-docx-bridge v1.0 실측 | STARGATE RESEARCH</title>
+  <meta name="description" content="유튜브 영상 URL 하나로 자막·메타 추출, LLM 정제, hwp-docx-bridge v1.0 한글(.hwpx·.docx·.pdf) 자동 조판, 교차검증·저장·발행까지 잇는 5단계 파이프라인을 정리했습니다. ds-auto-cowork-system PR #9 머지·pytest 11 passed·왕복 유사도 0.9859·숫자·날짜 누락 0건 직접 확인.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stargateedu.co.kr/research/youtube-hwp-automation/">
+  <meta property="og:title" content="YouTube 링크 → 한글 문서 자동 발행 파이프라인: hwp-docx-bridge v1.0 실측">
+  <meta property="og:description" content="유튜브 URL 하나로 자막 추출 → LLM 정제 → 한글(HWPX·DOCX·PDF) 자동 조판 → 교차검증·발행. pytest 11 passed, 왕복 유사도 0.9859, 숫자·날짜 누락 0건.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stargateedu.co.kr/research/youtube-hwp-automation/">
+  <meta property="og:site_name" content="STARGATE EDU">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="YouTube 링크 → 한글 문서 자동 발행 파이프라인">
+  <meta name="twitter:description" content="hwp-docx-bridge v1.0: pytest 11 passed · 왕복 유사도 0.9859 · 숫자·날짜 누락 0건 · 경기천년체·여백 20mm·n / N 쪽번호.">
+  <meta property="og:image" content="https://stargateedu.co.kr/assets/og/research.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"YouTube 링크 → 한글 문서 자동 발행 파이프라인: hwp-docx-bridge v1.0 실측","description":"유튜브 영상 URL 하나로 자막·메타 추출, LLM 정제, hwp-docx-bridge v1.0 한글(.hwpx·.docx·.pdf) 자동 조판, 교차검증·저장·발행까지 잇는 5단계 파이프라인을 정리한 페이지.","inLanguage":"ko","datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/research/youtube-hwp-automation/"},"author":{"@type":"Organization","name":"STARGATE Corp"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
+  </script>
+  <style>
+    :root{--ink:#111;--muted:#666;--line:#e2e2e2;--track:#f0f0f0;--soft:#f7f7f7}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.68;word-break:keep-all;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-underline-offset:3px}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#f4f4f4;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .site-head{border-bottom:1px solid var(--line)}
+    .site-head .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;text-decoration:none;letter-spacing:.02em;font-size:15px}
+    .brand span{font-weight:400;color:var(--muted);margin-left:6px}
+    .topnav{display:flex;gap:18px;font-size:14px}
+    .topnav a{color:var(--muted);text-decoration:none}
+    .topnav a:hover{color:var(--ink)}
+    .hero{padding:52px 0 20px}
+    .kicker{font-size:13px;color:var(--muted)}
+    h1{font-size:clamp(27px,4.4vw,42px);line-height:1.24;letter-spacing:-.02em;margin:12px 0 16px;font-weight:700}
+    .lede{font-size:17px;max-width:820px;margin:0 0 10px;color:#222}
+    .meta{font-size:13px;color:var(--muted);margin-top:16px}
+    section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+    h2{font-size:clamp(21px,2.8vw,27px);line-height:1.35;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+    h3{font-size:18px;line-height:1.45;margin:26px 0 8px;font-weight:700}
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 16px}
+    .stat{background:#fff;padding:18px 18px 16px}
+    .stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .stat .value{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+    .stat .sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+    .pipeline{list-style:none;margin:22px 0 10px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+    .pipe-step{position:relative;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-top:3px solid #111;background:#fff;padding:18px 16px 16px}
+    .pipe-step:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-23px;transform:translateY(-50%);color:#999;font-size:18px;line-height:1}
+    .pipe-num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
+    .pipe-step h3{margin:0;font-size:16.5px;line-height:1.4}
+    .pipe-tool{align-self:flex-start;font-size:12px;font-weight:600;border:1px solid #111;padding:2px 9px;border-radius:999px;overflow-wrap:anywhere}
+    .pipe-step p{margin:0;font-size:13.5px;color:#333;line-height:1.62}
+    .pipe-io{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.55}
+    .table-wrap{overflow-x:auto;margin-top:16px}
+    table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+    table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.55}
+    table.data thead th{border-top:1px solid #111;border-bottom:1px solid #999;font-size:13px;font-weight:600;white-space:nowrap}
+    table.data tbody th{font-weight:600;white-space:nowrap}
+    table.data tbody tr:hover{background:#fafafa}
+    table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .table-caption{font-size:13px;color:var(--muted);margin:20px 0 6px}
+    .note{font-size:13px;color:var(--muted);line-height:1.65}
+    .plain-list{font-size:15px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .plain-list li{margin-bottom:6px}
+    .source-list{font-size:14px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .source-list li{margin-bottom:4px;overflow-wrap:anywhere}
+    .callout{border:1px solid var(--line);border-left:3px solid #111;padding:14px 18px;margin:18px 0;font-size:15px;line-height:1.75}
+    .case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 12px}
+    .case-card{background:#fff;padding:18px 18px 16px}
+    .case-card .tag{margin:0 0 6px;font-size:12px;color:var(--muted)}
+    .case-card h3{margin:0 0 6px;font-size:16.5px;line-height:1.42}
+    .case-card p{margin:0;font-size:13.5px;line-height:1.62;color:#333}
+    .repo-box{border:1px solid var(--line);padding:0;margin:18px 0 8px}
+    .repo-row{display:grid;grid-template-columns:190px minmax(0,1fr);border-bottom:1px solid var(--line)}
+    .repo-row:last-child{border-bottom:0}
+    .repo-row dt{margin:0;padding:12px 16px;font-size:13px;color:var(--muted);background:var(--soft);border-right:1px solid var(--line)}
+    .repo-row dd{margin:0;padding:12px 16px;font-size:14px;overflow-wrap:anywhere}
+    .related{margin-top:28px}
+    .related h3{margin:0 0 6px;font-size:16px}
+    .related-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    .related-links li{border-bottom:1px solid var(--line)}
+    .related-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;text-decoration:none;font-size:14px}
+    .related-links a:hover{text-decoration:underline}
+    .related-links a span{color:var(--muted);font-size:13px}
+    footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+    footer a{color:var(--ink)}
+    @media (max-width:980px){
+      .pipeline{grid-template-columns:1fr;gap:26px}
+      .pipe-step:not(:last-child)::after{content:"↓";top:auto;bottom:-23px;right:50%;transform:translateX(50%)}
+    }
+    @media (max-width:860px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .case-grid{grid-template-columns:1fr}
+      .related-links{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .topnav{display:none}
+      .hero{padding-top:36px}
+      section{padding-top:32px;margin-top:24px}
+      .repo-row{grid-template-columns:1fr}
+      .repo-row dt{border-right:0;border-bottom:1px solid var(--line)}
+    }
+    @media (max-width:480px){
+      .stats{grid-template-columns:1fr}
+      .wrap{padding:0 16px}
+      h1{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">STARGATE EDU<span>RESEARCH</span></a>
+    <nav class="topnav" aria-label="상위 메뉴">
+      <a href="/research/">연구 대시보드</a>
+      <a href="/research/admin-automation-ai-2027/">행정 자동화 AI 2027</a>
+      <a href="/strategy/">전략</a>
+      <a href="/inquiry/">1:1 문의</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <div class="kicker">연구 자동화 · YouTube → HWPX · DOCX · PDF · hwp-docx-bridge v1.0</div>
+      <h1>YouTube 링크 하나로 한글 문서까지: 자동 발행 파이프라인</h1>
+      <p class="lede">유튜브 영상 URL을 넣으면 자막·메타 추출, 문체 정제·구조화, 한글 문서 조판, 교차검증·저장·발행까지 이어지는 5단계 파이프라인입니다. 한글 조판을 맡는 <strong>hwp-docx-bridge v1.0</strong>은 2027년 1월 1일 <code>ds-auto-cowork-system</code> PR #9로 머지됐고, 저장소를 직접 클론해 시험 결과와 변환 충실도를 다시 확인했습니다.</p>
+      <p class="meta">검증 자료: GitHub PR #9 머지본(main) · <code>.claude/skills/hwp-docx-bridge/</code> 문서·스크립트·시험 11건 재실행 · OneDrive 저장본 확인. 정리 2027년 1월 1일.</p>
+    </div>
+
+    <div class="stats" aria-label="hwp-docx-bridge v1.0 실측 품질 지표">
+      <div class="stat">
+        <div class="label">pytest 시험</div>
+        <div class="value">11 passed</div>
+        <div class="sub">저장소 main 클론에서 2027-01-01 재실행 · 3.62초</div>
+      </div>
+      <div class="stat">
+        <div class="label">DOCX↔HWPX 왕복 유사도</div>
+        <div class="value">0.9859</div>
+        <div class="sub">공백 제외 글자 SequenceMatcher · 기본 문턱 0.95 · 시험 범위 0.9859~1.0</div>
+      </div>
+      <div class="stat">
+        <div class="label">핵심 숫자·날짜 누락</div>
+        <div class="value">0건</div>
+        <div class="sub">원본↔변환본 대조 missingCount = 0</div>
+      </div>
+      <div class="stat">
+        <div class="label">표·문단 구조</div>
+        <div class="value">일치</div>
+        <div class="sub">tableCountMatch true · 문단 수 증가 0 · 글자 수 비율 1.0286</div>
+      </div>
+      <div class="stat">
+        <div class="label">기본 서식</div>
+        <div class="value">경기천년체 · 20mm</div>
+        <div class="sub">A4 210×297mm · 사방 여백 20mm · 생성 HWPX 헤더에서 확인</div>
+      </div>
+      <div class="stat">
+        <div class="label">쪽번호</div>
+        <div class="value">n / N</div>
+        <div class="sub">꼬리말 가운데 · 6쪽 시험본 1 / 6 … 6 / 6 확인</div>
+      </div>
+    </div>
+
+    <section id="pipeline" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">5단계 파이프라인: URL 입력에서 한글 문서·발행까지</h2>
+      <p>각 단계는 앞 단계의 산출물을 그대로 넘겨받습니다. 1~3단계는 자막을 문서로 만들 준비이고, 4단계에서 한글 문서(.hwpx·.docx·.pdf)를 만들며, 5단계에서 숫자와 고유명사를 검증한 뒤 저장·발행합니다.</p>
+      <ol class="pipeline" aria-label="YouTube에서 한글 문서 자동 발행까지 5단계">
+        <li class="pipe-step">
+          <span class="pipe-num">STEP 01</span>
+          <h3>URL 입력</h3>
+          <span class="pipe-tool">YouTube URL</span>
+          <p>단일 영상 링크 또는 채널·재생목록 URL을 넣습니다. 영상 ID와 제목·채널·길이 같은 메타데이터를 함께 읽습니다.</p>
+          <div class="pipe-io">입력: 영상 또는 재생목록 URL</div>
+        </li>
+        <li class="pipe-step">
+          <span class="pipe-num">STEP 02</span>
+          <h3>자막·메타 추출</h3>
+          <span class="pipe-tool">자동 자막 · 클로바노트 · Whisper</span>
+          <p>한국어·영어 자동 자막과 영상 메타를 모읍니다. 클로바노트 내보내기나 로컬 Whisper로 대체할 수 있습니다.</p>
+          <div class="pipe-io">출력: 자막 원문·타임스탬프·영상 메타</div>
+        </li>
+        <li class="pipe-step">
+          <span class="pipe-num">STEP 03</span>
+          <h3>정제·구조화</h3>
+          <span class="pipe-tool">human-writing-style</span>
+          <p>중복·구어체·오탈자를 걷어내고 한 문장에 한 사실 원칙으로 다시 씁니다. 핵심 요약, 표, 체크리스트, 인용 타임스탬프를 만듭니다.</p>
+          <div class="pipe-io">출력: 정리본·요약·카드(.md)</div>
+        </li>
+        <li class="pipe-step">
+          <span class="pipe-num">STEP 04</span>
+          <h3>한글 문서 자동 조판</h3>
+          <span class="pipe-tool">hwp-docx-bridge v1.0</span>
+          <p><code>rhwp scaffold</code> + OWPML 후처리로 편집 가능한 .hwpx·.docx 원본과 인쇄용 .pdf를 만듭니다. 경기천년체, A4 여백 20mm, 꼬리말 <code>n / N</code> 쪽번호가 기본값입니다.</p>
+          <div class="pipe-io">출력: .hwpx · .docx · .pdf</div>
+        </li>
+        <li class="pipe-step">
+          <span class="pipe-num">STEP 05</span>
+          <h3>교차검증·저장·발행</h3>
+          <span class="pipe-tool">doc-cross-verify</span>
+          <p>숫자·고유명사를 교차검증한 뒤 OneDrive <code>/피클/</code>에 저장하고 SHA-256 일치를 확인합니다. 필요하면 연구 대시보드(<code>/research/</code>) 카드나 블로그로 발행합니다.</p>
+          <div class="pipe-io">출력: 검증 기록 · 저장본 · 웹 카드</div>
+        </li>
+      </ol>
+      <p class="note">4단계는 형식 변환에서 숫자가 빠지지 않았는지(fidelity_check)를 먼저 닫고, 통과(ok=true·missingCount=0)일 때만 5단계 교차검증으로 넘깁니다. 261231 송구영신예배 사례처럼 클로바노트 내보내기가 없을 때는 2단계에서 유튜브 자동 자막을 문단으로 나누고 고유명사·오탈자만 교정해 같은 흐름을 탔습니다.</p>
+    </section>
+
+    <section id="metrics" aria-labelledby="metrics-title">
+      <h2 id="metrics-title">무엇을 어떻게 측정했나: 충실도 점검 항목과 실측값</h2>
+      <p>hwp-docx-bridge의 <code>fidelity_check.py</code>는 원본과 변환본에서 문단·표·숫자·날짜를 뽑아 비교합니다. 치명 조건은 숫자·날짜 누락, 표 개수 불일치, 유사도 미달 셋이며, 아래 값은 저장소 시험 산출물(<code>sample.docx</code> ↔ <code>sample.hwpx</code>, <code>sample_roundtrip.docx</code>)을 2027-01-01 직접 다시 돌려 확인한 결과입니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">지표</th><th scope="col">무엇을 보는가</th><th scope="col">기준</th><th scope="col">실측 (2027-01-01)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">시험 11건</th><td>DOCX→HWPX, HWPX→DOCX 왕복, 충실도 통과·검출, PDF 렌더, 다중 쪽 쪽번호, HWP5 경유, 병합 셀 경고, 종료코드</td><td>전건 통과</td><td class="num">11 passed (3.62초)</td></tr>
+            <tr><th scope="row">왕복 유사도 <code>similarity</code></th><td>공백을 뺀 글자 기준 <code>difflib.SequenceMatcher</code>로 원본과 변환본을 비교</td><td>기본 문턱 0.95</td><td class="num">0.9859</td></tr>
+            <tr><th scope="row">숫자·날짜 누락 <code>missingCount</code></th><td>원본에 있는 숫자·날짜가 변환본에서 빠졌는지</td><td>치명 · 0건이어야 통과</td><td class="num">0건</td></tr>
+            <tr><th scope="row">표 개수 <code>tableCountMatch</code></th><td>원본과 변환본의 표 개수가 같은지</td><td>치명 · 일치해야 통과</td><td class="num">true</td></tr>
+            <tr><th scope="row">문단 수 차이 <code>paragraphCountDelta</code></th><td>변환 뒤 문단 수가 늘거나 줄었는지</td><td>참고</td><td class="num">0</td></tr>
+            <tr><th scope="row">글자 수 비율 <code>charRatio</code></th><td>변환본 글자 수 ÷ 원본 글자 수</td><td>참고</td><td class="num">1.0286</td></tr>
+            <tr><th scope="row">PDF 렌더</th><td><code>renderedCount == pageCount</code>, <code>%PDF</code> 머리글, 한글 문구 추출</td><td>페이지 수 일치</td><td class="num">통과</td></tr>
+            <tr><th scope="row">쪽번호 꼬리말</th><td>다중 쪽 문서의 각 페이지 끝이 <code>i / N</code>인지</td><td>모든 페이지</td><td class="num">1 / 6 … 6 / 6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">유사도·누락 값은 중립 더미 샘플 시험 산출물 기준입니다. 표·병합 셀·스타일이 복잡한 실제 문서에서는 값이 달라질 수 있어, 문서마다 같은 점검을 다시 돌립니다. 치명 조건에 걸리면 <code>report</code> 모드는 종료코드 1, <code>gate</code> 모드는 종료코드 0으로 실패 런을 엽니다.</p>
+    </section>
+
+    <section id="formats" aria-labelledby="formats-title">
+      <h2 id="formats-title">출력 형식 비교: .hwpx · .docx · .pdf · .md</h2>
+      <p>같은 내용을 편집용 원본과 인쇄·검토용으로 나눠 내보냅니다. PDF는 미리보기로만 쓰고, 편집 원본(.hwpx·.docx)을 함께 남기는 것이 기본입니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">형식</th><th scope="col">역할</th><th scope="col">편집</th><th scope="col">특징</th><th scope="col">검증·비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>.hwpx</code></th><td>한글(HWP) 편집 원본</td><td>가능 (한글)</td><td>OWPML(zip) 구조 · 경기천년체 · A4 20mm · 꼬리말 <code>n / N</code> · <code>rhwp scaffold</code> + OWPML 후처리</td><td>재오픈 대조(<code>rhwp info</code>·<code>export-text</code>) · 왕복 유사도 0.9859</td></tr>
+            <tr><th scope="row"><code>.docx</code></th><td>Word 편집 원본</td><td>가능 (Word)</td><td><code>rhwp export-doclang</code> + python-docx · 흰 배경 · Title/Heading/Normal/Table Grid · 목록은 <code>• </code>·<code>1. </code> 표식</td><td>숫자·날짜 누락 0건 · <code>--verify</code> 재열기 대조</td></tr>
+            <tr><th scope="row"><code>.pdf</code></th><td>인쇄·미리보기</td><td>불가 (고정)</td><td><code>rhwp export-pdf</code> · Noto CJK KR 글꼴 · <code>renderedCount == pageCount</code></td><td>편집 원본을 함께 남김</td></tr>
+            <tr><th scope="row"><code>.md</code></th><td>텍스트 원본·중간 산출물</td><td>가능 (텍스트)</td><td>정리본·요약·카드 작성과 검색·버전관리용 · <code>#</code> 제목과 표를 HWPX·DOCX 구조로 변환</td><td><code>fidelity_check --original in.md</code>로 숫자·날짜 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">HWP5(<code>.hwp</code>)는 <code>rhwp export-hwpx</code>로 임시 HWPX를 만들어 글자 크기·굵기 메타를 읽은 뒤 DOCX로 변환합니다. 스캔본·PDF 합치기는 이 스킬의 범위 밖입니다.</p>
+    </section>
+
+    <section id="case" aria-labelledby="case-title">
+      <h2 id="case-title">적용 사례: 261231 송구영신예배 자동 자막 → 정리본·요약·묵상 카드</h2>
+      <p>2026년 12월 31일 송구영신예배 설교(본문 예레미야애가 3:17-26, 「시간은 저물어도 은혜는 저물지 않는다」)를 유튜브 자동 자막에서 옮긴 사례입니다. 영상 길이는 1시간 1분 7초(1:01:07)였고, 클로바노트 내보내기가 아직 올라오지 않아 유튜브 자동 자막을 문단으로 나누고 고유명사·오탈자만 교정했습니다. 찬양 구간은 자막 표식 대신 곡명으로 표시했습니다.</p>
+      <div class="case-grid">
+        <article class="case-card">
+          <p class="tag">정리본</p>
+          <h3>자막을 문단으로 나눈 정리본</h3>
+          <p><code>.md</code>와 <code>.docx</code> 두 형식 · 원문 표기(유튜브 자동 자막, 영상 1:01:07)와 교정 범위를 머리말·꼬리말에 남김.</p>
+        </article>
+        <article class="case-card">
+          <p class="tag">요약</p>
+          <h3>Q1·Q2와 타임라인 노트</h3>
+          <p><code>.md</code>와 <code>.docx</code> 두 형식 · 핵심 질문 두 개와 대지별 타임라인으로 압축.</p>
+        </article>
+        <article class="case-card">
+          <p class="tag">묵상 카드</p>
+          <h3>한 줄 요지·세 가지·이번 주·기도</h3>
+          <p><code>.md</code> 한 장 · 한 줄 요지, 세 가지, 이번 주 체크리스트, 혼자 묻기, 기도로 정리.</p>
+        </article>
+      </div>
+      <p class="note"><strong>직접 확인한 범위</strong>: OneDrive 설교 폴더의 261231 정리본·요약·묵상 카드 파일 존재와 저장 시각(2027-01-01 09:52 KST), 원문 표기(유튜브 자동 자막, 1:01:07, 본문 애 3:17-26). 정리본 9쪽과 설교 색인 41편 갱신은 우주인1 비서 보고 기준이며, 이 페이지 작성 시 쪽수를 다시 세지는 않았습니다.</p>
+    </section>
+
+    <section id="repo" aria-labelledby="repo-title">
+      <h2 id="repo-title">저장소·스킬: ds-auto-cowork-system PR #9 (hwp-docx-bridge v1.0)</h2>
+      <p>한글 조판을 담당하는 공용 스킬은 2027년 1월 1일 저장소 <code>DongsooJung/ds-auto-cowork-system</code>의 PR #9로 머지됐습니다. 삭제된 줄 없이 7개 파일이 추가됐고, 기존 파일은 <code>.claude/skills/README.md</code> 스킬 인덱스 한 줄뿐입니다.</p>
+      <dl class="repo-box">
+        <div class="repo-row"><dt>저장소</dt><dd><a href="https://github.com/DongsooJung/ds-auto-cowork-system" target="_blank" rel="noopener noreferrer">DongsooJung/ds-auto-cowork-system</a></dd></div>
+        <div class="repo-row"><dt>PR</dt><dd><a href="https://github.com/DongsooJung/ds-auto-cowork-system/pull/9" target="_blank" rel="noopener noreferrer">PR #9 — feat(skills): add hwp-docx-bridge v1.0 (DOCX↔HWPX 변환·충실도 점검)</a></dd></div>
+        <div class="repo-row"><dt>상태</dt><dd>MERGED (squash) · 2027-01-01 14:26 KST (05:26:49 UTC)</dd></div>
+        <div class="repo-row"><dt>머지 커밋</dt><dd><code>ea01037b6b477ea8e0c155ed6a7d61bb9825622a</code></dd></div>
+        <div class="repo-row"><dt>변경 규모</dt><dd>파일 7개 · +2,201줄 / −0줄 (삭제 없음)</dd></div>
+        <div class="repo-row"><dt>스킬 경로</dt><dd><code>.claude/skills/hwp-docx-bridge/</code></dd></div>
+        <div class="repo-row"><dt>구성 파일</dt><dd><code>SKILL.md</code>(182줄) · <code>README.md</code>(86줄) · <code>scripts/docx_to_hwpx.py</code>(543줄) · <code>scripts/hwpx_to_docx.py</code>(668줄) · <code>scripts/fidelity_check.py</code>(374줄) · <code>tests/test_bridge.py</code>(347줄) · <code>.claude/skills/README.md</code>(+1줄)</dd></div>
+        <div class="repo-row"><dt>필요 도구</dt><dd><code>rhwp</code> v0.8.7 · Python 3.12 · python-docx 1.2.0 · Noto CJK KR 글꼴</dd></div>
+      </dl>
+      <p class="note">PR 본문의 검증 기록은 “<code>python3 -m pytest tests/test_bridge.py -q</code> → 11 passed”, 비밀값·개인정보 grep 0건, 테스트 산출물·캐시는 저장소 밖이라 커밋에 없음입니다. 이 페이지 작성 시 같은 저장소 main을 클론해 시험 11건과 충실도 점검(0.9859·누락 0건)을 다시 실행해 일치를 확인했습니다.</p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">한계와 주의사항</h2>
+      <ul class="plain-list">
+        <li><strong>자동 자막 고유명사 검수</strong>: 유튜브 자동 자막은 고유명사·숫자·화자를 잘못 옮길 수 있습니다. 정제 단계 뒤 사람이 한 번 더 읽고 고유명사와 숫자를 확인해야 합니다. 261231 사례도 자동 자막을 문단으로 나누고 고유명사·오탈자만 교정한 뒤 정리본과 요약을 따로 만들었습니다.</li>
+        <li><strong>저작권</strong>: 저작권이 있는 외부 영상을 무단으로 재배포하지 않습니다. 요약·인용·개인 학습·내부 정리 범위에서만 쓰고, 원문 영상 링크와 출처를 남깁니다.</li>
+        <li><strong>변환 한계</strong>: 도형·이미지·차트·각주·수식·머리글은 옮기지 않습니다. 병합 셀은 빈 칸으로 평탄화되고 경고에 기록되며, 목록은 <code>• </code>·<code>1. </code> 문자 표식 문단으로 평탄화됩니다. 암호 문서는 변환하지 않고 실패 처리합니다.</li>
+        <li><strong>지표의 범위</strong>: pytest 11 passed, 왕복 유사도 0.9859, 숫자·날짜 누락 0건은 중립 더미 샘플 기준입니다. 실제 문서의 표·스타일 복잡도에 따라 유사도가 달라질 수 있어 문서마다 충실도 점검을 다시 돌립니다.</li>
+        <li><strong>사람의 확인</strong>: 4단계 충실도 점검이 실패(ok=false)하면 5단계 교차검증을 시작하지 않고 원본·변환 입력을 먼저 고칩니다. 자동화는 조판과 검증을 줄이는 장치이고, 최종 발행 판단은 사람이 합니다.</li>
+      </ul>
+      <h3>출처·검증 링크</h3>
+      <ul class="source-list">
+        <li><a href="https://github.com/DongsooJung/ds-auto-cowork-system/pull/9" target="_blank" rel="noopener noreferrer">DongsooJung/ds-auto-cowork-system PR #9 — hwp-docx-bridge v1.0 (2027-01-01 머지)</a></li>
+        <li><a href="https://github.com/DongsooJung/ds-auto-cowork-system" target="_blank" rel="noopener noreferrer">DongsooJung/ds-auto-cowork-system 저장소 main — <code>.claude/skills/hwp-docx-bridge/</code> (SKILL.md·README.md·tests/test_bridge.py)</a></li>
+        <li>시험 재실행 기록: 2027-01-01 저장소 main 클론에서 <code>pytest .claude/skills/hwp-docx-bridge/tests/test_bridge.py -q</code> → 11 passed, <code>fidelity_check.py</code> → similarity 0.9859·missingCount 0·tableCountMatch true.</li>
+        <li>적용 사례 파일: OneDrive 설교 폴더의 261231 정리본(.md·.docx)·요약(.md·.docx)·묵상 카드(.md), 저장 2027-01-01 09:52 KST.</li>
+      </ul>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <h3 id="related-title">이어서 볼 리서치</h3>
+      <ul class="related-links">
+        <li><a href="/research/">연구 대시보드 전체 보기 <span>→</span></a></li>
+        <li><a href="/research/multi-agent-scaling/">멀티에이전트 스케일링 연구 대시보드 <span>→</span></a></li>
+        <li><a href="/research/random-forest/">Random Forest 연구 대시보드 <span>→</span></a></li>
+        <li><a href="/research/admin-automation-ai-2027/">2027 공공·기업 행정 자동화 AI 시장 분석 <span>→</span></a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2027 주식회사 별의문, Stargate Corporation. 자료 정리 2027년 1월 1일. <a href="/research/">연구 대시보드로 돌아가기</a>
+  </div>
+</footer>
+<script src="/assets/conversion-track.js" defer></script>
+<script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
+<script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
+</body>
+</html>
