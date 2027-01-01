@@ -1,4 +1,4 @@
-import { handleCheer, recordNetworkCheer, flushCheers, cheerCutoff } from './ceo-emoji.mjs';
+import { handleCheer, recordNetworkCheer, flushCheers, cheerCutoff, cheerInbox } from './ceo-emoji.mjs';
 import { DurableObject } from 'cloudflare:workers';
 import { AnalyticsStore, RequestError, prepareHistoryImport } from './analytics.mjs';
 import { handleRequest } from './routes.mjs';
@@ -119,6 +119,7 @@ export class VisitorAnalytics extends DurableObject {
     if (await this.ctx.storage.getAlarm() === null) await this.ctx.storage.setAlarm(Date.now() + 86400000);
     return result;
   }
+  cheerInbox() { return cheerInbox(this.ctx.storage); }
   recordCheer(kind,ip) { return recordNetworkCheer(this.ctx.storage,kind,ip); }
   flushCheers(cutoff) { return flushCheers(this.ctx.storage,this.dashboardEnv,this.memos,fetch,cutoff); }
   async boardLimit() {

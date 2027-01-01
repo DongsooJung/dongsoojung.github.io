@@ -1,6 +1,7 @@
 const origins = new Set(['https://stargateedu.co.kr','https://www.stargateedu.co.kr']);
 const icons = new Map([['wave','👋'],['heart','💛'],['clap','👏'],['bulb','💡'],['rocket','🚀']]);
-const active = env => env.CEO_EMOJI_ENABLED === 'true' && !!env.KAKAO_REST_API_KEY &&
+const active = env => env.CEO_EMOJI_ENABLED === 'true';
+const configured = env => !!env.KAKAO_REST_API_KEY &&
   !!env.KAKAO_OWNER_REFRESH_TOKEN;
 
 // KST is UTC+9, so the three-hour boundaries coincide with UTC.
@@ -75,6 +76,8 @@ function prepare(sql,now) {
   sql.exec('CREATE TABLE IF NOT EXISTS cheer_limits (tag TEXT PRIMARY KEY, until_ms INTEGER NOT NULL)');
   sql.exec('CREATE INDEX IF NOT EXISTS cheer_expiry ON cheer_limits(until_ms)');
   sql.exec('CREATE TABLE IF NOT EXISTS cheer_queue (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, at_ms INTEGER NOT NULL, state TEXT NOT NULL DEFAULT \'waiting\')');
+  sql.exec('CREATE TABLE IF NOT EXISTS cheer_totals (slot INTEGER NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(slot,kind))');
+  sql.exec('DELETE FROM cheer_totals WHERE slot<?',Math.floor(now/interval)*interval-86400000);
   sql.exec('DELETE FROM cheer_limits WHERE until_ms<=?',now);
   sql.exec('DELETE FROM cheer_queue WHERE at_ms<=?',now-86400000);
 }
@@ -90,6 +93,7 @@ export function recordCheer(storage,kind,tag,now=Date.now()) {
         sql.exec('SELECT count(*) AS n FROM cheer_queue').one().n >= 2000) return 60;
     sql.exec('INSERT INTO cheer_limits VALUES(?,?)',tag,now+60000);
     sql.exec('INSERT INTO cheer_queue(kind,at_ms) VALUES(?,?)',kind,now);
+    sql.exec('INSERT INTO cheer_totals VALUES(?,?,1) ON CONFLICT(slot,kind) DO UPDATE SET n=n+1',Math.floor(now/interval)*interval,kind);
     return 0;
   });
 }
@@ -101,6 +105,39 @@ export function summary(rows) {
   return '스타게이트 에듀 · 대표님께 온 이모지 '+rows.length+'개\n'+counts+'\n마지막 접수 '+clock.format(rows.at(-1).at_ms)+' (한국시간)';
 }
 
+export function cheerInbox(storage,now=Date.now()) {
+  const sql=storage.sql;
+  prepare(sql,now);
+  const end=Math.floor(now/interval)*interval;
+  const rows=sql.exec('SELECT slot,kind,n FROM cheer_totals WHERE slot>=? AND slot<? ORDER BY slot DESC',end-86400000,end).toArray();
+  return Array.from({length:8},(_,i)=>{
+    const start=end-(i+1)*interval;
+    const counts=Array.from(icons.keys(),code=>rows.find(row=>row.slot===start && row.kind===code)?.n || 0);
+    return {start,counts,total:counts.reduce((a,b)=>a+b,0)};
+  });
+}
+
+// Called only after the same owner-email and Cloudflare Access checks as the visitor dashboard.
+export function cheerPage(periods,env) {
+  const time = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const date = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'});
+  const missing = ['KAKAO_REST_API_KEY','KAKAO_OWNER_REFRESH_TOKEN'].filter(k=>!env[k]);
+  const state = !active(env) ? '접수 중지' : missing.length ? '카카오톡 연결 대기 · 미설정 항목 '+missing.join(', ') : '카카오톡 발송 설정됨 · 실제 수신은 나와의 채팅에서 확인하세요.';
+  const body=periods.map(p=>'<tr><th scope="row">'+date.format(p.start)+' '+time.format(p.start)+' – '+time.format(p.start+interval)+'</th>'+
+    p.counts.map(n=>'<td>'+Number(n)+'</td>').join('')+'<td><b>'+Number(p.total)+'</b></td></tr>').join('');
+  return new Response(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>대표 이모지 수신함 | STARGATE EDU</title>
+  <style>body{font:16px/1.6 system-ui,sans-serif;margin:5vh auto;max-width:830px;padding:0 16px;color:#181818;word-break:keep-all;overflow-wrap:anywhere}h1{margin:.2em 0;font-size:28px}a{color:#164878}p{font-size:14px}div{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:12px 8px;border-bottom:1px solid #ddd}th:first-child{text-align:left;font-size:14px}thead{background:#f4f4f1}tbody tr:first-child{background:#fff7d7}small{color:#555}</style>
+  <small>STARGATE EDU · 대표 전용</small><h1>이모지 수신함</h1>
+  <p>한국시간 기준으로 집계가 끝난 최근 8개 구간입니다. 진행 중인 구간은 다음 3시간 정각에 표시됩니다.</p>
+  <div><table><thead><tr><th>접수 시간</th>${[...icons.values()].map(icon=>'<th>'+icon+'</th>').join('')}<th>합계</th></tr></thead><tbody>${body}</tbody></table></div>
+  <p>${state}</p><p><a href="?emoji=1">새로고침</a>　<a href="/admin/visitors/">방문 통계</a></p></html>`,{headers:{
+    'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Vary':'Cf-Access-Jwt-Assertion, Cookie',
+    'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+    'X-Robots-Tag':'noindex, nofollow','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'
+  }});
+}
+
 // Same Durable Object and OAuth storage as VisitMemos. No additional alarm.
 export async function flushCheers(storage,env,memos,send=fetch,now=Date.now()) {
   const sql = storage.sql;
@@ -108,6 +145,7 @@ export async function flushCheers(storage,env,memos,send=fetch,now=Date.now()) {
   if (cutoff === null) return 'skipped';
   prepare(sql,now);
   if (!active(env)) return 'disabled';
+  if (!configured(env)) return 'inbox';
   const rows = sql.exec("SELECT id,kind,at_ms FROM cheer_queue WHERE state='waiting' AND at_ms<? ORDER BY id",cutoff).toArray();
   if (!rows.length) return 'empty';
   let token;

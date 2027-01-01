@@ -23,7 +23,7 @@
     row.className = 'sg-options';
     const status = document.createElement('p');
     status.setAttribute('role','status');
-    const hint = '한 번 누르면 이름 없이 보내요. 3시간마다 모아 전달해요.';
+    const hint = '이름 없이 한 번에 보내요. 대표님 수신함에 3시간마다 모여요.';
     status.textContent = hint;
     let busy = false;
     function pause(ms) {
@@ -58,7 +58,7 @@
           return;
         }
         if (result.status === 202 && result.data.accepted === true) {
-          status.textContent = icon + ' 마음을 받았어요. 다음 알림에 담아 전달할게요.';
+          status.textContent = icon + ' 마음을 받았어요. 다음 3시간 요약에 담을게요.';
           pause(60000);
           if (!matchMedia('(prefers-reduced-motion: reduce)').matches && symbol.animate) {
             const dx = title.getBoundingClientRect().right - symbol.getBoundingClientRect().right - 6;

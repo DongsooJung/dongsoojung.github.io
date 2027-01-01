@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {DatabaseSync} from 'node:sqlite';
-import {handleCheer,recordCheer,flushCheers,recordNetworkCheer,cheerCutoff} from '../cloudflare/ceo-emoji.mjs';
+import {handleCheer,recordCheer,flushCheers,recordNetworkCheer,cheerCutoff,cheerPage,cheerInbox} from '../cloudflare/ceo-emoji.mjs';
 
 const now = Date.UTC(2027,0,1,1,0);
 const noon = Date.UTC(2027,0,1,3,0);
@@ -37,7 +37,7 @@ test('gated config, CORS, method and content type',async()=>{
   assert.equal((await request('', 'PUT')).status,405);
   assert.equal((await request('', 'POST',undefined,'text/plain')).status,415);
   assert.deepEqual(await (await request('', 'GET')).json(),{enabled:true});
-  delete env.KAKAO_OWNER_REFRESH_TOKEN;
+  env.CEO_EMOJI_ENABLED='false';
   assert.deepEqual(await (await request('', 'GET')).json(),{enabled:false});
   assert.equal((await request()).status,503);
 });
@@ -145,4 +145,30 @@ test('KST midnight sends the previous evening, not the new day',async()=>{
     return ok();
   },midnight),'sent');
   assert.equal(await flush(ok,midnight+10800000),'sent');
+});
+test('owner inbox aggregates closed slots without Kakao credentials and never exposes a secret',async()=>{
+  const {request,env,storage,flush}=setup();
+  delete env.KAKAO_OWNER_REFRESH_TOKEN;
+  env.KAKAO_REST_API_KEY='not-for-output';
+  assert.equal((await request()).status,202);
+  assert.equal(await flush(()=>{throw Error('no send')}),'inbox');
+  assert.equal(cheerInbox(storage,noon-1)[0].total,0);
+  const report=cheerInbox(storage,noon);
+  assert.equal(report.length,8);
+  assert.equal(report[0].total,1);
+  assert.deepEqual(report[0].counts,[0,1,0,0,0]);
+  const page=cheerPage(report,env);
+  assert.equal(page.headers.get('cache-control'),'private, no-store');
+  const markup=await page.text();
+  assert.match(markup,/KAKAO_OWNER_REFRESH_TOKEN/);
+  assert.doesNotMatch(markup,/not-for-output/);
+  assert.equal(cheerInbox(storage,noon+86400000).reduce((n,r)=>n+r.total,0),0);
+});
+test('successful sends keep totals without repeating a message',async()=>{
+  const {storage,flush}=setup();
+  recordCheer(storage,'rocket',tag(1),now);
+  recordCheer(storage,'rocket',tag(2),now+1);
+  assert.equal(await flush(),'sent');
+  assert.equal(cheerInbox(storage,noon)[0].total,2);
+  assert.equal(await flush(),'empty');
 });
