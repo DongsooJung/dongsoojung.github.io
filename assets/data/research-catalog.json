@@ -3,7 +3,7 @@
  "hub": "research",
  "title": "연구 대시보드",
  "source": "research/index.html",
- "count": 77,
+ "count": 78,
  "group_count": 9,
  "groups": [
   {
@@ -61,7 +61,7 @@
    "title": "연구 방법·AI",
    "description": "연구 · 정책효과·정보경제·데이터 수집과 AI 분석 방법을 연구합니다.",
    "lane": "research",
-   "count": 14,
+   "count": 15,
    "primary": [
     "research"
    ]
@@ -1123,8 +1123,43 @@
    "lane": "observation"
   },
   {
-   "id": "research-multi-agent-scaling",
+   "id": "research-youtube-hwp-automation",
    "index": 39,
+   "href": "/research/youtube-hwp-automation/",
+   "external": false,
+   "title": "YouTube 링크 → 한글 문서 자동 발행 파이프라인",
+   "summary": "유튜브 영상 URL 하나로 자막·메타 추출, 문체 정제, hwp-docx-bridge v1.0 한글(HWPX·DOCX·PDF) 조판, 교차검증·발행까지 잇는 5단계 파이프라인과 실측 품질 지표입니다.",
+   "badges": [
+    "New · Automation",
+    "YouTube → HWP"
+   ],
+   "tags": [
+    "pytest 11 passed · 왕복 유사도 0.9859 · 누락 0건"
+   ],
+   "action": "파이프라인 보기 →",
+   "emoji": "▶",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(96,165,250,.5),transparent 52%),radial-gradient(circle at 80% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#0b1c33,#143a4a)",
+   "categories": [
+    "ai",
+    "tools",
+    "youtube",
+    "hwp",
+    "hwpx",
+    "docx",
+    "pdf",
+    "자막",
+    "자동화",
+    "파이프라인",
+    "hwp-docx-bridge"
+   ],
+   "primary": "research",
+   "group": "research-methods",
+   "group_title": "연구 방법·AI",
+   "lane": "research"
+  },
+  {
+   "id": "research-multi-agent-scaling",
+   "index": 40,
    "href": "/research/multi-agent-scaling/",
    "external": false,
    "title": "멀티 에이전트 스케일링 연구",
@@ -1153,7 +1188,7 @@
   },
   {
    "id": "research-quantum-cryptography",
-   "index": 40,
+   "index": 41,
    "href": "/research/quantum-cryptography/",
    "external": false,
    "title": "양자암호 연구 대시보드",
@@ -1186,7 +1221,7 @@
   },
   {
    "id": "research-information-economics",
-   "index": 41,
+   "index": 42,
    "href": "/research/information-economics/",
    "external": false,
    "title": "정보경제학의 3대 연구문제",
@@ -1213,7 +1248,7 @@
   },
   {
    "id": "research-researcher-vision",
-   "index": 42,
+   "index": 43,
    "href": "/research/researcher-vision/",
    "external": false,
    "title": "보이는 통계 너머의 현실을 읽는 연구자",
@@ -1240,7 +1275,7 @@
   },
   {
    "id": "research-random-forest",
-   "index": 43,
+   "index": 44,
    "href": "/research/random-forest/",
    "external": false,
    "title": "Random Forest 연구 대시보드",
@@ -1267,7 +1302,7 @@
   },
   {
    "id": "research-ai-freshness",
-   "index": 44,
+   "index": 45,
    "href": "/research/ai-freshness/",
    "external": false,
    "title": "AI 모델과 실시간 검색 데이터",
@@ -1293,7 +1328,7 @@
   },
   {
    "id": "research-immigration-policy",
-   "index": 45,
+   "index": 46,
    "href": "/research/immigration-policy/",
    "external": false,
    "title": "한국 F‑2·F‑5·F‑6 비자·외국인정책 연구",
@@ -1318,7 +1353,7 @@
   },
   {
    "id": "public-data-collector",
-   "index": 46,
+   "index": 47,
    "href": "/public-data-collector/",
    "external": false,
    "title": "공공데이터 수집 기록소",
@@ -1344,7 +1379,7 @@
   },
   {
    "id": "did",
-   "index": 47,
+   "index": 48,
    "href": "/did/",
    "external": false,
    "title": "DID 정책효과",
@@ -1369,7 +1404,7 @@
   },
   {
    "id": "research-debate-analyzer",
-   "index": 48,
+   "index": 49,
    "href": "/research/debate-analyzer/",
    "external": false,
    "title": "3자 정치토론 AI 분석기",
@@ -1395,7 +1430,7 @@
   },
   {
    "id": "rag-graphrag",
-   "index": 49,
+   "index": 50,
    "href": "/rag-graphrag/",
    "external": false,
    "title": "RAG × GraphRAG 실무 의사결정 보고서",
@@ -1420,7 +1455,7 @@
   },
   {
    "id": "research-china-ai-monitor",
-   "index": 50,
+   "index": 51,
    "href": "/research/china-ai-monitor/",
    "external": false,
    "title": "중국 AI 기사 모니터링",
@@ -1455,7 +1490,7 @@
   },
   {
    "id": "research-admin-automation-ai-2027",
-   "index": 51,
+   "index": 52,
    "href": "/research/admin-automation-ai-2027/",
    "external": false,
    "title": "2027 공공·기업 행정 자동화 AI 시장 분석",
@@ -1489,11 +1524,11 @@
   },
   {
    "id": "research-ai-voucher-public-bid-2027",
-   "index": 52,
+   "index": 53,
    "href": "/research/ai-voucher-public-bid-2027/",
    "external": false,
    "title": "2027 AI·SW 바우처·공공입찰 시장 규모 분석",
-   "summary": "2027 AI통합바우처 정부안 8,977.5억 원, 2026 바우처 4종 625억 4,600만 원, 나라장터 AI 조달 4,093억 원, 2027 공공 SW·ICT 수요 7조 2,931억 원을 정리했습니다.",
+   "summary": "2027 AI통합바우처 정부안 897.75억 원, 2026 바우처 4종 625억 4,600만 원, 나라장터 AI 조달 4,093억 원, 2027 공공 SW·ICT 수요 7조 2,931억 원을 정리했습니다.",
    "badges": [
     "New · Voucher",
     "공공입찰"
@@ -1525,7 +1560,7 @@
   },
   {
    "id": "research-riemann-hypothesis",
-   "index": 53,
+   "index": 54,
    "href": "/research/riemann-hypothesis/",
    "external": false,
    "title": "리만 가설 — AI 형식 증명과 검증",
@@ -1562,7 +1597,7 @@
   },
   {
    "id": "research-p-vs-np",
-   "index": 54,
+   "index": 55,
    "href": "/research/p-vs-np/",
    "external": false,
    "title": "P vs NP — 검증과 해결의 차이",
@@ -1599,7 +1634,7 @@
   },
   {
    "id": "research-contradiction-lab",
-   "index": 55,
+   "index": 56,
    "href": "/research/contradiction-lab/",
    "external": false,
    "title": "모순연구소 — AI는 인간의 모순을 풀 수 있는가",
@@ -1625,7 +1660,7 @@
   },
   {
    "id": "research-climate-algebraic-geometry",
-   "index": 56,
+   "index": 57,
    "href": "/research/climate-algebraic-geometry/",
    "external": false,
    "title": "기후변화 난제 3가지",
@@ -1652,7 +1687,7 @@
   },
   {
    "id": "research-korea-challenges",
-   "index": 57,
+   "index": 58,
    "href": "/research/korea-challenges/",
    "external": false,
    "title": "대한민국의 난제 3가지",
@@ -1679,7 +1714,7 @@
   },
   {
    "id": "research-korean-unification-challenges",
-   "index": 58,
+   "index": 59,
    "href": "/research/korean-unification-challenges/",
    "external": false,
    "title": "한반도 통일의 난제 3가지",
@@ -1706,7 +1741,7 @@
   },
   {
    "id": "research-quantum-physics-challenges",
-   "index": 59,
+   "index": 60,
    "href": "/research/quantum-physics-challenges/",
    "external": false,
    "title": "현대 양자물리학의 3대 난제",
@@ -1732,7 +1767,7 @@
   },
   {
    "id": "research-deep-earth-ocean-challenges",
-   "index": 60,
+   "index": 61,
    "href": "/research/deep-earth-ocean-challenges/",
    "external": false,
    "title": "심해·지구 내부의 난제",
@@ -1759,7 +1794,7 @@
   },
   {
    "id": "research-disease-challenges",
-   "index": 61,
+   "index": 62,
    "href": "/research/disease-challenges/",
    "external": false,
    "title": "질병의 3대 난제",
@@ -1785,7 +1820,7 @@
   },
   {
    "id": "math-grader",
-   "index": 62,
+   "index": 63,
    "href": "/math-grader/",
    "external": false,
    "title": "STARGATE MATH 서술형 풀이 AI",
@@ -1812,7 +1847,7 @@
   },
   {
    "id": "research-koi-awards",
-   "index": 63,
+   "index": 64,
    "href": "/research/koi-awards/",
    "external": false,
    "title": "한국정보올림피아드(KOI) 수상 통계",
@@ -1836,7 +1871,7 @@
   },
   {
    "id": "research-kmo-combinatorics",
-   "index": 64,
+   "index": 65,
    "href": "/research/kmo-combinatorics/",
    "external": false,
    "title": "KMO 조합 연계 훈련 10선",
@@ -1862,7 +1897,7 @@
   },
   {
    "id": "research-seoul-science-high-admission",
-   "index": 65,
+   "index": 66,
    "href": "/research/seoul-science-high-admission/",
    "external": false,
    "title": "서울과고 3단계 전형 연구",
@@ -1888,7 +1923,7 @@
   },
   {
    "id": "research-daechi-coding-18",
-   "index": 66,
+   "index": 67,
    "href": "/research/daechi-coding-18/",
    "external": false,
    "title": "대치동 코딩학원 18곳 원표 비교",
@@ -1913,7 +1948,7 @@
   },
   {
    "id": "research-math-archive",
-   "index": 67,
+   "index": 68,
    "href": "/research/math/archive/",
    "external": false,
    "title": "중등 수학 문제 14문제 아카이브",
@@ -1940,7 +1975,7 @@
   },
   {
    "id": "research-math-2027-june-mock-15",
-   "index": 68,
+   "index": 69,
    "href": "/research/math/2027-june-mock-15/",
    "external": false,
    "title": "2027학년도 6월 평가원 수학 15번",
@@ -1967,7 +2002,7 @@
   },
   {
    "id": "research-math-skku-middle-factorial",
-   "index": 69,
+   "index": 70,
    "href": "/research/math/skku-middle-factorial/",
    "external": false,
    "title": "성대경시 중등부 팩토리얼 유형",
@@ -1993,7 +2028,7 @@
   },
   {
    "id": "research-math-thinking-bull-remainder",
-   "index": 70,
+   "index": 71,
    "href": "/research/math/thinking-bull-remainder/",
    "external": false,
    "title": "황소형 배수·나머지 사고력 문제",
@@ -2019,7 +2054,7 @@
   },
   {
    "id": "cybersecurity",
-   "index": 71,
+   "index": 72,
    "href": "/cybersecurity/",
    "external": false,
    "title": "3AI Cybersecurity Suite",
@@ -2044,7 +2079,7 @@
   },
   {
    "id": "research-app-privacy",
-   "index": 72,
+   "index": 73,
    "href": "/research/app-privacy/",
    "external": false,
    "title": "스타게이트 에듀 개인정보처리방침",
@@ -2069,7 +2104,7 @@
   },
   {
    "id": "sms",
-   "index": 73,
+   "index": 74,
    "href": "/sms/",
    "external": false,
    "title": "고객 문자 발송 콘솔",
@@ -2094,7 +2129,7 @@
   },
   {
    "id": "quote-maker",
-   "index": 74,
+   "index": 75,
    "href": "/quote-maker/",
    "external": false,
    "title": "하루 견적서 · Quote Maker",
@@ -2119,7 +2154,7 @@
   },
   {
    "id": "dashboard",
-   "index": 75,
+   "index": 76,
    "href": "https://2026-plan.vercel.app/dashboard",
    "external": true,
    "title": "2026 구독 관리 대시보드",
@@ -2144,7 +2179,7 @@
   },
   {
    "id": "onenote-notion-status",
-   "index": 76,
+   "index": 77,
    "href": "/onenote-notion-status/",
    "external": false,
    "title": "OneNote · Notion 상태판",
@@ -2168,5 +2203,5 @@
    "lane": "operations"
   }
  ],
- "generated_at": "2026-12-31T00:44:00Z"
+ "generated_at": "2027-01-01T09:08:08Z"
 }

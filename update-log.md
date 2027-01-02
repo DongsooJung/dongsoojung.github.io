@@ -1,3 +1,51 @@
+## 2027-01-02
+
+**Repository status summary**
+
+- Last push: 2027-01-01 23:47 UTC (2027-01-02 08:47 KST) — `chore(exchange-rate): 환율·금리·물가·비트코인·DRAM·유가 데이터 자동 갱신`
+- Open issues: 6 (including collector-failure ticket #375 for K-Startup data collection, collector-failure ticket #369 for 월부 강의 데이터 수집, collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update exchange rate data | success | 2027-01-01 23:44 |
+| Update Gimpo airport congestion data | success | 2027-01-01 23:40 |
+| Update airport congestion data | success | 2027-01-01 23:17 |
+| Verify published data freshness | success | 2027-01-01 21:01 |
+| Update Naver Cafe popular articles | success | 2027-01-01 20:26 |
+| Update expressway rest-area bid radar | success | 2027-01-01 19:47 |
+| Remote Service Health Check | success | 2027-01-01 18:54 |
+| Update airport congestion data | success | 2027-01-01 17:56 |
+
+**Health of update loops**: Healthy. All recent scheduled data-refresh and health-check workflows completed successfully. Related older collector-failure issues remain open. No failures or outages observed in the latest batch of runs.
+
+---
+
+## 2027-01-01
+
+**Repository status summary**
+
+- Last push: 2026-12-31 23:42 UTC (2027-01-01 08:42 KST) — `chore(exchange-rate): 환율·금리·물가·비트코인·DRAM·유가 데이터 자동 갱신`
+- Open issues: 6 (including collector-failure ticket #375 for K-Startup data collection, collector-failure ticket #369 for 월부 강의 데이터 수집, collector-failure ticket #360 for GH sale-info, collector-failure ticket #344 for data freshness, collector-failure ticket #341 for bidpublic, and repository cleanup #293)
+
+**Recent scheduled workflow runs (most recent first)**
+
+| Workflow | Conclusion | Time (UTC) |
+|----------|------------|------------|
+| Update exchange rate data | success | 2026-12-31 23:39 |
+| Remote Service Health Check | success | 2026-12-31 21:53 |
+| Verify published data freshness | success | 2026-12-31 20:41 |
+| Update Naver Cafe popular articles | success | 2026-12-31 20:10 |
+| Update airport congestion data | success | 2026-12-31 19:34 |
+| Update Gimpo airport congestion data | success | 2026-12-31 18:47 |
+| Remote Service Health Check | success | 2026-12-31 15:21 |
+| Update expressway rest-area bid radar | success | 2026-12-31 14:28 |
+
+**Health of update loops**: Mostly healthy. The large majority of recent scheduled data-refresh and health-check workflows completed successfully. An isolated failure occurred earlier in Update used-car public indicators. Related older collector-failure issues remain open. No widespread outages observed in the latest batch of runs.
+
+---
+
 ## 2026-12-31
 
 **Repository status summary**

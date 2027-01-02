@@ -1,3 +1,4 @@
+import { handleCheer, recordNetworkCheer, flushCheers, cheerCutoff, cheerInbox } from './ceo-emoji.mjs';
 import { DurableObject } from 'cloudflare:workers';
 import { AnalyticsStore, RequestError, prepareHistoryImport } from './analytics.mjs';
 import { handleRequest } from './routes.mjs';
@@ -118,6 +119,9 @@ export class VisitorAnalytics extends DurableObject {
     if (await this.ctx.storage.getAlarm() === null) await this.ctx.storage.setAlarm(Date.now() + 86400000);
     return result;
   }
+  cheerInbox() { return cheerInbox(this.ctx.storage); }
+  recordCheer(kind,ip) { return recordNetworkCheer(this.ctx.storage,kind,ip); }
+  flushCheers(cutoff) { return flushCheers(this.ctx.storage,this.dashboardEnv,this.memos,fetch,cutoff); }
   async boardLimit() {
     return this.ctx.storage.transaction(async storage => {
       const previous=await storage.get('boardLastPost') || 0;
@@ -185,6 +189,7 @@ export class VisitorAnalytics extends DurableObject {
 export default {
   async fetch(request,env,ctx) {
     const path=new URL(request.url).pathname;
+    if(path==='/api/ceo-emoji')return handleCheer(request,env);
     if(path==='/admin/kakao/')return chatbotAdmin(request,env);
     if(path.startsWith('/api/kakao/'))return handleChatbot(request,env);
     if(path==='/api/members'||path.startsWith('/api/members/'))return handleMembers(request,env);
@@ -195,6 +200,8 @@ export default {
   scheduled(controller,env,ctx) {
     const object=env.VISITOR_ANALYTICS.get(env.VISITOR_ANALYTICS.idFromName('stargate-visitors-v1'));
     ctx.waitUntil(object.refreshDashboards('scheduled'));
+    const cutoff = cheerCutoff(controller.scheduledTime);
+    if (cutoff !== null) ctx.waitUntil(object.flushCheers(cutoff));
   },
 };
 

@@ -7874,17 +7874,17 @@
     },
     {
       "source": {
-        "label": "국토부31·RONE전세가율530/전환율290 원표대조;다른559행미대조",
-        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/T241163133546529.do",
+        "label": "국토부31·RONE전세가율530/전환율290/월간수급120 대조;다른439행미대조",
+        "url": "https://www.reb.or.kr/r-one/portal/stat/easyStatPage/A_2024_00077.do",
         "verification": "partially_verified"
       },
       "dataAsOf": null,
-      "dataPeriod": "국토부2026-10 31행·전세가율2026-02~11 530값·주택전환율2026-01~10 180값·오피스텔전환율2026-02~11 110값 범위대조;다른기간혼합",
-      "snapshotUpdatedAt": "2026-12-29T08:00:35.018720+00:00",
-      "collectedAt": "2026-12-29T07:57:18.295Z",
-      "checkedAt": "2026-12-29T08:00:35.018720+00:00",
+      "dataPeriod": "국토부2026-10 31행·전세가율530/전환율290/월간수급120값 범위별대조;월별/과거기간혼합",
+      "snapshotUpdatedAt": "2026-12-31T19:50:50.071002+00:00",
+      "collectedAt": "2026-12-31T19:47:14.644Z",
+      "checkedAt": "2026-12-31T19:50:50.071002+00:00",
       "reviewStatus": "needs_review",
-      "freshness": "molit31_rone_jeonse530_conversion290_verified_other559pending",
+      "freshness": "molit31_rone_jeonse530_conversion290_monthlybalance120_verified_other439pending",
       "evidence": [
         {
           "kind": "published-snapshot",
@@ -8018,12 +8018,54 @@
           "sha256": "a7716045aa636d5ca2aed3f507d96a5e194025ad617c1503b886ab8ce3d93a7a",
           "checkedAt": "2026-12-29T08:00:35.018720+00:00",
           "scope": "오피스텔 전환율 산식·조사월까지 신고된 실거래 기반 산출 설명"
+        },
+        {
+          "kind": "audit-record",
+          "url": "/research/source-reviews/2027-01-01-jeonse-supply.json",
+          "checkedAt": "2026-12-31T19:50:50.071002+00:00",
+          "scope": "2026년 2~11월 월간 아파트 매매·전세 수급지수의 각 6개 지역·집계행, 총 120값을 공식 원자료와 대조했습니다. 모두 일치해 기존 숫자는 유지하고 비고 120행을 보완했습니다."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/selectEasyStatDtl.do",
+          "statblId": "A_2024_00076",
+          "captureCompletedAt": "2026-12-31T19:47:13.980Z",
+          "sha256": "aafa320e91b69d8dfade0d19f4f981b5b3abc52725aafb0f6fc8ee78c9f0bc3f",
+          "checkedAt": "2026-12-31T19:50:50.071002+00:00",
+          "scope": "월간6지역60값/5점설문 산식 설명;개별응답·지역가중은미검증"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "statblId": "A_2024_00076",
+          "captureCompletedAt": "2026-12-31T19:47:14.644Z",
+          "sha256": "52dd7a20f4346208280788d2595bfa137f884d066b35b20e4538f362f6eed326",
+          "checkedAt": "2026-12-31T19:50:50.071002+00:00",
+          "scope": "월간6지역60값/5점설문 산식 설명;개별응답·지역가중은미검증"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/selectEasyStatDtl.do",
+          "statblId": "A_2024_00077",
+          "captureCompletedAt": "2026-12-31T19:47:17.573Z",
+          "sha256": "4c01fb45dbe646b5d6bc71cf2146d6c60d78f6dd01298bef58813b8ebca6e416",
+          "checkedAt": "2026-12-31T19:50:50.071002+00:00",
+          "scope": "월간6지역60값/5점설문 산식 설명;개별응답·지역가중은미검증"
+        },
+        {
+          "kind": "official-source",
+          "url": "https://www.reb.or.kr/r-one/portal/stat/sttsDataPreviewList.do",
+          "statblId": "A_2024_00077",
+          "captureCompletedAt": "2026-12-31T19:47:18.191Z",
+          "sha256": "abc52f4b49e07b64773005c8e8718506d8e0c5f4ef1f40c81e3e940ac6a0726b",
+          "checkedAt": "2026-12-31T19:50:50.071002+00:00",
+          "scope": "월간6지역60값/5점설문 산식 설명;개별응답·지역가중은미검증"
         }
       ],
       "issues": [
-        "누적851/1410행은 범위별 원표대조 완료이며 다른559행·수급·HUG·과거연말은 미대조입니다.",
-        "오피스텔전환율은 규모 전체의 공식 공표값·연환산 산식만 대조했습니다. 원시거래·지역가중집계와 개별계약 적용률은 미검증입니다.",
-        "실제공표/수정시각 및 기존 오피스텔 전세가율의 세부가중 산식은 미확인입니다. 관측월·개방일·기존발표일·수신/대조일을 구분합니다."
+        "누적971/1410행은 범위별 원표대조 완료이며 나머지439행·주간·과거연말·HUG는 미대조입니다.",
+        "수급지수는 5점 설문응답 비중을 결합한0~200 지수이며100은 응답상 균형입니다. 개별응답·지역가중집계는 미검증입니다.",
+        "실제공표/수정시각 및 기존 오피스텔 전세가율 가중산식은 미확인입니다. 관측월·개방일·기존발표일·수신/대조일을 구분합니다."
       ],
       "key": "/research/jeonse-crisis-2027/",
       "url": "/research/jeonse-crisis-2027/",
@@ -8249,6 +8291,51 @@
       "primary": "research",
       "classification": "연구·AI",
       "sourceHint": "기준일 2026-12-31 · 과기정통부 · 조달청"
+    },
+    {
+      "source": {
+        "label": "DongsooJung/ds-auto-cowork-system PR #9 (hwp-docx-bridge v1.0)와 저장소 SKILL.md·README.md·시험 재실행 기록",
+        "url": "https://github.com/DongsooJung/ds-auto-cowork-system/pull/9",
+        "verification": "verified"
+      },
+      "dataAsOf": "2027-01-01",
+      "dataPeriod": "2027-01-01 hwp-docx-bridge v1.0 머지·시험 재실행, 2026-12-31 송구영신예배 자동 자막 정리 사례",
+      "snapshotUpdatedAt": "2027-01-01",
+      "collectedAt": null,
+      "checkedAt": "2027-01-01T09:35:00Z",
+      "reviewStatus": "verified",
+      "freshness": "github_pr9_merged_and_local_rerun_2027_01_01",
+      "evidence": [
+        {
+          "kind": "published-snapshot",
+          "url": "https://stargateedu.co.kr/research/youtube-hwp-automation/",
+          "checkedAt": "2027-01-01T09:35:00Z",
+          "scope": "2027-01-01 게시 HTML. 5단계 파이프라인·실측 지표·형식 비교표·적용 사례·저장소 정보를 PR #9와 저장소 문서, 시험 재실행 값에 대조함."
+        },
+        {
+          "kind": "official-source",
+          "url": "https://github.com/DongsooJung/ds-auto-cowork-system/pull/9",
+          "checkedAt": "2027-01-01T09:35:00Z",
+          "scope": "PR #9 MERGED(2027-01-01T05:26:49Z, merge commit ea01037b6b477ea8e0c155ed6a7d61bb9825622a), 파일 7개 +2,201/-0, .claude/skills/hwp-docx-bridge/ 경로 확인."
+        },
+        {
+          "kind": "audit-record",
+          "url": "https://github.com/DongsooJung/ds-auto-cowork-system",
+          "checkedAt": "2027-01-01T09:35:00Z",
+          "scope": "저장소 main 클론에서 pytest 11 passed 재실행, fidelity_check similarity 0.9859·missingCount 0·tableCountMatch true 확인."
+        }
+      ],
+      "issues": [
+        "유사도 0.9859·숫자·날짜 누락 0건은 중립 더미 샘플 기준이며 실제 문서에서는 값이 달라질 수 있습니다.",
+        "261231 사례의 정리본 9쪽·설교 색인 41편 갱신은 우주인1 비서 보고 기준이고 쪽수는 직접 세지 않았습니다.",
+        "한글 조판·교차검증 파이프라인은 자동화 도구이며 최종 검수·발행 판단은 사람이 합니다."
+      ],
+      "key": "/research/youtube-hwp-automation/",
+      "url": "/research/youtube-hwp-automation/",
+      "title": "YouTube 링크 → 한글 문서 자동 발행 파이프라인",
+      "primary": "research",
+      "classification": "연구·AI",
+      "sourceHint": "pytest 11 passed · 왕복 유사도 0.9859 · 누락 0건"
     }
   ]
 }

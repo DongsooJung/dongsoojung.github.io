@@ -134,7 +134,7 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
         </picture>
       </figure>
         <div class="stats" aria-label="연구 허브 현황">
-        <div class="stat"><strong data-project-total>77</strong><span>고유 프로젝트</span></div>
+        <div class="stat"><strong data-project-total>78</strong><span>고유 프로젝트</span></div>
         <div class="stat"><strong>5</strong><span>관측 · 연구 · 난제 · 교육 · 운영 레인</span></div>
         <div class="stat"><strong>LIVE</strong><span>실시간·월간 갱신</span></div>
       </div>
@@ -202,10 +202,10 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
         </section>
         <div class="toolbar">
           <div class="filters" role="group" aria-label="연구 대시보드 필터">
-            <button class="filter active" type="button" data-filter="all" data-analytics-ignore aria-pressed="true">전체 <span data-filter-count="">77</span></button>
+            <button class="filter active" type="button" data-filter="all" data-analytics-ignore aria-pressed="true">전체 <span data-filter-count="">78</span></button>
             <button class="filter" type="button" data-filter="urban" data-analytics-ignore aria-pressed="false">도시·공간 <span data-filter-count="">23</span></button>
             <button class="filter" type="button" data-filter="society" data-analytics-ignore aria-pressed="false">경제·사회 <span data-filter-count="">16</span></button>
-            <button class="filter" type="button" data-filter="research" data-analytics-ignore aria-pressed="false">연구·AI <span data-filter-count="">14</span></button>
+            <button class="filter" type="button" data-filter="research" data-analytics-ignore aria-pressed="false">연구·AI <span data-filter-count="">15</span></button>
             <button class="filter" type="button" data-filter="essays" data-analytics-ignore aria-pressed="false">난제·에세이 <span data-filter-count="">9</span></button>
             <button class="filter" type="button" data-filter="education" data-analytics-ignore aria-pressed="false">교육·수학 <span data-filter-count="">9</span></button>
             <button class="filter" type="button" data-filter="operations" data-analytics-ignore aria-pressed="false">운영·제품 <span data-filter-count="">6</span></button>
@@ -605,8 +605,18 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
             </div>
           </details>
 
-          <details class="card-group" data-card-group="" data-lane="research" id="research-methods" open=""><summary class="card-group-summary"><span class="card-group-title"><strong>연구 방법·AI</strong><span>연구 · 정책효과·정보경제·데이터 수집과 AI 분석 방법을 연구합니다.</span></span><span class="card-group-meta"><span data-group-count="">14개</span><span class="chevron" aria-hidden="true"></span></span></summary><span id="featured-policy" aria-hidden="true"></span><span id="ai-ml" aria-hidden="true"></span><span id="researcher-vision" aria-hidden="true"></span><span id="information-economics" aria-hidden="true"></span>
+          <details class="card-group" data-card-group="" data-lane="research" id="research-methods" open=""><summary class="card-group-summary"><span class="card-group-title"><strong>연구 방법·AI</strong><span>연구 · 정책효과·정보경제·데이터 수집과 AI 분석 방법을 연구합니다.</span></span><span class="card-group-meta"><span data-group-count="">15개</span><span class="chevron" aria-hidden="true"></span></span></summary><span id="featured-policy" aria-hidden="true"></span><span id="ai-ml" aria-hidden="true"></span><span id="researcher-vision" aria-hidden="true"></span><span id="information-economics" aria-hidden="true"></span>
             <div class="grid">
+              <a class="project" href="/research/youtube-hwp-automation/" data-card="" data-category="ai tools youtube hwp hwpx docx pdf 자막 자동화 파이프라인 hwp-docx-bridge" data-primary="research">
+                <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(96,165,250,.5),transparent 52%),radial-gradient(circle at 80% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#0b1c33,#143a4a)">▶</div>
+                <div class="project-body">
+                  <div class="meta"><span class="pill accent">New · Automation</span><span class="pill">YouTube → HWP</span></div>
+                  <h3>YouTube 링크 → 한글 문서 자동 발행 파이프라인</h3>
+                  <p>유튜브 영상 URL 하나로 자막·메타 추출, 문체 정제, hwp-docx-bridge v1.0 한글(HWPX·DOCX·PDF) 조판, 교차검증·발행까지 잇는 5단계 파이프라인과 실측 품질 지표입니다.</p>
+                  <div class="project-footer"><span>pytest 11 passed · 왕복 유사도 0.9859 · 누락 0건</span><b>파이프라인 보기 →</b></div>
+                </div>
+              </a>
+
               <a class="project" href="/research/multi-agent-scaling/" data-card="" data-category="ai tools multi-agent 멀티에이전트 Kimi" data-primary="research"><div class="visual" style="--visual:linear-gradient(145deg,#08152e,#245b78)">AI × N</div><div class="project-body"><div class="meta"><span class="pill accent">New · AI Research</span><span class="pill">Agent Scaling</span></div><h3>멀티 에이전트 스케일링 연구</h3><p>에이전트 규모별 비용·속도 시뮬레이터, 핵심 논문 및 실증 연구 계획.</p><div class="project-footer"><span>PARL · Amdahl · Simulation</span><b>연구 보기 →</b></div></div></a>
               <a class="project" href="/research/quantum-cryptography/" data-card="" data-category="quantum cryptography QKD PQC security 양자암호 양자키분배 양자내성암호 보안" data-primary="research">
                 <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(125,226,220,.5),transparent 52%),linear-gradient(145deg,#08152e,#243f6c)">⚛</div>
@@ -713,7 +723,7 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
                 <div class="project-body">
                   <div class="meta"><span class="pill accent">New · Voucher</span><span class="pill">공공입찰</span></div>
                   <h3>2027 AI·SW 바우처·공공입찰 시장 규모 분석</h3>
-                  <p>2027 AI통합바우처 정부안 8,977.5억 원, 2026 바우처 4종 625억 4,600만 원, 나라장터 AI 조달 4,093억 원, 2027 공공 SW·ICT 수요 7조 2,931억 원을 정리했습니다.</p>
+                  <p>2027 AI통합바우처 정부안 897.75억 원, 2026 바우처 4종 625억 4,600만 원, 나라장터 AI 조달 4,093억 원, 2027 공공 SW·ICT 수요 7조 2,931억 원을 정리했습니다.</p>
                   <div class="project-footer"><span>기준일 2026-12-31 · 과기정통부 · 조달청</span><b>보고서 열기 →</b></div>
                 </div>
               </a>
