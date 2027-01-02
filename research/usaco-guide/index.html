@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>USACO Guide: Bronze~Platinum 무료 알고리즘 로드맵과 KOI 활용법 | STARGATE RESEARCH</title>
+  <meta name="description" content="USACO Guide 정리. CP Initiative가 만든 무료 알고리즘 로드맵으로 Bronze 13모듈·116문제, Silver 14·264, Gold 30·432, Platinum 23·278. 공식 실러버스가 아니라는 점, KOI 대비 활용법, CC BY-NC-SA 4.0.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stargateedu.co.kr/research/usaco-guide/">
+  <meta property="og:title" content="USACO Guide: Bronze~Platinum 무료 알고리즘 로드맵">
+  <meta property="og:description" content="Bronze 13모듈 116문제, Silver 14·264, Gold 30·432, Platinum 23·278. CP Initiative 무료 로드맵, 공식 실러버스 아님, KOI 활용법.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stargateedu.co.kr/research/usaco-guide/">
+  <meta property="og:site_name" content="STARGATE EDU">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="USACO Guide Bronze~Platinum 로드맵">
+  <meta name="twitter:description" content="Bronze 13·116 · Silver 14·264 · Gold 30·432 · Platinum 23·278 · 무료 · CC BY-NC-SA 4.0">
+  <meta property="og:image" content="https://stargateedu.co.kr/assets/og/research.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"USACO Guide: Bronze~Platinum 무료 알고리즘 로드맵과 KOI 활용법","description":"USACO Guide의 단계별 모듈·문제 수, 공식 실러버스 여부, KOI 대비 활용법을 정리한 페이지.","inLanguage":"ko","datePublished":"2027-01-02","dateModified":"2027-01-02","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/research/usaco-guide/"},"author":{"@type":"Organization","name":"STARGATE Corp"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
+  </script>
+  <style>
+    :root{--ink:#111;--muted:#666;--line:#e2e2e2;--track:#f0f0f0;--soft:#f7f7f7}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.68;word-break:keep-all;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-underline-offset:3px}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#f4f4f4;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .site-head{border-bottom:1px solid var(--line)}
+    .site-head .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;text-decoration:none;letter-spacing:.02em;font-size:15px}
+    .brand span{font-weight:400;color:var(--muted);margin-left:6px}
+    .topnav{display:flex;gap:18px;font-size:14px}
+    .topnav a{color:var(--muted);text-decoration:none}
+    .topnav a:hover{color:var(--ink)}
+    .hero{padding:52px 0 20px}
+    .kicker{font-size:13px;color:var(--muted)}
+    h1{font-size:clamp(27px,4.4vw,42px);line-height:1.24;letter-spacing:-.02em;margin:12px 0 16px;font-weight:700}
+    .lede{font-size:17px;max-width:820px;margin:0 0 10px;color:#222}
+    .meta{font-size:13px;color:var(--muted);margin-top:16px}
+    section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+    h2{font-size:clamp(21px,2.8vw,27px);line-height:1.35;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+    h3{font-size:18px;line-height:1.45;margin:26px 0 8px;font-weight:700}
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 16px}
+    .stat{background:#fff;padding:18px 18px 16px}
+    .stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .stat .value{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+    .stat .sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+    .pipeline{list-style:none;margin:22px 0 10px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+    .pipe-step{position:relative;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-top:3px solid #111;background:#fff;padding:18px 16px 16px}
+    .pipe-step:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-23px;transform:translateY(-50%);color:#999;font-size:18px;line-height:1}
+    .pipe-num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
+    .pipe-step h3{margin:0;font-size:16.5px;line-height:1.4}
+    .pipe-tool{align-self:flex-start;font-size:12px;font-weight:600;border:1px solid #111;padding:2px 9px;border-radius:999px;overflow-wrap:anywhere}
+    .pipe-step p{margin:0;font-size:13.5px;color:#333;line-height:1.62}
+    .pipe-io{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.55}
+    .table-wrap{overflow-x:auto;margin-top:16px}
+    table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+    table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.55}
+    table.data thead th{border-top:1px solid #111;border-bottom:1px solid #999;font-size:13px;font-weight:600;white-space:nowrap}
+    table.data tbody th{font-weight:600;white-space:nowrap}
+    table.data tbody tr:hover{background:#fafafa}
+    table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .table-caption{font-size:13px;color:var(--muted);margin:20px 0 6px}
+    .note{font-size:13px;color:var(--muted);line-height:1.65}
+    .plain-list{font-size:15px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .plain-list li{margin-bottom:6px}
+    .source-list{font-size:14px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .source-list li{margin-bottom:4px;overflow-wrap:anywhere}
+    .callout{border:1px solid var(--line);border-left:3px solid #111;padding:14px 18px;margin:18px 0;font-size:15px;line-height:1.75}
+    .case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 12px}
+    .case-card{background:#fff;padding:18px 18px 16px}
+    .case-card .tag{margin:0 0 6px;font-size:12px;color:var(--muted)}
+    .case-card h3{margin:0 0 6px;font-size:16.5px;line-height:1.42}
+    .case-card p{margin:0;font-size:13.5px;line-height:1.62;color:#333}
+    .repo-box{border:1px solid var(--line);padding:0;margin:18px 0 8px}
+    .repo-row{display:grid;grid-template-columns:190px minmax(0,1fr);border-bottom:1px solid var(--line)}
+    .repo-row:last-child{border-bottom:0}
+    .repo-row dt{margin:0;padding:12px 16px;font-size:13px;color:var(--muted);background:var(--soft);border-right:1px solid var(--line)}
+    .repo-row dd{margin:0;padding:12px 16px;font-size:14px;overflow-wrap:anywhere}
+    .related{margin-top:28px}
+    .related h3{margin:0 0 6px;font-size:16px}
+    .related-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    .related-links li{border-bottom:1px solid var(--line)}
+    .related-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;text-decoration:none;font-size:14px}
+    .related-links a:hover{text-decoration:underline}
+    .related-links a span{color:var(--muted);font-size:13px}
+    footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+    footer a{color:var(--ink)}
+    @media (max-width:980px){
+      .pipeline{grid-template-columns:1fr;gap:26px}
+      .pipe-step:not(:last-child)::after{content:"↓";top:auto;bottom:-23px;right:50%;transform:translateX(50%)}
+    }
+    @media (max-width:860px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .case-grid{grid-template-columns:1fr}
+      .related-links{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .topnav{display:none}
+      .hero{padding-top:36px}
+      section{padding-top:32px;margin-top:24px}
+      .repo-row{grid-template-columns:1fr}
+      .repo-row dt{border-right:0;border-bottom:1px solid var(--line)}
+    }
+    @media (max-width:480px){
+      .stats{grid-template-columns:1fr}
+      .wrap{padding:0 16px}
+      h1{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">STARGATE EDU<span>RESEARCH</span></a>
+    <nav class="topnav" aria-label="상위 메뉴">
+      <a href="/research/">연구 대시보드</a>
+      <a href="/research/admin-automation-ai-2027/">행정 자동화 AI 2027</a>
+      <a href="/strategy/">전략</a>
+      <a href="/inquiry/">1:1 문의</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <div class="kicker">알고리즘 로드맵 · 경쟁 프로그래밍 · USACO Guide</div>
+      <h1>USACO Guide: Bronze에서 Platinum까지 무료 알고리즘 로드맵</h1>
+      <p class="lede">USACO Guide는 USACO 참가자를 위해 CP Initiative가 만든 무료 학습 로드맵입니다. Bronze, Silver, Gold, Platinum 단계마다 개념 설명, 엄선한 자료, 난이도별 연습 문제 세트, 진행률 추적을 제공합니다. USACO 공식 실러버스는 아니며, USACO 대회에 과거 등장한 주제를 정리한 비공식 로드맵입니다.</p>
+      <p class="meta">확인 2027년 1월 2일 · usaco.guide 첫 화면·단계별 페이지·FAQ, GitHub 저장소 LICENSE 기준 · 무료 · CC BY-NC-SA 4.0.</p>
+    </div>
+    <div class="stats" aria-label="핵심 지표">
+      <div class="stat">
+        <div class="label">단계 구성</div>
+        <div class="value">Bronze → Platinum</div>
+        <div class="sub">Advanced 단계와 General 입문 모듈</div>
+      </div>
+      <div class="stat">
+        <div class="label">Bronze</div>
+        <div class="value">13 모듈 · 116 문제</div>
+        <div class="sub">2027-01-02 단계 페이지 표시값</div>
+      </div>
+      <div class="stat">
+        <div class="label">Silver</div>
+        <div class="value">14 모듈 · 264 문제</div>
+        <div class="sub">2027-01-02 단계 페이지 표시값</div>
+      </div>
+      <div class="stat">
+        <div class="label">Gold</div>
+        <div class="value">30 모듈 · 432 문제</div>
+        <div class="sub">2027-01-02 단계 페이지 표시값</div>
+      </div>
+      <div class="stat">
+        <div class="label">Platinum</div>
+        <div class="value">23 모듈 · 278 문제</div>
+        <div class="sub">2027-01-02 단계 페이지 표시값</div>
+      </div>
+      <div class="stat">
+        <div class="label">이용 조건</div>
+        <div class="value">무료 · CC BY-NC-SA 4.0</div>
+        <div class="sub">CP Initiative 운영 · 저장소 LICENSE 파일 기준</div>
+      </div>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">USACO Guide란</h2>
+      <p>USACO Guide는 미국 컴퓨팅 올림피아드(USACO) 참가자를 위해 만든 무료 학습 로드맵입니다. 첫 화면에서 스스로를 "Bronze에서 Platinum까지, 그 이상으로 이끄는 엄선된 양질의 자료 모음"이라고 소개합니다. 주제마다 개념 설명, 엄선한 참고 자료, 난이도가 붙은 연습 문제 세트, 진행률 추적 도구를 제공합니다.</p>
+      <dl class="repo-box">
+        <div class="repo-row"><dt>운영</dt><dd>CP Initiative (Competitive Programming Initiative). 학생이 운영하는 501(c)(3) 비영리 단체로, 2020년 9월에 시작했다고 밝힙니다.</dd></div>
+        <div class="repo-row"><dt>집필진</dt><dd>상위 USACO 참가자들. Benjamin Qi(IOI 2회 우승자, USACO 문제 출제자) 등이 참여합니다.</dd></div>
+        <div class="repo-row"><dt>공식성</dt><dd>USACO 공식 실러버스가 아닙니다. USACO는 공식 실러버스가 없고, 이 가이드는 과거 대회에 나온 주제를 정리한 비공식 로드맵이라고 FAQ에 명시합니다.</dd></div>
+        <div class="repo-row"><dt>소스</dt><dd><a href="https://github.com/cpinitiative/usaco-guide/" target="_blank" rel="noopener noreferrer">GitHub cpinitiative/usaco-guide</a> 오픈소스. 2027-01-02 기준 별 1,914개.</dd></div>
+        <div class="repo-row"><dt>라이선스</dt><dd>저장소 LICENSE 파일: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</dd></div>
+        <div class="repo-row"><dt>커뮤니티</dt><dd>USACO Forum, 진행률 추적 도구. CP Initiative의 USACO Classes, USACO IDE, 그룹 도구는 별도 서비스입니다.</dd></div>
+        <div class="repo-row"><dt>공식 페이지</dt><dd><a href="https://usaco.guide/" target="_blank" rel="noopener noreferrer">USACO Guide (usaco.guide)</a></dd></div>
+      </dl>
+    </section>
+
+    <section id="levels" aria-labelledby="levels-title">
+      <h2 id="levels-title">Bronze에서 Platinum까지: 단계별 모듈과 문제 수</h2>
+      <p>각 단계 페이지는 그 디비전에 자주 나온 주제를 모듈로 나누고, 모듈마다 설명 글과 연습 문제 세트를 붙입니다. 아래 모듈 수와 문제 수는 2027년 1월 2일 각 단계 페이지에 표시된 값입니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">단계</th><th scope="col">모듈</th><th scope="col">문제</th><th scope="col">다루는 주제(페이지 기준)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bronze</th><td class="num">13</td><td class="num">116</td><td>시간 복잡도, 자료구조 입문(동적 배열·페어·튜플), 시뮬레이션, 완전 탐색, 재귀 완전 탐색, 정렬 입문, 집합·맵 입문, 케이스워크, 그리디 입문, 그래프 입문, 직사각형 기하, Ad Hoc</td></tr>
+            <tr><th scope="row">Silver</th><td class="num">14</td><td class="num">264</td><td>누적 합, 투 포인터, 정렬된 배열 이진 탐색, 일반 이진 탐색, 커스텀 비교·좌표 압축, 정렬 기반 그리디, 우선순위 큐, 그래프 탐색, 플러드 필, 트리 입문, 함수 그래프, 비트 연산 입문</td></tr>
+            <tr><th scope="row">Gold</th><td class="num">30</td><td class="num">432</td><td>배수·모듈러 연산·조합론, DP 입문·배낭·경로·LIS·비트마스크 DP·구간 DP·디지트 DP·트리 DP, 최단 경로, DSU, 위상 정렬, MST, 정렬된 집합, 스택, 슬라이딩 윈도우, 오일러 투어·LCA·트리 지름, 삼분 탐색, 해싱, meet in the middle</td></tr>
+            <tr><th scope="row">Platinum</th><td class="num">23</td><td class="num">278</td><td>세그먼트 트리 응용·2D 구간 질의·sqrt decomposition, binary jumping·small-to-large·HLD·centroid decomposition·virtual tree, 기하 우선순위·스위프 라인·볼록 껍질, 포함배제, 행렬 거듭제곱, 비트셋, D&amp;C DP, SOS DP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">각 단계 페이지는 "아래 주제는 해당 디비전의 전체 목록이 아니다. 대회 문제는 가이드에 없는 주제나 다른 디비전에 적힌 주제를 포함할 수 있다"고 안내합니다. Platinum 페이지에는 출제 빈도가 낮은 주제 일부가 Advanced에 들어 있다고 적혀 있습니다. 저장소 콘텐츠 폴더에도 General, Bronze, Silver, Gold, Platinum, Advanced가 있습니다.</p>
+    </section>
+
+    <section id="official" aria-labelledby="official-title">
+      <h2 id="official-title">공식 실러버스가 아닙니다</h2>
+      <div class="callout">
+        USACO FAQ는 "USACO에는 공식 실러버스가 없다. 이 가이드는 USACO 대회에 역사적으로 등장한 주제를 나열할 뿐이며, 미래 대회의 주제를 보장하지 않는다"고 밝힙니다. USACO Guide FAQ도 "공식 실러버스인가요? 아니요"라고 답합니다.
+      </div>
+      <p>같은 FAQ는 USACO에 참가하지 않는 사람도 이 가이드를 쓸 수 있다고 안내합니다. 시험 범위의 보증 문서가 아니라 개념과 연습 문제를 찾는 커리큘럼으로 보는 것이 맞습니다.</p>
+    </section>
+
+    <section id="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">KOI 대비 활용법</h2>
+      <p>USACO Guide는 USACO 기준으로 만들어진 자료입니다. 한국정보올림피아드(KOI)는 출제 형식과 범위가 다르므로, 아래 표는 같은 알고리즘 개념을 찾아가는 용도로만 제안합니다. KOI 공식 대비표가 아닙니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">목표</th><th scope="col">USACO Guide 구간</th><th scope="col">주로 쓰는 내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">기초 개념과 구현 습관</th><td>General + Bronze</td><td>시간 복잡도, 자료구조 입문, 시뮬레이션, 완전 탐색, 정렬·집합</td></tr>
+            <tr><th scope="row">중급 문제풀이</th><td>Silver</td><td>누적 합, 투 포인터, 이진 탐색, 그래프 탐색, 트리 입문, 비트 연산</td></tr>
+            <tr><th scope="row">KOI 중·고등부 대비 심화</th><td>Gold</td><td>DP, 최단 경로, DSU, 위상 정렬, MST, 트리 DP, 해싱</td></tr>
+            <tr><th scope="row">고난도 이론</th><td>Platinum + Advanced</td><td>세그먼트 트리 응용, HLD, centroid decomposition, 포함배제, 행렬 거듭제곱, SOS DP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="plain-list">
+        <li><strong>문제 지문</strong>: USACO Guide의 연습 문제는 영어 지문입니다. 한국어 KOI 기출과 병행하는 편이 좋습니다.</li>
+        <li><strong>진행률 관리</strong>: 계정을 만들면 모듈과 문제 완료 여부를 표시할 수 있어 남은 양을 관리하기 좋습니다.</li>
+        <li><strong>KOI 자료</strong>: KOI 수상 통계는 <a href="/research/koi-awards/">한국정보올림피아드(KOI) 수상 통계</a>에서 볼 수 있습니다.</li>
+        <li><strong>이론 보강</strong>: 증명과 분석을 더 다루려면 <a href="/research/mit-6006-algorithms/">MIT 6.006</a>, <a href="/research/mit-6046j-algorithms/">MIT 6.046J</a>, 구현 참고는 <a href="/research/cp-algorithms/">CP-Algorithms</a>를 함께 봅니다.</li>
+      </ul>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">한계와 주의사항</h2>
+      <ul class="plain-list">
+        <li><strong>공식성</strong>: USACO 공식 실러버스가 아닙니다. 디비전별 주제 목록도 전체 범위를 보장하지 않습니다.</li>
+        <li><strong>대회 환경 차이</strong>: USACO와 KOI는 시험 형식, 사용 언어, 입출력 방식이 다릅니다. 문제를 풀 때는 대회별 안내를 따로 확인해야 합니다.</li>
+        <li><strong>무료 범위</strong>: Guide 본문은 무료입니다. CP Initiative가 운영하는 별도 클래스와 IDE 등은 이 무료 가이드와 별개입니다.</li>
+        <li><strong>라이선스</strong>: CC BY-NC-SA 4.0입니다. 출처 표시, 비영리, 동일 조건 재배포 조건을 지켜야 합니다.</li>
+        <li><strong>시점</strong>: 모듈 수, 문제 수, 주제 구성은 사이트 개편으로 바뀔 수 있습니다. 이 페이지의 값은 2027년 1월 2일 확인 기준입니다.</li>
+        <li><strong>이 페이지의 성격</strong>: USACO Guide 첫 화면, 단계별 페이지, FAQ, 저장소 LICENSE·콘텐츠 구성을 확인해 정리한 요약입니다. USACO나 CP Initiative의 공식 문서가 아닙니다.</li>
+      </ul>
+      <h3>출처·확인 링크</h3>
+      <ul class="source-list">
+        <li><a href="https://usaco.guide/" target="_blank" rel="noopener noreferrer">USACO Guide 첫 화면 (소개, FAQ, 집필진, CP Initiative)</a></li>
+        <li><a href="https://usaco.guide/bronze" target="_blank" rel="noopener noreferrer">USACO Guide Bronze (13개 모듈, 116개 문제)</a> · <a href="https://usaco.guide/silver" target="_blank" rel="noopener noreferrer">Silver (14개 모듈, 264개 문제)</a></li>
+        <li><a href="https://usaco.guide/gold" target="_blank" rel="noopener noreferrer">USACO Guide Gold (30개 모듈, 432개 문제)</a> · <a href="https://usaco.guide/plat" target="_blank" rel="noopener noreferrer">Platinum (23개 모듈, 278개 문제)</a></li>
+        <li><a href="https://github.com/cpinitiative/usaco-guide/" target="_blank" rel="noopener noreferrer">GitHub cpinitiative/usaco-guide (오픈소스 저장소)</a> · <a href="https://github.com/cpinitiative/usaco-guide/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE (CC BY-NC-SA 4.0)</a></li>
+        <li><a href="https://forum.usaco.guide/" target="_blank" rel="noopener noreferrer">USACO Forum</a> · <a href="https://joincpi.org/" target="_blank" rel="noopener noreferrer">Competitive Programming Initiative</a></li>
+      </ul>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <h3 id="related-title">이어서 볼 리서치</h3>
+      <ul class="related-links">
+        <li><a href="/research/koi-awards/">한국정보올림피아드(KOI) 수상 통계 <span>→</span></a></li>
+        <li><a href="/research/mit-6006-algorithms/">MIT 6.006 Introduction to Algorithms (Spring 2020) <span>→</span></a></li>
+        <li><a href="/research/cp-algorithms/">CP-Algorithms 구현 레퍼런스 <span>→</span></a></li>
+        <li><a href="/research/">연구 대시보드 전체 보기 <span>→</span></a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2027 주식회사 별의문, Stargate Corporation. 자료 정리 2027년 1월 2일. <a href="/research/">연구 대시보드로 돌아가기</a>
+  </div>
+</footer>
+<script src="/assets/conversion-track.js" defer></script>
+<script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
+<script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
+</body>
+</html>

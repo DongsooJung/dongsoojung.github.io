@@ -134,7 +134,7 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
         </picture>
       </figure>
         <div class="stats" aria-label="연구 허브 현황">
-        <div class="stat"><strong data-project-total>78</strong><span>고유 프로젝트</span></div>
+        <div class="stat"><strong data-project-total>82</strong><span>고유 프로젝트</span></div>
         <div class="stat"><strong>5</strong><span>관측 · 연구 · 난제 · 교육 · 운영 레인</span></div>
         <div class="stat"><strong>LIVE</strong><span>실시간·월간 갱신</span></div>
       </div>
@@ -202,12 +202,12 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
         </section>
         <div class="toolbar">
           <div class="filters" role="group" aria-label="연구 대시보드 필터">
-            <button class="filter active" type="button" data-filter="all" data-analytics-ignore aria-pressed="true">전체 <span data-filter-count="">78</span></button>
+            <button class="filter active" type="button" data-filter="all" data-analytics-ignore aria-pressed="true">전체 <span data-filter-count="">82</span></button>
             <button class="filter" type="button" data-filter="urban" data-analytics-ignore aria-pressed="false">도시·공간 <span data-filter-count="">23</span></button>
             <button class="filter" type="button" data-filter="society" data-analytics-ignore aria-pressed="false">경제·사회 <span data-filter-count="">16</span></button>
             <button class="filter" type="button" data-filter="research" data-analytics-ignore aria-pressed="false">연구·AI <span data-filter-count="">15</span></button>
             <button class="filter" type="button" data-filter="essays" data-analytics-ignore aria-pressed="false">난제·에세이 <span data-filter-count="">9</span></button>
-            <button class="filter" type="button" data-filter="education" data-analytics-ignore aria-pressed="false">교육·수학 <span data-filter-count="">9</span></button>
+            <button class="filter" type="button" data-filter="education" data-analytics-ignore aria-pressed="false">교육·수학 <span data-filter-count="">13</span></button>
             <button class="filter" type="button" data-filter="operations" data-analytics-ignore aria-pressed="false">운영·제품 <span data-filter-count="">6</span></button>
           </div>
           <label class="search"><span hidden="">대시보드 검색</span><input type="search" aria-label="연구 대시보드 검색" placeholder="주제·데이터 검색" data-search=""></label>
@@ -777,7 +777,7 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
             </div>
           </details>
 
-          <details class="card-group" data-card-group="" data-lane="education" id="math-education" open=""><summary class="card-group-summary"><span class="card-group-title"><strong>교육·수학</strong><span>교육 · 입시·경시·수학 아카이브와 서술형 풀이 AI를 함께 제공합니다.</span></span><span class="card-group-meta"><span data-group-count="">9개</span><span class="chevron" aria-hidden="true"></span></span></summary><span id="education-research" aria-hidden="true"></span><span id="kmo-training" aria-hidden="true"></span>
+          <details class="card-group" data-card-group="" data-lane="education" id="math-education" open=""><summary class="card-group-summary"><span class="card-group-title"><strong>교육·수학</strong><span>교육 · 입시·경시·수학 아카이브와 서술형 풀이 AI를 함께 제공합니다.</span></span><span class="card-group-meta"><span data-group-count="">13개</span><span class="chevron" aria-hidden="true"></span></span></summary><span id="education-research" aria-hidden="true"></span><span id="kmo-training" aria-hidden="true"></span>
             <div class="grid">
               <a class="project featured-learning-ai" href="/math-grader/" data-card="" data-category="ai tools education" data-primary="education">
                 <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(220,236,223,.48),transparent 52%),radial-gradient(circle at 82% 78%,rgba(244,154,82,.3),transparent 50%),linear-gradient(145deg,#0d2a20,#176b4b)">∑</div>
@@ -786,6 +786,46 @@ var m=(d&&d!=='0'&&d!=='false')?localStorage.getItem(k):null;if(m==='mobile'||m=
                   <h3>STARGATE MATH 서술형 풀이 AI</h3>
                   <p>답안 사진 미리보기와 채점 UI 예시를 확인합니다. 현재 공개 데모는 이미지 내용을 읽거나 실제 채점을 수행하지 않습니다.</p>
                   <div class="project-footer"><span>이미지 미인식 · 예시 결과 · 차감 없음</span><b>문제 풀기 ↗</b></div>
+                </div>
+              </a>
+
+              <a class="project" href="/research/mit-6006-algorithms/" data-card="" data-category="education algorithms mit ocw 6.006 알고리즘 강의 자료구조 정렬 해싱 AVL 힙 BFS DFS 다익스트라 DP 복잡도" data-primary="education">
+                <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(96,165,250,.5),transparent 52%),radial-gradient(circle at 80% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#0b1c33,#143a4a)">6.006</div>
+                <div class="project-body">
+                  <div class="meta"><span class="pill accent">New · MIT OCW</span><span class="pill">6.006 Spring 2020</span></div>
+                  <h3>MIT 6.006 Introduction to Algorithms (Spring 2020)</h3>
+                  <p>자료구조·정렬·해싱·AVL·힙·BFS/DFS·최단 경로·DP 4강·복잡도. 강의 영상 32편(16시간 48분), 문제 세트 0~8 해답, 6.0001·6.042J 선수 요건과 KOI·학부 학습 활용법.</p>
+                  <div class="project-footer"><span>강의 32편 · 16시간 48분 · 무료</span><b>강의 보기 →</b></div>
+                </div>
+              </a>
+
+              <a class="project" href="/research/mit-6046j-algorithms/" data-card="" data-category="education algorithms mit ocw 6.046j 알고리즘 강의 분할정복 랜덤화 DP 그리디 플로우 복잡도 암호학" data-primary="education">
+                <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(129,140,248,.54),transparent 52%),radial-gradient(circle at 82% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#10132b,#173f52)">6.046J</div>
+                <div class="project-body">
+                  <div class="meta"><span class="pill accent">New · MIT OCW</span><span class="pill">6.046J Spring 2015</span></div>
+                  <h3>MIT 6.046J Design and Analysis of Algorithms (Spring 2015)</h3>
+                  <p>분할정복·랜덤화·DP·그리디·네트워크 플로우·복잡도·암호학. 강의 24개, 영상 34편(19시간 10분), 문제 세트 10개 해답과 6.006 이후 학습 경로.</p>
+                  <div class="project-footer"><span>강의 24개 · 영상 34편 · 무료</span><b>강의 보기 →</b></div>
+                </div>
+              </a>
+
+              <a class="project" href="/research/usaco-guide/" data-card="" data-category="education algorithms usaco guide koi 올림피아드 경쟁 프로그래밍 로드맵 bronze silver gold platinum" data-primary="education">
+                <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(244,197,107,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(105,183,255,.34),transparent 50%),linear-gradient(145deg,#08152e,#20385f)">▲</div>
+                <div class="project-body">
+                  <div class="meta"><span class="pill accent">New · 로드맵</span><span class="pill">Bronze → Platinum</span></div>
+                  <h3>USACO Guide: Bronze~Platinum 무료 알고리즘 로드맵</h3>
+                  <p>단계별 모듈 13·14·30·23개와 문제 116·264·432·278개. USACO 공식 실러버스가 아닌 비공식 로드맵이며 KOI 대비 활용법을 정리했습니다.</p>
+                  <div class="project-footer"><span>Bronze 116문제 · Platinum 278문제</span><b>로드맵 보기 →</b></div>
+                </div>
+              </a>
+
+              <a class="project" href="/research/cp-algorithms/" data-card="" data-category="education algorithms cp-algorithms e-maxx 경쟁 프로그래밍 레퍼런스 자료구조 그래프 기하 문자열" data-primary="education">
+                <div class="visual" style="--visual:radial-gradient(circle at 22% 18%,rgba(95,224,168,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(88,215,255,.32),transparent 50%),linear-gradient(145deg,#06201a,#0f3d33)">CP</div>
+                <div class="project-body">
+                  <div class="meta"><span class="pill accent">New · 레퍼런스</span><span class="pill">e-maxx 번역</span></div>
+                  <h3>CP-Algorithms: 알고리즘 구현 레퍼런스</h3>
+                  <p>e-maxx.ru/algo 영어 번역 기반. 10개 분류 163개 기사, C++ 코드 스니펫과 연습 문제 링크. 무료·광고 없음·CC BY-SA 4.0.</p>
+                  <div class="project-footer"><span>10개 분류 · 163개 기사 · CC BY-SA 4.0</span><b>레퍼런스 보기 →</b></div>
                 </div>
               </a>
 

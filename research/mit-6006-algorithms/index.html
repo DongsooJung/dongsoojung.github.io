@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MIT 6.006 Introduction to Algorithms (Spring 2020): 무료 강의·문제 세트 정리 | STARGATE RESEARCH</title>
+  <meta name="description" content="MIT OpenCourseWare 6.006 Introduction to Algorithms(Spring 2020) 공개 강의 정리. 강의 영상 32편 16시간 48분, Erik Demaine·Jason Ku·Justin Solomon, Problem Set 0~8과 해답, 6.0001·6.042J 선수 요건, KOI·학부 학습 활용법.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stargateedu.co.kr/research/mit-6006-algorithms/">
+  <meta property="og:title" content="MIT 6.006 Introduction to Algorithms (Spring 2020): 자료구조·그래프·DP 입문">
+  <meta property="og:description" content="MIT OCW 6.006 무료 강의 32편 16시간 48분. Problem Set 0~8 해답 공개, 선수 과목 6.0001·6.042J, KOI·학부 학습 활용법.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stargateedu.co.kr/research/mit-6006-algorithms/">
+  <meta property="og:site_name" content="STARGATE EDU">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MIT 6.006 Introduction to Algorithms (Spring 2020)">
+  <meta name="twitter:description" content="강의 32편 16시간 48분 · Problem Set 0~8 · CC BY-NC-SA 4.0">
+  <meta property="og:image" content="https://stargateedu.co.kr/assets/og/research.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"MIT 6.006 Introduction to Algorithms (Spring 2020): 자료구조·그래프·DP 입문","description":"MIT OCW 6.006 공개 강의의 강의 구성, 문제 세트, 선수 요건과 KOI·학부 학습 활용법을 정리한 페이지.","inLanguage":"ko","datePublished":"2027-01-02","dateModified":"2027-01-02","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/research/mit-6006-algorithms/"},"author":{"@type":"Organization","name":"STARGATE Corp"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
+  </script>
+  <style>
+    :root{--ink:#111;--muted:#666;--line:#e2e2e2;--track:#f0f0f0;--soft:#f7f7f7}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.68;word-break:keep-all;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-underline-offset:3px}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#f4f4f4;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .site-head{border-bottom:1px solid var(--line)}
+    .site-head .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;text-decoration:none;letter-spacing:.02em;font-size:15px}
+    .brand span{font-weight:400;color:var(--muted);margin-left:6px}
+    .topnav{display:flex;gap:18px;font-size:14px}
+    .topnav a{color:var(--muted);text-decoration:none}
+    .topnav a:hover{color:var(--ink)}
+    .hero{padding:52px 0 20px}
+    .kicker{font-size:13px;color:var(--muted)}
+    h1{font-size:clamp(27px,4.4vw,42px);line-height:1.24;letter-spacing:-.02em;margin:12px 0 16px;font-weight:700}
+    .lede{font-size:17px;max-width:820px;margin:0 0 10px;color:#222}
+    .meta{font-size:13px;color:var(--muted);margin-top:16px}
+    section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+    h2{font-size:clamp(21px,2.8vw,27px);line-height:1.35;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+    h3{font-size:18px;line-height:1.45;margin:26px 0 8px;font-weight:700}
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 16px}
+    .stat{background:#fff;padding:18px 18px 16px}
+    .stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .stat .value{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+    .stat .sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+    .pipeline{list-style:none;margin:22px 0 10px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+    .pipe-step{position:relative;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-top:3px solid #111;background:#fff;padding:18px 16px 16px}
+    .pipe-step:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-23px;transform:translateY(-50%);color:#999;font-size:18px;line-height:1}
+    .pipe-num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
+    .pipe-step h3{margin:0;font-size:16.5px;line-height:1.4}
+    .pipe-tool{align-self:flex-start;font-size:12px;font-weight:600;border:1px solid #111;padding:2px 9px;border-radius:999px;overflow-wrap:anywhere}
+    .pipe-step p{margin:0;font-size:13.5px;color:#333;line-height:1.62}
+    .pipe-io{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.55}
+    .table-wrap{overflow-x:auto;margin-top:16px}
+    table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+    table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.55}
+    table.data thead th{border-top:1px solid #111;border-bottom:1px solid #999;font-size:13px;font-weight:600;white-space:nowrap}
+    table.data tbody th{font-weight:600;white-space:nowrap}
+    table.data tbody tr:hover{background:#fafafa}
+    table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .table-caption{font-size:13px;color:var(--muted);margin:20px 0 6px}
+    .note{font-size:13px;color:var(--muted);line-height:1.65}
+    .plain-list{font-size:15px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .plain-list li{margin-bottom:6px}
+    .source-list{font-size:14px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .source-list li{margin-bottom:4px;overflow-wrap:anywhere}
+    .callout{border:1px solid var(--line);border-left:3px solid #111;padding:14px 18px;margin:18px 0;font-size:15px;line-height:1.75}
+    .case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 12px}
+    .case-card{background:#fff;padding:18px 18px 16px}
+    .case-card .tag{margin:0 0 6px;font-size:12px;color:var(--muted)}
+    .case-card h3{margin:0 0 6px;font-size:16.5px;line-height:1.42}
+    .case-card p{margin:0;font-size:13.5px;line-height:1.62;color:#333}
+    .repo-box{border:1px solid var(--line);padding:0;margin:18px 0 8px}
+    .repo-row{display:grid;grid-template-columns:190px minmax(0,1fr);border-bottom:1px solid var(--line)}
+    .repo-row:last-child{border-bottom:0}
+    .repo-row dt{margin:0;padding:12px 16px;font-size:13px;color:var(--muted);background:var(--soft);border-right:1px solid var(--line)}
+    .repo-row dd{margin:0;padding:12px 16px;font-size:14px;overflow-wrap:anywhere}
+    .related{margin-top:28px}
+    .related h3{margin:0 0 6px;font-size:16px}
+    .related-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    .related-links li{border-bottom:1px solid var(--line)}
+    .related-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;text-decoration:none;font-size:14px}
+    .related-links a:hover{text-decoration:underline}
+    .related-links a span{color:var(--muted);font-size:13px}
+    footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+    footer a{color:var(--ink)}
+    @media (max-width:980px){
+      .pipeline{grid-template-columns:1fr;gap:26px}
+      .pipe-step:not(:last-child)::after{content:"↓";top:auto;bottom:-23px;right:50%;transform:translateX(50%)}
+    }
+    @media (max-width:860px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .case-grid{grid-template-columns:1fr}
+      .related-links{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .topnav{display:none}
+      .hero{padding-top:36px}
+      section{padding-top:32px;margin-top:24px}
+      .repo-row{grid-template-columns:1fr}
+      .repo-row dt{border-right:0;border-bottom:1px solid var(--line)}
+    }
+    @media (max-width:480px){
+      .stats{grid-template-columns:1fr}
+      .wrap{padding:0 16px}
+      h1{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">STARGATE EDU<span>RESEARCH</span></a>
+    <nav class="topnav" aria-label="상위 메뉴">
+      <a href="/research/">연구 대시보드</a>
+      <a href="/research/admin-automation-ai-2027/">행정 자동화 AI 2027</a>
+      <a href="/strategy/">전략</a>
+      <a href="/inquiry/">1:1 문의</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <div class="kicker">알고리즘 강의 · MIT OpenCourseWare · 6.006 Spring 2020</div>
+      <h1>MIT 6.006 Introduction to Algorithms: 자료구조·그래프·DP 입문</h1>
+      <p class="lede">MIT OpenCourseWare에 공개된 2020년 봄학기 6.006 강의입니다. 동적 배열, 해싱, AVL 트리, 힙, BFS·DFS, 최단 경로, 동적 계획법, 복잡도까지 21개 강의로 다룹니다. 강의 영상 32편(16시간 48분)과 문제 세트 0~8의 질문·해답이 모두 무료로 공개되어 있습니다.</p>
+      <p class="meta">확인 2027년 1월 2일 · MIT OCW 과목 페이지·syllabus·과제·강의 영상 목록, MIT Learn 재생목록 기준 · 라이선스 CC BY-NC-SA 4.0.</p>
+    </div>
+    <div class="stats" aria-label="핵심 지표">
+      <div class="stat">
+        <div class="label">강의 영상</div>
+        <div class="value">32편</div>
+        <div class="sub">MIT Learn 재생목록 기준 · 16시간 48분</div>
+      </div>
+      <div class="stat">
+        <div class="label">OCW 강의</div>
+        <div class="value">21강</div>
+        <div class="sub">Lecture 1~21 · Quiz Review 3편 · Problem Session 4편</div>
+      </div>
+      <div class="stat">
+        <div class="label">문제 세트</div>
+        <div class="value">9개</div>
+        <div class="sub">Problem Set 0~8 · 질문·해답 PDF 공개</div>
+      </div>
+      <div class="stat">
+        <div class="label">선수 과목</div>
+        <div class="value">2과목</div>
+        <div class="sub">6.0001 Python 입문 · 6.042J 이산수학</div>
+      </div>
+      <div class="stat">
+        <div class="label">교수진</div>
+        <div class="value">3명</div>
+        <div class="sub">Erik Demaine · Jason Ku · Justin Solomon</div>
+      </div>
+      <div class="stat">
+        <div class="label">이용 조건</div>
+        <div class="value">무료 · CC BY-NC-SA 4.0</div>
+        <div class="sub">MIT OpenCourseWare · 출처 표시·비영리·동일 조건</div>
+      </div>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">한눈에 보는 MIT 6.006 (Spring 2020)</h2>
+      <p>MIT 전기전자공학·컴퓨터과학과(EECS)가 2020년 봄학기에 개설한 알고리즘 입문 과목입니다. 동적 배열, 힙, 균형 이진 탐색 트리, 해시 테이블 같은 기본 자료구조와 정렬, 그래프 탐색, 동적 계획법(DP)을 다룹니다. 알고리즘과 프로그래밍의 관계, 성능 측정과 분석 기법도 함께 소개합니다.</p>
+      <dl class="repo-box">
+        <div class="repo-row"><dt>제공</dt><dd>MIT OpenCourseWare (OCW) · 강의 영상은 MIT Learn 재생목록에서도 무료로 볼 수 있습니다.</dd></div>
+        <div class="repo-row"><dt>과목 코드</dt><dd>6.006 · Introduction to Algorithms · Spring 2020 · 학부(Undergraduate)</dd></div>
+        <div class="repo-row"><dt>교수진</dt><dd>Prof. Erik Demaine · Dr. Jason Ku · Prof. Justin Solomon</dd></div>
+        <div class="repo-row"><dt>수업 구성</dt><dd>강의 주 2회(회당 1시간) · Recitation 주 2회(회당 1시간) (syllabus 기준)</dd></div>
+        <div class="repo-row"><dt>교재</dt><dd>CLRS 「Introduction to Algorithms」 3판(참고용, 필수 아님). 강의·Recitation 노트로 배포</dd></div>
+        <div class="repo-row"><dt>라이선스</dt><dd>Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</dd></div>
+        <div class="repo-row"><dt>공식 페이지</dt><dd><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" target="_blank" rel="noopener noreferrer">MIT OCW 6.006 (Spring 2020)</a> · <a href="https://learn.mit.edu/video-playlist/7071/mit-6-006-introduction-to-algorithms-spring-2020" target="_blank" rel="noopener noreferrer">MIT Learn 영상 재생목록</a></dd></div>
+      </dl>
+    </section>
+
+    <section id="lectures" aria-labelledby="lectures-title">
+      <h2 id="lectures-title">강의 21개: 자료구조에서 DP·복잡도까지</h2>
+      <p>OCW 강의 영상 목록에는 Lecture 1~21과 Quiz 1~3 Review가 올라와 있고, MIT Learn 재생목록에는 Problem Session 1~4가 더해져 총 32편(16시간 48분)입니다. 아래 묶음 구분은 강의 제목을 보고 이 페이지에서 나눈 것입니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">회차</th><th scope="col">공식 제목</th><th scope="col">주제</th><th scope="col">묶음</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Lecture 1</th><td>Algorithms and Computation</td><td>알고리즘과 계산 모형</td><td>기초</td></tr>
+            <tr><th scope="row">Lecture 2</th><td>Data Structures and Dynamic Arrays</td><td>자료구조와 동적 배열</td><td>자료구조</td></tr>
+            <tr><th scope="row">Lecture 3</th><td>Sets and Sorting</td><td>집합과 정렬</td><td>정렬</td></tr>
+            <tr><th scope="row">Lecture 4</th><td>Hashing</td><td>해싱</td><td>자료구조</td></tr>
+            <tr><th scope="row">Lecture 5</th><td>Linear Sorting</td><td>선형 시간 정렬</td><td>정렬</td></tr>
+            <tr><th scope="row">Lecture 6</th><td>Binary Trees, Part 1</td><td>이진 트리 1</td><td>자료구조</td></tr>
+            <tr><th scope="row">Lecture 7</th><td>Binary Trees, Part 2: AVL</td><td>이진 트리 2, AVL</td><td>자료구조</td></tr>
+            <tr><th scope="row">Lecture 8</th><td>Binary Heaps</td><td>이진 힙</td><td>자료구조</td></tr>
+            <tr><th scope="row">Lecture 9</th><td>Breadth-First Search</td><td>너비 우선 탐색(BFS)</td><td>그래프</td></tr>
+            <tr><th scope="row">Lecture 10</th><td>Depth-First Search</td><td>깊이 우선 탐색(DFS)</td><td>그래프</td></tr>
+            <tr><th scope="row">Lecture 11</th><td>Weighted Shortest Paths</td><td>가중 최단 경로</td><td>그래프</td></tr>
+            <tr><th scope="row">Lecture 12</th><td>Bellman-Ford</td><td>벨만-포드</td><td>그래프</td></tr>
+            <tr><th scope="row">Lecture 13</th><td>Dijkstra</td><td>다익스트라</td><td>그래프</td></tr>
+            <tr><th scope="row">Lecture 14</th><td>APSP and Johnson</td><td>모든 쌍 최단 경로와 존슨</td><td>그래프</td></tr>
+            <tr><th scope="row">Lecture 15</th><td>Dynamic Programming, Part 1: SRTBOT, Fib, DAGs, Bowling</td><td>DP 1: SRTBOT, 피보나치, DAG, 볼링</td><td>동적 계획법</td></tr>
+            <tr><th scope="row">Lecture 16</th><td>Dynamic Programming, Part 2: LCS, LIS, Coins</td><td>DP 2: LCS, LIS, 동전</td><td>동적 계획법</td></tr>
+            <tr><th scope="row">Lecture 17</th><td>Dynamic Programming, Part 3: APSP, Parens, Piano</td><td>DP 3: APSP, 괄호, 피아노</td><td>동적 계획법</td></tr>
+            <tr><th scope="row">Lecture 18</th><td>Dynamic Programming, Part 4: Rods, Subset Sum, Pseudopolynomial</td><td>DP 4: 막대, 부분집합 합, 의사 다항</td><td>동적 계획법</td></tr>
+            <tr><th scope="row">Lecture 19</th><td>Complexity</td><td>복잡도</td><td>복잡도</td></tr>
+            <tr><th scope="row">Lecture 20</th><td>Course Review</td><td>과정 정리</td><td>복습</td></tr>
+            <tr><th scope="row">Lecture 21</th><td>Algorithms, Next Steps</td><td>알고리즘 다음 단계</td><td>마무리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Quiz 1~3 Review 3편과 Problem Session 1~4는 공식 재생목록의 항목입니다. 문제풀이 세션은 강의 예제를 직접 푸는 회차입니다.</p>
+    </section>
+
+    <section id="assignments" aria-labelledby="assignments-title">
+      <h2 id="assignments-title">문제 세트와 시험: Problem Set 0~8 · Quiz 3회 · 기말</h2>
+      <p>OCW 과제 페이지에서 Problem Set 0~8 질문 PDF와 해답 PDF를 내려받을 수 있습니다. 일부 세트에는 코딩 문제용 템플릿(ZIP)도 공개되어 있습니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">평가 요소</th><th scope="col">비중</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Quiz 1</th><td class="num">20%</td><td>syllabus 성적표 기준</td></tr>
+            <tr><th scope="row">Quiz 2</th><td class="num">15%</td><td>syllabus 성적표 기준</td></tr>
+            <tr><th scope="row">Quiz 3</th><td class="num">10%</td><td>syllabus 성적표 기준</td></tr>
+            <tr><th scope="row">Final Exam</th><td class="num">35%</td><td>syllabus 성적표 기준</td></tr>
+            <tr><th scope="row">Problem Sets</th><td class="num">18%</td><td>Problem Set 0~8</td></tr>
+            <tr><th scope="row">Recitation</th><td class="num">2%</td><td>syllabus 성적표 기준</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Problem Set 0는 선수 지식 점검용입니다. syllabus에는 MIT 수강생은 제출해야 하고, C 이하를 받으면 담당자와 면담한 뒤 수강할 수 있다고 적혀 있습니다. 최종 성적에는 반영되지 않습니다. 독학에서는 첫 진단 문제로 쓰기 좋습니다.</p>
+    </section>
+
+    <section id="prerequisites" aria-labelledby="prerequisites-title">
+      <h2 id="prerequisites-title">선수 요건: 6.0001과 6.042J</h2>
+      <p>syllabus는 선수 과목을 마치지 않고 6.006을 듣지 말라고 강하게 권고합니다. 아래 두 과목도 MIT OCW에서 무료로 공개되어 있습니다.</p>
+      <ul class="source-list">
+        <li><a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016" target="_blank" rel="noopener noreferrer">6.0001 Introduction to Computer Science and Programming in Python (Fall 2016)</a>: Python 3 기초 프로그래밍 경험.</li>
+        <li><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015" target="_blank" rel="noopener noreferrer">6.042J Mathematics for Computer Science (Spring 2015)</a>: 집합론, 관계와 논리, 조합론, 증명, 재귀, 정수론, 그래프 이론, 확률.</li>
+      </ul>
+      <p class="note">Python 문법이 처음이면 6.0001을 먼저, 증명과 점근 표기가 낯설면 6.042J 해당 단원을 먼저 보는 순서를 권합니다.</p>
+    </section>
+
+    <section id="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">KOI·학부 학습 활용법</h2>
+      <p>아래 순서는 이 페이지에서 제안하는 학습 경로입니다. 6.006은 MIT 학부 정규 과목이며 KOI 공식 대비 과정이 아닙니다.</p>
+      <h3>학부 알고리즘 수업 예습·복습</h3>
+      <ul class="plain-list">
+        <li>6.042J 이산수학과 함께 시작합니다. 증명, 점근 표기, 확률이 뒤 강의의 바탕이 됩니다.</li>
+        <li>강의 1~8(자료구조·정렬·해싱) → 9~14(그래프·최단경로) → 15~18(DP) → 19~21(복잡도·복습) 순서로 봅니다.</li>
+        <li>강의를 본 뒤 같은 범위의 Problem Set를 풀고 해답 PDF와 대조합니다. 코드 문제는 템플릿을 내려받아 직접 실행합니다.</li>
+        <li>Quiz Review 3편은 시험 전 요약으로 씁니다.</li>
+      </ul>
+      <h3>KOI 대비</h3>
+      <ul class="plain-list">
+        <li>초·중등부 입문: Lecture 2~5(동적 배열, 집합과 정렬, 해싱, 선형 정렬), Lecture 9~10(BFS·DFS). 배열, 정렬, 그래프 탐색 문제의 기본기에 해당합니다.</li>
+        <li>중·고등부 심화: Lecture 6~8(이진 트리·AVL·힙), Lecture 11~14(가중 최단 경로, 벨만-포드, 다익스트라, APSP), Lecture 15~18(DP 4강).</li>
+        <li>DP 4강은 LCS, LIS, 동전 교환, 부분집합 합처럼 경시에서 자주 보는 유형을 교과서 순서로 다룹니다.</li>
+        <li>강의와 문제 지문이 영어이므로 한국어 KOI 기출과 함께 보는 편이 좋습니다. KOI 시상 통계는 <a href="/research/koi-awards/">KOI 수상 통계</a>에서 볼 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">한계와 주의사항</h2>
+      <ul class="plain-list">
+        <li><strong>시점</strong>: 2020년 봄학기 녹화본입니다. 그 뒤 바뀐 내용은 반영하지 않습니다.</li>
+        <li><strong>영어 강의</strong>: 강의, 과제, 해설이 모두 영어입니다. 자막과 번역 품질은 확인하지 않았습니다.</li>
+        <li><strong>평가 방식</strong>: Quiz, 기말, Recitation 점수는 MIT 수강생 기준입니다. 독학에서는 강의와 문제 세트만 골라 쓰면 됩니다.</li>
+        <li><strong>라이선스</strong>: CC BY-NC-SA 4.0입니다. 출처 표시, 비영리, 동일 조건 재배포 조건을 지켜야 합니다. 상업적 이용이나 재강의 배포는 조건을 먼저 확인해야 합니다.</li>
+        <li><strong>이 페이지의 성격</strong>: 2027년 1월 2일 OCW 과목 페이지, syllabus, 과제, 강의 영상 목록, MIT Learn 재생목록을 확인해 정리한 요약입니다. MIT 공식 문서가 아닙니다.</li>
+      </ul>
+      <h3>출처·확인 링크</h3>
+      <ul class="source-list">
+        <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" target="_blank" rel="noopener noreferrer">MIT OCW 6.006 Introduction to Algorithms, Spring 2020 (과목 페이지)</a></li>
+        <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/" target="_blank" rel="noopener noreferrer">6.006 Syllabus (선수 요건, 성적표, 교재)</a></li>
+        <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/" target="_blank" rel="noopener noreferrer">6.006 Assignments (Problem Set 0~8 질문·해답)</a></li>
+        <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-videos/" target="_blank" rel="noopener noreferrer">6.006 Lecture Videos (Lecture 1~21, Quiz Review 3편)</a></li>
+        <li><a href="https://learn.mit.edu/video-playlist/7071/mit-6-006-introduction-to-algorithms-spring-2020" target="_blank" rel="noopener noreferrer">MIT Learn: MIT 6.006 Introduction to Algorithms, Spring 2020 (32편 · 16시간 48분)</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons CC BY-NC-SA 4.0 라이선스 원문</a></li>
+      </ul>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <h3 id="related-title">이어서 볼 리서치</h3>
+      <ul class="related-links">
+        <li><a href="/research/mit-6046j-algorithms/">MIT 6.046J Design and Analysis of Algorithms <span>→</span></a></li>
+        <li><a href="/research/usaco-guide/">USACO Guide Bronze~Platinum 로드맵 <span>→</span></a></li>
+        <li><a href="/research/cp-algorithms/">CP-Algorithms 구현 레퍼런스 <span>→</span></a></li>
+        <li><a href="/research/">연구 대시보드 전체 보기 <span>→</span></a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2027 주식회사 별의문, Stargate Corporation. 자료 정리 2027년 1월 2일. <a href="/research/">연구 대시보드로 돌아가기</a>
+  </div>
+</footer>
+<script src="/assets/conversion-track.js" defer></script>
+<script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
+<script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
+</body>
+</html>
