@@ -3,7 +3,7 @@
  "hub": "research",
  "title": "연구 대시보드",
  "source": "research/index.html",
- "count": 78,
+ "count": 82,
  "group_count": 9,
  "groups": [
   {
@@ -81,7 +81,7 @@
    "title": "교육·수학",
    "description": "교육 · 입시·경시·수학 아카이브와 서술형 풀이 AI를 함께 제공합니다.",
    "lane": "education",
-   "count": 9,
+   "count": 13,
    "primary": [
     "education"
    ]
@@ -1494,7 +1494,7 @@
    "href": "/research/admin-automation-ai-2027/",
    "external": false,
    "title": "2027 공공·기업 행정 자동화 AI 시장 분석",
-   "summary": "공공부문 AI 용역 계약 2조 8,207억원, 2026 공공 정보화 수요 6조 4,000억원과 AI바우처·공공AX 예산, 소액 수의계약 기준을 공개 통계로 정리했습니다.",
+   "summary": "공공부문 AI 용역 계약 2조 8,207억원, 2026 공공 정보화 수요 6조 4,000억원과 AI바우처·공공AX 예산, 소액 수의계약 기준을 정리하고 연설문 작성 AI 자동화 파일럿을 제안합니다.",
    "badges": [
     "New · Public AI",
     "Market Brief"
@@ -1514,6 +1514,10 @@
     "바우처",
     "수의계약",
     "공공AX",
+    "연설문",
+    "축사",
+    "신년사",
+    "speech",
     "admin",
     "automation"
    ],
@@ -1846,8 +1850,159 @@
    "lane": "education"
   },
   {
-   "id": "research-koi-awards",
+   "id": "research-mit-6006-algorithms",
    "index": 64,
+   "href": "/research/mit-6006-algorithms/",
+   "external": false,
+   "title": "MIT 6.006 Introduction to Algorithms (Spring 2020)",
+   "summary": "자료구조·정렬·해싱·AVL·힙·BFS/DFS·최단 경로·DP 4강·복잡도. 강의 영상 32편(16시간 48분), 문제 세트 0~8 해답, 6.0001·6.042J 선수 요건과 KOI·학부 학습 활용법.",
+   "badges": [
+    "New · MIT OCW",
+    "6.006 Spring 2020"
+   ],
+   "tags": [
+    "강의 32편 · 16시간 48분 · 무료"
+   ],
+   "action": "강의 보기 →",
+   "emoji": "6.006",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(96,165,250,.5),transparent 52%),radial-gradient(circle at 80% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#0b1c33,#143a4a)",
+   "categories": [
+    "education",
+    "algorithms",
+    "mit",
+    "ocw",
+    "6.006",
+    "알고리즘",
+    "강의",
+    "자료구조",
+    "정렬",
+    "해싱",
+    "AVL",
+    "힙",
+    "BFS",
+    "DFS",
+    "다익스트라",
+    "DP",
+    "복잡도"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-mit-6046j-algorithms",
+   "index": 65,
+   "href": "/research/mit-6046j-algorithms/",
+   "external": false,
+   "title": "MIT 6.046J Design and Analysis of Algorithms (Spring 2015)",
+   "summary": "분할정복·랜덤화·DP·그리디·네트워크 플로우·복잡도·암호학. 강의 24개, 영상 34편(19시간 10분), 문제 세트 10개 해답과 6.006 이후 학습 경로.",
+   "badges": [
+    "New · MIT OCW",
+    "6.046J Spring 2015"
+   ],
+   "tags": [
+    "강의 24개 · 영상 34편 · 무료"
+   ],
+   "action": "강의 보기 →",
+   "emoji": "6.046J",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(129,140,248,.54),transparent 52%),radial-gradient(circle at 82% 78%,rgba(45,212,191,.34),transparent 50%),linear-gradient(145deg,#10132b,#173f52)",
+   "categories": [
+    "education",
+    "algorithms",
+    "mit",
+    "ocw",
+    "6.046j",
+    "알고리즘",
+    "강의",
+    "분할정복",
+    "랜덤화",
+    "DP",
+    "그리디",
+    "플로우",
+    "복잡도",
+    "암호학"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-usaco-guide",
+   "index": 66,
+   "href": "/research/usaco-guide/",
+   "external": false,
+   "title": "USACO Guide: Bronze~Platinum 무료 알고리즘 로드맵",
+   "summary": "단계별 모듈 13·14·30·23개와 문제 116·264·432·278개. USACO 공식 실러버스가 아닌 비공식 로드맵이며 KOI 대비 활용법을 정리했습니다.",
+   "badges": [
+    "New · 로드맵",
+    "Bronze → Platinum"
+   ],
+   "tags": [
+    "Bronze 116문제 · Platinum 278문제"
+   ],
+   "action": "로드맵 보기 →",
+   "emoji": "▲",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(244,197,107,.5),transparent 52%),radial-gradient(circle at 82% 78%,rgba(105,183,255,.34),transparent 50%),linear-gradient(145deg,#08152e,#20385f)",
+   "categories": [
+    "education",
+    "algorithms",
+    "usaco",
+    "guide",
+    "koi",
+    "올림피아드",
+    "경쟁",
+    "프로그래밍",
+    "로드맵",
+    "bronze",
+    "silver",
+    "gold",
+    "platinum"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-cp-algorithms",
+   "index": 67,
+   "href": "/research/cp-algorithms/",
+   "external": false,
+   "title": "CP-Algorithms: 알고리즘 구현 레퍼런스",
+   "summary": "e-maxx.ru/algo 영어 번역 기반. 10개 분류 163개 기사, C++ 코드 스니펫과 연습 문제 링크. 무료·광고 없음·CC BY-SA 4.0.",
+   "badges": [
+    "New · 레퍼런스",
+    "e-maxx 번역"
+   ],
+   "tags": [
+    "10개 분류 · 163개 기사 · CC BY-SA 4.0"
+   ],
+   "action": "레퍼런스 보기 →",
+   "emoji": "CP",
+   "visual": "--visual:radial-gradient(circle at 22% 18%,rgba(95,224,168,.52),transparent 52%),radial-gradient(circle at 82% 78%,rgba(88,215,255,.32),transparent 50%),linear-gradient(145deg,#06201a,#0f3d33)",
+   "categories": [
+    "education",
+    "algorithms",
+    "cp-algorithms",
+    "e-maxx",
+    "경쟁",
+    "프로그래밍",
+    "레퍼런스",
+    "자료구조",
+    "그래프",
+    "기하",
+    "문자열"
+   ],
+   "primary": "education",
+   "group": "math-education",
+   "group_title": "교육·수학",
+   "lane": "education"
+  },
+  {
+   "id": "research-koi-awards",
+   "index": 68,
    "href": "/research/koi-awards/",
    "external": false,
    "title": "한국정보올림피아드(KOI) 수상 통계",
@@ -1871,7 +2026,7 @@
   },
   {
    "id": "research-kmo-combinatorics",
-   "index": 65,
+   "index": 69,
    "href": "/research/kmo-combinatorics/",
    "external": false,
    "title": "KMO 조합 연계 훈련 10선",
@@ -1897,7 +2052,7 @@
   },
   {
    "id": "research-seoul-science-high-admission",
-   "index": 66,
+   "index": 70,
    "href": "/research/seoul-science-high-admission/",
    "external": false,
    "title": "서울과고 3단계 전형 연구",
@@ -1923,7 +2078,7 @@
   },
   {
    "id": "research-daechi-coding-18",
-   "index": 67,
+   "index": 71,
    "href": "/research/daechi-coding-18/",
    "external": false,
    "title": "대치동 코딩학원 18곳 원표 비교",
@@ -1948,7 +2103,7 @@
   },
   {
    "id": "research-math-archive",
-   "index": 68,
+   "index": 72,
    "href": "/research/math/archive/",
    "external": false,
    "title": "중등 수학 문제 14문제 아카이브",
@@ -1975,7 +2130,7 @@
   },
   {
    "id": "research-math-2027-june-mock-15",
-   "index": 69,
+   "index": 73,
    "href": "/research/math/2027-june-mock-15/",
    "external": false,
    "title": "2027학년도 6월 평가원 수학 15번",
@@ -2002,7 +2157,7 @@
   },
   {
    "id": "research-math-skku-middle-factorial",
-   "index": 70,
+   "index": 74,
    "href": "/research/math/skku-middle-factorial/",
    "external": false,
    "title": "성대경시 중등부 팩토리얼 유형",
@@ -2028,7 +2183,7 @@
   },
   {
    "id": "research-math-thinking-bull-remainder",
-   "index": 71,
+   "index": 75,
    "href": "/research/math/thinking-bull-remainder/",
    "external": false,
    "title": "황소형 배수·나머지 사고력 문제",
@@ -2054,7 +2209,7 @@
   },
   {
    "id": "cybersecurity",
-   "index": 72,
+   "index": 76,
    "href": "/cybersecurity/",
    "external": false,
    "title": "3AI Cybersecurity Suite",
@@ -2079,7 +2234,7 @@
   },
   {
    "id": "research-app-privacy",
-   "index": 73,
+   "index": 77,
    "href": "/research/app-privacy/",
    "external": false,
    "title": "스타게이트 에듀 개인정보처리방침",
@@ -2104,7 +2259,7 @@
   },
   {
    "id": "sms",
-   "index": 74,
+   "index": 78,
    "href": "/sms/",
    "external": false,
    "title": "고객 문자 발송 콘솔",
@@ -2129,7 +2284,7 @@
   },
   {
    "id": "quote-maker",
-   "index": 75,
+   "index": 79,
    "href": "/quote-maker/",
    "external": false,
    "title": "하루 견적서 · Quote Maker",
@@ -2154,7 +2309,7 @@
   },
   {
    "id": "dashboard",
-   "index": 76,
+   "index": 80,
    "href": "https://2026-plan.vercel.app/dashboard",
    "external": true,
    "title": "2026 구독 관리 대시보드",
@@ -2179,7 +2334,7 @@
   },
   {
    "id": "onenote-notion-status",
-   "index": 77,
+   "index": 81,
    "href": "/onenote-notion-status/",
    "external": false,
    "title": "OneNote · Notion 상태판",
@@ -2203,5 +2358,5 @@
    "lane": "operations"
   }
  ],
- "generated_at": "2027-01-01T09:08:08Z"
+ "generated_at": "2027-01-02T13:29:05Z"
 }

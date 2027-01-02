@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CP-Algorithms: 경쟁 프로그래밍 알고리즘 구현 레퍼런스 정리 | STARGATE RESEARCH</title>
+  <meta name="description" content="CP-Algorithms 정리. e-maxx.ru/algo 영어 번역 기반 무료 알고리즘·자료구조 레퍼런스. 10개 주제 분류 163개 기사, C++ 코드 스니펫, 연습 문제 링크, GitHub 별 11,700개, CC BY-SA 4.0.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stargateedu.co.kr/research/cp-algorithms/">
+  <meta property="og:title" content="CP-Algorithms: 알고리즘 구현을 찾아보는 무료 레퍼런스">
+  <meta property="og:description" content="e-maxx.ru/algo 영어 번역 기반. 10개 분류 163개 기사, C++ 코드·연습 문제 링크, CC BY-SA 4.0.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://stargateedu.co.kr/research/cp-algorithms/">
+  <meta property="og:site_name" content="STARGATE EDU">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CP-Algorithms 알고리즘 구현 레퍼런스">
+  <meta name="twitter:description" content="10개 분류 163개 기사 · C++ 코드 스니펫 · CC BY-SA 4.0">
+  <meta property="og:image" content="https://stargateedu.co.kr/assets/og/research.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"CP-Algorithms: 경쟁 프로그래밍 알고리즘 구현 레퍼런스","description":"CP-Algorithms의 주제 분류, 기사 수, 활용법, 라이선스를 정리한 페이지.","inLanguage":"ko","datePublished":"2027-01-02","dateModified":"2027-01-02","mainEntityOfPage":{"@type":"WebPage","@id":"https://stargateedu.co.kr/research/cp-algorithms/"},"author":{"@type":"Organization","name":"STARGATE Corp"},"publisher":{"@type":"Organization","name":"STARGATE Corp"}}
+  </script>
+  <style>
+    :root{--ink:#111;--muted:#666;--line:#e2e2e2;--track:#f0f0f0;--soft:#f7f7f7}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.68;word-break:keep-all;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-underline-offset:3px}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#f4f4f4;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .site-head{border-bottom:1px solid var(--line)}
+    .site-head .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-weight:700;text-decoration:none;letter-spacing:.02em;font-size:15px}
+    .brand span{font-weight:400;color:var(--muted);margin-left:6px}
+    .topnav{display:flex;gap:18px;font-size:14px}
+    .topnav a{color:var(--muted);text-decoration:none}
+    .topnav a:hover{color:var(--ink)}
+    .hero{padding:52px 0 20px}
+    .kicker{font-size:13px;color:var(--muted)}
+    h1{font-size:clamp(27px,4.4vw,42px);line-height:1.24;letter-spacing:-.02em;margin:12px 0 16px;font-weight:700}
+    .lede{font-size:17px;max-width:820px;margin:0 0 10px;color:#222}
+    .meta{font-size:13px;color:var(--muted);margin-top:16px}
+    section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+    h2{font-size:clamp(21px,2.8vw,27px);line-height:1.35;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+    h3{font-size:18px;line-height:1.45;margin:26px 0 8px;font-weight:700}
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 16px}
+    .stat{background:#fff;padding:18px 18px 16px}
+    .stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .stat .value{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+    .stat .sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+    .pipeline{list-style:none;margin:22px 0 10px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+    .pipe-step{position:relative;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-top:3px solid #111;background:#fff;padding:18px 16px 16px}
+    .pipe-step:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-23px;transform:translateY(-50%);color:#999;font-size:18px;line-height:1}
+    .pipe-num{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
+    .pipe-step h3{margin:0;font-size:16.5px;line-height:1.4}
+    .pipe-tool{align-self:flex-start;font-size:12px;font-weight:600;border:1px solid #111;padding:2px 9px;border-radius:999px;overflow-wrap:anywhere}
+    .pipe-step p{margin:0;font-size:13.5px;color:#333;line-height:1.62}
+    .pipe-io{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.55}
+    .table-wrap{overflow-x:auto;margin-top:16px}
+    table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+    table.data th,table.data td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.55}
+    table.data thead th{border-top:1px solid #111;border-bottom:1px solid #999;font-size:13px;font-weight:600;white-space:nowrap}
+    table.data tbody th{font-weight:600;white-space:nowrap}
+    table.data tbody tr:hover{background:#fafafa}
+    table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .table-caption{font-size:13px;color:var(--muted);margin:20px 0 6px}
+    .note{font-size:13px;color:var(--muted);line-height:1.65}
+    .plain-list{font-size:15px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .plain-list li{margin-bottom:6px}
+    .source-list{font-size:14px;line-height:1.8;padding-left:18px;margin:8px 0 12px}
+    .source-list li{margin-bottom:4px;overflow-wrap:anywhere}
+    .callout{border:1px solid var(--line);border-left:3px solid #111;padding:14px 18px;margin:18px 0;font-size:15px;line-height:1.75}
+    .case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 12px}
+    .case-card{background:#fff;padding:18px 18px 16px}
+    .case-card .tag{margin:0 0 6px;font-size:12px;color:var(--muted)}
+    .case-card h3{margin:0 0 6px;font-size:16.5px;line-height:1.42}
+    .case-card p{margin:0;font-size:13.5px;line-height:1.62;color:#333}
+    .repo-box{border:1px solid var(--line);padding:0;margin:18px 0 8px}
+    .repo-row{display:grid;grid-template-columns:190px minmax(0,1fr);border-bottom:1px solid var(--line)}
+    .repo-row:last-child{border-bottom:0}
+    .repo-row dt{margin:0;padding:12px 16px;font-size:13px;color:var(--muted);background:var(--soft);border-right:1px solid var(--line)}
+    .repo-row dd{margin:0;padding:12px 16px;font-size:14px;overflow-wrap:anywhere}
+    .related{margin-top:28px}
+    .related h3{margin:0 0 6px;font-size:16px}
+    .related-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+    .related-links li{border-bottom:1px solid var(--line)}
+    .related-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 2px;text-decoration:none;font-size:14px}
+    .related-links a:hover{text-decoration:underline}
+    .related-links a span{color:var(--muted);font-size:13px}
+    footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+    footer a{color:var(--ink)}
+    @media (max-width:980px){
+      .pipeline{grid-template-columns:1fr;gap:26px}
+      .pipe-step:not(:last-child)::after{content:"↓";top:auto;bottom:-23px;right:50%;transform:translateX(50%)}
+    }
+    @media (max-width:860px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .case-grid{grid-template-columns:1fr}
+      .related-links{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .topnav{display:none}
+      .hero{padding-top:36px}
+      section{padding-top:32px;margin-top:24px}
+      .repo-row{grid-template-columns:1fr}
+      .repo-row dt{border-right:0;border-bottom:1px solid var(--line)}
+    }
+    @media (max-width:480px){
+      .stats{grid-template-columns:1fr}
+      .wrap{padding:0 16px}
+      h1{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">STARGATE EDU<span>RESEARCH</span></a>
+    <nav class="topnav" aria-label="상위 메뉴">
+      <a href="/research/">연구 대시보드</a>
+      <a href="/research/admin-automation-ai-2027/">행정 자동화 AI 2027</a>
+      <a href="/strategy/">전략</a>
+      <a href="/inquiry/">1:1 문의</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <div class="kicker">알고리즘 레퍼런스 · 경쟁 프로그래밍 · CP-Algorithms</div>
+      <h1>CP-Algorithms: 알고리즘 구현을 찾아보는 무료 레퍼런스</h1>
+      <p class="lede">CP-Algorithms는 e-maxx.ru/algo를 영어로 번역한 기사에서 출발해 새 기사를 더한 무료 알고리즘·자료구조 레퍼런스입니다. Algebra, Graphs, Geometry, String Processing 등 10개 분류에 163개 기사가 있고, 기사마다 설명과 C++ 코드 스니펫, 연습 문제 링크가 붙어 있습니다. 광고 없이 자원봉사자들이 운영합니다.</p>
+      <p class="meta">확인 2027년 1월 2일 · cp-algorithms.com 첫 화면·Navigation, GitHub 저장소 navigation.md·LICENSE 기준 · 라이선스 CC BY-SA 4.0.</p>
+    </div>
+    <div class="stats" aria-label="핵심 지표">
+      <div class="stat">
+        <div class="label">기원</div>
+        <div class="value">e-maxx.ru/algo</div>
+        <div class="sub">러시아어 알고리즘 사이트를 영어로 번역한 프로젝트</div>
+      </div>
+      <div class="stat">
+        <div class="label">주제 분류</div>
+        <div class="value">10개</div>
+        <div class="sub">Algebra, Graphs, Geometry, String Processing 등</div>
+      </div>
+      <div class="stat">
+        <div class="label">수록 기사</div>
+        <div class="value">163개</div>
+        <div class="sub">저장소 navigation.md 기사 링크 기준 · 소개 6항목 제외</div>
+      </div>
+      <div class="stat">
+        <div class="label">운영</div>
+        <div class="value">무료 · 광고 없음</div>
+        <div class="sub">자원봉사 운영 · 후원과 기사 현상금</div>
+      </div>
+      <div class="stat">
+        <div class="label">라이선스</div>
+        <div class="value">CC BY-SA 4.0</div>
+        <div class="sub">출처 표시 · 동일 조건 공유</div>
+      </div>
+      <div class="stat">
+        <div class="label">GitHub</div>
+        <div class="value">별 11,700개</div>
+        <div class="sub">cp-algorithms/cp-algorithms · 2027-01-02 확인</div>
+      </div>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">CP-Algorithms란</h2>
+      <p>CP-Algorithms는 e-maxx.ru/algo의 알고리즘 기사를 영어로 번역해 옮기고, 새 기사를 더해 만든 경쟁 프로그래밍 알고리즘·자료구조 레퍼런스입니다. 첫 화면은 이 사이트를 "경쟁 프로그래밍에서 널리 쓰이는 알고리즘과 자료구조를 설명하는, 광고 없이 자원봉사자가 운영하는 무료 사이트"라고 소개합니다. 번역 기사를 다듬고 새 기사를 추가하며, 기사마다 관련 연습 문제와 구현 코드를 함께 싣습니다.</p>
+      <dl class="repo-box">
+        <div class="repo-row"><dt>기원</dt><dd>e-maxx.ru/algo 영어 번역 프로젝트. 번역 기사와 자체 기사를 태그로 구분합니다.</dd></div>
+        <div class="repo-row"><dt>주소</dt><dd><a href="https://cp-algorithms.com/index.html" target="_blank" rel="noopener noreferrer">https://cp-algorithms.com/</a></dd></div>
+        <div class="repo-row"><dt>미러</dt><dd><a href="https://gh.cp-algorithms.com/" target="_blank" rel="noopener noreferrer">https://gh.cp-algorithms.com/</a> (GitHub Pages 기반 미러, 2024-10-15부터)</dd></div>
+        <div class="repo-row"><dt>부속 라이브러리</dt><dd><a href="https://lib.cp-algorithms.com/" target="_blank" rel="noopener noreferrer">https://lib.cp-algorithms.com/</a> (경쟁 프로그래밍 라이브러리)</dd></div>
+        <div class="repo-row"><dt>저장소</dt><dd><a href="https://github.com/cp-algorithms/cp-algorithms" target="_blank" rel="noopener noreferrer">GitHub cp-algorithms/cp-algorithms</a> · 2022-12-20 저장소 이름과 소유 조직 변경 · 2027-01-02 기준 별 11,700개</dd></div>
+        <div class="repo-row"><dt>운영</dt><dd>광고 없음 · 자원봉사 운영 · 무료 · Discord(2025-08 개설), 후원 및 기사 현상금, RSS 피드(2023-06-26)</dd></div>
+        <div class="repo-row"><dt>라이선스</dt><dd>본문 텍스트: Creative Commons Attribution Share Alike 4.0 International (CC BY-SA 4.0). Copyright © 2014~2025 cp-algorithms contributors</dd></div>
+      </dl>
+      <p class="note">사이트 변경 기록에 따르면 2022-01-16에 MkDocs와 Material 테마로 옮겼고, 2022-06-08에 기사 태그가 붙었으며, 2026년 12월에는 브라우저에서 Markdown을 바로 미리 보는 Article Preview가 추가됐습니다.</p>
+    </section>
+
+    <section id="topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">10개 주제 분류와 163개 기사</h2>
+      <p>기사는 주제별로 정리되어 있고, 사이트의 Navigation 페이지와 저장소 <code>src/navigation.md</code>에서 전체 목차를 볼 수 있습니다. 아래 기사 수는 2027년 1월 2일 <code>src/navigation.md</code>의 기사 링크를 세고 소개 페이지 6항목을 뺀 값입니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">분류</th><th scope="col">기사 수</th><th scope="col">대표 주제</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Algebra</th><td class="num">29</td><td>이분 거듭제곱, 유클리드 호제법, 확장 유클리드, 에라토스테네스의 체, 선형 체, 소수 판정, 인수분해, 오일러 피 함수, 모듈러 역원, 중국인의 나머지 정리, 이산 로그, FFT, 다항식 연산</td></tr>
+            <tr><th scope="row">Data Structures</th><td class="num">10</td><td>최소 스택·큐, sparse table, 분리 집합(DSU), 펜윅 트리, sqrt decomposition, 세그먼트 트리, treap, sqrt tree, 랜덤화 힙</td></tr>
+            <tr><th scope="row">Dynamic Programming</th><td class="num">7</td><td>DP 입문, 배낭 문제, 최장 증가 부분 수열(LIS), 분할정복 DP, 크누스 최적화, 깨진 프로파일 DP, 가장 큰 0 부분행렬</td></tr>
+            <tr><th scope="row">String Processing</th><td class="num">12</td><td>문자열 해싱, Rabin-Karp, KMP(접두사 함수), Z 함수, 접미사 배열, Aho-Corasick, 접미사 트리, 접미사 오토마타</td></tr>
+            <tr><th scope="row">Linear Algebra</th><td class="num">4</td><td>가우스 소거법과 연립방정식, 행렬식, 행렬의 랭크</td></tr>
+            <tr><th scope="row">Combinatorics</th><td class="num">10</td><td>팩토리얼 소인수 분해, 이항 계수, 카탈란 수, 포함배제, 번사이드 보조정리·폴리야 열거, 스타스 앤 바스, 조합 생성</td></tr>
+            <tr><th scope="row">Numerical Methods</th><td class="num">5</td><td>이진 탐색, 삼분 탐색, 뉴턴 방법, 담금질 기법, 심슨 적분</td></tr>
+            <tr><th scope="row">Geometry</th><td class="num">26</td><td>기본 기하, 선분의 직선 방정식, 직선 교점, 선분 교차 판정, 선분 교집합, 원과 직선의 교점, 두 원의 교점, 공통 접선</td></tr>
+            <tr><th scope="row">Graphs</th><td class="num">47</td><td>BFS, DFS, 연결 요소, 단절선(브리지), 단절점, 강한 연결 요소와 응축 그래프, 강한 연결 방향, 최단 경로 등</td></tr>
+            <tr><th scope="row">Miscellaneous</th><td class="num">13</td><td>RMQ, 최대·최소 합 부분 구간, k번째 원소, MEX, 그래프 게임, 스프라그-그런디 정리, 한 대·두 대 기계 작업 스케줄링</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">기사 목록과 분류는 사이트 개편으로 바뀔 수 있습니다. Graphs가 47개로 가장 많고, Algebra 29개, Geometry 26개가 뒤를 잇습니다.</p>
+    </section>
+
+    <section id="howto" aria-labelledby="howto-title">
+      <h2 id="howto-title">중~고급 실전 참조로 쓰는 법</h2>
+      <ul class="plain-list">
+        <li><strong>주제 색인으로 찾기</strong>: 검색으로 매번 찾기보다 Navigation 페이지에서 분류를 따라 들어갑니다. 각 기사 상단에는 마지막 수정일, Translated From 태그, 원문 링크가 붙습니다.</li>
+        <li><strong>구현 확인</strong>: 기사마다 C++ 코드 스니펫이 실려 있습니다. 그대로 옮겨 쓰기 전에 정수 범위, 인덱스 경계, 빈 입력 같은 예외를 직접 시험합니다.</li>
+        <li><strong>연습 문제 붙여 풀기</strong>: 기사 끝에 Codeforces, SPOJ, CSES, UVA, Topcoder 등 연습 문제 링크가 있습니다. 개념을 읽은 뒤 그 링크로 바로 확인합니다.</li>
+        <li><strong>태그와 RSS</strong>: 번역 기사와 자체 기사를 태그로 구분하고, RSS 피드로 새 기사와 수정을 추적합니다.</li>
+        <li><strong>학습 순서 제안</strong>: 자료구조(DSU, 펜윅, 세그먼트 트리)와 Graphs(BFS·DFS·최단 경로·SCC)를 먼저 익힌 뒤, Algebra·DP·String·Geometry 순으로 필요한 주제만 펼쳐 보는 방법을 제안합니다.</li>
+      </ul>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">한계와 주의사항</h2>
+      <ul class="plain-list">
+        <li><strong>커뮤니티 문서</strong>: 자원봉사자가 쓰고 고치는 위키형 문서입니다. 기사마다 최신성과 설명 깊이가 다를 수 있습니다.</li>
+        <li><strong>코드 검증</strong>: 코드 스니펫은 학습과 대회 참고용입니다. 문제의 제약과 입력 형식에 맞는지는 직접 확인해야 합니다.</li>
+        <li><strong>라이선스</strong>: CC BY-SA 4.0입니다. 기사 내용을 복사·수정·재배포하면 출처 표시와 동일 라이선스 조건을 지켜야 합니다. 상업적 이용은 허용되지만 동일 조건 공유 의무가 붙습니다.</li>
+        <li><strong>언어</strong>: 본문은 영어입니다. 번역 기사는 e-maxx.ru 원문 링크가 함께 있습니다.</li>
+        <li><strong>이 페이지의 성격</strong>: 2027년 1월 2일 사이트 첫 화면, Navigation, 저장소 내비게이션 파일, GitHub 저장소를 확인해 정리한 요약입니다. 공식 문서가 아닙니다.</li>
+      </ul>
+      <h3>출처·확인 링크</h3>
+      <ul class="source-list">
+        <li><a href="https://cp-algorithms.com/index.html" target="_blank" rel="noopener noreferrer">CP-Algorithms 첫 화면 (소개, 변경 기록, 라이선스)</a></li>
+        <li><a href="https://cp-algorithms.com/navigation.html" target="_blank" rel="noopener noreferrer">CP-Algorithms Navigation (전체 주제 목차)</a></li>
+        <li><a href="https://github.com/cp-algorithms/cp-algorithms" target="_blank" rel="noopener noreferrer">GitHub cp-algorithms/cp-algorithms (저장소)</a> · <a href="https://github.com/cp-algorithms/cp-algorithms/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE (CC BY-SA 4.0)</a></li>
+        <li><a href="https://gh.cp-algorithms.com/" target="_blank" rel="noopener noreferrer">GitHub Pages 미러 gh.cp-algorithms.com</a> · <a href="https://lib.cp-algorithms.com/" target="_blank" rel="noopener noreferrer">lib.cp-algorithms.com</a></li>
+        <li><a href="https://e-maxx.ru/algo" target="_blank" rel="noopener noreferrer">e-maxx.ru/algo (번역 원문)</a></li>
+      </ul>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <h3 id="related-title">이어서 볼 리서치</h3>
+      <ul class="related-links">
+        <li><a href="/research/mit-6006-algorithms/">MIT 6.006 Introduction to Algorithms (Spring 2020) <span>→</span></a></li>
+        <li><a href="/research/mit-6046j-algorithms/">MIT 6.046J Design and Analysis of Algorithms <span>→</span></a></li>
+        <li><a href="/research/usaco-guide/">USACO Guide Bronze~Platinum 로드맵 <span>→</span></a></li>
+        <li><a href="/research/">연구 대시보드 전체 보기 <span>→</span></a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2027 주식회사 별의문, Stargate Corporation. 자료 정리 2027년 1월 2일. <a href="/research/">연구 대시보드로 돌아가기</a>
+  </div>
+</footer>
+<script src="/assets/conversion-track.js" defer></script>
+<script src="/assets/inquiry-source.js?v=20261118-inquiry-1" defer></script>
+<script src="/assets/usage-analytics.js?v=20261216-devonly" defer></script>
+</body>
+</html>
