@@ -462,6 +462,16 @@ h1,h2,h3{margin:0}
   .invite-actions .copy-btn,.invite-actions .invite-go{flex:1 1 auto}
 }
 
+
+/* ── Hero: 우주 지평선 배경 (이미지 교체: /assets/images/cosmic-horizon.jpg) ── */
+.hero--cosmos{--paper:#05070F;--ink:#FFFFFF;--sub:#DDE1EA;--muted:#C3C9D6;--rule:#E3BE73;--hair:rgba(255,255,255,.28);--wash:rgba(255,255,255,.1);position:relative;isolation:isolate;color:var(--ink);padding-bottom:64px}
+.hero--cosmos::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:linear-gradient(90deg,rgba(5,7,15,.78),rgba(5,7,15,.45) 60%,rgba(5,7,15,.6)),url("/assets/images/cosmic-horizon.jpg") 50% 100%/cover no-repeat #05070F}
+.hero--cosmos .hero-overline,.hero--cosmos .profile-overline{color:#E3BE73}
+.hero--cosmos .btn{background:rgba(5,7,15,.55)}
+.hero--cosmos .btn:hover,.hero--cosmos .btn:first-child{background:#E3BE73;color:#05070F}
+.hero--cosmos + .notice{margin-top:28px}
+body{overflow-x:clip}
+@media (max-width:760px){.hero--cosmos{padding-bottom:44px}.hero--cosmos::before{background-image:linear-gradient(180deg,rgba(5,7,15,.6),rgba(5,7,15,.72)),url("/assets/images/cosmic-horizon.jpg")}}
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5623542094341529" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/ceo-emoji.css?v=1">
@@ -485,7 +495,7 @@ h1,h2,h3{margin:0}
 </header>
 
 <main id="main" class="wrap">
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero--cosmos" aria-labelledby="hero-title">
     <div class="hero-main">
       <p class="hero-overline">주식회사 별의문 · 스타게이트에듀</p>
       <h1 id="hero-title">데이터로 도시를 읽습니다.</h1>
