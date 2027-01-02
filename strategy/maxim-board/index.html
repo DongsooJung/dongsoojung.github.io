@@ -13,6 +13,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;ba
 a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}.top{height:72px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px;border-bottom:1px solid rgba(255,255,255,.07)}.brand{font-weight:900;letter-spacing:.14em;color:var(--text)}.brand b{color:var(--cyan)}
 .board{min-height:calc(100vh - 150px);display:grid;align-content:center;padding:42px 0 30px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.16em}.pulse{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:pulse 1.8s infinite}
 .quote-stage{position:relative;display:grid;place-items:center;min-height:430px;padding:48px 6%;margin:22px 0;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(10,18,32,.95),rgba(5,12,23,.8));box-shadow:0 30px 90px rgba(0,0,0,.35);overflow:hidden}.quote-stage:after{content:"“";position:absolute;right:4%;bottom:-90px;font:700 290px/1 Georgia,serif;color:rgba(104,225,253,.06)}
+/* CEO vision banner */
+.vision-banner{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 20px;padding:15px 22px;border:1px solid rgba(255,209,102,.32);border-radius:18px;background:linear-gradient(135deg,rgba(255,209,102,.09),rgba(10,18,32,.82) 46%,rgba(5,12,23,.82))}
+.vision-banner .vision-label{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:12px;font-weight:900;letter-spacing:.16em;white-space:nowrap}
+.vision-banner .vision-label:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--gold);box-shadow:0 0 14px rgba(255,209,102,.55)}
+.vision-banner .vision-text{flex:1 1 auto;min-width:0;margin:0;font-size:clamp(19px,2.2vw,26px);line-height:1.3;font-weight:850;letter-spacing:-.035em;color:var(--text)}
+.vision-banner .vision-date{margin-left:auto;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;font-weight:800;white-space:nowrap}
+.vision-banner .vision-bottleneck{padding:5px 11px;border:1px solid rgba(255,107,107,.38);border-radius:999px;background:rgba(255,107,107,.08);color:#ffb3b3;font-size:12px;font-weight:800;white-space:nowrap}
+@media(max-width:720px){.vision-banner{gap:8px 12px;padding:14px 16px;margin-bottom:16px}.vision-banner .vision-text{order:3;flex-basis:100%;font-size:clamp(20px,5.2vw,25px)}}
 .quote{text-align:center;max-width:1000px;position:relative;z-index:1}.quote p{font-size:clamp(31px,5.4vw,70px);line-height:1.32;letter-spacing:-.045em;font-weight:850;margin:0;text-wrap:balance}.quote .original{margin:18px auto 0;max-width:760px;font-size:clamp(14px,1.8vw,19px);line-height:1.5;font-weight:400;letter-spacing:0;color:var(--muted)}.quote .original[hidden]{display:none}.quote .author{margin-top:34px;color:var(--gold);font-size:clamp(16px,2vw,21px);font-weight:800}.quote .context{margin-top:8px;color:var(--muted);font-size:13px}.quote .source{display:inline-block;margin-top:13px;color:var(--cyan);text-decoration:underline;text-underline-offset:4px;font-size:13px;font-weight:700}.quote .source:hover,.quote .source:focus-visible{color:#fff}.quote .source[hidden]{display:none}
 .controls{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}.buttons,.tools{display:flex;gap:8px}.btn{min-width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#0a1728;color:var(--text);font:inherit;font-weight:800;cursor:pointer}.btn:hover,.btn:focus-visible{border-color:var(--cyan);outline:none}.btn.primary{background:var(--cyan);color:#021018;border-color:var(--cyan)}.progress{height:5px;background:#13243a;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:99px}
 .meta{display:flex;justify-content:space-between;gap:16px;margin-top:15px;color:var(--muted);font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.filter{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:8px 13px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.filter.active{color:#021018;background:var(--green);border-color:var(--green)}
@@ -40,6 +48,12 @@ footer{padding:18px 0 30px;display:flex;justify-content:space-between;color:var(
 <body>
 <header class="wrap top"><a href="/strategy/">← 전략 대시보드</a><div class="brand">STARGATE <b>MAXIM</b></div><span>Execution · Learning · Leadership</span></header>
 <main class="wrap board">
+<section class="vision-banner" aria-label="대표 비전">
+<span class="vision-label">대표 비전</span>
+<p class="vision-text">데이터센터를 짓겠다.</p>
+<span class="vision-bottleneck">핵심 병목 · 매너리즘</span>
+<span class="vision-date">2026-12-27 확정</span>
+</section>
 <div class="eyebrow"><i class="pulse"></i> LIVE MAXIM BOARD</div>
 <section class="quote-stage" aria-live="polite"><div class="quote" id="quoteBox"><div class="quote-bilingual" id="quoteBilingual"><div class="quote-locale ko"><span class="locale-label">한국어 번역</span><p id="quoteText"></p></div><div class="quote-locale en" id="quoteEnglish" hidden><span class="locale-label" id="originalLabel" lang="en">ENGLISH ORIGINAL</span><p class="original" id="quoteOriginal" lang="en"></p></div></div><div class="author" id="quoteAuthor"></div><div class="context" id="quoteContext"></div><a class="source" id="quoteSource" href="#" target="_blank" rel="noopener noreferrer" hidden>원문 출처 보기 ↗</a></div></section>
 <div class="controls">
@@ -47,7 +61,7 @@ footer{padding:18px 0 30px;display:flex;justify-content:space-between;color:var(
 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 <div class="tools"><button class="btn" id="copy" aria-label="격언 복사">복사</button><button class="btn" id="full" aria-label="전체화면">전체</button></div>
 </div>
-<div class="meta"><span id="counter">01 / 20</span><span id="category">실행</span><span>8초마다 자동 전환</span></div>
+<div class="meta"><span id="counter">01 / 22</span><span id="category">실행</span><span>8초마다 자동 전환</span></div>
 <div class="filters" aria-label="격언 카테고리">
 <button class="filter active" aria-pressed="true" data-filter="전체">전체</button><button class="filter" aria-pressed="false" data-filter="실행">실행</button><button class="filter" aria-pressed="false" data-filter="학습">학습</button><button class="filter" aria-pressed="false" data-filter="리더십">리더십</button><button class="filter" aria-pressed="false" data-filter="AI">AI</button><button class="filter" type="button" data-filter="독점" aria-pressed="false">독점</button><button class="filter" type="button" data-filter="창업" aria-pressed="false">창업</button><button class="filter" type="button" data-filter="경쟁" aria-pressed="false">경쟁</button><button class="filter" type="button" data-filter="Zero to One" aria-pressed="false">Zero to One</button><button class="filter" type="button" data-filter="전략" aria-pressed="false">전략</button>
 </div>
@@ -75,7 +89,8 @@ const quotes=[
 {"text":"다른 누구도 제공하지 않는 것을 세상에 제공해야 한다.","original":"You want to be offering something to the world that no one else is offering","author":"피터 틸 · 번역","context":"2014 · Authors@Wharton · 새로운 가치를 만드는 독점","category":"독점","sourceLabel":"Wharton 공식 대담 · 2014-10-03","source":"https://knowledge.wharton.upenn.edu/article/peter-thiels-notes-on-startups/","accent":"#ffd166"},
 {"text":"아주 작은 시장에서 시작해 그 시장 전체를 장악하라.","original":"You start with a really small market and you take over that whole market.","author":"피터 틸 · 번역","context":"2014 · Stanford CS183B · 작은 시장에서 시작해 점차 확장","category":"창업","sourceLabel":"Y Combinator 공식 강연 · 13:13부터","source":"https://www.youtube.com/watch?v=3Fx5Q8xGU8k&t=793s","accent":"#64f0ba"},
 {"text":"경쟁은 패자들의 것이다.","original":"Competition Is for Losers","author":"피터 틸 · 번역","context":"2014 · Authors@Wharton · 본인이 인용한 발췌 기사 제목 · 경쟁보다 고유한 가치","category":"경쟁","sourceLabel":"Wharton 공식 대담 · 2014-10-03","source":"https://knowledge.wharton.upenn.edu/article/peter-thiels-notes-on-startups/","accent":"#66d8ff"},
-{"text":"새로운 일을 할 때, 당신은 0에서 1로 나아간다.","original":"But when you do something new, you go from 0 to 1.","author":"피터 틸 · 블레이크 매스터스 · 번역","context":"2014 · Zero to One · 복제를 넘어 새로운 가치 창조","category":"Zero to One","sourceLabel":"Zero to One · 출판사 공식 소개","source":"https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/","accent":"#a99aff"}
+{"text":"새로운 일을 할 때, 당신은 0에서 1로 나아간다.","original":"But when you do something new, you go from 0 to 1.","author":"피터 틸 · 블레이크 매스터스 · 번역","context":"2014 · Zero to One · 복제를 넘어 새로운 가치 창조","category":"Zero to One","sourceLabel":"Zero to One · 출판사 공식 소개","source":"https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/","accent":"#a99aff"},
+{"text":"누구에게나 기회가 열려있는 자리는 누구에게나 대체될 수 있는 자리를 의미한다.","author":"격언","context":"열린 기회와 대체 가능성 · 누구나 들어올 수 있는 자리일수록 누구나 나올 수 있는 자리","category":"경쟁","accent":"#ff9e3d"}
 ];
 let filter="전체",visible=[...quotes],index=0,playing=true,timer,startAt;
 const DURATION=8000,q=id=>document.getElementById(id);
