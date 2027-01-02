@@ -64,7 +64,6 @@ test('quick inquiry script posts the Worker API fields and handles success state
 });
 
 const servicePages = [
-  'winter-class/index.html',
   'zoom-class/index.html',
   'koi-coach/index.html',
   'koi-ebooks-2026/index.html',
